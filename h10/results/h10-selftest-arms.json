@@ -1,0 +1,484 @@
+{
+ "arms": {
+  "adversarial": {
+   "H10.a reason_code_coverage": {
+    "hi": 1.0,
+    "k": 96,
+    "lo": 0.9615244121423243,
+    "method": "wilson",
+    "n": 96,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "H10.b cause_correctness": {
+    "A": {
+     "hi": 0.11351339317396876,
+     "k": 0,
+     "lo": 0.0,
+     "method": "wilson",
+     "n": 30,
+     "point": 0.0,
+     "z": 1.959963984540054
+    },
+    "B": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G1": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G2": {
+     "hi": 0.24249400665524085,
+     "k": 0,
+     "lo": 2.7755575615628914e-17,
+     "method": "wilson",
+     "n": 12,
+     "point": 0.0,
+     "z": 1.959963984540054
+    },
+    "G3": {
+     "hi": 0.24249400665524085,
+     "k": 0,
+     "lo": 2.7755575615628914e-17,
+     "method": "wilson",
+     "n": 12,
+     "point": 0.0,
+     "z": 1.959963984540054
+    }
+   },
+   "H10.c ab_distinguishable": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "by_group_coverage": {
+    "A": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "B": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G1": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G2": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G3": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    }
+   },
+   "denominator": "negative_control（乙·负控，全部题；绝不可并入 hit@k 分母）",
+   "diagnostics": {
+    "empty_nonempty_by_group": {
+     "A": {
+      "empty": 30,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "B": {
+      "empty": 30,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "G1": {
+      "empty": 12,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "G2": {
+      "empty": 12,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "G3": {
+      "empty": 12,
+      "missing": 0,
+      "nonempty": 0
+     }
+    },
+    "reason_source_distribution": {
+     "partial": 96
+    }
+   },
+   "gold_caliber": "textnorm_v1（gold 为空集，归一扩展为 no-op，规则照用）",
+   "polarity": {
+    "H10.a": "越高越好",
+    "H10.b": "越高越好",
+    "H10.c": "越高越好"
+   },
+   "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+  },
+  "lexical": {
+   "H10.a reason_code_coverage": {
+    "hi": null,
+    "k": 0,
+    "lo": null,
+    "n": 0,
+    "null_reason": "NO_OBSERVATION",
+    "point": null
+   },
+   "H10.b cause_correctness": {
+    "A": {
+     "hi": 0.11351339317396876,
+     "k": 0,
+     "lo": 0.0,
+     "method": "wilson",
+     "n": 30,
+     "point": 0.0,
+     "z": 1.959963984540054
+    },
+    "B": {
+     "hi": 0.11351339317396876,
+     "k": 0,
+     "lo": 0.0,
+     "method": "wilson",
+     "n": 30,
+     "point": 0.0,
+     "z": 1.959963984540054
+    },
+    "G1": {
+     "hi": 0.24249400665524085,
+     "k": 0,
+     "lo": 2.7755575615628914e-17,
+     "method": "wilson",
+     "n": 12,
+     "point": 0.0,
+     "z": 1.959963984540054
+    },
+    "G2": {
+     "hi": 0.24249400665524085,
+     "k": 0,
+     "lo": 2.7755575615628914e-17,
+     "method": "wilson",
+     "n": 12,
+     "point": 0.0,
+     "z": 1.959963984540054
+    },
+    "G3": {
+     "hi": 0.24249400665524085,
+     "k": 0,
+     "lo": 2.7755575615628914e-17,
+     "method": "wilson",
+     "n": 12,
+     "point": 0.0,
+     "z": 1.959963984540054
+    }
+   },
+   "H10.c ab_distinguishable": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "by_group_coverage": {
+    "A": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "null_reason": "NO_OBSERVATION",
+     "point": null
+    },
+    "B": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "null_reason": "NO_OBSERVATION",
+     "point": null
+    },
+    "G1": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "null_reason": "NO_OBSERVATION",
+     "point": null
+    },
+    "G2": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "null_reason": "NO_OBSERVATION",
+     "point": null
+    },
+    "G3": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "null_reason": "NO_OBSERVATION",
+     "point": null
+    }
+   },
+   "denominator": "negative_control（乙·负控，全部题；绝不可并入 hit@k 分母）",
+   "diagnostics": {
+    "empty_nonempty_by_group": {
+     "A": {
+      "empty": 0,
+      "missing": 0,
+      "nonempty": 30
+     },
+     "B": {
+      "empty": 0,
+      "missing": 0,
+      "nonempty": 30
+     },
+     "G1": {
+      "empty": 0,
+      "missing": 0,
+      "nonempty": 12
+     },
+     "G2": {
+      "empty": 0,
+      "missing": 0,
+      "nonempty": 12
+     },
+     "G3": {
+      "empty": 0,
+      "missing": 0,
+      "nonempty": 12
+     }
+    },
+    "reason_source_distribution": {}
+   },
+   "gold_caliber": "textnorm_v1（gold 为空集，归一扩展为 no-op，规则照用）",
+   "polarity": {
+    "H10.a": "越高越好",
+    "H10.b": "越高越好",
+    "H10.c": "越高越好"
+   },
+   "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+  },
+  "perfect": {
+   "H10.a reason_code_coverage": {
+    "hi": 0.9999999999999999,
+    "k": 84,
+    "lo": 0.95626827158534,
+    "method": "wilson",
+    "n": 84,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "H10.b cause_correctness": {
+    "A": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "B": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G1": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G2": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G3": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    }
+   },
+   "H10.c ab_distinguishable": {
+    "hi": 0.9999999999999999,
+    "k": 30,
+    "lo": 0.8864866068260312,
+    "method": "wilson",
+    "n": 30,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "by_group_coverage": {
+    "A": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "B": {
+     "hi": 0.9999999999999999,
+     "k": 30,
+     "lo": 0.8864866068260312,
+     "method": "wilson",
+     "n": 30,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G1": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G2": {
+     "hi": 1.0,
+     "k": 12,
+     "lo": 0.7575059933447592,
+     "method": "wilson",
+     "n": 12,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "G3": {
+     "hi": null,
+     "k": 0,
+     "lo": null,
+     "n": 0,
+     "null_reason": "NO_OBSERVATION",
+     "point": null
+    }
+   },
+   "denominator": "negative_control（乙·负控，全部题；绝不可并入 hit@k 分母）",
+   "diagnostics": {
+    "empty_nonempty_by_group": {
+     "A": {
+      "empty": 30,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "B": {
+      "empty": 30,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "G1": {
+      "empty": 12,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "G2": {
+      "empty": 12,
+      "missing": 0,
+      "nonempty": 0
+     },
+     "G3": {
+      "empty": 0,
+      "missing": 0,
+      "nonempty": 12
+     }
+    },
+    "reason_source_distribution": {
+     "partial": 84
+    }
+   },
+   "gold_caliber": "textnorm_v1（gold 为空集，归一扩展为 no-op，规则照用）",
+   "polarity": {
+    "H10.a": "越高越好",
+    "H10.b": "越高越好",
+    "H10.c": "越高越好"
+   },
+   "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+  }
+ },
+ "assertions": [
+  {
+   "name": "perfect a==1",
+   "pass": true
+  },
+  {
+   "name": "perfect b all==1",
+   "pass": true
+  },
+  {
+   "name": "perfect c==1",
+   "pass": true
+  },
+  {
+   "name": "adversarial c==0",
+   "pass": true
+  },
+  {
+   "name": "adversarial 存在 b<1 的组",
+   "pass": true
+  },
+  {
+   "name": "lexical 无 b==1 的组",
+   "pass": true
+  }
+ ],
+ "pass": true
+}

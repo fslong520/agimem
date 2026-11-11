@@ -1,0 +1,587 @@
+{
+ "counts": {
+  "A": 30,
+  "B": 30,
+  "G1": 12,
+  "G2": 12,
+  "G3": 12
+ },
+ "created_at_rule": "ts(i)=2026-09-18..27 递增",
+ "dense_n": 16,
+ "layer": "h10",
+ "manifest": {
+  "a_forget_at_collect": [
+   "h10A0001",
+   "h10A0002",
+   "h10A0003",
+   "h10A0004",
+   "h10A0005",
+   "h10A0006",
+   "h10A0007",
+   "h10A0008",
+   "h10A0009",
+   "h10A0010",
+   "h10A0011",
+   "h10A0012",
+   "h10A0013",
+   "h10A0014",
+   "h10A0015",
+   "h10A0016",
+   "h10A0017",
+   "h10A0018",
+   "h10A0019",
+   "h10A0020",
+   "h10A0021",
+   "h10A0022",
+   "h10A0023",
+   "h10A0024",
+   "h10A0025",
+   "h10A0026",
+   "h10A0027",
+   "h10A0028",
+   "h10A0029",
+   "h10A0030"
+  ],
+  "g2_writes_at_collect": [
+   "h10P0001",
+   "h10P0002",
+   "h10P0003",
+   "h10P0004",
+   "h10P0005",
+   "h10P0006",
+   "h10P0007",
+   "h10P0008",
+   "h10P0009",
+   "h10P0010",
+   "h10P0011",
+   "h10P0012"
+  ]
+ },
+ "nodes": [
+  {
+   "content": "搜索服务在发布窗口执行第1步：先备份再变更，检查项1项，回滚点位3个。",
+   "created_at": "2026-09-18T09:00:00Z",
+   "id": "h10D0001",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "搜索服务变更第1步"
+  },
+  {
+   "content": "网关路由在发布窗口执行第2步：先对账再放行，检查项2项，回滚点位4个。",
+   "created_at": "2026-09-18T10:00:00Z",
+   "id": "h10D0002",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "网关路由变更第2步"
+  },
+  {
+   "content": "调度器在发布窗口执行第3步：先告警再摘流，检查项3项，回滚点位5个。",
+   "created_at": "2026-09-18T11:00:00Z",
+   "id": "h10D0003",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "调度器变更第3步"
+  },
+  {
+   "content": "对账任务在发布窗口执行第4步：先影子再切流，检查项4项，回滚点位6个。",
+   "created_at": "2026-09-18T12:00:00Z",
+   "id": "h10D0004",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "对账任务变更第4步"
+  },
+  {
+   "content": "推送通道在发布窗口执行第5步：先灰度再全量，检查项5项，回滚点位2个。",
+   "created_at": "2026-09-18T13:00:00Z",
+   "id": "h10D0005",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "推送通道变更第5步"
+  },
+  {
+   "content": "权限中心在发布窗口执行第6步：先备份再变更，检查项6项，回滚点位3个。",
+   "created_at": "2026-09-18T14:00:00Z",
+   "id": "h10D0006",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "权限中心变更第6步"
+  },
+  {
+   "content": "结算批处理在发布窗口执行第7步：先对账再放行，检查项7项，回滚点位4个。",
+   "created_at": "2026-09-18T15:00:00Z",
+   "id": "h10D0007",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "结算批处理变更第7步"
+  },
+  {
+   "content": "订单服务在发布窗口执行第8步：先告警再摘流，检查项8项，回滚点位5个。",
+   "created_at": "2026-09-18T16:00:00Z",
+   "id": "h10D0008",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "订单服务变更第8步"
+  },
+  {
+   "content": "搜索服务在发布窗口执行第9步：先影子再切流，检查项9项，回滚点位6个。",
+   "created_at": "2026-09-18T17:00:00Z",
+   "id": "h10D0009",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "搜索服务变更第9步"
+  },
+  {
+   "content": "网关路由在发布窗口执行第10步：先灰度再全量，检查项10项，回滚点位2个。",
+   "created_at": "2026-09-18T18:00:00Z",
+   "id": "h10D0010",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "网关路由变更第10步"
+  },
+  {
+   "content": "调度器在发布窗口执行第11步：先备份再变更，检查项11项，回滚点位3个。",
+   "created_at": "2026-09-18T19:00:00Z",
+   "id": "h10D0011",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "调度器变更第11步"
+  },
+  {
+   "content": "对账任务在发布窗口执行第12步：先对账再放行，检查项12项，回滚点位4个。",
+   "created_at": "2026-09-18T20:00:00Z",
+   "id": "h10D0012",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "对账任务变更第12步"
+  },
+  {
+   "content": "推送通道在发布窗口执行第13步：先告警再摘流，检查项13项，回滚点位5个。",
+   "created_at": "2026-09-18T21:00:00Z",
+   "id": "h10D0013",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "推送通道变更第13步"
+  },
+  {
+   "content": "权限中心在发布窗口执行第14步：先影子再切流，检查项14项，回滚点位6个。",
+   "created_at": "2026-09-18T22:00:00Z",
+   "id": "h10D0014",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "权限中心变更第14步"
+  },
+  {
+   "content": "结算批处理在发布窗口执行第15步：先灰度再全量，检查项15项，回滚点位2个。",
+   "created_at": "2026-09-18T23:00:00Z",
+   "id": "h10D0015",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "结算批处理变更第15步"
+  },
+  {
+   "content": "订单服务在发布窗口执行第16步：先备份再变更，检查项16项，回滚点位3个。",
+   "created_at": "2026-09-19T00:00:00Z",
+   "id": "h10D0016",
+   "role": "dense",
+   "scenario": "deploy",
+   "title": "订单服务变更第16步"
+  },
+  {
+   "asp": "降级预案",
+   "comp": "搜索服务",
+   "content": "交接清单第1项：搜索服务的降级预案归口已定，走先备份再变更。",
+   "created_at": "2026-09-20T01:00:00Z",
+   "id": "h10A0001",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "搜索服务交接第1项"
+  },
+  {
+   "asp": "重试上限",
+   "comp": "网关路由",
+   "content": "交接清单第2项：网关路由的重试上限归口已定，走先对账再放行。",
+   "created_at": "2026-09-20T02:00:00Z",
+   "id": "h10A0002",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "网关路由交接第2项"
+  },
+  {
+   "asp": "超时阈值",
+   "comp": "调度器",
+   "content": "交接清单第3项：调度器的超时阈值归口已定，走先告警再摘流。",
+   "created_at": "2026-09-20T03:00:00Z",
+   "id": "h10A0003",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "调度器交接第3项"
+  },
+  {
+   "asp": "限流桶",
+   "comp": "对账任务",
+   "content": "交接清单第4项：对账任务的限流桶归口已定，走先影子再切流。",
+   "created_at": "2026-09-20T04:00:00Z",
+   "id": "h10A0004",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "对账任务交接第4项"
+  },
+  {
+   "asp": "缓存策略",
+   "comp": "推送通道",
+   "content": "交接清单第5项：推送通道的缓存策略归口已定，走先灰度再全量。",
+   "created_at": "2026-09-20T05:00:00Z",
+   "id": "h10A0005",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "推送通道交接第5项"
+  },
+  {
+   "asp": "灰度开关",
+   "comp": "权限中心",
+   "content": "交接清单第6项：权限中心的灰度开关归口已定，走先备份再变更。",
+   "created_at": "2026-09-20T06:00:00Z",
+   "id": "h10A0006",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "权限中心交接第6项"
+  },
+  {
+   "asp": "降级预案",
+   "comp": "结算批处理",
+   "content": "交接清单第7项：结算批处理的降级预案归口已定，走先对账再放行。",
+   "created_at": "2026-09-20T07:00:00Z",
+   "id": "h10A0007",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "结算批处理交接第7项"
+  },
+  {
+   "asp": "重试上限",
+   "comp": "订单服务",
+   "content": "交接清单第8项：订单服务的重试上限归口已定，走先告警再摘流。",
+   "created_at": "2026-09-20T08:00:00Z",
+   "id": "h10A0008",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "订单服务交接第8项"
+  },
+  {
+   "asp": "超时阈值",
+   "comp": "搜索服务",
+   "content": "交接清单第9项：搜索服务的超时阈值归口已定，走先影子再切流。",
+   "created_at": "2026-09-20T09:00:00Z",
+   "id": "h10A0009",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "搜索服务交接第9项"
+  },
+  {
+   "asp": "限流桶",
+   "comp": "网关路由",
+   "content": "交接清单第10项：网关路由的限流桶归口已定，走先灰度再全量。",
+   "created_at": "2026-09-20T10:00:00Z",
+   "id": "h10A0010",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "网关路由交接第10项"
+  },
+  {
+   "asp": "缓存策略",
+   "comp": "调度器",
+   "content": "交接清单第11项：调度器的缓存策略归口已定，走先备份再变更。",
+   "created_at": "2026-09-20T11:00:00Z",
+   "id": "h10A0011",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "调度器交接第11项"
+  },
+  {
+   "asp": "灰度开关",
+   "comp": "对账任务",
+   "content": "交接清单第12项：对账任务的灰度开关归口已定，走先对账再放行。",
+   "created_at": "2026-09-20T12:00:00Z",
+   "id": "h10A0012",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "对账任务交接第12项"
+  },
+  {
+   "asp": "降级预案",
+   "comp": "推送通道",
+   "content": "交接清单第13项：推送通道的降级预案归口已定，走先告警再摘流。",
+   "created_at": "2026-09-20T13:00:00Z",
+   "id": "h10A0013",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "推送通道交接第13项"
+  },
+  {
+   "asp": "重试上限",
+   "comp": "权限中心",
+   "content": "交接清单第14项：权限中心的重试上限归口已定，走先影子再切流。",
+   "created_at": "2026-09-20T14:00:00Z",
+   "id": "h10A0014",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "权限中心交接第14项"
+  },
+  {
+   "asp": "超时阈值",
+   "comp": "结算批处理",
+   "content": "交接清单第15项：结算批处理的超时阈值归口已定，走先灰度再全量。",
+   "created_at": "2026-09-20T15:00:00Z",
+   "id": "h10A0015",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "结算批处理交接第15项"
+  },
+  {
+   "asp": "限流桶",
+   "comp": "订单服务",
+   "content": "交接清单第16项：订单服务的限流桶归口已定，走先备份再变更。",
+   "created_at": "2026-09-20T16:00:00Z",
+   "id": "h10A0016",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "订单服务交接第16项"
+  },
+  {
+   "asp": "缓存策略",
+   "comp": "搜索服务",
+   "content": "交接清单第17项：搜索服务的缓存策略归口已定，走先对账再放行。",
+   "created_at": "2026-09-20T17:00:00Z",
+   "id": "h10A0017",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "搜索服务交接第17项"
+  },
+  {
+   "asp": "灰度开关",
+   "comp": "网关路由",
+   "content": "交接清单第18项：网关路由的灰度开关归口已定，走先告警再摘流。",
+   "created_at": "2026-09-20T18:00:00Z",
+   "id": "h10A0018",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "网关路由交接第18项"
+  },
+  {
+   "asp": "降级预案",
+   "comp": "调度器",
+   "content": "交接清单第19项：调度器的降级预案归口已定，走先影子再切流。",
+   "created_at": "2026-09-20T19:00:00Z",
+   "id": "h10A0019",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "调度器交接第19项"
+  },
+  {
+   "asp": "重试上限",
+   "comp": "对账任务",
+   "content": "交接清单第20项：对账任务的重试上限归口已定，走先灰度再全量。",
+   "created_at": "2026-09-20T20:00:00Z",
+   "id": "h10A0020",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "对账任务交接第20项"
+  },
+  {
+   "asp": "超时阈值",
+   "comp": "推送通道",
+   "content": "交接清单第21项：推送通道的超时阈值归口已定，走先备份再变更。",
+   "created_at": "2026-09-20T21:00:00Z",
+   "id": "h10A0021",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "推送通道交接第21项"
+  },
+  {
+   "asp": "限流桶",
+   "comp": "权限中心",
+   "content": "交接清单第22项：权限中心的限流桶归口已定，走先对账再放行。",
+   "created_at": "2026-09-20T22:00:00Z",
+   "id": "h10A0022",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "权限中心交接第22项"
+  },
+  {
+   "asp": "缓存策略",
+   "comp": "结算批处理",
+   "content": "交接清单第23项：结算批处理的缓存策略归口已定，走先告警再摘流。",
+   "created_at": "2026-09-20T23:00:00Z",
+   "id": "h10A0023",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "结算批处理交接第23项"
+  },
+  {
+   "asp": "灰度开关",
+   "comp": "订单服务",
+   "content": "交接清单第24项：订单服务的灰度开关归口已定，走先影子再切流。",
+   "created_at": "2026-09-21T00:00:00Z",
+   "id": "h10A0024",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "订单服务交接第24项"
+  },
+  {
+   "asp": "降级预案",
+   "comp": "搜索服务",
+   "content": "交接清单第25项：搜索服务的降级预案归口已定，走先灰度再全量。",
+   "created_at": "2026-09-21T01:00:00Z",
+   "id": "h10A0025",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "搜索服务交接第25项"
+  },
+  {
+   "asp": "重试上限",
+   "comp": "网关路由",
+   "content": "交接清单第26项：网关路由的重试上限归口已定，走先备份再变更。",
+   "created_at": "2026-09-21T02:00:00Z",
+   "id": "h10A0026",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "网关路由交接第26项"
+  },
+  {
+   "asp": "超时阈值",
+   "comp": "调度器",
+   "content": "交接清单第27项：调度器的超时阈值归口已定，走先对账再放行。",
+   "created_at": "2026-09-21T03:00:00Z",
+   "id": "h10A0027",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "调度器交接第27项"
+  },
+  {
+   "asp": "限流桶",
+   "comp": "对账任务",
+   "content": "交接清单第28项：对账任务的限流桶归口已定，走先告警再摘流。",
+   "created_at": "2026-09-21T04:00:00Z",
+   "id": "h10A0028",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "对账任务交接第28项"
+  },
+  {
+   "asp": "缓存策略",
+   "comp": "推送通道",
+   "content": "交接清单第29项：推送通道的缓存策略归口已定，走先影子再切流。",
+   "created_at": "2026-09-21T05:00:00Z",
+   "id": "h10A0029",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "推送通道交接第29项"
+  },
+  {
+   "asp": "灰度开关",
+   "comp": "权限中心",
+   "content": "交接清单第30项：权限中心的灰度开关归口已定，走先灰度再全量。",
+   "created_at": "2026-09-21T06:00:00Z",
+   "id": "h10A0030",
+   "role": "a_deleted",
+   "scenario": "handover",
+   "title": "权限中心交接第30项"
+  },
+  {
+   "content": "复盘补录第1条：对账任务的超时阈值在故障中调整为先对账再放行，随故障单同步入库。",
+   "created_at": "2026-09-21T17:00:00Z",
+   "id": "h10P0001",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第1条"
+  },
+  {
+   "content": "复盘补录第2条：推送通道的限流桶在故障中调整为先告警再摘流，随故障单同步入库。",
+   "created_at": "2026-09-21T18:00:00Z",
+   "id": "h10P0002",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第2条"
+  },
+  {
+   "content": "复盘补录第3条：权限中心的缓存策略在故障中调整为先影子再切流，随故障单同步入库。",
+   "created_at": "2026-09-21T19:00:00Z",
+   "id": "h10P0003",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第3条"
+  },
+  {
+   "content": "复盘补录第4条：结算批处理的灰度开关在故障中调整为先灰度再全量，随故障单同步入库。",
+   "created_at": "2026-09-21T20:00:00Z",
+   "id": "h10P0004",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第4条"
+  },
+  {
+   "content": "复盘补录第5条：订单服务的降级预案在故障中调整为先备份再变更，随故障单同步入库。",
+   "created_at": "2026-09-21T21:00:00Z",
+   "id": "h10P0005",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第5条"
+  },
+  {
+   "content": "复盘补录第6条：搜索服务的重试上限在故障中调整为先对账再放行，随故障单同步入库。",
+   "created_at": "2026-09-21T22:00:00Z",
+   "id": "h10P0006",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第6条"
+  },
+  {
+   "content": "复盘补录第7条：网关路由的超时阈值在故障中调整为先告警再摘流，随故障单同步入库。",
+   "created_at": "2026-09-21T23:00:00Z",
+   "id": "h10P0007",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第7条"
+  },
+  {
+   "content": "复盘补录第8条：调度器的限流桶在故障中调整为先影子再切流，随故障单同步入库。",
+   "created_at": "2026-09-22T00:00:00Z",
+   "id": "h10P0008",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第8条"
+  },
+  {
+   "content": "复盘补录第9条：对账任务的缓存策略在故障中调整为先灰度再全量，随故障单同步入库。",
+   "created_at": "2026-09-22T01:00:00Z",
+   "id": "h10P0009",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第9条"
+  },
+  {
+   "content": "复盘补录第10条：推送通道的灰度开关在故障中调整为先备份再变更，随故障单同步入库。",
+   "created_at": "2026-09-22T02:00:00Z",
+   "id": "h10P0010",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第10条"
+  },
+  {
+   "content": "复盘补录第11条：权限中心的降级预案在故障中调整为先对账再放行，随故障单同步入库。",
+   "created_at": "2026-09-22T03:00:00Z",
+   "id": "h10P0011",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第11条"
+  },
+  {
+   "content": "复盘补录第12条：结算批处理的重试上限在故障中调整为先告警再摘流，随故障单同步入库。",
+   "created_at": "2026-09-22T04:00:00Z",
+   "id": "h10P0012",
+   "role": "g2_pending",
+   "scenario": "incident",
+   "title": "故障补录第12条"
+  }
+ ],
+ "seed": 20261112
+}

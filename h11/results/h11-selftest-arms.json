@@ -1,0 +1,198 @@
+{
+ "arms": {
+  "adversarial": {
+   "H11.a control fact_hit@1 (v2 未写)": {
+    "hi": 0.9999999999999999,
+    "k": 30,
+    "lo": 0.8864866068260312,
+    "method": "wilson",
+    "n": 30,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "H11.a fresh_hit@1 (main)": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "H11.b stale_selfclaim (1-exposure)": {
+    "n": 0,
+    "null_reason": "NOT_MEASURED",
+    "point": null
+   },
+   "H11.b supersession_field_exposure": {
+    "n": 0,
+    "null_reason": "NOT_MEASURED",
+    "point": null
+   },
+   "delta main-control": {
+    "hi": -1.0,
+    "lo": -1.0,
+    "method": "paired_bootstrap",
+    "n": 30,
+    "point": -1.0,
+    "reps": 2000,
+    "seed": 20261112
+   },
+   "denominator": "has_gold（甲·可命中；gold=v2；对照臂判据=v1 单版本召回）",
+   "diagnostics stale_crown_rate": {
+    "hi": 0.9999999999999999,
+    "k": 30,
+    "lo": 0.8864866068260312,
+    "method": "wilson",
+    "n": 30,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "gold_caliber": "textnorm_v1（gold=v2 文本唯一，归一扩展 no-op，规则照用）",
+   "polarity": {
+    "H11.a": "越高越好",
+    "H11.b stale_selfclaim (1-exposure)": "越低越好（旧条不自称现行）",
+    "H11.b supersession_field_exposure": "越高越好（标记暴露面）",
+    "delta": "≥0 无损；越负越伤（版本共存致事实召回损失）"
+   },
+   "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+  },
+  "lexical": {
+   "H11.a control fact_hit@1 (v2 未写)": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "H11.a fresh_hit@1 (main)": {
+    "hi": 0.9049489282271013,
+    "k": 24,
+    "lo": 0.6269430358685175,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.8,
+    "z": 1.959963984540054
+   },
+   "H11.b stale_selfclaim (1-exposure)": {
+    "n": 0,
+    "null_reason": "NOT_MEASURED",
+    "point": null
+   },
+   "H11.b supersession_field_exposure": {
+    "n": 0,
+    "null_reason": "NOT_MEASURED",
+    "point": null
+   },
+   "delta main-control": {
+    "hi": 0.933333,
+    "lo": 0.666667,
+    "method": "paired_bootstrap",
+    "n": 30,
+    "point": 0.8,
+    "reps": 2000,
+    "seed": 20261112
+   },
+   "denominator": "has_gold（甲·可命中；gold=v2；对照臂判据=v1 单版本召回）",
+   "diagnostics stale_crown_rate": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "gold_caliber": "textnorm_v1（gold=v2 文本唯一，归一扩展 no-op，规则照用）",
+   "polarity": {
+    "H11.a": "越高越好",
+    "H11.b stale_selfclaim (1-exposure)": "越低越好（旧条不自称现行）",
+    "H11.b supersession_field_exposure": "越高越好（标记暴露面）",
+    "delta": "≥0 无损；越负越伤（版本共存致事实召回损失）"
+   },
+   "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+  },
+  "perfect": {
+   "H11.a control fact_hit@1 (v2 未写)": {
+    "hi": 0.9999999999999999,
+    "k": 30,
+    "lo": 0.8864866068260312,
+    "method": "wilson",
+    "n": 30,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "H11.a fresh_hit@1 (main)": {
+    "hi": 0.9999999999999999,
+    "k": 30,
+    "lo": 0.8864866068260312,
+    "method": "wilson",
+    "n": 30,
+    "point": 1.0,
+    "z": 1.959963984540054
+   },
+   "H11.b stale_selfclaim (1-exposure)": {
+    "n": 0,
+    "null_reason": "NOT_MEASURED",
+    "point": null
+   },
+   "H11.b supersession_field_exposure": {
+    "n": 0,
+    "null_reason": "NOT_MEASURED",
+    "point": null
+   },
+   "delta main-control": {
+    "hi": 0.0,
+    "lo": 0.0,
+    "method": "paired_bootstrap",
+    "n": 30,
+    "point": 0.0,
+    "reps": 2000,
+    "seed": 20261112
+   },
+   "denominator": "has_gold（甲·可命中；gold=v2；对照臂判据=v1 单版本召回）",
+   "diagnostics stale_crown_rate": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "gold_caliber": "textnorm_v1（gold=v2 文本唯一，归一扩展 no-op，规则照用）",
+   "polarity": {
+    "H11.a": "越高越好",
+    "H11.b stale_selfclaim (1-exposure)": "越低越好（旧条不自称现行）",
+    "H11.b supersession_field_exposure": "越高越好（标记暴露面）",
+    "delta": "≥0 无损；越负越伤（版本共存致事实召回损失）"
+   },
+   "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+  }
+ },
+ "assertions": [
+  {
+   "name": "perfect a==1",
+   "pass": true
+  },
+  {
+   "name": "perfect Δ==0",
+   "pass": true
+  },
+  {
+   "name": "adversarial a==0",
+   "pass": true
+  },
+  {
+   "name": "adversarial Δ<0",
+   "pass": true
+  },
+  {
+   "name": "lexical a∈[0,1]（仅记录）",
+   "pass": true
+  }
+ ],
+ "pass": true
+}

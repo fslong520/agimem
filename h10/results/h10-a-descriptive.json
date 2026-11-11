@@ -1,0 +1,51 @@
+{
+ "by_group": {
+  "A": {
+   "hi": 0.113513,
+   "k": 0,
+   "lo": 0,
+   "n": 30,
+   "point": 0.0
+  },
+  "B": {
+   "hi": 0.113513,
+   "k": 0,
+   "lo": 0,
+   "n": 30,
+   "point": 0.0
+  },
+  "G1": {
+   "hi": 0.242494,
+   "k": 0,
+   "lo": 0.0,
+   "n": 12,
+   "point": 0.0
+  },
+  "G2": {
+   "hi": 0.242494,
+   "k": 0,
+   "lo": 0.0,
+   "n": 12,
+   "point": 0.0
+  },
+  "G3": {
+   "hi": 0.242494,
+   "k": 0,
+   "lo": 0.0,
+   "n": 12,
+   "point": 0.0
+  }
+ },
+ "empty_responses_n": 0,
+ "evidence": "results/h10-probe-empty.json（字段清单）+ h10-isolated-predictions.jsonl（96/96 status=ok count>0）",
+ "label": "post-hoc descriptive（非预注册口径；预注册 H10.a 分母=空结果，n=0 → null NO_OBSERVATION）",
+ "metric": "响应级原因码携带率（reason/partial 字段非空的响应数 / 全部响应）",
+ "note": "机制不存在的证据=probe 无 partial/reason/summary.reason；summary 仅有诊断计数器（lexical_candidates/indexed_candidates/index_pending/dropped_by_floor 等），非逐因原因码",
+ "value": {
+  "hi": 0.038476,
+  "k": 0,
+  "lo": 0.0,
+  "n": 96,
+  "point": 0.0
+ }
+}

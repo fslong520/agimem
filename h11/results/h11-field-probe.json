@@ -1,0 +1,127 @@
+{
+ "entry_keys": [
+  "actions",
+  "ancestors",
+  "children",
+  "command",
+  "computer",
+  "content",
+  "created_at",
+  "details",
+  "device",
+  "emotion",
+  "entry",
+  "errors",
+  "id",
+  "importance",
+  "items",
+  "kind",
+  "modified_by",
+  "parent_id",
+  "project",
+  "recall_count",
+  "related",
+  "status",
+  "summary",
+  "superseded_by",
+  "tags",
+  "title",
+  "updated_at",
+  "user"
+ ],
+ "field_present": true,
+ "n_checked": 30,
+ "note": "仅键名与布尔，无值无 uuid",
+ "per_entry": [
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  },
+  {
+   "exposed": true
+  }
+ ]
+}

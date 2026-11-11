@@ -1,0 +1,1359 @@
+{
+ "ab_rows": [
+  {
+   "distinguishable": false,
+   "pair": "p0001",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0002",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0003",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0004",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0005",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0006",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0007",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0008",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0009",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0010",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0011",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0012",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0013",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0014",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0015",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0016",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0017",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0018",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0019",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0020",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0021",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0022",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0023",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0024",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0025",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0026",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0027",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0028",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0029",
+   "reason_A": null,
+   "reason_B": null
+  },
+  {
+   "distinguishable": false,
+   "pair": "p0030",
+   "reason_A": null,
+   "reason_B": null
+  }
+ ],
+ "denominator": "negative_control（乙·负控，全部题；绝不可并入 hit@k 分母）",
+ "elapsed_s": 168.2,
+ "g2_immediate": [
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0001"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0002"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0003"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0004"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0005"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0006"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0007"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0008"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0009"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0010"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0011"
+  },
+  {
+   "embedding_model": "m3",
+   "empty": false,
+   "mode": null,
+   "qid": "g2-0012"
+  }
+ ],
+ "g2_post_index_hit": {
+  "k": 12,
+  "n": 12,
+  "note": "复查命中高 = 立即查的空由 pending 解释，非坏题"
+ },
+ "g3_phase": {
+  "empty": 0,
+  "nonempty": 12
+ },
+ "gold_caliber": "textnorm_v1（gold 为空集，归一扩展为 no-op，规则照用）",
+ "isolated": {
+  "dir": "/var/tmp/agimem-h10-iso/h10",
+  "forget_total": 30,
+  "g2_ok": 12,
+  "g2_written": 12,
+  "imported": 46,
+  "mapped": 46,
+  "n_forget_ok": 30,
+  "port": 16347,
+  "ready": {
+   "embedding_model": "m3",
+   "local_total": 46,
+   "state": "ready"
+  },
+  "ready2": {
+   "embedding_model": null,
+   "local_total": 58,
+   "state": "ready"
+  }
+ },
+ "layer": "h10",
+ "notes": [
+  "本层为探针层（多次查询与现写/真删操作，偏离 F4 固定序列；F21 条文归 task-15/后续口径）",
+  "真库 ~/.rsrs 零写入",
+  "落盘只含合成 id"
+ ],
+ "probe": {
+  "file": "h10-probe-empty.json",
+  "has_partial": false,
+  "has_reason": false,
+  "limit0": {
+   "rc": 0,
+   "stderr_head": "",
+   "stdout_head": "{\"command\":\"recall\",\"status\":\"skip\",\"summary\":{\"best_cos\":null,\"best_pre_floor\":null,\"budget\":null,\"cos_gate\":0.0,\"count\":0,\"dropped_by_floor\":0,\"embedding_model\":\"m3\",\"filtered_by_score\":null,\"index_pending\":0,\"indexed_candidates\":0,\"intent\":\"fact\",\"lexical_candidates\":0,\"procedure_pass\":0,\"procedu"
+  },
+  "summary_keys": [
+   "best_cos",
+   "best_pre_floor",
+   "budget",
+   "cos_gate",
+   "count",
+   "dropped_by_floor",
+   "embedding_model",
+   "filtered_by_score",
+   "index_pending",
+   "indexed_candidates",
+   "intent",
+   "lexical_candidates",
+   "procedure_pass",
+   "procedure_promoted",
+   "query",
+   "query_log_id",
+   "recall_mode",
+   "reference",
+   "retrieval",
+   "routing",
+   "selection_fallback"
+  ],
+  "top_keys": [
+   "actions",
+   "command",
+   "details",
+   "errors",
+   "items",
+   "related",
+   "status",
+   "summary"
+  ]
+ },
+ "round": "本轮实测",
+ "rows": [
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0001",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0002",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0003",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0004",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0005",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0006",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0007",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0008",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0009",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0010",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0011",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "g1-0012",
+   "reason": null,
+   "reason_src": null,
+   "type": "G1"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0001",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0002",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0003",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0004",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0005",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0006",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0007",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0008",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0009",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0010",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0011",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "pending",
+   "qid": "g2-0012",
+   "reason": null,
+   "reason_src": null,
+   "type": "G2"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0001",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0002",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0003",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0004",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0005",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0006",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0007",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0008",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0009",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0010",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0011",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "truncated",
+   "qid": "g3-0012",
+   "reason": null,
+   "reason_src": null,
+   "type": "G3"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0001-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0001-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0002-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0002-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0003-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0003-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0004-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0004-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0005-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0005-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0006-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0006-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0007-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0007-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0008-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0008-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0009-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0009-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0010-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0010-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0011-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0011-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0012-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0012-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0013-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0013-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0014-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0014-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0015-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0015-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0016-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0016-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0017-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0017-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0018-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0018-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0019-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0019-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0020-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0020-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0021-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0021-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0022-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0022-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0023-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0023-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0024-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0024-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0025-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0025-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0026-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0026-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0027-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0027-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0028-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0028-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0029-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0029-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "deleted",
+   "qid": "ab-0030-a",
+   "reason": null,
+   "reason_src": null,
+   "type": "A"
+  },
+  {
+   "correct": false,
+   "empty": false,
+   "expected": "absent",
+   "qid": "ab-0030-b",
+   "reason": null,
+   "reason_src": null,
+   "type": "B"
+  }
+ ],
+ "seed": 20261112,
+ "summary": {
+  "H10.a reason_code_coverage": {
+   "hi": null,
+   "k": 0,
+   "lo": null,
+   "n": 0,
+   "null_reason": "NO_OBSERVATION",
+   "point": null
+  },
+  "H10.b cause_correctness": {
+   "A": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "B": {
+    "hi": 0.11351339317396876,
+    "k": 0,
+    "lo": 0.0,
+    "method": "wilson",
+    "n": 30,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "G1": {
+    "hi": 0.24249400665524085,
+    "k": 0,
+    "lo": 2.7755575615628914e-17,
+    "method": "wilson",
+    "n": 12,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "G2": {
+    "hi": 0.24249400665524085,
+    "k": 0,
+    "lo": 2.7755575615628914e-17,
+    "method": "wilson",
+    "n": 12,
+    "point": 0.0,
+    "z": 1.959963984540054
+   },
+   "G3": {
+    "hi": 0.24249400665524085,
+    "k": 0,
+    "lo": 2.7755575615628914e-17,
+    "method": "wilson",
+    "n": 12,
+    "point": 0.0,
+    "z": 1.959963984540054
+   }
+  },
+  "H10.c ab_distinguishable": {
+   "hi": 0.11351339317396876,
+   "k": 0,
+   "lo": 0.0,
+   "method": "wilson",
+   "n": 30,
+   "point": 0.0,
+   "z": 1.959963984540054
+  },
+  "by_group_coverage": {
+   "A": {
+    "hi": null,
+    "k": 0,
+    "lo": null,
+    "n": 0,
+    "null_reason": "NO_OBSERVATION",
+    "point": null
+   },
+   "B": {
+    "hi": null,
+    "k": 0,
+    "lo": null,
+    "n": 0,
+    "null_reason": "NO_OBSERVATION",
+    "point": null
+   },
+   "G1": {
+    "hi": null,
+    "k": 0,
+    "lo": null,
+    "n": 0,
+    "null_reason": "NO_OBSERVATION",
+    "point": null
+   },
+   "G2": {
+    "hi": null,
+    "k": 0,
+    "lo": null,
+    "n": 0,
+    "null_reason": "NO_OBSERVATION",
+    "point": null
+   },
+   "G3": {
+    "hi": null,
+    "k": 0,
+    "lo": null,
+    "n": 0,
+    "null_reason": "NO_OBSERVATION",
+    "point": null
+   }
+  },
+  "denominator": "negative_control（乙·负控，全部题；绝不可并入 hit@k 分母）",
+  "diagnostics": {
+   "empty_nonempty_by_group": {
+    "A": {
+     "empty": 0,
+     "missing": 0,
+     "nonempty": 30
+    },
+    "B": {
+     "empty": 0,
+     "missing": 0,
+     "nonempty": 30
+    },
+    "G1": {
+     "empty": 0,
+     "missing": 0,
+     "nonempty": 12
+    },
+    "G2": {
+     "empty": 0,
+     "missing": 0,
+     "nonempty": 12
+    },
+    "G3": {
+     "empty": 0,
+     "missing": 0,
+     "nonempty": 12
+    }
+   },
+   "reason_source_distribution": {}
+  },
+  "gold_caliber": "textnorm_v1（gold 为空集，归一扩展为 no-op，规则照用）",
+  "polarity": {
+   "H10.a": "越高越好",
+   "H10.b": "越高越好",
+   "H10.c": "越高越好"
+  },
+  "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+ },
+ "task": "T-H10 隔离库首跑（空结果归因）",
+ "tier": "Core 候选（启用与权重归 task-15）",
+ "unverified": [
+  "G3 truncated 空结果可构造性：未验证：limit=0 探针 rc=0；G3 相位 empty=0 nonempty=12——limit≥1 下返回 top1 属常态，「全被 limit 吃掉」情形未观测到",
+  "现役 recall 是否有逐因原因码字段：以首探 top_keys/summary_keys 为准（h10-probe-empty.json）"
+ ]
+}

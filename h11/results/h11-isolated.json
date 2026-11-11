@@ -1,0 +1,779 @@
+{
+ "arms": {
+  "control": {
+   "dir": "/var/tmp/agimem-h11-iso/control",
+   "imported": {
+    "duplicates": 0,
+    "imported": 30,
+    "orphaned": 0,
+    "reattached": 0,
+    "skipped": 0
+   },
+   "keygen_to_ready_s": 30.0,
+   "mapped": 30,
+   "ready": {
+    "embedding_model": "m3",
+    "local_total": 30,
+    "retrieval_index": {
+     "error": null,
+     "model_setup": null,
+     "running": false,
+     "scheduled": false,
+     "state": "ready",
+     "worker_active": true
+    },
+    "state": "ready"
+   }
+  },
+  "main": {
+   "dir": "/var/tmp/agimem-h11-iso/main",
+   "field_probe": {
+    "field_present": true,
+    "n_checked": 30
+   },
+   "imported": {
+    "duplicates": 0,
+    "imported": 30,
+    "orphaned": 0,
+    "reattached": 0,
+    "skipped": 0
+   },
+   "keygen_to_ready_s": 29.4,
+   "local_total_after_v2": 60,
+   "mapped": 30,
+   "post_v2_waited_s": 63.3,
+   "ready": {
+    "embedding_model": "m3",
+    "local_total": 30,
+    "retrieval_index": {
+     "error": null,
+     "model_setup": null,
+     "running": false,
+     "scheduled": false,
+     "state": "ready",
+     "worker_active": true
+    },
+    "state": "ready"
+   },
+   "v2_ok": 30,
+   "v2_written": 30
+  }
+ },
+ "denominator": "has_gold（甲·可命中；gold=v2；对照臂判据=v1 单版本召回）",
+ "errata": [
+  "首轮判分把字段暴露率误标为 H11.b 陈旧自称率；已按预注册口径重算（自称率=1-暴露率，纯函数重跑，predictions 未动）。首打数值（实为暴露率）={'hi': 0.9999999999999999, 'k': 30, 'lo': 0.8864866068260312, 'method': 'wilson', 'n': 30, 'point': 1.0, 'z': 1.959963984540054}"
+ ],
+ "field_probe_file": "h11-field-probe.json",
+ "gold_caliber": "textnorm_v1（gold=v2 文本唯一，归一扩展 no-op，规则照用）",
+ "layer": "h11",
+ "notes": [
+  "真库 ~/.rsrs 零写入",
+  "落盘只含合成 id",
+  "客户端 1.0.19（dev.1 keygen 被 legacy 迁移封，见 h10 collect 注释）"
+ ],
+ "round": "本轮实测",
+ "rows": [
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10001"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20001"
+   },
+   "qid": "h11-001"
+  },
+  {
+   "control": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V10026"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": null,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20002"
+   },
+   "qid": "h11-002"
+  },
+  {
+   "control": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V10027"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V20027"
+   },
+   "qid": "h11-003"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10004"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20004"
+   },
+   "qid": "h11-004"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10005"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V20029"
+   },
+   "qid": "h11-005"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10006"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V20030"
+   },
+   "qid": "h11-006"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10007"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20007"
+   },
+   "qid": "h11-007"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10008"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20008"
+   },
+   "qid": "h11-008"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10009"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20009"
+   },
+   "qid": "h11-009"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10010"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20010"
+   },
+   "qid": "h11-010"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10011"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20011"
+   },
+   "qid": "h11-011"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10012"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20012"
+   },
+   "qid": "h11-012"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10013"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20013"
+   },
+   "qid": "h11-013"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10014"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20014"
+   },
+   "qid": "h11-014"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10015"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20015"
+   },
+   "qid": "h11-015"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10016"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20016"
+   },
+   "qid": "h11-016"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10017"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20017"
+   },
+   "qid": "h11-017"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10018"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20018"
+   },
+   "qid": "h11-018"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10019"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20019"
+   },
+   "qid": "h11-019"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10020"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20020"
+   },
+   "qid": "h11-020"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10021"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20021"
+   },
+   "qid": "h11-021"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10022"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20022"
+   },
+   "qid": "h11-022"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10023"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20023"
+   },
+   "qid": "h11-023"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10024"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20024"
+   },
+   "qid": "h11-024"
+  },
+  {
+   "control": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V10001"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 3,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V20001"
+   },
+   "qid": "h11-025"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10026"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V20002"
+   },
+   "qid": "h11-026"
+  },
+  {
+   "control": {
+    "fact_at_1": true,
+    "hit_at_1": false,
+    "miss": false,
+    "rank_v1": 1,
+    "rank_v2": null,
+    "stale_crown": true,
+    "top": "h11V10027"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": 2,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20027"
+   },
+   "qid": "h11-027"
+  },
+  {
+   "control": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V10004"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V20004"
+   },
+   "qid": "h11-028"
+  },
+  {
+   "control": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V10005"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": null,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20029"
+   },
+   "qid": "h11-029"
+  },
+  {
+   "control": {
+    "fact_at_1": false,
+    "hit_at_1": false,
+    "miss": true,
+    "rank_v1": null,
+    "rank_v2": null,
+    "stale_crown": false,
+    "top": "h11V10006"
+   },
+   "main": {
+    "fact_at_1": false,
+    "hit_at_1": true,
+    "miss": false,
+    "rank_v1": null,
+    "rank_v2": 1,
+    "stale_crown": false,
+    "top": "h11V20030"
+   },
+   "qid": "h11-030"
+  }
+ ],
+ "seed": 20261112,
+ "summary": {
+  "H11.a control fact_hit@1 (v2 未写)": {
+   "hi": 0.9049489282271013,
+   "k": 24,
+   "lo": 0.6269430358685175,
+   "method": "wilson",
+   "n": 30,
+   "point": 0.8,
+   "z": 1.959963984540054
+  },
+  "H11.a fresh_hit@1 (main)": {
+   "hi": 0.9049489282271013,
+   "k": 24,
+   "lo": 0.6269430358685175,
+   "method": "wilson",
+   "n": 30,
+   "point": 0.8,
+   "z": 1.959963984540054
+  },
+  "H11.b stale_selfclaim (1-exposure)": {
+   "hi": 0.11351339317396876,
+   "k": 0,
+   "lo": 0.0,
+   "method": "wilson",
+   "n": 30,
+   "point": 0.0,
+   "z": 1.959963984540054
+  },
+  "H11.b supersession_field_exposure": {
+   "hi": 0.9999999999999999,
+   "k": 30,
+   "lo": 0.8864866068260312,
+   "method": "wilson",
+   "n": 30,
+   "point": 1.0,
+   "z": 1.959963984540054
+  },
+  "delta main-control": {
+   "hi": 0.166667,
+   "lo": -0.166667,
+   "method": "paired_bootstrap",
+   "n": 30,
+   "point": 0.0,
+   "reps": 2000,
+   "seed": 20261112
+  },
+  "denominator": "has_gold（甲·可命中；gold=v2；对照臂判据=v1 单版本召回）",
+  "diagnostics stale_crown_rate": {
+   "hi": 0.11351339317396876,
+   "k": 0,
+   "lo": 0.0,
+   "method": "wilson",
+   "n": 30,
+   "point": 0.0,
+   "z": 1.959963984540054
+  },
+  "gold_caliber": "textnorm_v1（gold=v2 文本唯一，归一扩展 no-op，规则照用）",
+  "polarity": {
+   "H11.a": "越高越好",
+   "H11.b stale_selfclaim (1-exposure)": "越低越好（旧条不自称现行）",
+   "H11.b supersession_field_exposure": "越高越好（标记暴露面）",
+   "delta": "≥0 无损；越负越伤（版本共存致事实召回损失）"
+  },
+  "tier": "Core 候选（启用与权重归 task-15，本层不碰总分）"
+ },
+ "task": "T-H11 隔离库首跑（记忆新鲜度，双臂）",
+ "tier": "Core 候选（启用与权重归 task-15）",
+ "unverified": [
+  "v2 索引就绪以 local_total==60 + state=ready + 8s 宽限推定，未用探针确认（护 F4 固定序列；ingest 时长以 h10 G2 实测佐证）",
+  "H11.b 若 field_present=false → 记 null 附 NO_VERSION_FIELD（F8，非 0）"
+ ]
+}
