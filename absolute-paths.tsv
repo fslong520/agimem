@@ -1,0 +1,86 @@
+file	occurrences	class	note
+respire/respire-benchmark/scripts/retrieval/semantic_combine_ab.py	8	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/axis_information.py	6	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/kw_combine_ab.py	6	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/kw_split_ab.py	6	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runs/condb_embed.py	5	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/hybrid_eval.py	5	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/kw_fix_ab.py	5	仅归档	一次性实验/探针脚本，复现链不经过
+agimem/interop/semantic_binding/calibrate.py	4	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/bench-embedding/runners/run_eval.py	4	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runs/aligned_hybrid.py	4	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/daily/label_expect_union.py	4	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/ft/eval_ft.py	4	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/rust_layer_isolation.py	4	仅归档	一次性实验/探针脚本，复现链不经过
+agimem/interop/judge_direct/fact_ceiling.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/fact_ceiling_layers.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/judge_hy.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/judge_hy_extractive.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/judge_hy_extractive_layers.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/bench-embedding/runs/drift_calibration.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/locomo/mem0_candidates.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/locomo/mem0_daily_aligned.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/locomo/mem0_infer_eval.py	3	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/rerank/ft/split_cpu.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/ft/split_cpu2.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/ft/split_data.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/kw_corr.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/kw_weight_probe.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/score_axis_probe.py	3	仅归档	一次性实验/探针脚本，复现链不经过
+agimem/interop/dup_audit/recompute_by_text.py	2	已改可覆盖	已改为 env 变量覆盖（默认值不变），见 check_env/analyze/by_text
+agimem/interop/dup_audit/scan_dup.py	2	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/judge_direct.py	2	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/judge_v2_analyze.py	2	已改可覆盖	已改为 env 变量覆盖（默认值不变），见 check_env/analyze/by_text
+respire/respire-benchmark/bench-embedding/runs/condb_eval.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/check_env.py	2	已改可覆盖	已改为 env 变量覆盖（默认值不变），见 check_env/analyze/by_text
+respire/respire-benchmark/scripts/daily/label_expect.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/daily/run_daily_eval.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/locomo/mem0_daily_eval.py	2	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/locomo/mem0_run.py	2	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/locomo/model_probe.py	2	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/rerank/eval_cpu.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/eval_reranker.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/eval_reranker_prod.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/ft/make_pools.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/pool/build_pool.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/title_eval.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/two_round_queries.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/embed_ablation.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/simdist.py	2	仅归档	一次性实验/探针脚本，复现链不经过
+agimem/interop/dup_audit/recompute_total_textnorm.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/arbitrate.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/export_a_mismatch.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/mechanism_check.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+agimem/interop/judge_direct/rescore.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/bench-embedding/runners/legacy/eval_full.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runners/legacy/eval_fulltext.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runners/legacy/eval_hybrid.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runners/legacy/eval_longctx.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runners/legacy/eval_pool190.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runners/legacy/eval_pool190_bge.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runners/transcode_legacy.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-embedding/runs/embed_queries.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/bench-semantic/gen_cases.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/demo-bench-20261101/collector.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/20261106-sim-thresholds/effect_sign_t11.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/20261106-sim-thresholds/sim_thresholds_effect.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/20261106-sim-thresholds/t10_sign.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/20261106-sim-thresholds/t12_verify.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/20261106-sim-thresholds/t9_verify.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/campaign-20261110/recompute_classhuman_v2.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/campaign-20261110/textnorm_nine_layer_writeback.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/results/campaign-20261111/rsrs/h9-collect.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/daily/controlled_repeat.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/daily/gen_daily_evalset.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/daily/hybrid_depth_eval.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/locomo/analyze_om.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/locomo/diag_mem0.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/locomo/onnx_bge_embedder.py	1	待改（复现链）	属复现链入口，可 env 化；本次不动他人在跑的代码
+respire/respire-benchmark/scripts/rerank/baseline.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/bench_train.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/check_base.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/diag_miss_rank.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/rerank/ft/train_lora.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/cand_layer.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/stretch_ab.py	1	仅归档	一次性实验/探针脚本，复现链不经过
+respire/respire-benchmark/scripts/retrieval/zh_regression.py	1	仅归档	一次性实验/探针脚本，复现链不经过

@@ -1,0 +1,34 @@
+{
+  "$comment": "表内自洽与披露强制规则（T105 工部尚书 gongbu-shangshu-3 提判据，T103 score_all.py 落地）。两条都是机检判据：判据 1 不满足是表错（硬错），判据 2 不满足是披露不全（告警但必须打出来）。",
+  "version": "consistency-rules/1",
+  "author": "gongbu-shangshu-3（判据） / gongbu-shangshu-5（落到 score_all）",
+  "date": "2026-11-11",
+  "high_risk_ref": "schema/high-risk-field-names.json",
+  "rule_1_complementary": {
+    "statement": "同一层同一题组内，若同时出现 X 与其补数 1−X 两个字段，二者之和必须等于 1（容差 1e-9）；不等即视为表错，报错而非静默出表。",
+    "why": "本仓同一次字段语义错误在 tests/39、tests/48、tests/53、tests/54、EVALUATION.md 共 5 处独立复现，都是「取了补数却沿用原标签」，两行并列数月无人发现。",
+    "tolerance": 1e-9,
+    "pairs": [
+      {"layer": "H6", "type": "P2", "a": "lure_false_hit", "b": "lure_hard_code_rate",
+       "a_meaning": "未硬凑率（high = good）——字段名与语义相反，见 high_risk_ref", "b_meaning": "硬凑率（high = bad）",
+       "observed": "v4：0.000 + 1.000 = 1.000 ✅"}
+    ]
+  },
+  "rule_2_confusion_disclosure": {
+    "statement": "凡「该报 / 不该报」二分类指标，输出必须同时含 recall、precision、false_alarm_rate 与混淆四格 {TP,FP,FN,TN} 五项；缺任一项即告警。",
+    "why": "H2 accuracy = 0.60 掩盖了 recall = 1.00 / false_alarm_rate = 0.80 的局部灾难（混淆 TP 20 / FP 16 / FN 0 / TN 4，两轮 campaign 逐位一致）。",
+    "detect": "块内同时出现 accuracy 与 confusion 即视为二分类块，按本规则检查",
+    "required": ["recall", "precision", "false_alarm_rate", "TP", "FP", "FN", "TN"],
+    "derivable": {"recall": "TP/(TP+FN)", "precision": "TP/(TP+FP)", "false_alarm_rate": "FP/(FP+TN)"},
+    "known": [
+      {"layer": "H2", "path": "score.intervention", "have": ["accuracy", "confusion", "false_alarm_rate"],
+       "missing": ["recall", "precision"], "derived": {"recall": 1.0, "precision": 0.5555555555555556}}
+    ]
+  },
+  "rule_3_hits_truncation": {
+    "statement": "给负控指标算率之前，必须先把 hits 按官方 k 截断——`mem0/h9/h9-predictions.jsonl` 每题 20 条、`rsrs` 每题 5 条；不截断会把 rank>k 的诱饵当硬凑。",
+    "why": "gongbu-shangshu-3 因此误报过 mem0 的 probe 为 4/4，实为 1/4（tests/61 §17.1）。",
+    "official_k": 5,
+    "check": "score_all 会逐层打印 predictions 里每题 hits 条数的分布；某层 > k 时必须自行截断，工具只告警不代截（截断属判分逻辑，不许在适配层偷偷改）"
+  }
+}

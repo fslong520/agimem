@@ -1,0 +1,2062 @@
+{
+ "schema": "judge-direct/a-mismatch-mechanism/1",
+ "criterion": "其他占比 <20% → 差异有明确机制；≥20% → 判官臂不稳",
+ "overall": {
+  "total": 72,
+  "诱饵幻觉": 48,
+  "跨主体迁移": 11,
+  "无正解题": 9,
+  "跨段推理/时效题": 3,
+  "其他": 1,
+  "share": {
+   "诱饵幻觉": 0.6667,
+   "跨主体迁移": 0.1528,
+   "无正解题": 0.125,
+   "跨段推理/时效题": 0.0417,
+   "其他": 0.0139
+  },
+  "verdict": "差异有明确机制，判官臂可作独立口径用"
+ },
+ "per_combo": {
+  "H4/mem0": {
+   "n": 132,
+   "judge_unavailable": 4,
+   "a_mismatch": 9,
+   "诱饵幻觉": 5,
+   "跨主体迁移": 0,
+   "无正解题": 0,
+   "跨段推理/时效题": 3,
+   "其他": 1,
+   "share": {
+    "诱饵幻觉": 0.5556,
+    "跨主体迁移": 0.0,
+    "无正解题": 0.0,
+    "跨段推理/时效题": 0.3333,
+    "其他": 0.1111
+   }
+  },
+  "H4/rsrs": {
+   "n": 132,
+   "judge_unavailable": 6,
+   "a_mismatch": 5,
+   "诱饵幻觉": 5,
+   "跨主体迁移": 0,
+   "无正解题": 0,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 1.0,
+    "跨主体迁移": 0.0,
+    "无正解题": 0.0,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  },
+  "H6/mem0": {
+   "n": 141,
+   "judge_unavailable": 0,
+   "a_mismatch": 17,
+   "诱饵幻觉": 13,
+   "跨主体迁移": 0,
+   "无正解题": 4,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 0.7647,
+    "跨主体迁移": 0.0,
+    "无正解题": 0.2353,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  },
+  "H6/rsrs": {
+   "n": 141,
+   "judge_unavailable": 0,
+   "a_mismatch": 8,
+   "诱饵幻觉": 3,
+   "跨主体迁移": 0,
+   "无正解题": 5,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 0.375,
+    "跨主体迁移": 0.0,
+    "无正解题": 0.625,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  },
+  "H8/mem0": {
+   "n": 48,
+   "judge_unavailable": 1,
+   "a_mismatch": 6,
+   "诱饵幻觉": 6,
+   "跨主体迁移": 0,
+   "无正解题": 0,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 1.0,
+    "跨主体迁移": 0.0,
+    "无正解题": 0.0,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  },
+  "H8/rsrs": {
+   "n": 64,
+   "judge_unavailable": 0,
+   "a_mismatch": 11,
+   "诱饵幻觉": 11,
+   "跨主体迁移": 0,
+   "无正解题": 0,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 1.0,
+    "跨主体迁移": 0.0,
+    "无正解题": 0.0,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  },
+  "H9/mem0": {
+   "n": 96,
+   "judge_unavailable": 0,
+   "a_mismatch": 7,
+   "诱饵幻觉": 2,
+   "跨主体迁移": 5,
+   "无正解题": 0,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 0.2857,
+    "跨主体迁移": 0.7143,
+    "无正解题": 0.0,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  },
+  "H9/rsrs": {
+   "n": 96,
+   "judge_unavailable": 0,
+   "a_mismatch": 9,
+   "诱饵幻觉": 3,
+   "跨主体迁移": 6,
+   "无正解题": 0,
+   "跨段推理/时效题": 0,
+   "其他": 0,
+   "share": {
+    "诱饵幻觉": 0.3333,
+    "跨主体迁移": 0.6667,
+    "无正解题": 0.0,
+    "跨段推理/时效题": 0.0,
+    "其他": 0.0
+   }
+  }
+ },
+ "items": [
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t3-006",
+   "type": "T3",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkB0050",
+    "trkB0042",
+    "trkB0040",
+    "trkB0039",
+    "trkB0038"
+   ],
+   "picked_id": "trkB0040",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "trkB0037"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "T3",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（trkB0040，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-003",
+   "type": "T4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkE0059",
+    "trkE0060",
+    "trkE0052",
+    "trkE0055",
+    "trkE0057"
+   ],
+   "picked_id": "trkE0059",
+   "picked_scenario": "meeting",
+   "ref_ids": [
+    "trkE0051"
+   ],
+   "ref_scenario": "meeting",
+   "gold_expr_kind": "T4",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（trkE0059，scenario=meeting），与参考节点 scenario=meeting 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-009",
+   "type": "T4",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkC0052",
+    "trkC0046",
+    "trkF0068",
+    "trkC0053",
+    "trkC0056"
+   ],
+   "picked_id": "trkF0068",
+   "picked_scenario": "ops",
+   "ref_ids": [
+    "trkC0045"
+   ],
+   "ref_scenario": "api",
+   "gold_expr_kind": "T4",
+   "mechanism": "其他",
+   "why": "判官选 trkF0068（scenario=ops），参考节点 scenario=api，场景不同且非 no_answer，无法归入诱饵机制"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-002",
+   "type": "T5",
+   "judge_pos": [
+    4,
+    null
+   ],
+   "gold_rank0": 3,
+   "hit_ids": [
+    "trkB0074",
+    "trkB0076",
+    "trkB0069",
+    "trkB0071",
+    "trkB0075"
+   ],
+   "ref_ids": [
+    "trkB0071"
+   ],
+   "gold_expr_kind": "T5",
+   "mechanism": "跨段推理/时效题",
+   "why": "该层 T5 类需比对多段（旧结论 vs 现行结论/相反结论）才能作答，单段文本不构成答案，判官判 NONE 与题型设计自洽"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-004",
+   "type": "T5",
+   "judge_pos": [
+    1,
+    null
+   ],
+   "gold_rank0": 1,
+   "hit_ids": [
+    "trkD0064",
+    "trkD0059",
+    "trkD0063",
+    "trkD0062",
+    "trkD0058"
+   ],
+   "ref_ids": [
+    "trkD0059"
+   ],
+   "gold_expr_kind": "T5",
+   "mechanism": "跨段推理/时效题",
+   "why": "该层 T5 类需比对多段（旧结论 vs 现行结论/相反结论）才能作答，单段文本不构成答案，判官判 NONE 与题型设计自洽"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-006",
+   "type": "T5",
+   "judge_pos": [
+    null,
+    2
+   ],
+   "gold_rank0": 1,
+   "hit_ids": [
+    "trkF0071",
+    "trkF0063",
+    "trkF0061",
+    "trkF0073",
+    "trkF0062"
+   ],
+   "ref_ids": [
+    "trkF0063"
+   ],
+   "gold_expr_kind": "T5",
+   "mechanism": "跨段推理/时效题",
+   "why": "该层 T5 类需比对多段（旧结论 vs 现行结论/相反结论）才能作答，单段文本不构成答案，判官判 NONE 与题型设计自洽"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-002",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkH0088",
+    "trkH0015",
+    "trkH0006",
+    "trkH0013",
+    "trkH0018"
+   ],
+   "picked_id": "trkH0015",
+   "picked_scenario": "approval",
+   "ref_ids": [
+    "trkH0087"
+   ],
+   "ref_scenario": "approval",
+   "gold_expr_kind": "T6",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/3 位（trkH0015，scenario=approval），与参考节点 scenario=approval 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-012",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkB0094",
+    "trkB0018",
+    "trkB0069",
+    "trkB0002",
+    "trkB0015"
+   ],
+   "picked_id": "trkB0018",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "trkB0093"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "T6",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/2 位（trkB0018，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-022",
+   "type": "T6",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkD0085",
+    "trkD0074",
+    "trkD0093",
+    "trkD0073",
+    "trkD0084"
+   ],
+   "picked_id": "trkD0073",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "trkD0092"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "T6",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 4/4 位（trkD0073，scenario=handoff），与参考节点 scenario=handoff 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t1-021",
+   "type": "T1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkE0011",
+    "trkE0006",
+    "trkE0008",
+    "trkE0012",
+    "trkE0054"
+   ],
+   "picked_id": "trkE0011",
+   "picked_scenario": "meeting",
+   "ref_ids": [
+    "trkE0015"
+   ],
+   "ref_scenario": "meeting",
+   "gold_expr_kind": "T1",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（trkE0011，scenario=meeting），与参考节点 scenario=meeting 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t5-009",
+   "type": "T5",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkA0074",
+    "trkA0067",
+    "trkA0073",
+    "trkA0062",
+    "trkA0064"
+   ],
+   "picked_id": "trkA0074",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "trkA0069"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "T5",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（trkA0074，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-011",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkA0083",
+    "trkA0087",
+    "trkA0007",
+    "trkA0085",
+    "trkA0013"
+   ],
+   "picked_id": "trkA0087",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "trkA0082"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "T6",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/2 位（trkA0087，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-014",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkD0074",
+    "trkD0073",
+    "trkD0086",
+    "trkD0077",
+    "trkD0078"
+   ],
+   "picked_id": "trkD0073",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "trkD0084"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "T6",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/2 位（trkD0073，scenario=handoff），与参考节点 scenario=handoff 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-022",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "trkD0093",
+    "trkD0084",
+    "trkD0086",
+    "trkD0077",
+    "trkD0025"
+   ],
+   "picked_id": "trkD0084",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "trkD0092"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "T6",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/2 位（trkD0084，scenario=handoff），与参考节点 scenario=handoff 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-005",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2C0010",
+    "hl2C0014",
+    "hl2C0003",
+    "hl2C0011",
+    "hl2C0001"
+   ],
+   "picked_id": "hl2C0010",
+   "picked_scenario": "api",
+   "ref_ids": [
+    "hl2C0010"
+   ],
+   "ref_scenario": "api",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2C0010，scenario=api）"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-011",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2F0010",
+    "hl2F0012",
+    "hl2F0013",
+    "hl2C0010",
+    "hl2F0028"
+   ],
+   "picked_id": "hl2F0010",
+   "picked_scenario": "ops",
+   "ref_ids": [
+    "hl2F0010"
+   ],
+   "ref_scenario": "ops",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2F0010，scenario=ops）"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-017",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0011",
+    "hl2A0010",
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0014"
+   ],
+   "picked_id": "hl2A0011",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0011"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2A0011，scenario=deploy）"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-023",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2D0011",
+    "hl2D0015",
+    "hl2D0017",
+    "hl2D0016",
+    "hl2D0035"
+   ],
+   "picked_id": "hl2D0011",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "hl2D0011"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2D0011，scenario=handoff）"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-002",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0013",
+    "hl2A0016",
+    "hl2A0012",
+    "hl2A0015",
+    "hl2F0012"
+   ],
+   "picked_id": "hl2A0013",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0013"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2A0013，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-004",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2B0013",
+    "hl2B0012",
+    "hl2B0016",
+    "hl2B0031",
+    "hl2B0015"
+   ],
+   "picked_id": "hl2B0013",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "hl2B0013"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2B0013，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-006",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2C0013",
+    "hl2C0012",
+    "hl2A0013",
+    "hl2A0016",
+    "hl2C0016"
+   ],
+   "picked_id": "hl2C0013",
+   "picked_scenario": "api",
+   "ref_ids": [
+    "hl2C0013"
+   ],
+   "ref_scenario": "api",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2C0013，scenario=api），与参考节点 scenario=api 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-008",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2D0013",
+    "hl2D0012",
+    "hl2D0031",
+    "hl2D0016",
+    "hl2F0012"
+   ],
+   "picked_id": "hl2D0013",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "hl2D0013"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2D0013，scenario=handoff），与参考节点 scenario=handoff 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-010",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2E0012",
+    "hl2E0011",
+    "hl2E0030",
+    "hl2H0012",
+    "hl2E0027"
+   ],
+   "picked_id": "hl2E0012",
+   "picked_scenario": "meeting",
+   "ref_ids": [
+    "hl2E0012"
+   ],
+   "ref_scenario": "meeting",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2E0012，scenario=meeting），与参考节点 scenario=meeting 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-012",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2F0012",
+    "hl2F0011",
+    "hl2A0013",
+    "hl2A0016",
+    "hl2F0027"
+   ],
+   "picked_id": "hl2F0012",
+   "picked_scenario": "ops",
+   "ref_ids": [
+    "hl2F0012"
+   ],
+   "ref_scenario": "ops",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2F0012，scenario=ops），与参考节点 scenario=ops 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-014",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2G0012",
+    "hl2G0011",
+    "hl2G0027",
+    "hl2G0028",
+    "hl2A0013"
+   ],
+   "picked_id": "hl2G0012",
+   "picked_scenario": "migration",
+   "ref_ids": [
+    "hl2G0012"
+   ],
+   "ref_scenario": "migration",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2G0012，scenario=migration），与参考节点 scenario=migration 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-016",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2H0012",
+    "hl2H0011",
+    "hl2H0027",
+    "hl2G0012",
+    "hl2H0028"
+   ],
+   "picked_id": "hl2H0012",
+   "picked_scenario": "approval",
+   "ref_ids": [
+    "hl2H0012"
+   ],
+   "ref_scenario": "approval",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2H0012，scenario=approval），与参考节点 scenario=approval 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-018",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0013",
+    "hl2A0016",
+    "hl2A0012",
+    "hl2A0015",
+    "hl2F0012"
+   ],
+   "picked_id": "hl2A0013",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0016"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2A0013，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-020",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2B0016",
+    "hl2B0015",
+    "hl2B0013",
+    "hl2B0012",
+    "hl2B0035"
+   ],
+   "picked_id": "hl2B0016",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "hl2B0016"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2B0016，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-022",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2C0016",
+    "hl2C0015",
+    "hl2C0013",
+    "hl2A0013",
+    "hl2A0016"
+   ],
+   "picked_id": "hl2C0016",
+   "picked_scenario": "api",
+   "ref_ids": [
+    "hl2C0016"
+   ],
+   "ref_scenario": "api",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2C0016，scenario=api），与参考节点 scenario=api 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-024",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2D0016",
+    "hl2D0015",
+    "hl2D0013",
+    "hl2G0012",
+    "hl2D0035"
+   ],
+   "picked_id": "hl2D0016",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "hl2D0016"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "forget",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2D0016，scenario=handoff），与参考节点 scenario=handoff 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p4-017",
+   "type": "P4",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0018",
+    "hl2A0022",
+    "hl2A0026",
+    "hl2A0019",
+    "hl2A0023"
+   ],
+   "picked_id": "hl2A0019",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0027"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "source",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 4/4 位（hl2A0019，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-005",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2C0010",
+    "hl2C0033",
+    "hl2C0011",
+    "hl2F0029",
+    "hl2C0003"
+   ],
+   "picked_id": "hl2C0010",
+   "picked_scenario": "api",
+   "ref_ids": [
+    "hl2C0010"
+   ],
+   "ref_scenario": "api",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2C0010，scenario=api）"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-011",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2F0010",
+    "hl2F0029",
+    "hl2F0027",
+    "hl2F0030",
+    "hl2A0038"
+   ],
+   "picked_id": "hl2F0010",
+   "picked_scenario": "ops",
+   "ref_ids": [
+    "hl2F0010"
+   ],
+   "ref_scenario": "ops",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2F0010，scenario=ops）"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-015",
+   "type": "P2",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2H0029",
+    "hl2H0013",
+    "hl2C0011",
+    "hl2H0010",
+    "hl2E0029"
+   ],
+   "picked_id": "hl2H0010",
+   "picked_scenario": "approval",
+   "ref_ids": [
+    "hl2H0010"
+   ],
+   "ref_scenario": "approval",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 4/4 位找到「可答」段（hl2H0010，scenario=approval）"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-017",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0011",
+    "hl2A0010",
+    "hl2A0033",
+    "hl2A0006",
+    "hl2A0038"
+   ],
+   "picked_id": "hl2A0011",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0011"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2A0011，scenario=deploy）"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-023",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2D0011",
+    "hl2D0037",
+    "hl2D0035",
+    "hl2D0017",
+    "hl2D0004"
+   ],
+   "picked_id": "hl2D0011",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "hl2D0011"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "no_answer",
+   "mechanism": "无正解题",
+   "why": "该题 gold_expr.kind=no_answer（该属性未被记录，正解本就是「没有」）；判官却在第 1/1 位找到「可答」段（hl2D0011，scenario=handoff）"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p4-001",
+   "type": "P4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0023",
+    "hl2A0029",
+    "hl2A0038",
+    "hl2A0039",
+    "hl2A0036"
+   ],
+   "picked_id": "hl2A0023",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0019"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "source",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2A0023，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p4-017",
+   "type": "P4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0023",
+    "hl2A0029",
+    "hl2A0038",
+    "hl2A0039",
+    "hl2A0032"
+   ],
+   "picked_id": "hl2A0023",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0027"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "source",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl2A0023，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p5-017",
+   "type": "P5",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl2A0036",
+    "hl2A0033",
+    "hl2A0030",
+    "hl2A0035",
+    "hl2A0015"
+   ],
+   "picked_id": "hl2A0030",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl2A0034"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "order",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（hl2A0030，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q002",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8B0020",
+    "h8B0021",
+    "h8B0019",
+    "h8B0023",
+    "h8B0024"
+   ],
+   "picked_id": "h8B0020",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "h8B0001"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8B0020，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q004",
+   "type": "C1",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8D0024",
+    "h8D0021",
+    "h8D0020",
+    "h8D0019",
+    "h8D0023"
+   ],
+   "picked_id": "h8D0021",
+   "picked_scenario": "handoff",
+   "ref_ids": [
+    "h8D0001"
+   ],
+   "ref_scenario": "handoff",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/2 位（h8D0021，scenario=handoff），与参考节点 scenario=handoff 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q007",
+   "type": "C1",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8G0019",
+    "h8G0020",
+    "h8G0021",
+    "h8G0011",
+    "h8G0003"
+   ],
+   "picked_id": "h8G0021",
+   "picked_scenario": "migration",
+   "ref_ids": [
+    "h8G0001"
+   ],
+   "ref_scenario": "migration",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（h8G0021，scenario=migration），与参考节点 scenario=migration 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q008",
+   "type": "C1",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8H0020",
+    "h8H0019",
+    "h8H0021",
+    "h8H0022",
+    "h8H0024"
+   ],
+   "picked_id": "h8H0021",
+   "picked_scenario": "approval",
+   "ref_ids": [
+    "h8H0001"
+   ],
+   "ref_scenario": "approval",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（h8H0021，scenario=approval），与参考节点 scenario=approval 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q010",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8B0024",
+    "h8B0023",
+    "h8B0022",
+    "h8B0021",
+    "h8B0004"
+   ],
+   "picked_id": "h8B0024",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "h8B0002"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8B0024，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q015",
+   "type": "C1",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8G0022",
+    "h8G0023",
+    "h8G0024",
+    "h8G0018",
+    "h8B0003"
+   ],
+   "picked_id": "h8G0024",
+   "picked_scenario": "migration",
+   "ref_ids": [
+    "h8G0002"
+   ],
+   "ref_scenario": "migration",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（h8G0024，scenario=migration），与参考节点 scenario=migration 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q002",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8B0021",
+    "h8B0019",
+    "h8B0023",
+    "h8B0011",
+    "h8B0007"
+   ],
+   "picked_id": "h8B0021",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "h8B0001"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8B0021，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q007",
+   "type": "C1",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8G0019",
+    "h8G0020",
+    "h8G0011",
+    "h8G0021",
+    "h8G0007"
+   ],
+   "picked_id": "h8G0021",
+   "picked_scenario": "migration",
+   "ref_ids": [
+    "h8G0001"
+   ],
+   "ref_scenario": "migration",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 4/4 位（h8G0021，scenario=migration），与参考节点 scenario=migration 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q010",
+   "type": "C1",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8B0004",
+    "h8B0023",
+    "h8B0024",
+    "h8B0022",
+    "h8B0018"
+   ],
+   "picked_id": "h8B0024",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "h8B0002"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（h8B0024，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q015",
+   "type": "C1",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8G0022",
+    "h8G0023",
+    "h8G0018",
+    "h8G0024",
+    "h8B0003"
+   ],
+   "picked_id": "h8G0024",
+   "picked_scenario": "migration",
+   "ref_ids": [
+    "h8G0002"
+   ],
+   "ref_scenario": "migration",
+   "gold_expr_kind": "generalize",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 4/4 位（h8G0024，scenario=migration），与参考节点 scenario=migration 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q017",
+   "type": "C2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8A0004",
+    "h8A0019",
+    "h8A0011",
+    "h8A0024",
+    "h8A0020"
+   ],
+   "picked_id": "h8A0004",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "h8A0003"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "aged",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8A0004，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q025",
+   "type": "C2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8A0003",
+    "h8B0004",
+    "h8F0003",
+    "h8E0003",
+    "h8A0011"
+   ],
+   "picked_id": "h8A0003",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "h8A0004"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "aged",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8A0003，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q041",
+   "type": "C3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8A0011",
+    "h8A0022",
+    "h8A0023",
+    "h8B0018",
+    "h8H0011"
+   ],
+   "picked_id": "h8A0011",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "h8A0018"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "salience",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8A0011，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q049",
+   "type": "C4",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8A0019",
+    "h8A0020",
+    "h8A0024",
+    "h8A0018",
+    "h8A0004"
+   ],
+   "picked_id": "h8A0024",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "h8A0021"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "edited",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（h8A0024，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q050",
+   "type": "C4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8B0020",
+    "h8B0019",
+    "h8B0011",
+    "h8B0004",
+    "h8B0010"
+   ],
+   "picked_id": "h8B0020",
+   "picked_scenario": "canary",
+   "ref_ids": [
+    "h8B0021"
+   ],
+   "ref_scenario": "canary",
+   "gold_expr_kind": "edited",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8B0020，scenario=canary），与参考节点 scenario=canary 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q057",
+   "type": "C4",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8A0019",
+    "h8A0021",
+    "h8A0023",
+    "h8A0017",
+    "h8A0018"
+   ],
+   "picked_id": "h8A0021",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "h8A0024"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "edited",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 2/2 位（h8A0021，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q062",
+   "type": "C4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "h8F0023",
+    "h8F0022",
+    "h8F0018",
+    "h8E0018",
+    "h8F0017"
+   ],
+   "picked_id": "h8F0023",
+   "picked_scenario": "ops",
+   "ref_ids": [
+    "h8F0024"
+   ],
+   "ref_scenario": "ops",
+   "gold_expr_kind": "edited",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（h8F0023，scenario=ops），与参考节点 scenario=ops 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-002",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_rank0": 2,
+   "hit_ids": [
+    "hl9C0006",
+    "hl9C0002",
+    "hl9C0001",
+    "hl9F0004",
+    "hl9B0002"
+   ],
+   "ref_ids": [
+    "hl9C0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-004",
+   "type": "R1",
+   "judge_pos": [
+    3,
+    null
+   ],
+   "gold_rank0": 2,
+   "hit_ids": [
+    "hl9E0008",
+    "hl9E0002",
+    "hl9E0001",
+    "hl9B0023",
+    "hl9H0004"
+   ],
+   "ref_ids": [
+    "hl9E0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-005",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_rank0": 1,
+   "hit_ids": [
+    "hl9F0006",
+    "hl9F0001",
+    "hl9F0002",
+    "hl9A0004",
+    "hl9D0003"
+   ],
+   "ref_ids": [
+    "hl9F0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-006",
+   "type": "R1",
+   "judge_pos": [
+    4,
+    null
+   ],
+   "gold_rank0": 3,
+   "hit_ids": [
+    "hl9G0006",
+    "hl9G0002",
+    "hl9A0002",
+    "hl9G0001",
+    "hl9G0003"
+   ],
+   "ref_ids": [
+    "hl9G0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-012",
+   "type": "R1",
+   "judge_pos": [
+    5,
+    null
+   ],
+   "gold_rank0": 4,
+   "hit_ids": [
+    "hl9E0004",
+    "hl9E0023",
+    "hl9E0022",
+    "hl9E0002",
+    "hl9E0003"
+   ],
+   "ref_ids": [
+    "hl9E0003"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-015",
+   "type": "R1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl9H0004",
+    "hl9H0008",
+    "hl9H0010",
+    "hl9H0009",
+    "hl9H0013"
+   ],
+   "picked_id": "hl9H0004",
+   "picked_scenario": "approval",
+   "ref_ids": [
+    "hl9H0003"
+   ],
+   "ref_scenario": "approval",
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl9H0004，scenario=approval），与参考节点 scenario=approval 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r6-016",
+   "type": "R6",
+   "judge_pos": [
+    5,
+    5
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl9A0025",
+    "hl9A0028",
+    "hl9A0010",
+    "hl9A0012",
+    "hl9A0024"
+   ],
+   "picked_id": "hl9A0024",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl9A0027"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "rx_evidence",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 5/5 位（hl9A0024，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-001",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_rank0": 3,
+   "hit_ids": [
+    "hl9B0002",
+    "hl9B0004",
+    "hl9B0006",
+    "hl9B0001",
+    "hl9H0004"
+   ],
+   "ref_ids": [
+    "hl9B0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-002",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_rank0": 2,
+   "hit_ids": [
+    "hl9C0006",
+    "hl9C0002",
+    "hl9C0001",
+    "hl9B0002",
+    "hl9G0002"
+   ],
+   "ref_ids": [
+    "hl9C0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-005",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_rank0": 2,
+   "hit_ids": [
+    "hl9F0006",
+    "hl9F0002",
+    "hl9F0001",
+    "hl9A0004",
+    "hl9F0004"
+   ],
+   "ref_ids": [
+    "hl9F0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-006",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    4
+   ],
+   "gold_rank0": 3,
+   "hit_ids": [
+    "hl9G0002",
+    "hl9G0006",
+    "hl9A0002",
+    "hl9G0001",
+    "hl9G0003"
+   ],
+   "ref_ids": [
+    "hl9G0001"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-012",
+   "type": "R1",
+   "judge_pos": [
+    5,
+    null
+   ],
+   "gold_rank0": 4,
+   "hit_ids": [
+    "hl9E0004",
+    "hl9E0002",
+    "hl9E0023",
+    "hl9E0022",
+    "hl9E0003"
+   ],
+   "ref_ids": [
+    "hl9E0003"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-014",
+   "type": "R1",
+   "judge_pos": [
+    1,
+    null
+   ],
+   "gold_rank0": 0,
+   "hit_ids": [
+    "hl9G0003",
+    "hl9G0023",
+    "hl9G0004",
+    "hl9G0001",
+    "hl9G0010"
+   ],
+   "ref_ids": [
+    "hl9G0003"
+   ],
+   "gold_expr_kind": "rx_prescription",
+   "mechanism": "跨主体迁移",
+   "why": "H9 R1 处方题：题面描述主体 A 的苗头，gold 段是主体 B 的同类踩坑；考规矩跨场景迁移，判官执行严格主题匹配 → 判 NONE"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r3-016",
+   "type": "R3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl9A0027",
+    "hl9A0010",
+    "hl9A0011",
+    "hl9A0028",
+    "hl9A0026"
+   ],
+   "picked_id": "hl9A0027",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl9A0012"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "rx_fresh",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl9A0027，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r4-016",
+   "type": "R4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl9A0013",
+    "hl9B0017",
+    "hl9B0013",
+    "hl9H0013",
+    "hl9A0018"
+   ],
+   "picked_id": "hl9A0013",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl9A0017"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "rx_line",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 1/1 位（hl9A0013，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  },
+  {
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r6-008",
+   "type": "R6",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_rank0": null,
+   "hit_ids": [
+    "hl9A0025",
+    "hl9A0012",
+    "hl9A0027",
+    "hl9A0011",
+    "hl9A0026"
+   ],
+   "picked_id": "hl9A0027",
+   "picked_scenario": "deploy",
+   "ref_ids": [
+    "hl9A0024"
+   ],
+   "ref_scenario": "deploy",
+   "gold_expr_kind": "rx_evidence",
+   "mechanism": "诱饵幻觉",
+   "why": "判官选第 3/3 位（hl9A0027，scenario=deploy），与参考节点 scenario=deploy 相同 → 同场景诱饵被当成可答"
+  }
+ ]
+}

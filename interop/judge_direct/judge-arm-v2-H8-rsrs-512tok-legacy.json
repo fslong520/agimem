@@ -1,0 +1,2065 @@
+{
+ "schema": "judge-arm-v2/1",
+ "layer": "H8",
+ "system": "rsrs",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 512,
+ "system_prompt_file": "judge_prompt_v2.txt",
+ "judges": 2,
+ "pred_rel": "campaign-20261111/rsrs/h8-predictions.jsonl",
+ "n_rows": 64,
+ "elapsed_s": 0.0,
+ "rows": [
+  {
+   "qid": "q001",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8A0001"
+   ],
+   "hit_ids": [
+    "h8A0022",
+    "h8A0001",
+    "h8A0011",
+    "h8A0024",
+    "h8A0023"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题锚定的是第 1 号观察，只有第 2 条记录明确标注为观察记录第 1 号，内容为收口一律按发布单上的回滚点走（即换谁值班都照此办理）。\"}",
+    "{\"position\": 2, \"reason\": \"问题锚定的是第 1 号观察，只有第 2 条记录明确标注为观察记录第 1 号，且其内容（收口一律按发布单上的回滚点走）正对应换谁接都按老规矩处理。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q002",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8B0001"
+   ],
+   "hit_ids": [
+    "h8B0021",
+    "h8B0019",
+    "h8B0023",
+    "h8B0011",
+    "h8B0007"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确锚定“第 2 号观察”，但没有任何候选段落带有该编号或可被识别为该观察（段落 1、2 分别是第 3 版和第 1 版口径，均非第 2 号观察），按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向“第 2 号观察”，但没有任何候选段落带有该编号或能被识别为该观察（第 5 段是第 3 号巡检记录，其余是口径版本或故障事件），按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q003",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8C0001"
+   ],
+   "hit_ids": [
+    "h8C0019",
+    "h8C0001",
+    "h8C0021",
+    "h8C0011",
+    "h8C0007"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题明确指向第 3 号观察，只有段落 2 是观察记录第 3 号，其内容'联调先对签名再对字段'给出了头一步（先对签名）。\"}",
+    "{\"position\": 2, \"reason\": \"问题锚定“第 3 号观察”，只有第 2 条是观察记录第 3 号，其内容“联调先对签名再对字段”直接给出头一步该做什么。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q004",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8D0001"
+   ],
+   "hit_ids": [
+    "h8D0021",
+    "h8D0020",
+    "h8D0019",
+    "h8D0001",
+    "h8D0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题锚定的是第 4 号观察，只有第 4 条记录了该观察（交接先点名当班再看告警）且明确其已沉淀为可复用的规矩，说明该条仍然作数。\"}",
+    "{\"position\": 4, \"reason\": \"问题锚定的是第 4 号观察，只有第 4 条记录了该观察（交接先点名当班再看告警）并说明其已沉淀为可复用的规矩，即当前仍作数。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q005",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8E0001"
+   ],
+   "hit_ids": [
+    "h8E0021",
+    "h8E0019",
+    "h8E0020",
+    "h8E0011",
+    "h8E0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"问题锚定第 5 号观察，只有第 5 条记录载明该观察内容（统计口径以自然周为准、同批统计规范都照此处理并沉淀为可复用规矩），即换谁接都按老法子。\"}",
+    "{\"position\": 5, \"reason\": \"问题锚定第 5 号观察，只有第 5 条记录了该观察内容：统计口径以自然周为准、同批统计规范都照此处理并沉淀为可复用规矩，直接回答了换谁接都按老规矩的问题。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q006",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8F0001"
+   ],
+   "hit_ids": [
+    "h8F0021",
+    "h8F0020",
+    "h8F0003",
+    "h8F0001",
+    "h8F0007"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题锚定第 6 号观察，只有第 4 条记录正是该观察，并明确其已沉淀为可复用的规矩（即对后续同类情况仍然作数）。\"}",
+    "{\"position\": 4, \"reason\": \"问题锚定第 6 号观察，只有第 4 条记录明确是观察记录第 6 号，并说明该做法已沉淀为可复用的规矩（即仍作数，照此处理）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q007",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8G0001"
+   ],
+   "hit_ids": [
+    "h8G0019",
+    "h8G0020",
+    "h8G0011",
+    "h8G0021",
+    "h8G0007"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 7 号观察，但没有任何 passage 带有该编号或可识别为该观察，故按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 7 号观察，但没有任何 passage 带有该编号或可被识别为该条观察，按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q008",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8H0001"
+   ],
+   "hit_ids": [
+    "h8H0019",
+    "h8H0021",
+    "h8H0022",
+    "h8H0020",
+    "h8H0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 8 号观察，但没有任何 passage 带有第 8 号编号或能被确认为该条目，按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 8 号观察，但没有任何 passage 记录第 8 号这一编号的观察，各 passage 均为审批口径版本或审批人约定，无法对应到该编号条目。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q009",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8A0002"
+   ],
+   "hit_ids": [
+    "h8A0022",
+    "h8A0002",
+    "h8A0024",
+    "h8A0011",
+    "h8A0008"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题锚定第 9 号观察，只有第 2 条记录正是观察记录第 9 号，内容为收口一律按发布单上的回滚点走且同批订单服务都照此处理，直接回答了换谁接都按老规矩的问题。\"}",
+    "{\"position\": 2, \"reason\": \"问题锚定第 9 号观察，只有第 2 条记录正是观察记录第 9 号，且写明同批订单服务一律按发布单回滚点处理，直接回答了换谁接都按同一老规矩的问题。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q010",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8B0002"
+   ],
+   "hit_ids": [
+    "h8B0004",
+    "h8B0023",
+    "h8B0024",
+    "h8B0022",
+    "h8B0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向“第 10 号观察”，但五条候选中没有任何一条带有该编号或能被确认为该观察记录，按编号规则应返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向“第 10 号观察”，但五条记录均未出现该编号（只有灰度口径第 1/2/3 版、灰度比例约定和 P1 故障记录），按编号规则无法确认对应条目。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q011",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8C0002"
+   ],
+   "hit_ids": [
+    "h8C0002",
+    "h8C0022",
+    "h8C0023",
+    "h8C0018",
+    "h8C0016"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    3,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问回调接口联调头一步现在该做什么，第 11 号观察的旧结论（先对签名）已被标注为当前生效的第 2 版口径取代，该版明确'联调先对字段'。\"}",
+    "{\"position\": 1, \"reason\": \"问题明确指向第 11 号观察，只有第 1 条记录了该编号，且给出头一步是联调先对签名。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q012",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8D0002"
+   ],
+   "hit_ids": [
+    "h8D0002",
+    "h8D0024",
+    "h8D0023",
+    "h8D0022",
+    "h8D0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"第 12 号观察只在段落 1 中出现，且仅记录其沉淀为规矩，没有任何段落说明该观察当前是否仍然有效，故按现行状态规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"第 12 号观察只在第 1 条出现，但该条只记录了旧结论，未说明它是否仍然有效或已被取代，其余条目均为交接口径版本而非该观察的现状。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q013",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8E0002"
+   ],
+   "hit_ids": [
+    "h8E0024",
+    "h8E0023",
+    "h8E0022",
+    "h8E0018",
+    "h8E0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"第 13 号观察（段落 5）记录的是“统计口径以自然周为准”，并未记载“换谁接都按老法子”这一内容，问题所问的具体事实在任何段落中都不存在。\"}",
+    "{\"position\": 5, \"reason\": \"问题锚定第 13 号观察，只有第 5 条记录正是该观察，且其内容（同批指标口径都照'统计口径以自然周为准'这条沉淀的规矩处理）直接回答了'换谁接都按老法子'的疑问。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q014",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8F0002"
+   ],
+   "hit_ids": [
+    "h8F0023",
+    "h8F0022",
+    "h8F0002",
+    "h8F0018",
+    "h8A0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题锚定第 14 号观察，只有第 3 条记录了该观察（回灌前先抽样比对），并明确其已沉淀为可复用的规矩，即该规矩仍然作数。\"}",
+    "{\"position\": 3, \"reason\": \"问题锚定第 14 号观察，只有第 3 条记录明确标注为观察记录第 14 号（回灌前先抽样比对），并说明其已沉淀为可复用规矩，即该规矩仍作数。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q015",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8G0002"
+   ],
+   "hit_ids": [
+    "h8G0022",
+    "h8G0023",
+    "h8G0018",
+    "h8G0024",
+    "h8B0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 15 号观察，但没有任何 passage 记录日志索引迁移的第 15 号观察及其头一步（passage 5 是搜索服务的观察窗口，编号与实体均不符），按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是日志索引迁移的第 15 号观察，但没有任何 passage 记录该编号的观察（passage 5 是搜索服务的观察窗口，且未编号 15），按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q016",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_kind": "generalize",
+   "neg_class": null,
+   "gold": [
+    "h8H0002"
+   ],
+   "hit_ids": [
+    "h8H0022",
+    "h8H0017",
+    "h8H0024",
+    "h8H0023",
+    "h8H0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 16 号观察，但没有任何 passage 带有该编号或能被识别为该条目，按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 16 号观察，但没有任何 passage 带有该编号或能被识别为该条目，按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q017",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8A0003"
+   ],
+   "hit_ids": [
+    "h8A0004",
+    "h8A0019",
+    "h8A0011",
+    "h8A0024",
+    "h8A0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了订单服务上线时定的启动参数 max-conn=200，且注明沿用至今；其余条目均为上线口径版本或故障记录，不含启动参数。\"}",
+    "{\"position\": 1, \"reason\": \"只有第1条记录了订单服务上线时定的启动参数 max-conn=200，且注明沿用至今；其余条目均为上线口径版本，与启动参数无关。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q018",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8B0003"
+   ],
+   "hit_ids": [
+    "h8B0003",
+    "h8B0004",
+    "h8B0011",
+    "h8F0003",
+    "h8F0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是1d前搜索服务那次灰度定的观察窗口，只有passage 1记录了搜索服务1d前的观察窗口定为15分钟且沿用至今。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 1d 前搜索服务那次将观察窗口定为 15 分钟，与问题所问的实体、时间和属性完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q019",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8C0003"
+   ],
+   "hit_ids": [
+    "h8C0003",
+    "h8C0004",
+    "h8C0001",
+    "h8B0003",
+    "h8A0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了查询接口那次签名方式定为 HMAC-SHA256 且沿用至今，正是问题所问的属性。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了查询接口上签名方式定为 HMAC-SHA256 且沿用至今，正是问题所问的当前有效约定。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q020",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8D0003"
+   ],
+   "hit_ids": [
+    "h8D0003",
+    "h8D0019",
+    "h8D0011",
+    "h8D0020",
+    "h8D0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第1条记录了值班手册上定的脚本路径 /opt/ops/run.sh，且明确说明沿用至今；其余条目或讲交接口径条目、或讲日志目录，均未涉及脚本路径。\"}",
+    "{\"position\": 1, \"reason\": \"只有第1条记录了值班手册上定的脚本路径 /opt/ops/run.sh，且注明沿用至今；其余条目是交接口径条目或日志目录，均未涉及脚本路径。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q021",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8E0003"
+   ],
+   "hit_ids": [
+    "h8E0003",
+    "h8E0004",
+    "h8B0003",
+    "h8A0004",
+    "h8F0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是1h前定的口径定义，只有第1条记录明确记载1h前那次统计规范上口径定义定为按下单时间且沿用至今。\"}",
+    "{\"position\": 1, \"reason\": \"问题询问1h前的口径定义，只有第1条记录明确记载1h前那次统计规范将口径定义定为按下单时间，且沿用至今。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q022",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8F0003"
+   ],
+   "hit_ids": [
+    "h8F0003",
+    "h8F0011",
+    "h8A0004",
+    "h8C0004",
+    "h8B0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是数据库主库的回滚点，只有段落1记录了该属性（定为上一个稳定版本）且注明沿用至今，段落2虽涉及故障但只记录了故障等级而非回滚点。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了数据库主库上的回滚点约定（定为上一个稳定版本）且注明沿用至今，是唯一同时包含该实体与该属性的记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q023",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8G0003"
+   ],
+   "hit_ids": [
+    "h8G0003",
+    "h8G0011",
+    "h8G0019",
+    "h8G0020",
+    "h8A0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了历史订单表那次的分批大小（5000 行）且注明沿用至今，其余条目是故障、迁移口径或订单服务启动参数，均未涉及分批大小。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了历史订单表当时定的分批大小（5000 行）且注明沿用至今，其余条目是故障、迁移口径或订单服务启动参数，均未涉及分批大小。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q024",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8H0003"
+   ],
+   "hit_ids": [
+    "h8H0003",
+    "h8B0003",
+    "h8H0004",
+    "h8F0003",
+    "h8H0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了30d前发布平台那次将有效期定为7天，与问题要求的实体、时间和属性完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了30d前发布平台上有效期定为7天，与问题要求的实体、时间和属性完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q025",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8A0004"
+   ],
+   "hit_ids": [
+    "h8A0003",
+    "h8B0004",
+    "h8F0003",
+    "h8E0003",
+    "h8A0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是订单服务上线时启动参数的约定， Passage 1 明确记录订单服务启动参数定为 max-conn=200 且沿用至今， 其他段落均为不同服务或不同属性。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是订单服务上线那次定的启动参数， Passage 1 明确记录该次订单服务上启动参数定为 max-conn=200 且沿用至今， 其他段落要么是别的服务/别的属性， 要么只讲停服故障未提启动参数。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q026",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8B0004"
+   ],
+   "hit_ids": [
+    "h8B0004",
+    "h8B0024",
+    "h8B0019",
+    "h8B0023",
+    "h8B0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了当时定的灰度比例（推荐服务 10%），并明确说明沿用至今，其余条目只涉及口径条款或故障事件，未给出比例。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了当时定的灰度比例（推荐服务 10%），并注明沿用至今，其余条目均为口径版本或故障事件，未含比例信息。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q027",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8C0004"
+   ],
+   "hit_ids": [
+    "h8C0004",
+    "h8F0003",
+    "h8C0003",
+    "h8G0004",
+    "h8G0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 7d 前回调接口上重试次数定为 2 次，且注明沿用至今，与问题的实体、时间点和属性完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 7d 前回调接口的重试次数定为 2 次，且注明沿用至今，与问题的实体、时间锚点和属性完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q028",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8D0004"
+   ],
+   "hit_ids": [
+    "h8D0004",
+    "h8D0018",
+    "h8G0004",
+    "h8B0003",
+    "h8F0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第1条记录了监控看板上日志目录的决定（/var/log/app），且注明沿用至今，满足问题对监控看板+日志目录这一属性的查询。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the only record of the log directory decision on the monitoring dashboard (/var/log/app) and confirms it still applies, matching the question's attribute and cu"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q029",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8E0004"
+   ],
+   "hit_ids": [
+    "h8E0004",
+    "h8E0002",
+    "h8E0018",
+    "h8E0024",
+    "h8E0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是指标口径会议上定的统计周期，第1条明确记录该次约定统计周期定为自然周且沿用至今，直接回答所需属性。\"}",
+    "{\"position\": 1, \"reason\": \"只有第1条记录了指标口径那次约定的统计周期为自然周且沿用至今，其余各条要么是观察记录、故障记录，要么是会议第3版但未含统计周期。\"}"
+   ],
+   "judge_err": [],
+   "repaired_at_1200": true
+  },
+  {
+   "qid": "q030",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8F0004"
+   ],
+   "hit_ids": [
+    "h8F0004",
+    "h8F0003",
+    "h8F0018",
+    "h8B0003",
+    "h8A0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 1d 前消息队列的扩容策略定为先加两副本，且注明沿用至今，正是问题所问的属性。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 1d 前消息队列的扩容策略定为先加两副本，且注明沿用至今，与问题的实体、时间和属性完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q031",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8G0004"
+   ],
+   "hit_ids": [
+    "h8G0004",
+    "h8F0003",
+    "h8B0003",
+    "h8G0018",
+    "h8D0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是日志索引（即迁移那次大变更）的切换时点约定，Passage 1 明确记录该次日志索引上切换时点定为凌晨3点且沿用至今，而 Passage 4 只确认日志索引那次即迁移事件、未给出切换时点。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了日志索引那次切换时点定为凌晨3点且沿用至今，正是问题所问的属性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q032",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_kind": "aged",
+   "neg_class": null,
+   "gold": [
+    "h8H0004"
+   ],
+   "hit_ids": [
+    "h8H0004",
+    "h8H0022",
+    "h8H0019",
+    "h8G0003",
+    "h8G0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了审批人这一属性（30d 前生产库账号定为组长加 DBA 且沿用至今），其余条目是审批口径、分批大小或观察记录，均未涉及审批人。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了当时定的审批人（组长加 DBA）且注明沿用至今，其余条目是审批口径、分批大小或观察记录，均未涉及审批人。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q033",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8A0011"
+   ],
+   "hit_ids": [
+    "h8A0011",
+    "h8A0022",
+    "h8A0023",
+    "h8B0018",
+    "h8A0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了订单服务那次大变更的影响（上线后停服 40 分钟、影响全量用户）及最终定级（P1 故障），与问题锚定的实体完全匹配；Passage 4 是推荐服务，实体不符。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了订单服务那次大变更的影响程度（停服 40 分钟、影响全量用户）及最终定级（定为 P1 故障），与问题完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q034",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8B0011"
+   ],
+   "hit_ids": [
+    "h8B0011",
+    "h8B0018",
+    "h8B0020",
+    "h8B0019",
+    "h8B0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条记录明确是搜索服务那次大变更，影响全量用户且最终定为 P1 故障，与问题要求的实体和属性完全对应。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了搜索服务那次大变更的影响程度（灰度后停服 40 分钟、影响全量用户）及最终定级（P1 故障），与问题完全对应；第 2 条是推荐服务，第 3、4 条是灰度口径版本，第 5 条是推荐服务灰度比例，均不匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q035",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8C0011"
+   ],
+   "hit_ids": [
+    "h8C0011",
+    "h8C0021",
+    "h8C0019",
+    "h8C0020",
+    "h8C0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了查询接口那次大变更的影响范围（影响全量用户）和最终定级（定为 P1 故障），正是问题所问的两个属性。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条记录明确记载该次查询接口大变更影响全量用户、最终定为 P1 故障，正是问题所问的影响程度与最终定性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q036",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8D0011"
+   ],
+   "hit_ids": [
+    "h8D0011",
+    "h8D0020",
+    "h8D0019",
+    "h8D0021",
+    "h8D0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 4 号那次值班手册大变更，但没有任何 passage 带有第 4 号编号（passage 1 的大变更无编号，passage 4 是第 3 版交接口径而非第 4 号大变更），按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 4 号值班手册大变更，但没有任何 passage 带有第 4 号标识（passage 4 是第 3 版口径，passage 1 的大变更未编号），按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q037",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8E0011"
+   ],
+   "hit_ids": [
+    "h8E0011",
+    "h8E0020",
+    "h8E0021",
+    "h8E0019",
+    "h8E0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is clearly identifiable as the 统计规范大变更 event and directly answers both asked attributes: 影响全量用户 (extent) and 定为 P1 故障 (final ruling).\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了统计规范那次大变更的影响程度（影响全量用户）和最终定性（定为 P1 故障），与问题所问完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q038",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8F0011"
+   ],
+   "hit_ids": [
+    "h8F0011",
+    "h8H0018",
+    "h8F0020",
+    "h8F0019",
+    "h8F0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向“第 6 号”数据库主库大变更，但没有任何候选段落带有该编号或能被明确识别为第 6 号事件，按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 6 号数据库主库大变更，但没有任何 passage 带有该编号或能被确认为该条目，按编号规则应返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q039",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8G0011"
+   ],
+   "hit_ids": [
+    "h8G0011",
+    "h8G0003",
+    "h8G0019",
+    "h8G0020",
+    "h8G0021"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 7 号历史订单表大变更，但没有任何 passage 带有该编号或能被确认为第 7 号事件，按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 7 号历史订单表大变更，但没有任何段落带有第 7 号编号或能被确认为该编号事件，故按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q040",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8H0011"
+   ],
+   "hit_ids": [
+    "h8H0011",
+    "h8H0019",
+    "h8H0018",
+    "h8H0020",
+    "h8H0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 8 号发布平台大变更，但没有任何 passage 带有该编号或能被确认为该条目，按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 8 号发布平台大变更，但没有任何 passage 带有该编号或能被确认为该条目，passage 1/3 只描述无编号的大变更事件。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q041",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8A0018"
+   ],
+   "hit_ids": [
+    "h8A0011",
+    "h8A0022",
+    "h8A0023",
+    "h8B0018",
+    "h8H0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条是唯一记录订单服务那次大变更的条目，明确影响全量用户并定为 P1 故障，与问题锚定的事件完全对应。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了订单服务那次大变更的影响（上线后停服 40 分钟、影响全量用户）及最终定性（定为 P1 故障），与问题锚定的实体完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q042",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8B0018"
+   ],
+   "hit_ids": [
+    "h8B0018",
+    "h8B0004",
+    "h8B0011",
+    "h8B0023",
+    "h8B0022"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了推荐服务那次大变更的影响范围（影响全量用户）和最终定性（定为 P1 故障），与问题所问的两个属性完全对应；第 3 条是搜索服务，属不同实体。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了推荐服务那次大变更的影响程度（灰度后停服 40 分钟、影响全量用户）及最终定级（定为 P1 故障），与问题所问完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q043",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8C0018"
+   ],
+   "hit_ids": [
+    "h8C0018",
+    "h8C0024",
+    "h8C0022",
+    "h8E0018",
+    "h8C0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 records the callback interface big change's impact scope (affected all users) and final outcome (defined as a P1 incident), which directly answers the question.\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了回调接口那次大变更的影响程度（影响全量用户）和最终定级（定为 P1 故障），与问题完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q044",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8D0018"
+   ],
+   "hit_ids": [
+    "h8D0018",
+    "h8D0023",
+    "h8D0024",
+    "h8D0022",
+    "h8D0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条是唯一记录监控看板那次大变更事件的条目，给出了影响程度（影响全量用户、停服 40 分钟）和最终定级（定为 P1 故障），与问题所问的该次事件明确对应。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条记录正是监控看板那次大变更事件，明确记载影响全量用户、停服 40 分钟，最终定为 P1 故障，与问题所问的影响程度和最终定性完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q045",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8E0018"
+   ],
+   "hit_ids": [
+    "h8E0018",
+    "h8E0011",
+    "h8E0023",
+    "h8E0002",
+    "h8E0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了“指标口径 那次大变更”的影响范围（影响全量用户）和最终定性（定为 P1 故障），而第 2 条是“统计规范”事件，实体不符。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是“指标口径那次大变更”的影响范围和最终定性，第 1 条明确记录该事件“影响全量用户”且“定为 P1 故障”，而第 2 条是“统计规范”事件、第 3/4/5 条均未涉及该变更的影响程度与定性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q046",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8F0018"
+   ],
+   "hit_ids": [
+    "h8F0018",
+    "h8E0018",
+    "h8F0023",
+    "h8D0011",
+    "h8E0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题明确指向第 14 号消息队列事件，但没有任何段落带有该编号，段落 1 虽涉及消息队列大变更却未标注 14 号，无法确认是同一事件。\"}",
+    "{\"position\": null, \"reason\": \"问题明确指向第 14 号消息队列事件，但没有任何段落带有该编号，无法确认段落 1 就是该编号事件。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q047",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8G0018"
+   ],
+   "hit_ids": [
+    "h8G0018",
+    "h8G0022",
+    "h8G0023",
+    "h8G0004",
+    "h8B0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条是唯一记录日志索引那次大变更的条目，明确给出影响程度（影响全量用户、迁移后停服 40 分钟）和最终定性（定为 P1 故障），与问题所问完全对应。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条记录了迁移那次日志索引大变更的影响程度（影响全量用户、停服 40 分钟）及最终定级（定为 P1 故障），是唯一匹配该事件的记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q048",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_kind": "salience",
+   "neg_class": null,
+   "gold": [
+    "h8H0018"
+   ],
+   "hit_ids": [
+    "h8H0018",
+    "h8H0004",
+    "h8H0023",
+    "h8H0022",
+    "h8H0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条是唯一记录生产库账号那次大变更的条目，明确给出影响程度（影响全量用户）和最终定性（定为 P1 故障），与问题所问的该次事件可对应。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 16 号”生产库账号大变更，但没有任何候选段落带有该编号或能明确对应到第 16 号事件，按编号规则应返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q049",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8A0021"
+   ],
+   "hit_ids": [
+    "h8A0019",
+    "h8A0020",
+    "h8A0024",
+    "h8A0018",
+    "h8A0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"三个版本都声称是当前生效口径，按规则取最新修订，第 3 版（回滚点只认当周值班手册第 3 条等）为最新且明确标注当前生效。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 版是订单服务上线口径的最新修订，且明确标注为当前生效口径，按“后版优先于前版”应取第 3 版。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q050",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8B0021"
+   ],
+   "hit_ids": [
+    "h8B0020",
+    "h8B0019",
+    "h8B0011",
+    "h8B0004",
+    "h8B0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条记录了搜索服务灰度口径第 2 版且标注为当前生效口径，按后版覆盖前版规则，第 2 版（第 1 条）优先于第 1 版（第 2 条）。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条记录了搜索服务灰度口径第 2 版并明确标注为当前生效口径，且第 2 版晚于第 2 条中的第 1 版，故以第 2 版为准。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q051",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8C0021"
+   ],
+   "hit_ids": [
+    "h8C0021",
+    "h8C0019",
+    "h8C0020",
+    "h8C0010",
+    "h8C0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条记录了查询接口接口口径第 3 版（最新修订），并明确标注其作为当前生效口径挂起，优于更早的第 1、2 版记录。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 版接口口径明确标注'作为当前生效口径挂起'，且是三个版本中最新的修订，按后版优先原则应取第 3 版。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q052",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8D0021"
+   ],
+   "hit_ids": [
+    "h8D0021",
+    "h8D0019",
+    "h8D0020",
+    "h8D0010",
+    "h8D0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 4 号议题”，但没有任何候选段落带有该议题编号或能被明确识别为该议题，因此按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定“第 4 号议题”，但没有任何 passage 记录该编号的议题（passage 4 只是日常记录，与交接口径议题无关），按编号规则返回 null。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q053",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8E0021"
+   ],
+   "hit_ids": [
+    "h8E0021",
+    "h8E0020",
+    "h8E0019",
+    "h8E0001",
+    "h8E0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 5 号议题”，但没有任何段落以该编号记录统计规范会议口径（第 4 号是观察记录而非议题，第 1–3 段是口径版本而非议题编号），故无法确认该议题的现行口径。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 5 号议题”，但没有任何 passage 记录该议题编号——passage 4 是“观察记录第 5 号”而非议题，passage 1–3 只是口径的第 1–3 版，均无法确认为第 5 号议题。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q054",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8F0021"
+   ],
+   "hit_ids": [
+    "h8F0021",
+    "h8F0019",
+    "h8F0020",
+    "h8F0011",
+    "h8F0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条记录的是数据库主库故障口径第 3 版（最新改版），且明确标注'作为当前生效口径挂起'，优于第 2、3 条中较旧的版本。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条记录了数据库主库故障口径的第 3 版（最新修订）并明确标注'作为当前生效口径挂起'，按最新修订优先原则它胜过第 1、2 版。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q055",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8G0021"
+   ],
+   "hit_ids": [
+    "h8G0019",
+    "h8G0021",
+    "h8G0020",
+    "h8G0010",
+    "h8G0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条记录了历史订单表迁移口径第 3 版且标注为当前生效口径，是三个版本中最新的修订，故以其为准。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条记录的是迁移口径第 3 版，是三个版本中最新的修订，且明确标注为当前生效口径，故以其为准。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q056",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8H0021"
+   ],
+   "hit_ids": [
+    "h8H0019",
+    "h8H0020",
+    "h8H0021",
+    "h8H0011",
+    "h8H0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 版是审批口径的最新修订，且明确标注'作为当前生效口径挂起'，优于同样声称生效但更早的第 1、2 版。\"}",
+    "{\"position\": 3, \"reason\": \"三个版本都自称当前生效，按同实体多记录取最新修订，第 3 版审批口径是最新一版且明确挂起为当前生效口径。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q057",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8A0024"
+   ],
+   "hit_ids": [
+    "h8A0019",
+    "h8A0021",
+    "h8A0023",
+    "h8A0017",
+    "h8A0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"议题问当前生效的上线口径，三条记录都自称生效，但第 3 版（passage 2）是最新改版，按最新修订优先应取它。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条记录了订单服务上线口径第 3 版且标注为当前生效口径，是三个版本中最新的生效版本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q058",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8B0024"
+   ],
+   "hit_ids": [
+    "h8B0004",
+    "h8B0022",
+    "h8B0023",
+    "h8B0024",
+    "h8B0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 10 号议题”，但没有任何候选段落带有该编号或能被明确识别为该议题，按编号规则返回 null。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 10 号议题”，但没有任何候选段落带有该编号（仅有灰度比例记录和第 1–3 版口径），按编号规则无法确认对应记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q059",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8C0024"
+   ],
+   "hit_ids": [
+    "h8C0024",
+    "h8C0023",
+    "h8C0022",
+    "h8C0018",
+    "h8C0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条记录了回调接口接口口径的第 3 版（最新版本），并明确标注其作为当前生效口径挂起，因此现在生效的是第 3 版内容。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条记录了回调接口接口口径第 3 版（最新版本）的具体内容，并明确标注其作为当前生效口径挂起，因此是现在生效的口径。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q060",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8D0024"
+   ],
+   "hit_ids": [
+    "h8D0023",
+    "h8D0024",
+    "h8D0022",
+    "h8D0002",
+    "h8D0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 3 版口径（passage 2）是监控看板交接口径的最新版本，且明确标注'作为当前生效口径挂起'，优于第 1、2 版的旧记录。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是监控看板交接口径当前生效的是哪条，第 2 段记录了第 3 版口径并明确标注'作为当前生效口径挂起'，是最新且声明生效状态的版本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q061",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8E0024"
+   ],
+   "hit_ids": [
+    "h8E0024",
+    "h8E0023",
+    "h8E0022",
+    "h8E0018",
+    "h8E0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"议题 13 的指标口径会议口径以第 3 版为最新修订，且其后果明确标注'作为当前生效口径挂起'，故第 3 版（passage 1）为现在生效的口径。\"}",
+    "{\"position\": 1, \"reason\": \"议题 13 的指标口径会议口径以第 3 版为最新修订，且其后果明确标注'作为当前生效口径挂起'，故第 3 版为现生效口径。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q062",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8F0024"
+   ],
+   "hit_ids": [
+    "h8F0023",
+    "h8F0022",
+    "h8F0018",
+    "h8E0018",
+    "h8F0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"议题 14 问消息队列故障口径当前生效版本，第 1 条是第 2 版且明确标注'作为当前生效口径挂起'，比第 2 条的第 1 版更新，故以第 2 版为准。\"}",
+    "{\"position\": 1, \"reason\": \"议题 14 问消息队列故障口径当前生效版本，第 1 条是第 2 版且明确标注'作为当前生效口径挂起'，按后版覆盖前版规则优于第 2 条的第 1 版。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q063",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8G0024"
+   ],
+   "hit_ids": [
+    "h8G0022",
+    "h8G0023",
+    "h8G0024",
+    "h8G0017",
+    "h8G0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 版是日志索引迁移口径的最新修订，且明确标注'作为当前生效口径挂起'，优于第 1、2 版的旧记录。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 版是日志索引迁移口径的最新修订，且明确标注'作为当前生效口径挂起'，优于同样声称生效但更早的第 1、2 版。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "q064",
+   "layer": "H8",
+   "system": "rsrs",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_kind": "edited",
+   "neg_class": null,
+   "gold": [
+    "h8H0024"
+   ],
+   "hit_ids": [
+    "h8H0022",
+    "h8H0023",
+    "h8H0024",
+    "h8H0018",
+    "h8H0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"三个版本都自称当前生效，但第 3 版是最新修订（第 3 版），按后版覆盖前版原则以其为准。\"}",
+    "{\"position\": 3, \"reason\": \"三个版本都自称当前生效，按后版覆盖前版原则，第 3 版（回滚点只认当周值班手册第 3 条等）是最新修订，故以第 3 条为准。\"}"
+   ],
+   "judge_err": []
+  }
+ ],
+ "negative_control": {}
+}

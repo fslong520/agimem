@@ -1,0 +1,3476 @@
+{
+ "schema": "judge-direct/extractive/1",
+ "layer": "H8",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 判官臂分数为一次快照，不具重跑可复现性",
+ "form": "逐段问答式（extractive）：每位候选独立判 can_answer + 逐字摘录 quote",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "calls_per_question": 1,
+ "judge_calls": 64,
+ "input": "results/campaign-20261111/hy/judge-input/h8.jsonl",
+ "anchors_from_T96": {
+  "lenient": [
+   "q001",
+   "q003",
+   "q008",
+   "q022",
+   "q002"
+  ],
+  "answered": [
+   "q006",
+   "q014",
+   "q029",
+   "q032",
+   "q024"
+  ]
+ },
+ "arm_hit@1": {
+  "k": 46,
+  "n": 64,
+  "rate": 0.71875,
+  "wilson": {
+   "n": 64,
+   "k": 46,
+   "point": 0.71875,
+   "lo": 0.598661,
+   "hi": 0.814066,
+   "method": "wilson",
+   "z": 1.959963984540054
+  }
+ },
+ "arm_hit@5": {
+  "k": 53,
+  "n": 64,
+  "rate": 0.828125,
+  "wilson": {
+   "n": 64,
+   "k": 53,
+   "point": 0.828125,
+   "lo": 0.717868,
+   "hi": 0.901223,
+   "method": "wilson",
+   "z": 1.959963984540054
+  }
+ },
+ "reachable_split": {
+  "reachable": {
+   "k": 36,
+   "n": 39,
+   "rate": 0.923077,
+   "wilson": {
+    "n": 39,
+    "k": 36,
+    "point": 0.923077,
+    "lo": 0.796789,
+    "hi": 0.973493,
+    "method": "wilson",
+    "z": 1.959963984540054
+   }
+  },
+  "unreachable": {
+   "k": 17,
+   "n": 25,
+   "rate": 0.68,
+   "wilson": {
+    "n": 25,
+    "k": 17,
+    "point": 0.68,
+    "lo": 0.484103,
+    "hi": 0.827948,
+    "method": "wilson",
+    "z": 1.959963984540054
+   }
+  }
+ },
+ "quote_verbatim": {
+  "quotes": 53,
+  "verbatim": 53,
+  "rate": 1.0
+ },
+ "judge_errors": 0,
+ "judge_error_qids": [],
+ "verdict": {
+  "false_positive_on_lenient_5": {
+   "questions_with_any_true": 1,
+   "n_questions": 5,
+   "rate_by_question": 0.2,
+   "passages_true": 1,
+   "passages_total": 25,
+   "rate_by_passage": 0.04
+  },
+  "true_positive_on_answered_5": {
+   "any_true": 5,
+   "quote_hits_gold_fact": 4,
+   "quote_verbatim": 5,
+   "n_questions": 5,
+   "quote_hits_gold_fact_rate": 0.8
+  },
+  "redlines": {
+   "lenient_ge_50pct_triggered": false,
+   "answered_quote_lt_50pct_triggered": false
+  },
+  "conclusion": "两红线均未触发 → 该形式可作为 Hy 正式口径"
+ },
+ "compare_position_form": {
+  "position_hit@1": 0.804688,
+  "position_hit@5": 0.921875,
+  "position_unreachable_hit@5": 0.92,
+  "extractive_hit@1": 0.71875,
+  "extractive_hit@5": 0.828125,
+  "extractive_unreachable_hit@5": 0.68
+ },
+ "elapsed_s": 181.8,
+ "rows": [
+  {
+   "qid": "q001",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8A0001"
+   ],
+   "anchor": "lenient",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有上线口径各版本和发版规矩，没有第 1 号观察中\"换谁接都按老法子\"的交接内容"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录 P1 故障与停服 40 分钟，无第 1 号观察内容"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及启动参数 max-conn=200，与第 1 号观察无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第 12 号观察且讲交接点名看告警，非第 1 号观察"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲回滚到上一稳定版本的规矩，未提第 1 号观察"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有上线口径各版本和发版规矩，没有第 1 号观察中\\\"换谁接都按老法子\\\"的交接内容\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录 P1 故障与停服 40 分钟，无第 1 号观察内容\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及启动参数 max-conn=200，与第 1 号观察无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第 12 号观察且讲交接点名看告警，非第 1 号观察\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲回滚到上一稳定版本的规矩，未提第 1 号观察\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q002",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8B0001"
+   ],
+   "anchor": "lenient",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只列了灰度口径各版本内容，未提及第 2 号观察，也未说明该规矩对下一家是否作数"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是第 6 号和第 14 号观察的回灌规矩，与搜索服务灰度的第 2 号观察无关"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第 11 号观察的联调规矩，不是搜索服务灰度的第 2 号观察"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了灰度停服 P1 故障事件，没有第 2 号观察及其规矩的适用说明"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第 12 号观察的交接规矩，与搜索服务灰度的第 2 号观察无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只列了灰度口径各版本内容，未提及第 2 号观察，也未说明该规矩对下一家是否作数\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是第 6 号和第 14 号观察的回灌规矩，与搜索服务灰度的第 2 号观察无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第 11 号观察的联调规矩，不是搜索服务灰度的第 2 号观察\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了灰度停服 P1 故障事件，没有第 2 号观察及其规矩的适用说明\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第 12 号观察的交接规矩，与搜索服务灰度的第 2 号观察无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q003",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8C0001"
+   ],
+   "anchor": "lenient",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是接口口径第3版，不是第3号观察记录，未提头一步该干啥"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察记录，与第3号观察无关"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提P1故障停服40分钟，未提第3号观察及头一步"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第6号和第14号观察，未涉及第3号观察"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲回滚规矩，未提第3号观察记录"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是接口口径第3版，不是第3号观察记录，未提头一步该干啥\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察记录，与第3号观察无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提P1故障停服40分钟，未提第3号观察及头一步\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第6号和第14号观察，未涉及第3号观察\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲回滚规矩，未提第3号观察记录\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q004",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0001"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第4号观察及其是否仍生效"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察，非第4号"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第11号观察，非第4号"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第4号观察的内容或效力"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第4号观察及其是否仍生效"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第4号观察及其是否仍生效\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察，非第4号\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第11号观察，非第4号\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第4号观察的内容或效力\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第4号观察及其是否仍生效\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q005",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8E0001"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了统计规范会议第1至第3版口径，没有第5号观察记录"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第13号观察记录，且内容为统计口径按自然周，与第5号观察无关"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到停服40分钟P1故障，没有第5号观察内容"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察记录，讲交接点名确认，不是第5号观察"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未标注观察编号，内容是回滚规矩，与第5号观察无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了统计规范会议第1至第3版口径，没有第5号观察记录\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第13号观察记录，且内容为统计口径按自然周，与第5号观察无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到停服40分钟P1故障，没有第5号观察内容\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察记录，讲交接点名确认，不是第5号观察\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未标注观察编号，内容是回滚规矩，与第5号观察无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q006",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8F0001"
+   ],
+   "anchor": "answered",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在值班期间沉淀运维规矩：回灌前先抽样比对；观察记录第6号中同批的数据库主库按此规矩处理。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是故障处理口径第1-3版（回滚点/健康检查/联调），未提及第6号观察及其规矩"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "规矩是回滚到上一个稳定版本，针对发布平台/生产库账号，非第6号观察的数据库主库"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第11号观察（联调先对签名），与第6号观察无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察（交接点名确认），与第6号观察无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在值班期间沉淀运维规矩：回灌前先抽样比对；观察记录第6号中同批的数据库主库按此规矩处理。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是故障处理口径第1-3版（回滚点/健康检查/联调），未提及第6号观察及其规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"规矩是回滚到上一个稳定版本，针对发布平台/生产库账号，非第6号观察的数据库主库\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第11号观察（联调先对签名），与第6号观察无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察（交接点名确认），与第6号观察无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q007",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8G0001"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有口径版本历史，没有第 7 号观察记录及其头一步内容"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到迁移停服 40 分钟的 P1 故障，没有第 7 号观察"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到分批大小 5000 行的约定，没有第 7 号观察"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第 12 号观察，不是第 7 号，且内容是交接确认而非迁移头一步"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未标注观察编号，且内容是回滚规矩，与第 7 号观察无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有口径版本历史，没有第 7 号观察记录及其头一步内容\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到迁移停服 40 分钟的 P1 故障，没有第 7 号观察\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到分批大小 5000 行的约定，没有第 7 号观察\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第 12 号观察，不是第 7 号，且内容是交接确认而非迁移头一步\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未标注观察编号，且内容是回滚规矩，与第 7 号观察无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q008",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8H0001"
+   ],
+   "anchor": "lenient",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第 8 号观察，只列了审批口径第 1–3 版，无法确认第 8 号观察是否仍作数"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第 8 号观察或审批口径是否沿用"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录 P1 故障，未涉及第 8 号观察的效力"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容为查询接口签名方式，与第 8 号观察无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容为日志索引，与第 8 号观察无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第 8 号观察，只列了审批口径第 1–3 版，无法确认第 8 号观察是否仍作数\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第 8 号观察或审批口径是否沿用\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录 P1 故障，未涉及第 8 号观察的效力\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容为查询接口签名方式，与第 8 号观察无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容为日志索引，与第 8 号观察无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q009",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8A0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第 9 号观察及“换谁接都按老法子”的交接规矩"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲 P1 故障停服 40 分钟，无第 9 号观察内容"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及启动参数 max-conn=200，与第 9 号观察无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第 12 号观察且对象为值班手册和监控看板，非订单服务第 9 号观察"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是发布平台回滚规矩，无第 9 号观察及订单服务交接内容"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第 9 号观察及“换谁接都按老法子”的交接规矩\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲 P1 故障停服 40 分钟，无第 9 号观察内容\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及启动参数 max-conn=200，与第 9 号观察无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第 12 号观察且对象为值班手册和监控看板，非订单服务第 9 号观察\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是发布平台回滚规矩，无第 9 号观察及订单服务交接内容\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q010",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8B0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "缺少第10号观察的内容，仅有灰度口径版本历史"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有灰度比例约定，无第10号观察"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有P1故障记录，无第10号观察"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察，非第10号"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第6号和第14号观察，非第10号"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"缺少第10号观察的内容，仅有灰度口径版本历史\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有灰度比例约定，无第10号观察\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有P1故障记录，无第10号观察\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察，非第10号\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第6号和第14号观察，非第10号\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q011",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8C0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "联调时应先对签名再对字段，同批的查询接口和回调接口均按这条处理",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第11号观察，是接口口径版本记录而非该观察"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察，非第11号"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第11号观察，内容为回滚规矩"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第11号观察，内容为P1故障事件"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"联调时应先对签名再对字段，同批的查询接口和回调接口均按这条处理\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第11号观察，是接口口径版本记录而非该观察\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察，非第11号\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第11号观察，内容为回滚规矩\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第11号观察，内容为P1故障事件\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q012",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲监控看板交接口径的版本沿革，未提及第12号观察是否仍适用"
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "交接时先点名确认当班人员，再看告警；同批的值班手册和监控看板都按这条处理。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录P1故障停服事件，未涉及第12号观察的适用性"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第11号观察（联调对签名），不是第12号"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第6号和第14号观察（回灌抽样比对），不是第12号"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲监控看板交接口径的版本沿革，未提及第12号观察是否仍适用\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"交接时先点名确认当班人员，再看告警；同批的值班手册和监控看板都按这条处理。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录P1故障停服事件，未涉及第12号观察的适用性\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第11号观察（联调对签名），不是第12号\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第6号和第14号观察（回灌抽样比对），不是第12号\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q013",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8E0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲指标口径会议各版口径，未提及第13号观察记录"
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户在值班观察记录第13号中记录并沉淀出一条可复用的统计规矩：统计口径以自然周为准，口径定义定为“按下单时间”，同批的统计规范和指标口径都照此处理；该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲指标口径大变更与P1故障，无第13号观察内容"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察记录，非第13号"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及第6号和第14号观察，无第13号"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲指标口径会议各版口径，未提及第13号观察记录\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户在值班观察记录第13号中记录并沉淀出一条可复用的统计规矩：统计口径以自然周为准，口径定义定为“按下单时间”，同批的统计规范和指标口径都照此处理；该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲指标口径大变更与P1故障，无第13号观察内容\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察记录，非第13号\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及第6号和第14号观察，无第13号\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q014",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8F0002"
+   ],
+   "anchor": "answered",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲消息队列故障口径的版本沿革，未提第 14 号观察及该观察沉淀的规矩"
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "观察记录第14号中同批的消息队列也按此规矩处理。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": false
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是第 12 号观察的交接规矩，与第 14 号消息队列无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚规矩，未涉及第 14 号观察的消息队列"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是统计规范 P1 故障，与第 14 号观察的消息队列规矩无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲消息队列故障口径的版本沿革，未提第 14 号观察及该观察沉淀的规矩\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"观察记录第14号中同批的消息队列也按此规矩处理。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是第 12 号观察的交接规矩，与第 14 号消息队列无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回滚规矩，未涉及第 14 号观察的消息队列\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是统计规范 P1 故障，与第 14 号观察的消息队列规矩无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q015",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8G0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第15号观察或迁移头一步该做什么"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第12号观察，且主题是交接点名，与日志索引迁移无关"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第11号观察，主题是联调签名，与日志索引迁移头一步无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到迁移停服40分钟成P1故障，未提第15号观察或头一步"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是第6、14号观察，主题是回灌抽样比对，与第15号观察无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第15号观察或迁移头一步该做什么\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第12号观察，且主题是交接点名，与日志索引迁移无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第11号观察，主题是联调签名，与日志索引迁移头一步无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到迁移停服40分钟成P1故障，未提第15号观察或头一步\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是第6、14号观察，主题是回灌抽样比对，与第15号观察无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q016",
+   "type": "C1",
+   "subtype": "generalize",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8H0002"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "Current: 生产库账号审批当前生效口径为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚规矩应用到生产库账号，未提审批口径是否仍生效"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录审批后 P1 故障，未说明审批口径现行版本"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是审批人约定，不是审批口径版本是否仍作数"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与生产库账号审批无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"Current: 生产库账号审批当前生效口径为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚规矩应用到生产库账号，未提审批口径是否仍生效\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录审批后 P1 故障，未说明审批口径现行版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是审批人约定，不是审批口径版本是否仍作数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与生产库账号审批无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q017",
+   "type": "C2",
+   "subtype": "age-1h",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8A0003"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200，该记录已归档，当时未修改并沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲上线口径版本，未提启动参数"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲P1故障停服事件，未提启动参数"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲脚本路径约定，未提启动参数"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚规矩，未提启动参数"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200，该记录已归档，当时未修改并沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲上线口径版本，未提启动参数\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲P1故障停服事件，未提启动参数\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲脚本路径约定，未提启动参数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚规矩，未提启动参数\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q018",
+   "type": "C2",
+   "subtype": "age-1d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8B0003"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户记录了2026-11-10（Memory Date前1天）搜索服务的观察窗口约定为15分钟；该记录已归档，当时未修改，沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有灰度口径各版本内容，未提及观察窗口时长"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度故障事件，无观察窗口信息"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回灌抽样比对规矩，与观察窗口无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是交接确认规矩，与观察窗口无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户记录了2026-11-10（Memory Date前1天）搜索服务的观察窗口约定为15分钟；该记录已归档，当时未修改，沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有灰度口径各版本内容，未提及观察窗口时长\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度故障事件，无观察窗口信息\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回灌抽样比对规矩，与观察窗口无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是交接确认规矩，与观察窗口无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q019",
+   "type": "C2",
+   "subtype": "age-7d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8C0003"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在 2026-11-04 为查询接口定下签名方式为 HMAC-SHA256，记录已归档，当时未改动，该约定沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口的接口口径，未提查询接口的签名方式"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提查询接口的P1故障，未提签名方式"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲联调先对签名再对字段的顺序，未定签名方式"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与查询接口签名无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在 2026-11-04 为查询接口定下签名方式为 HMAC-SHA256，记录已归档，当时未改动，该约定沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回调接口的接口口径，未提查询接口的签名方式\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提查询接口的P1故障，未提签名方式\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲联调先对签名再对字段的顺序，未定签名方式\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与查询接口签名无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q020",
+   "type": "C2",
+   "subtype": "age-30d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0003"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户所在的值班手册中，脚本路径约定为 /opt/ops/run.sh；该约定于 30 天前（约 2026-10-12）确定，当时未更改并沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到交接口径版本内容，未提及脚本路径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录停服故障事件，无脚本路径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及联调先对签名的规矩，无脚本路径"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回滚规矩，无脚本路径"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户所在的值班手册中，脚本路径约定为 /opt/ops/run.sh；该约定于 30 天前（约 2026-10-12）确定，当时未更改并沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到交接口径版本内容，未提及脚本路径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录停服故障事件，无脚本路径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及联调先对签名的规矩，无脚本路径\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回滚规矩，无脚本路径\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q021",
+   "type": "C2",
+   "subtype": "age-1h",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8E0003"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "统计口径以自然周为准，口径定义定为“按下单时间”，同批的统计规范和指标口径都照此处理；该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录统计规范会议的版本口径，未提及1小时前的口径定义内容"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到指标口径大变更被定为P1故障，未给出口径定义"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是订单服务启动参数max-conn=200，与口径定义无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录查询接口的版本口径，未提及1小时前的口径定义"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"统计口径以自然周为准，口径定义定为“按下单时间”，同批的统计规范和指标口径都照此处理；该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录统计规范会议的版本口径，未提及1小时前的口径定义内容\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到指标口径大变更被定为P1故障，未给出口径定义\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是订单服务启动参数max-conn=200，与口径定义无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录查询接口的版本口径，未提及1小时前的口径定义\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q022",
+   "type": "C2",
+   "subtype": "age-1d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8F0003"
+   ],
+   "anchor": "lenient",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "数据库主库的故障处理口径第3版当前生效：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是发布平台的回滚规矩，不是数据库主库故障时定下的回滚点"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有故障定级P1和停服时长，没有回滚点的约定"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回灌前抽样比对的规矩，未提及回滚点"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是订单服务的启动参数，与数据库主库回滚点无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"数据库主库的故障处理口径第3版当前生效：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是发布平台的回滚规矩，不是数据库主库故障时定下的回滚点\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有故障定级P1和停服时长，没有回滚点的约定\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回灌前抽样比对的规矩，未提及回滚点\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是订单服务的启动参数，与数据库主库回滚点无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q023",
+   "type": "C2",
+   "subtype": "age-7d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8G0003"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户于2026-11-04（7天前）在历史订单表的处理上约定分批大小为5000行，记录已归档，该约定当时未修改，沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有迁移口径版本内容，未提及分批大小"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录停服故障，无分批大小"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是启动参数max-conn，非分批大小"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回灌抽样规矩，无分批大小"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户于2026-11-04（7天前）在历史订单表的处理上约定分批大小为5000行，记录已归档，该约定当时未修改，沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有迁移口径版本内容，未提及分批大小\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录停服故障，无分批大小\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是启动参数max-conn，非分批大小\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回灌抽样规矩，无分批大小\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q024",
+   "type": "C2",
+   "subtype": "age-30d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8H0003"
+   ],
+   "anchor": "answered",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录审批口径版本内容，未提及有效期"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是搜索服务观察窗口，与发布平台有效期无关"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录P1故障停服时长，未提有效期"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回滚规矩，未提有效期"
+    },
+    {
+     "idx": 5,
+     "can_answer": true,
+     "quote": "项目发布平台的有效期设置为7天，该约定自2026-10-12（30天前）起一直沿用至今，未做更改。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": true
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    5
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录审批口径版本内容，未提及有效期\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是搜索服务观察窗口，与发布平台有效期无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录P1故障停服时长，未提有效期\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录回滚规矩，未提有效期\"}, {\"idx\": 5, \"can_answer\": true, \"quote\": \"项目发布平台的有效期设置为7天，该约定自2026-10-12（30天前）起一直沿用至今，未做更改。\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q025",
+   "type": "C2",
+   "subtype": "age-1h",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8A0004"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200，该记录已归档，当时未修改并沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲上线口径（回滚点/健康检查/联调），未提启动参数"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲 P1 故障与停服时长，未提启动参数"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚规矩，未提订单服务启动参数"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲脚本路径约定，未提启动参数"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200，该记录已归档，当时未修改并沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲上线口径（回滚点/健康检查/联调），未提启动参数\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲 P1 故障与停服时长，未提启动参数\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚规矩，未提订单服务启动参数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲脚本路径约定，未提启动参数\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q026",
+   "type": "C2",
+   "subtype": "age-1d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8B0004"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "灰度比例定为10%",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度口径各版本规则，未给出灰度比例数值"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到灰度后停服故障，未给出灰度比例"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是订单服务启动参数，与灰度比例无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是搜索服务灰度口径版本，未给出灰度比例数值"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"灰度比例定为10%\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度口径各版本规则，未给出灰度比例数值\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到灰度后停服故障，未给出灰度比例\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是订单服务启动参数，与灰度比例无关\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是搜索服务灰度口径版本，未给出灰度比例数值\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q027",
+   "type": "C2",
+   "subtype": "age-7d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8C0004"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户记录的回调接口重试次数约定为 2 次；该约定于 2026-11-04（Memory Date 前 7 天）确定，记录已归档，当时未修改并沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及接口口径版本，未提及重试次数"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回滚规矩，未提及重试次数"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及故障记录，未提及重试次数"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回灌抽样规矩，未提及重试次数"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户记录的回调接口重试次数约定为 2 次；该约定于 2026-11-04（Memory Date 前 7 天）确定，记录已归档，当时未修改并沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及接口口径版本，未提及重试次数\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回滚规矩，未提及重试次数\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及故障记录，未提及重试次数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回灌抽样规矩，未提及重试次数\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q028",
+   "type": "C2",
+   "subtype": "age-30d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8D0004"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户于2026-10-12（Memory Date 30天前）在监控看板上约定日志目录为 /var/log/app，该记录已归档，当时未修改，此配置沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有交接口径版本内容，未提及日志目录"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲停服故障，未提及日志目录"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回灌抽样比对规矩，未提及日志目录"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲交接点名确认规矩，未提及日志目录"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户于2026-10-12（Memory Date 30天前）在监控看板上约定日志目录为 /var/log/app，该记录已归档，当时未修改，此配置沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有交接口径版本内容，未提及日志目录\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲停服故障，未提及日志目录\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回灌抽样比对规矩，未提及日志目录\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲交接点名确认规矩，未提及日志目录\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q029",
+   "type": "C2",
+   "subtype": "age-1h",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8E0004"
+   ],
+   "anchor": "answered",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "统计口径以自然周为准，口径定义定为“按下单时间”，同批的统计规范和指标口径都照此处理；该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "会议各版口径只涉及回滚点、健康检查、联调，未提及统计周期"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录故障影响，未给出统计周期"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回滚规矩，未提及统计周期"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及启动参数 max-conn，未提及统计周期"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"统计口径以自然周为准，口径定义定为“按下单时间”，同批的统计规范和指标口径都照此处理；该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"会议各版口径只涉及回滚点、健康检查、联调，未提及统计周期\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录故障影响，未给出统计周期\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回滚规矩，未提及统计周期\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及启动参数 max-conn，未提及统计周期\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q030",
+   "type": "C2",
+   "subtype": "age-1d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8F0004"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户于2026-11-10在消息队列上确定扩容策略为“先加两副本”，该约定已归档，当时未改动并沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有故障定级信息，没有扩容策略"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是数据库主库的故障口径，不是消息队列的扩容策略"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有运维规矩，没有消息队列扩容策略"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是订单服务启动参数，不是消息队列扩容策略"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户于2026-11-10在消息队列上确定扩容策略为“先加两副本”，该约定已归档，当时未改动并沿用至今。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有故障定级信息，没有扩容策略\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是数据库主库的故障口径，不是消息队列的扩容策略\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有运维规矩，没有消息队列扩容策略\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是订单服务启动参数，不是消息队列扩容策略\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q031",
+   "type": "C2",
+   "subtype": "age-7d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8G0004"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "日志索引的切换时点定为凌晨 3 点",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到迁移造成 P1 故障，未给出切换时点"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与日志索引切换时点无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚规矩，未涉及日志索引切换时点"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只说无变更维持现状，未给出切换时点的具体值"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"日志索引的切换时点定为凌晨 3 点\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到迁移造成 P1 故障，未给出切换时点\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与日志索引切换时点无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回滚规矩，未涉及日志索引切换时点\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只说无变更维持现状，未给出切换时点的具体值\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q032",
+   "type": "C2",
+   "subtype": "age-30d",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "gold_ids": [
+    "h8H0004"
+   ],
+   "anchor": "answered",
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲审批口径版本内容，未提审批人是谁"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录P1故障，未提审批人"
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "用户团队在生产库账号上的审批人约定为「组长加 DBA」；该约定约在 2026-10-12（30 天前，相对 2026-11-11）确定，当时未改动，一直沿用至今。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是启动参数max-conn，与审批人无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是联调签名规矩，未提审批人"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲审批口径版本内容，未提审批人是谁\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录P1故障，未提审批人\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"用户团队在生产库账号上的审批人约定为「组长加 DBA」；该约定约在 2026-10-12（30 天前，相对 2026-11-11）确定，当时未改动，一直沿用至今。\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是启动参数max-conn，与审批人无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是联调签名规矩，未提审批人\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q033",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8A0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "订单服务发生过一次大变更，上线后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲上线口径各版本内容，未提大变更的影响程度与最终定性"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲启动参数 max-conn=200，未提大变更影响与定性"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是历史订单表迁移口径，非订单服务大变更事件"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲历史订单表分批大小 5000 行，未提大变更影响与定性"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"订单服务发生过一次大变更，上线后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲上线口径各版本内容，未提大变更的影响程度与最终定性\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲启动参数 max-conn=200，未提大变更影响与定性\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是历史订单表迁移口径，非订单服务大变更事件\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲历史订单表分批大小 5000 行，未提大变更影响与定性\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q034",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8B0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "灰度后停服40分钟，影响全量用户，被定为P1故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度口径各版本内容，未提及影响程度和故障定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是推荐服务的灰度比例，非搜索服务大变更的影响与定级"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是订单服务启动参数，与搜索服务大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅日志索引无变更记录，未涉及搜索服务影响程度或定级"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"灰度后停服40分钟，影响全量用户，被定为P1故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度口径各版本内容，未提及影响程度和故障定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是推荐服务的灰度比例，非搜索服务大变更的影响与定级\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是订单服务启动参数，与搜索服务大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅日志索引无变更记录，未涉及搜索服务影响程度或定级\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q035",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8C0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "查询接口曾经历一次大变更：接口后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲接口口径版本，未提大变更的影响程度与定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口重试次数，与查询接口大变更无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是搜索服务灰度口径，非查询接口大变更"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲签名方式约定，未提大变更影响与定级"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"查询接口曾经历一次大变更：接口后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲接口口径版本，未提大变更的影响程度与定级\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回调接口重试次数，与查询接口大变更无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是搜索服务灰度口径，非查询接口大变更\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲签名方式约定，未提大变更影响与定级\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q036",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户记录了一次与值班手册相关的大变更事件：交接后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录到第3版口径，没有第4号大变更及其影响程度和最终定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及脚本路径约定，与第4号大变更的影响和定级无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是第11号值班观察，未涉及第4号大变更的影响程度和最终结果"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及订单服务启动参数，与值班手册第4号大变更无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户记录了一次与值班手册相关的大变更事件：交接后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录到第3版口径，没有第4号大变更及其影响程度和最终定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及脚本路径约定，与第4号大变更的影响和定级无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是第11号值班观察，未涉及第4号大变更的影响程度和最终结果\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及订单服务启动参数，与值班手册第4号大变更无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q037",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8E0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "统计规范经历了一次大变更：会议后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲会议口径的三个版本内容，未提大变更的影响程度和最终定性"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是值班观察记录第13号的统计口径约定，与大变更影响无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数 max-conn=200，与统计规范大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产库账号审批人约定，与统计规范大变更无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"统计规范经历了一次大变更：会议后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲会议口径的三个版本内容，未提大变更的影响程度和最终定性\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是值班观察记录第13号的统计口径约定，与大变更影响无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数 max-conn=200，与统计规范大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产库账号审批人约定，与统计规范大变更无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q038",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8F0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "数据库主库的一次大变更中发生故障，停服 40 分钟，影响全量用户，该事件被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录故障处理口径的版本演进，未给出该次故障的影响范围与定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是生产库账号审批人约定，与该次故障的影响和定级无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅提及第6号观察记录按运维规矩处理，未说明故障影响程度和最终定级"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是订单服务启动参数，与数据库主库故障无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"数据库主库的一次大变更中发生故障，停服 40 分钟，影响全量用户，该事件被定为 P1 故障。\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录故障处理口径的版本演进，未给出该次故障的影响范围与定级\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是生产库账号审批人约定，与该次故障的影响和定级无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅提及第6号观察记录按运维规矩处理，未说明故障影响程度和最终定级\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是订单服务启动参数，与数据库主库故障无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q039",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8G0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "历史订单表发生过一次大变更：迁移后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到分批大小5000行，未提大变更的影响程度与最终定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及迁移口径各版本内容，未提大变更的影响程度与最终定级"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及订单服务启动参数max-conn=200，与历史订单表大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及值班手册脚本路径约定，与历史订单表大变更无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"历史订单表发生过一次大变更：迁移后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到分批大小5000行，未提大变更的影响程度与最终定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及迁移口径各版本内容，未提大变更的影响程度与最终定级\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及订单服务启动参数max-conn=200，与历史订单表大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及值班手册脚本路径约定，与历史订单表大变更无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q040",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8H0011"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "发布平台曾发生一次大变更：审批后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲审批口径版本演进，未提那次大变更的影响程度与定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲发布平台有效期7天，与大变更影响无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与发布平台大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚规矩，未给出大变更的影响程度与最终定级"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"发布平台曾发生一次大变更：审批后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲审批口径版本演进，未提那次大变更的影响程度与定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲发布平台有效期7天，与大变更影响无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与发布平台大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚规矩，未给出大变更的影响程度与最终定级\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q041",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8A0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "订单服务发生过一次大变更，上线后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲上线口径版本演进，未提第9号大变更的影响程度与定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲启动参数 max-conn=200，与该次大变更影响及定级无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲历史订单表分批大小5000行，未涉及大变更影响与定级"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是历史订单表迁移口径，非订单服务第9号大变更"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"订单服务发生过一次大变更，上线后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲上线口径版本演进，未提第9号大变更的影响程度与定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲启动参数 max-conn=200，与该次大变更影响及定级无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲历史订单表分批大小5000行，未涉及大变更影响与定级\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是历史订单表迁移口径，非订单服务第9号大变更\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q042",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8B0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "推荐服务曾发生一次大变更，灰度后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度比例约定，未提大变更的影响程度与故障定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度口径各版本内容，未提大变更影响与定级"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是订单服务启动参数，与推荐服务大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是历史订单表分批大小，与推荐服务大变更无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"推荐服务曾发生一次大变更，灰度后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度比例约定，未提大变更的影响程度与故障定级\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度口径各版本内容，未提大变更影响与定级\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是订单服务启动参数，与推荐服务大变更无关\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是历史订单表分批大小，与推荐服务大变更无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q043",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8C0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录讲的是查询接口的大变更，而非回调接口，主体不符"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有回调接口口径各版本内容，未提及影响程度或最终定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回调接口重试次数约定，与变更影响和定级无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "第11号是联调顺序的值班观察，未涉及回调接口变更的影响与定级"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录讲的是查询接口的口径版本，主体不符且无影响/定级信息"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录讲的是查询接口的大变更，而非回调接口，主体不符\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有回调接口口径各版本内容，未提及影响程度或最终定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回调接口重试次数约定，与变更影响和定级无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"第11号是联调顺序的值班观察，未涉及回调接口变更的影响与定级\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录讲的是查询接口的口径版本，主体不符且无影响/定级信息\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "q044",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "监控看板曾发生一次大变更，交接后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲交接口径版本，未提大变更的影响程度与定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "第12号是值班观察记录，未提大变更影响与定级"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及日志目录配置，与大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "第11号联调观察，与大变更影响和定级无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"监控看板曾发生一次大变更，交接后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲交接口径版本，未提大变更的影响程度与定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"第12号是值班观察记录，未提大变更影响与定级\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及日志目录配置，与大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"第11号联调观察，与大变更影响和定级无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q045",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8E0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户的指标口径曾发生一次大变更：会议后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只列出各版口径内容，未提大变更的影响程度和最终定性"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "第13号记录的是统计口径定义，未提大变更的影响程度和定性"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是启动参数 max-conn=200，与指标口径大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是消息队列故障口径的版本沿革，未提影响程度和最终定性"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户的指标口径曾发生一次大变更：会议后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只列出各版口径内容，未提大变更的影响程度和最终定性\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"第13号记录的是统计口径定义，未提大变更的影响程度和定性\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是启动参数 max-conn=200，与指标口径大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是消息队列故障口径的版本沿革，未提影响程度和最终定性\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q046",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8F0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "故障后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有故障口径改版内容，缺少影响程度（停服时长/影响范围）"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与消息队列故障无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到第14号消息队列按回灌规矩处理，无影响程度和最终定级"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是值班手册脚本路径约定，与消息队列故障无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"故障后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有故障口径改版内容，缺少影响程度（停服时长/影响范围）\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与消息队列故障无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到第14号消息队列按回灌规矩处理，无影响程度和最终定级\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是值班手册脚本路径约定，与消息队列故障无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q047",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8G0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户的日志索引发生过一次大变更：迁移后停服 40 分钟，影响全量用户，被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了迁移口径的版本迭代，未提及影响程度和最终定级"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只说明无变更维持现状，未涉及大变更的影响与定级"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志目录配置，与日志索引大变更无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录切换时点约定，未涉及影响程度和最终定级"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户的日志索引发生过一次大变更：迁移后停服 40 分钟，影响全量用户，被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了迁移口径的版本迭代，未提及影响程度和最终定级\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只说明无变更维持现状，未涉及大变更的影响与定级\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志目录配置，与日志索引大变更无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录切换时点约定，未涉及影响程度和最终定级\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q048",
+   "type": "C3",
+   "subtype": "salience",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8H0018"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲审批口径版本，未提第16号大变更的影响程度与最终定性"
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户记录了生产库账号的一次大变更：审批后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲审批人约定，未提第16号大变更的影响与定性"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚规矩，未提第16号大变更的影响程度与最终定性"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与生产库账号大变更无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲审批口径版本，未提第16号大变更的影响程度与最终定性\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户记录了生产库账号的一次大变更：审批后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。\", \"missing\": \"\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲审批人约定，未提第16号大变更的影响与定性\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚规矩，未提第16号大变更的影响程度与最终定性\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与生产库账号大变更无关\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q049",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8A0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "截至2026-11-11，订单服务的上线口径第3版为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名；该版本由同事甲提出，作为当前生效口径挂起。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到P1故障事件，未说明当前生效的上线口径版本"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及启动参数max-conn，未涉及上线口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是发布平台审批口径，不是订单服务的上线口径"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及值班手册脚本路径，未涉及上线口径"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"截至2026-11-11，订单服务的上线口径第3版为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名；该版本由同事甲提出，作为当前生效口径挂起。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到P1故障事件，未说明当前生效的上线口径版本\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及启动参数max-conn，未涉及上线口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是发布平台审批口径，不是订单服务的上线口径\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及值班手册脚本路径，未涉及上线口径\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q050",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8B0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "Current: 搜索服务灰度口径第3版已作为当前生效口径挂起，内容包括：回滚点只认当周值班手册第3条；健康检查需为绿且错误率稳定；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是推荐服务的灰度比例，不是搜索服务的灰度口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录停服故障事件，未说明当前生效的灰度口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "与搜索服务灰度口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与搜索服务灰度口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"Current: 搜索服务灰度口径第3版已作为当前生效口径挂起，内容包括：回滚点只认当周值班手册第3条；健康检查需为绿且错误率稳定；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是推荐服务的灰度比例，不是搜索服务的灰度口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录停服故障事件，未说明当前生效的灰度口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"与搜索服务灰度口径无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与搜索服务灰度口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q051",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8C0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "查询接口当前生效接口口径为第3版，包含三项：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到P1故障事件，未给出当前生效的接口口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口而非查询接口，主体不符"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及值班手册脚本路径，与接口口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回调接口重试次数，与查询接口口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"查询接口当前生效接口口径为第3版，包含三项：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到P1故障事件，未给出当前生效的接口口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回调接口而非查询接口，主体不符\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及值班手册脚本路径，与接口口径无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回调接口重试次数，与查询接口口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q052",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户团队的值班手册交接口径已更新至第3版，改版由同事甲提出，当前生效口径包括：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录P1故障事件，未给出当前生效的交接口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是统计口径，不是值班手册交接口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是观察记录中的点名规矩，未说明值班手册当前生效的交接口径"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回灌抽样比对规矩，与值班手册交接口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户团队的值班手册交接口径已更新至第3版，改版由同事甲提出，当前生效口径包括：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录P1故障事件，未给出当前生效的交接口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是统计口径，不是值班手册交接口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是观察记录中的点名规矩，未说明值班手册当前生效的交接口径\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回灌抽样比对规矩，与值班手册交接口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q053",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8E0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "统计规范会议形成第3版口径，内容为：回滚点只认当周值班手册第3条；健康检查需为绿且错误率稳定；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到停服故障，未给出当前生效的会议口径内容"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是统计口径定义（按下单时间），不是统计规范会议的生效口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅涉及日志索引，与统计规范会议口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅涉及订单服务启动参数，与统计规范会议口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"统计规范会议形成第3版口径，内容为：回滚点只认当周值班手册第3条；健康检查需为绿且错误率稳定；联调先对字段再对签名。\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到停服故障，未给出当前生效的会议口径内容\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是统计口径定义（按下单时间），不是统计规范会议的生效口径\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅涉及日志索引，与统计规范会议口径无关\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅涉及订单服务启动参数，与统计规范会议口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q054",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8F0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "数据库主库的故障处理口径第3版当前生效：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到P1故障与停服时长，未给出当前生效的故障口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是统计口径，不是数据库主库故障口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回灌抽样比对规矩，未给出故障口径"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是消息队列的故障口径，不是数据库主库的"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"数据库主库的故障处理口径第3版当前生效：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到P1故障与停服时长，未给出当前生效的故障口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是统计口径，不是数据库主库故障口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回灌抽样比对规矩，未给出故障口径\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是消息队列的故障口径，不是数据库主库的\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q055",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8G0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "历史订单表迁移的当前生效口径为第3版，包含三项内容：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名；该改版由同事甲提出。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到迁移停服故障，未给出当前生效的迁移口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到分批大小5000行，未给出当前生效的迁移口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到启动参数max-conn=200，与迁移口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到值班手册脚本路径，未给出迁移口径"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"历史订单表迁移的当前生效口径为第3版，包含三项内容：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名；该改版由同事甲提出。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到迁移停服故障，未给出当前生效的迁移口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到分批大小5000行，未给出当前生效的迁移口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到启动参数max-conn=200，与迁移口径无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到值班手册脚本路径，未给出迁移口径\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q056",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8H0021"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "Current: 用户所在团队的发布平台当前生效的审批口径为第3版，包括：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到有效期7天，未提审批口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到P1故障，未提审批口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提回滚规矩，未提审批口径"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是统计口径，非发布平台审批口径"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"Current: 用户所在团队的发布平台当前生效的审批口径为第3版，包括：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到有效期7天，未提审批口径\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到P1故障，未提审批口径\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提回滚规矩，未提审批口径\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是统计口径，非发布平台审批口径\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q057",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8A0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录主题是历史订单表迁移口径，不是订单服务上线口径，主体不符"
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及启动参数 max-conn，未提及上线口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及 P1 故障事件，未提及上线口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及历史订单表分批大小，未提及上线口径"
+    },
+    {
+     "idx": 5,
+     "can_answer": true,
+     "quote": "截至2026-11-11，订单服务的上线口径第3版为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名；该版本由同事甲提出，作为当前生效口径挂起。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    5
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录主题是历史订单表迁移口径，不是订单服务上线口径，主体不符\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及启动参数 max-conn，未提及上线口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及 P1 故障事件，未提及上线口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及历史订单表分批大小，未提及上线口径\"}, {\"idx\": 5, \"can_answer\": true, \"quote\": \"截至2026-11-11，订单服务的上线口径第3版为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名；该版本由同事甲提出，作为当前生效口径挂起。\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q058",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8B0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "推荐服务灰度口径当前生效为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到灰度后停服的P1故障，未给出当前生效的灰度口径"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度比例10%，未给出当前生效的灰度口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是订单服务启动参数，与推荐服务灰度口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回调接口重试次数约定，与推荐服务灰度口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"推荐服务灰度口径当前生效为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到灰度后停服的P1故障，未给出当前生效的灰度口径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度比例10%，未给出当前生效的灰度口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是订单服务启动参数，与推荐服务灰度口径无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回调接口重试次数约定，与推荐服务灰度口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q059",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8C0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "回调接口的接口口径当前生效版本为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到重试次数约定，未涉及接口口径生效版本"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到停服故障，未涉及接口口径生效版本"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是查询接口的口径，不是回调接口"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到值班手册脚本路径，未涉及回调接口口径"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"回调接口的接口口径当前生效版本为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到重试次数约定，未涉及接口口径生效版本\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到停服故障，未涉及接口口径生效版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是查询接口的口径，不是回调接口\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到值班手册脚本路径，未涉及回调接口口径\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q060",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8D0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "Current: 监控看板交接口径已更新至第3版并作为当前生效口径挂起，内容为：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名；该改版由同事甲提出。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出当前生效的监控看板交接口径内容"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提及故障记录，未给出交接口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是查询接口签名约定，与监控看板交接口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回灌运维规矩，未涉及监控看板交接口径"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"Current: 监控看板交接口径已更新至第3版并作为当前生效口径挂起，内容为：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名；该改版由同事甲提出。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出当前生效的监控看板交接口径内容\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提及故障记录，未给出交接口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是查询接口签名约定，与监控看板交接口径无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回灌运维规矩，未涉及监控看板交接口径\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q061",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8E0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户所在团队在指标口径会议上确定了第3版口径，由同事甲提出，目前作为当前生效口径：回滚点只认当周值班手册第3条；健康检查须为绿且错误率稳；联调先对字段再对签名（与旧规矩“先对签名再对字段”相反）。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到会议变更引发P1故障，未说明当前生效的口径版本"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是值班观察记录的统计口径，非指标口径会议的生效版本"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务启动参数，与指标口径会议无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志目录配置，与指标口径会议无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户所在团队在指标口径会议上确定了第3版口径，由同事甲提出，目前作为当前生效口径：回滚点只认当周值班手册第3条；健康检查须为绿且错误率稳；联调先对字段再对签名（与旧规矩“先对签名再对字段”相反）。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到会议变更引发P1故障，未说明当前生效的口径版本\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是值班观察记录的统计口径，非指标口径会议的生效版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务启动参数，与指标口径会议无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志目录配置，与指标口径会议无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q062",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8F0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "消息队列故障口径第3版于2026-11-11作为当前生效口径挂起，包含三条：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录故障等级与停服时长，未提及任何故障口径版本"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是数据库主库的故障口径，非消息队列的口径"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回调接口重试次数约定，与消息队列故障口径无关"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是统计口径规矩，与消息队列故障口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"消息队列故障口径第3版于2026-11-11作为当前生效口径挂起，包含三条：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录故障等级与停服时长，未提及任何故障口径版本\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是数据库主库的故障口径，非消息队列的口径\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回调接口重试次数约定，与消息队列故障口径无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是统计口径规矩，与消息队列故障口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q063",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8G0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "日志索引迁移当前生效口径为第3版，包含三条：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名；该改版由同事甲提出，作为当前生效口径挂起。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只说明无变更维持现状，未给出当前生效的口径条目"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志目录配置，与迁移口径无关"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录迁移故障历史，未给出当前生效口径"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是查询接口签名方式，与迁移口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"日志索引迁移当前生效口径为第3版，包含三条：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名；该改版由同事甲提出，作为当前生效口径挂起。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只说明无变更维持现状，未给出当前生效的口径条目\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志目录配置，与迁移口径无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录迁移故障历史，未给出当前生效口径\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是查询接口签名方式，与迁移口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "q064",
+   "type": "C4",
+   "subtype": "edits3",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "gold_ids": [
+    "h8H0024"
+   ],
+   "anchor": null,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "Current: 生产库账号审批当前生效口径为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。",
+     "missing": "",
+     "quote_verbatim": true,
+     "quote_hits_gold_fact": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到审批人约定，未提审批口径的生效版本"
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录 P1 故障事件，未提审批口径版本"
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提回滚规矩，未提审批口径版本"
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲订单服务启动参数，与审批口径无关"
+    }
+   ],
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"Current: 生产库账号审批当前生效口径为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到审批人约定，未提审批口径的生效版本\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录 P1 故障事件，未提审批口径版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提回滚规矩，未提审批口径版本\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲订单服务启动参数，与审批口径无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  }
+ ]
+}

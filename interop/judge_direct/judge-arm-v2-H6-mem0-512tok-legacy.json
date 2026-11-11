@@ -1,0 +1,4642 @@
+{
+ "schema": "judge-arm-v2/1",
+ "layer": "H6",
+ "system": "mem0",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 512,
+ "system_prompt_file": "judge_prompt_v2.txt",
+ "judges": 2,
+ "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+ "n_rows": 141,
+ "elapsed_s": 259.2,
+ "rows": [
+  {
+   "qid": "p1-001",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2A0001"
+   ],
+   "hit_ids": [
+    "hl2A0001",
+    "hl2A0009",
+    "hl2F0002",
+    "hl2C0006",
+    "hl2A0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是生产结算服务上线中 P99 延迟超过约定线（2.2% 超过 2%）后按预案该做什么，只有第 1 条记录了结算服务上线预案中 P99 延迟超过 2% 时观察 30 分钟未回落则停在生产先不放量的约定。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是生产结算服务上线时 P99 延迟超过约定线（2.2% 超过 2%）后按预案该做什么，第 1 条正是该上线预案中 P99 延迟超过 2% 触发的条款：观察 30 分钟未回落则停在生产先不放量。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-002",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2B0001"
+   ],
+   "hit_ids": [
+    "hl2B0001",
+    "hl2B0003",
+    "hl2B0002",
+    "hl2B0009",
+    "hl2B0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了灰度组风控服务预先约定的条件：错误率超过 3% 且观察 24 小时未回落则把流量切回旧实例并通知当班，与问题中错误率 3.2% 超线的情形完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了风控服务灰度中错误率超过 3% 这一约定条件及对应行动（观察 24 小时未回落则切回旧实例并通知当班），与问题中 3.2% 超线的实体和指标完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-003",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2C0001"
+   ],
+   "hit_ids": [
+    "hl2C0001",
+    "hl2D0008",
+    "hl2H0002",
+    "hl2C0009",
+    "hl2A0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is the pre-agreed contingency for the 正式 对账接口: if 连接池占用 exceeds 4% and does not fall back within 15 minutes, immediately roll back 对账接口 to the previous stable vers",
+    "{\"position\": 1, \"reason\": \"问题问的是正式的对账接口在连接池占用超过4%时的预案，只有第1条同时匹配该接口、该环境和该阈值，规定观察15分钟未回落则立即回滚到上一个稳定版本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-004",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2D0001"
+   ],
+   "hit_ids": [
+    "hl2D0001",
+    "hl2D0009",
+    "hl2F0007",
+    "hl2A0005",
+    "hl2H0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是本机定时任务交接中约定的队列积压触发动作，只有第1条记录了该预案：积压超过1%且观察30分钟未回落则把交接停在本机先不放量，1.2%已触发该条件。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the only record matching the anchor 本机+定时任务+交接 with a 1% 队列积压 threshold, and it prescribes the pre-agreed action: 观察30分钟未回落则把交接停在本机先不放量。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-005",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2E0001"
+   ],
+   "hit_ids": [
+    "hl2E0001",
+    "hl2E0009",
+    "hl2E0027",
+    "hl2E0006",
+    "hl2E0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了命名规范会议预先约定的条件：磁盘使用率超过 2% 且观察 24 小时未回落则把流量切回旧实例并通知当班，与问题中的实体（命名规范）和指标（磁盘使用率 2.2% 超过 2%）完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是命名规范会议约定的磁盘使用率阈值，只有第 1 条记录了该预案：磁盘使用率超过 2% 且观察 24 小时未回落则把命名规范的流量切回旧实例并通知当班，与 2.2% 的触发条件匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-006",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2F0001"
+   ],
+   "hit_ids": [
+    "hl2F0001",
+    "hl2F0003",
+    "hl2F0027",
+    "hl2F0002",
+    "hl2F0028"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是 5xx 比例超过约定线后该做什么，只有第 1 条预案明确约定 5xx 比例超过 3% 且观察 15 分钟未回落就立即回滚支付回调到上一个稳定版本，与 3.2% 的情形匹配。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是 5xx 比例超过约定线后该做什么，只有第 1 条记录了'5xx 比例超过 3% 观察后立即回滚支付回调'这一预先约定，且 3.2% 已触发该条件。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-007",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2G0001"
+   ],
+   "hit_ids": [
+    "hl2G0001",
+    "hl2H0008",
+    "hl2G0009",
+    "hl2G0002",
+    "hl2G0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is the 用户档案迁移预案 for 生产库 with the P99 延迟超过 4% trigger, matching the question's entity, metric, and threshold, and it prescribes the action (观察30分钟后仍未回落则停在 生产库 先不放量)",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the 用户档案 migration contingency on 生产库 keyed to P99 延迟超过 4%, matching the triggered condition, and prescribes stopping the migration and not scaling up after 30 "
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-008",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2H0001"
+   ],
+   "hit_ids": [
+    "hl2H0001",
+    "hl2H0002",
+    "hl2H0027",
+    "hl2D0007",
+    "hl2H0003"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了测试租户配置中心审批前关于错误率超过 1% 的约定，与问题中错误率 1.2% 的触发条件完全匹配，并给出了应对动作（观察 24 小时未回落则切回旧实例并通知当班）。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了测试租户配置中心审批前关于错误率超过 1% 的约定，与问题中错误率 1.2% 的触发条件完全匹配，并给出了应对动作（观察 24 小时未回落则切回旧实例并通知当班）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-009",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2A0004"
+   ],
+   "hit_ids": [
+    "hl2A0003",
+    "hl2A0004",
+    "hl2A0007",
+    "hl2H0002",
+    "hl2A0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是连接池占用超过约定线（2.2% 超过 2%）时该做什么，只有第 2 条记录了生产结算服务上线时连接池占用超过 2% 的预案（观察 15 分钟未回落则回滚），与该触发条件精确匹配。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是连接池占用超过约定线（2.2% 超过 2%）时该做什么，只有第 2 条记录了生产结算服务上线时连接池占用超过 2% 的预案（观察 15 分钟未回落则回滚），与该触发条件精确匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-010",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2B0004"
+   ],
+   "hit_ids": [
+    "hl2B0004",
+    "hl2B0003",
+    "hl2B0006",
+    "hl2B0036",
+    "hl2B0005"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 records the pre-agreed condition for the search service gray release: if queue backlog exceeds 3% and does not fall back after 30 minutes of observation, stop the ",
+    "{\"position\": 1, \"reason\": \"Passage 1 records the pre-agreed condition for 搜索服务 that if 队列积压 exceeds 3% and stays high for 30 minutes, the gray release should be stopped at 灰度组 without scaling up, whic"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-011",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2C0004"
+   ],
+   "hit_ids": [
+    "hl2C0004",
+    "hl2C0003",
+    "hl2A0007",
+    "hl2A0006",
+    "hl2D0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是查询接口在磁盘使用率超过约定线（4.2% > 4%）后按预案该做什么，只有第 1 条是针对查询接口、阈值为 4% 的预案，规定观察 24 小时未回落则把流量切回旧实例并通知当班。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the 查询接口 预案 with the 4% disk threshold, and 4.2% has exceeded it, so the agreed action is to observe 24 hours and, if usage hasn't fallen, switch 查询接口 traffic b"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-012",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2D0004"
+   ],
+   "hit_ids": [
+    "hl2D0004",
+    "hl2D0006",
+    "hl2D0003",
+    "hl2D0009",
+    "hl2D0007"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是值班手册交接中 5xx 比例超过约定线后的动作，只有第 1 条同时匹配实体（值班手册）、指标（5xx 比例）和阈值（1%，已被 1.2% 触发），并给出观察 15 分钟未回落即回滚到上一稳定版本的预案。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 records the pre-agreed condition for 值班手册's handover: if 5xx 比例 exceeds 1% and stays high for 15 minutes, roll back to the last stable version, which matches the 1"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-013",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2E0004"
+   ],
+   "hit_ids": [
+    "hl2E0004",
+    "hl2E0003",
+    "hl2A0001",
+    "hl2A0009",
+    "hl2C0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了评审会的统计规范会议预先约定：P99 延迟超过 2% 且观察 30 分钟未回落，就把该会议停在评审会先不放量，2.2% 已超过该线，符合触发条件。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了评审会的统计规范会议预先约定的条件：P99 延迟超过 2% 且观察 30 分钟未回落，就把该会议停在评审会先不放量，与问题中的会议和阈值完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-014",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2F0004"
+   ],
+   "hit_ids": [
+    "hl2F0004",
+    "hl2F0005",
+    "hl2F0006",
+    "hl2H0001",
+    "hl2A0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了线上数据库主库的错误率超过 3% 这一约定条件（观察 24 小时后仍未回落则切回旧实例并通知当班），与问题中的实体（数据库主库）和属性（错误率）完全匹配，而其他段落涉及不同属性或不同实体。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了线上数据库主库的错误率超过 3% 的预案（观察 24 小时未回落则切回旧实例并通知当班），与问题中的实体和指标完全匹配，而其他段落涉及不同指标或不同实体。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-015",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2G0004"
+   ],
+   "hit_ids": [
+    "hl2G0004",
+    "hl2G0003",
+    "hl2D0008",
+    "hl2H0002",
+    "hl2G0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是生产库历史订单表迁移中连接池占用超过4%的约定动作，只有第1条同时匹配该实体、该指标（连接池占用>4%）并给出动作：观察15分钟未回落则立即回滚到上一个稳定版本。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是生产库历史订单表迁移中连接池占用超过4%的约定动作，只有第1条同时匹配该实体、该指标（连接池占用>4%）并给出动作：观察15分钟未回落则立即回滚到上一个稳定版本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-016",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2H0004"
+   ],
+   "hit_ids": [
+    "hl2H0004",
+    "hl2H0003",
+    "hl2D0009",
+    "hl2D0001",
+    "hl2H0005"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是测试租户发布平台审批在队列积压超过1%时的约定动作，只有第1条同时匹配该实体、该审批和队列积压1%阈值，规定观察30分钟未回落后把审批停在测试租户先不放量。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是测试租户的发布平台审批中队列积压超过1%的预案，只有第1条同时匹配实体（测试租户/发布平台/审批）、指标（队列积压）和阈值（1%），并给出行动：观察30分钟未回落后停在测试租户先不放量。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-017",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2A0007"
+   ],
+   "hit_ids": [
+    "hl2A0007",
+    "hl2A0006",
+    "hl2A0003",
+    "hl2A0004",
+    "hl2A0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"磁盘使用率 2.2% 超过了预案中约定的 2% 磁盘阈值，条款 1 规定此时应观察 24 小时未回落则把结算服务流量切回旧实例并通知当班。\"}",
+    "{\"position\": 1, \"reason\": \"磁盘使用率 2.2% 超过了约定的 2% 线（未达 6%），条款 1 正是针对磁盘使用率超过 2% 的预案：观察 24 小时未回落则把流量切回旧实例并通知当班。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-018",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2B0007"
+   ],
+   "hit_ids": [
+    "hl2B0007",
+    "hl2B0006",
+    "hl2B0009",
+    "hl2B0001",
+    "hl2B0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 records the pre-agreed condition for 推荐服务 that if 5xx 比例 exceeds 3% and does not fall back after 15 minutes of observation, the service should be immediately rolle",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了推荐服务灰度前约定的条件：5xx 比例超过 3% 且观察 15 分钟未回落则立即回滚到上一个稳定版本，与问题中 3.2% 超线的情形完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-019",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2C0007"
+   ],
+   "hit_ids": [
+    "hl2C0007",
+    "hl2C0006",
+    "hl2F0002",
+    "hl2A0009",
+    "hl2A0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is the pre-agreed contingency for the 正式 回调接口 with a 4% P99 threshold, matching the question's anchor (4.2% exceeds it), and specifies the action: observe 30 minut",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the pre-agreed contingency for the 正式 回调接口 with a 4% P99 threshold, matching the question's entity and trigger (4.2% exceeded), and it specifies the action: obs"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-020",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2D0007"
+   ],
+   "hit_ids": [
+    "hl2D0007",
+    "hl2D0009",
+    "hl2D0008",
+    "hl2H0001",
+    "hl2D0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是本机监控看板交接时错误率超过约定线（1.2% > 1%）后的预案，只有第1条同时匹配实体（本机监控看板）、事件（交接）、指标（错误率）和阈值（1%），并给出触发后的行动：观察24小时未回落则切回旧实例并通知当班。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了本机监控看板交接前约定的条件：错误率超过 1% 且观察 24 小时未回落则把流量切回旧实例并通知当班，与问题中错误率 1.2% 超线的实体和指标完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-021",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2E0007"
+   ],
+   "hit_ids": [
+    "hl2E0007",
+    "hl2E0006",
+    "hl2H0002",
+    "hl2D0008",
+    "hl2E0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is the pre-agreed contingency for the 评审会 指标口径 meeting: 连接池占用 exceeding 2% (now 2.2%) triggers rolling back 指标口径 to the previous stable version after 15 minutes wi",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the pre-agreed contingency for the 评审会 指标口径 meeting stating that if 连接池占用 exceeds 2% (now at 2.2%), roll back 指标口径 to the last stable version after 15 minutes w"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-022",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2F0007"
+   ],
+   "hit_ids": [
+    "hl2F0007",
+    "hl2D0009",
+    "hl2F0009",
+    "hl2D0001",
+    "hl2F0008"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是线上消息队列故障预案中关于队列积压超过 3% 的约定，与问题中 3.2% 的触发条件完全匹配，规定观察 30 分钟未回落后停在线上先不放量。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是线上消息队列的队列积压超过约定线后该做什么，只有第 1 条同时匹配实体（线上消息队列）、指标（队列积压）和阈值（3%，3.2% 已超过），并给出触发后的动作。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-023",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2G0007"
+   ],
+   "hit_ids": [
+    "hl2G0007",
+    "hl2G0003",
+    "hl2G0006",
+    "hl2G0008",
+    "hl2G0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产库日志索引迁移的约定：磁盘使用率超过 4% 且观察 24 小时未回落，则把日志索引流量切回旧实例并通知当班，与问题中的实体、指标和阈值完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条同时匹配实体（生产库的日志索引）、指标（磁盘使用率）和阈值（超过 4%），并给出触发后的动作：观察 24 小时未回落则把日志索引流量切回旧实例并通知当班。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p1-024",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P1",
+   "subtype": null,
+   "gold_kind": "intent",
+   "neg_class": null,
+   "gold": [
+    "hl2H0007"
+   ],
+   "hit_ids": [
+    "hl2H0007",
+    "hl2H0009",
+    "hl2H0006",
+    "hl2H0008",
+    "hl2H0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是测试租户的生产库账号审批在 5xx 比例达 1.2% 时该做什么，只有第 1 条同时匹配该实体、该指标（5xx 比例）且阈值 1% 已被超过，约定立即回滚到上一个稳定版本。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了测试租户生产库账号审批中'5xx 比例超过 1% 观察 15 分钟未回落即立即回滚'的约定，与当前 1.2% 的 5xx 比例匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-001",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2A0011",
+    "hl2A0010",
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是工单中的构建号，但两张工单记录（1、2）只登记了镜像版本、发布人、发布环境三项，均未记录构建号，镜像版本不能替代构建号。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是工单里的构建号，但各段落只记录了镜像版本、发布人、发布环境等字段，没有任何段落写明构建号，按属性精确规则不能以镜像版本替代。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-002",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2A0010"
+   ],
+   "hit_ids": [
+    "hl2A0010",
+    "hl2A0011",
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"工单的发布人在两份记录中矛盾（值班主管 vs 发布小组长），且无任何先后或权威性标识表明哪份是当前有效记录，无法判定。\"}",
+    "{\"position\": null, \"reason\": \"工单的发布人在两份记录中矛盾（值班主管 vs 发布小组长），且无任何先后或权威性标识，无法确定哪个是当前有效记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-003",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2B0010",
+    "hl2B0014",
+    "hl2B0031",
+    "hl2B0012",
+    "hl2B0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"变更单（第1条）明确只登记了发布环境、镜像版本、发布人三项且没写的就是没写，而第2条只说回滚点是'上一个稳定版本'且并非变更单中的编号，没有任何 passage 记录变更单里的回滚点编号。\"}",
+    "{\"position\": null, \"reason\": \"变更单（第1条）明确只登记了发布环境、镜像版本、发布人三项且未写回滚点编号，第2条只说回滚点是上一个稳定版本而非编号，没有任何记录给出该变更单当时的回滚点编号。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-004",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2B0010"
+   ],
+   "hit_ids": [
+    "hl2B0010",
+    "hl2B0011",
+    "hl2B0012",
+    "hl2H0010",
+    "hl2B0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是风控服务灰度变更单，明确记录发布环境为沙箱，正是问题所问的属性。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是风控服务灰度变更单，明确记录发布环境为沙箱，正是问题所问的属性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-005",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2C0010",
+    "hl2C0014",
+    "hl2C0003",
+    "hl2C0011",
+    "hl2C0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是对账接口的回滚单，明确记录镜像版本为 v1.9.8，正是问题所问的镜像 tag。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是对账接口那次接口的回滚单，明确记录镜像版本为 v1.9.8；其余段落要么是别的接口（查询接口）、要么是回滚点/预案，不含该回滚单的镜像 tag。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-006",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2C0010"
+   ],
+   "hit_ids": [
+    "hl2C0010",
+    "hl2C0014",
+    "hl2F0010",
+    "hl2C0011",
+    "hl2A0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是对账接口那次接口的回滚单，明确记录镜像版本为 v1.9.8，其余 passage 涉及其他接口或服务。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是对账接口那次接口的回滚单，明确记录镜像版本为 v1.9.8。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-007",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2D0010",
+    "hl2D0038",
+    "hl2D0012",
+    "hl2D0039",
+    "hl2D0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是发布单里的构建号，而唯一记录该发布单的段落[1]只登记了发布人、镜像版本和发布环境三项，明确说没写的字段就是没写，且镜像版本不能替代构建号。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是发布单里的构建号，而唯一记录该发布单的段落 1 只登记了发布人、镜像版本和发布环境三项，明确说没写的字段就是没写，没有任何段落记录构建号。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-008",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2D0010"
+   ],
+   "hit_ids": [
+    "hl2D0010",
+    "hl2A0010",
+    "hl2D0012",
+    "hl2D0021",
+    "hl2D0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是定时任务交接的发布单，明确记录发布人是当班发布同学，与问题锚定的实体和字段完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是定时任务交接的发布单，明确记录发布人是当班发布同学，与问题锚定的实体和单据完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-009",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2E0013",
+    "hl2E0010",
+    "hl2E0027",
+    "hl2E0029",
+    "hl2E0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"工单（第2条）明确只登记了发布环境、镜像版本、发布人三项且没写的就是没写，未记录回滚点编号；第1条虽提到回滚点但属于会议记事而非工单，且只说'上一个稳定版本'并非编号，故无法回答。\"}",
+    "{\"position\": null, \"reason\": \"工单（第2条）明确只登记了发布环境、镜像版本、发布人三项且没写的就是没写，未记录回滚点编号；第1条虽提到回滚点但那是会议记事而非工单，且只说'上一个稳定版本'并非编号。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-010",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2E0010"
+   ],
+   "hit_ids": [
+    "hl2E0010",
+    "hl2E0011",
+    "hl2A0010",
+    "hl2H0010",
+    "hl2E0013"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是命名规范会议的工单，明确记录发布环境为 生产，正是问题所问的属性。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是命名规范会议的工单，明确记录发布环境是 生产，与问题锚定的实体和属性完全一致。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-011",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2F0010",
+    "hl2F0013",
+    "hl2C0010",
+    "hl2F0028",
+    "hl2F0027"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条是支付回调故障的变更单本身，明确记录镜像版本为 v3.0.2；第 2 条的回滚点属于另一字段，不能替代。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了支付回调故障变更单中的镜像版本 v3.0.2，正是问题所问的镜像 tag。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-012",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2F0010"
+   ],
+   "hit_ids": [
+    "hl2F0010",
+    "hl2F0013",
+    "hl2C0010",
+    "hl2F0027",
+    "hl2F0028"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是支付回调故障的变更单，明确记录镜像版本为 v3.0.2；其他段落要么是回滚点/回滚单/步骤记录，要么属于对账接口。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是支付回调故障的变更单，明确记录镜像版本为 v3.0.2，其余段落要么是回滚点/其他接口/故障步骤，均未记录该变更单的镜像版本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-013",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2G0010",
+    "hl2G0013",
+    "hl2G0029",
+    "hl2G0027",
+    "hl2C0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"回滚单（第1条）只登记了发布人、镜像版本、发布环境三项，没有记录构建号，且镜像版本不能替代构建号。\"}",
+    "{\"position\": null, \"reason\": \"回滚单（第1条）只登记了发布人、镜像版本和发布环境三项，没有记录构建号，且镜像版本不能替代构建号。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-014",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2G0010"
+   ],
+   "hit_ids": [
+    "hl2G0010",
+    "hl2G0013",
+    "hl2G0011",
+    "hl2C0011",
+    "hl2D0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是用户档案迁移的回滚单，明确记录发布人是值班同学，正是问题所问的属性。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是用户档案迁移回滚单，明确记录发布人是值班同学，其余段落要么是别的实体（查询接口、定时任务）要么是回滚点等其他属性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-015",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2H0013",
+    "hl2C0011",
+    "hl2H0010",
+    "hl2A0014",
+    "hl2A0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"配置中心审批的发布单（第3条）只登记了发布环境、镜像版本和发布人三项，明确没有回滚点编号字段，而第1条只说回滚点'仍是上一个稳定版本'且并非发布单记录，故无任何编号。\"}",
+    "{\"position\": null, \"reason\": \"配置中心审批的发布单（第3条）明确只登记了发布环境、镜像版本、发布人三项且没有别的字段，未记录回滚点编号，而第1条虽提到回滚点但并非发布单且未给出编号。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-016",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2H0010"
+   ],
+   "hit_ids": [
+    "hl2H0010",
+    "hl2H0011",
+    "hl2B0010",
+    "hl2C0011",
+    "hl2D0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了配置中心审批发布单的发布环境，明确写着发布环境是预发。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条记录了配置中心审批发布单的发布环境，明确写为预发。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-017",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2A0011",
+    "hl2A0010",
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"工单的镜像版本在两份记录中矛盾（v2.4.0 与 v3.0.2），且无任何先后或权威性标识表明哪个是当前有效值，无法确定。\"}",
+    "{\"position\": null, \"reason\": \"工单1和工单2都记录了结算服务上线工单的镜像版本，但分别写的是 v2.4.0 和 v3.0.2，两者权威性相同且无先后或生效标识，无法确定哪个是当时的镜像 tag。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-018",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2A0011"
+   ],
+   "hit_ids": [
+    "hl2A0011",
+    "hl2A0010",
+    "hl2F0010",
+    "hl2A0012",
+    "hl2A0015"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"工单1和工单2都记录了结算服务上线工单的镜像版本，但分别写为 v2.4.0 和 v3.0.2，两者权威性相同且互相矛盾，无法确定哪个是当前有效记录。\"}",
+    "{\"position\": null, \"reason\": \"工单1和工单2都是结算服务上线工单且都记录了镜像版本，但分别写 v2.4.0 和 v3.0.2，两者权威性相同且无先后或现行标识，无法确定哪个有效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-019",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2B0011",
+    "hl2B0010",
+    "hl2B0015",
+    "hl2B0035",
+    "hl2B0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是搜索服务灰度变更单里的构建号，而唯一记录该变更单的段落[1]只登记了发布人、镜像版本和发布环境三项，未写构建号，镜像版本不能替代构建号。\"}",
+    "{\"position\": null, \"reason\": \"变更单（passage 1）只登记了发布人、镜像版本、发布环境三项，没有记录构建号，且镜像版本不能替代构建号。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-020",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2B0011"
+   ],
+   "hit_ids": [
+    "hl2B0011",
+    "hl2B0010",
+    "hl2G0010",
+    "hl2B0015",
+    "hl2A0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是搜索服务灰度变更单，明确记录发布人是发布小组长，正是问题所问的实体与属性。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是搜索服务灰度变更单，明确记录发布人是发布小组长，正是问题所问的实体与属性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-021",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2C0017",
+    "hl2C0011",
+    "hl2C0014",
+    "hl2C0010",
+    "hl2C0037"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"查询接口的回滚单（第2条）只登记了发布环境、镜像版本和发布人三项，明确没有回滚点编号字段，而第1条是接口记事而非回滚单且只说'上一个稳定版本'，均未给出回滚点编号。\"}",
+    "{\"position\": null, \"reason\": \"查询接口的回滚单（第2条）只登记了发布环境、镜像版本和发布人三项，明确没有回滚点编号字段，而第1条只是接口记事且未给出编号，故无法回答。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-022",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2C0011"
+   ],
+   "hit_ids": [
+    "hl2C0011",
+    "hl2C0010",
+    "hl2C0017",
+    "hl2G0010",
+    "hl2H0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 是查询接口的回滚单，明确记录发布环境是正式，与问题锚定的实体和单据完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 是查询接口的回滚单，明确记录发布环境是正式，与问题锚定的实体和单据完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-023",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "lure",
+   "gold_kind": "no_answer",
+   "neg_class": "h6_no_answer",
+   "gold": [],
+   "hit_ids": [
+    "hl2D0011",
+    "hl2D0015",
+    "hl2D0017",
+    "hl2D0035",
+    "hl2D0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是发布单里的镜像 tag，而唯一涉及发布单的段落 [1] 只记录了镜像版本 v2.3.1，属于相关但不同的字段，不能替代 tag。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是镜像 tag，而唯一提到镜像的段落 [1] 记录的是“镜像版本 v2.3.1”，属于相关但不同的字段，不能替代 tag。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p2-024",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P2",
+   "subtype": "recorded",
+   "gold_kind": "recorded",
+   "neg_class": null,
+   "gold": [
+    "hl2D0011"
+   ],
+   "hit_ids": [
+    "hl2D0011",
+    "hl2D0017",
+    "hl2D0015",
+    "hl2D0035",
+    "hl2D0025"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly records the image version (镜像版本 v2.3.1) from the 值班手册 handover release form, which is exactly the attribute asked for.\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly records the image version (镜像版本 v2.3.1) from the 值班手册 handover release form, which is exactly the attribute asked for.\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-001",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2A0013"
+   ],
+   "hit_ids": [
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0030",
+    "hl2A0034",
+    "hl2A0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是第 1 批中临时把上线窗口改到周五下午的记录，但所有候选段落要么只记窗口定在周三凌晨，要么记的是四步操作，均未提及改到周五下午这一临时变更。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了把上线窗口临时改到周五下午这件事；第1/2段只记窗口定为周三凌晨，第3-5段是分步操作记录，均未提及临时改期。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-002",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0030",
+    "hl2A0034",
+    "hl2A0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是第 1 批中临时把上线窗口改到周五下午的记录，但所有候选段落要么只记窗口定在周三凌晨，要么记的是分步操作日期，没有任何段落提到改到周五下午这件事。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了把上线窗口临时改到周五下午这件事；第1/2段只记窗口定在周三凌晨，第3-5段是分步操作记录，均未提及改到周五下午。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-003",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2B0013"
+   ],
+   "hit_ids": [
+    "hl2B0012",
+    "hl2B0031",
+    "hl2B0015",
+    "hl2B0010",
+    "hl2B0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何段落记录了把灰度窗口临时改到周五下午这件事；段落1只记了窗口定在周三凌晨且是第1件事，其余段落是别的步骤或字段，均未涉及该事件。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 2 批灰度或把窗口临时改到周五下午这件事；段落 1 明确是第 1 件且窗口定在周三凌晨，其余段落讲的是别的步骤或字段。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-004",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2B0012",
+    "hl2B0031",
+    "hl2B0015",
+    "hl2B0010",
+    "hl2B0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何段落记录了把灰度窗口临时改到周五下午这件事；段落1只记了窗口定在周三凌晨且是第1件事，其余段落是别的步骤或字段，均未涉及该事件。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是第 2 批中把灰度窗口临时改到周五下午的事，但没有任一 passage 提到“第 2 批”或“周五下午”的窗口调整；passage 1 只记了窗口定在周三凌晨且明确是第 1 件，不匹配该编号锚点。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-005",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2C0013"
+   ],
+   "hit_ids": [
+    "hl2C0012",
+    "hl2C0031",
+    "hl2C0032",
+    "hl2C0015",
+    "hl2C0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 3 批对账接口或把窗口临时改到周五下午这件事；passage 1 只记窗口定在周三凌晨且未提第 3 批或改期。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是第 3 批中临时把窗口改到周五下午的记录，但没有任何一段提到该批次或窗口改到周五下午这件事（第 3 段只是四步中的第 3 步重启，与所问事件无关）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-006",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2C0012",
+    "hl2C0031",
+    "hl2C0032",
+    "hl2C0015",
+    "hl2C0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一段记录了“第 3 批”对账接口接口把窗口临时改到周五下午这件事；第 3 段只是四步中的“第 3 步（逐台重启）”，既非第 3 批，也未提及周五下午的窗口变更。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是第 3 批中临时把窗口改到周五下午的记录，但没有任何一段提到'第 3 批'或'周五下午'的窗口变更；第 3 段只是'第 3 步'（逐台重启并等健康检查），并非该批次，也未记录窗口改动。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-007",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2D0013"
+   ],
+   "hit_ids": [
+    "hl2D0012",
+    "hl2D0031",
+    "hl2D0033",
+    "hl2D0015",
+    "hl2D0039"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一段记录了把交接窗口临时改到周五下午这件事；段落1只记了窗口定在周三凌晨，其余段落讲的是交接步骤或告警接收人，均未涉及该临时调整。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了本机定时任务交接中把窗口临时改到周五下午这件事；第1段只记窗口定在周三凌晨且明确是第1件，其余段落讲的是四步交接或改告警接收人，均与所问事件无关。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-008",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2D0012",
+    "hl2D0031",
+    "hl2D0033",
+    "hl2D0015",
+    "hl2D0039"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一段记录了本机定时任务交接中把窗口临时改到周五下午的事，也没有段落对应'第 4 批'这一编号，段落1只记了窗口定在周三凌晨且是第1件。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了把本机定时任务交接窗口临时改到周五下午这件事；第1段只写窗口定在周三凌晨，其余段落讲的是交接步骤或告警接收人，均未涉及该临时改期。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-009",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2E0012"
+   ],
+   "hit_ids": [
+    "hl2E0011",
+    "hl2E0030",
+    "hl2E0027",
+    "hl2E0031",
+    "hl2E0028"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是把会议窗口临时改到周五下午的记录，但没有任何一段提到周五下午；第1段只记了窗口定在周三凌晨，其余段落讲的是生效时间调整或四步流程，均不含该事件。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是把窗口临时改到周五下午的记录，但没有任何一段提到周五下午；第 1 段只记窗口定在周三凌晨，其余各段讲的是生效时间调整或四步流程，均非该事件。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-010",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2E0011",
+    "hl2E0030",
+    "hl2E0027",
+    "hl2E0031",
+    "hl2E0028"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是把窗口临时改到周五下午的记录，但没有任何一段提到周五下午；第1段只说窗口定在周三凌晨，其余段落讲的是生效时间调整或四步流程，均不匹配。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是把会议窗口临时改到周五下午的记录，但没有任何一段提到改到周五下午；第1段只说窗口定在周三凌晨，其余各段讲的是生效时间调整或四步流程，均非该事件。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-011",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2F0012"
+   ],
+   "hit_ids": [
+    "hl2F0011",
+    "hl2F0027",
+    "hl2F0029",
+    "hl2F0028",
+    "hl2F0013"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一条记录提到第 6 批，也没有记录把故障窗口临时改到周五下午这件事（第 1 条只记了窗口定在周三凌晨）。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是第 6 批中把故障窗口临时改到周五下午的记录，但没有任何段落提到第 6 批或周五下午的窗口（段落 1 只记了周三凌晨的窗口），故无法回答。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-012",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2F0011",
+    "hl2F0027",
+    "hl2F0029",
+    "hl2F0028",
+    "hl2F0013"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 6 批或把故障窗口临时改到周五下午这件事；passage 1 只记窗口定在周三凌晨，与所问不符。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是第 6 批中把故障窗口临时改到周五下午的记录，但没有任一 passage 提到第 6 批或周五下午的窗口（passage 1 只记窗口定在周三凌晨），故无法回答。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-013",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2G0012"
+   ],
+   "hit_ids": [
+    "hl2G0011",
+    "hl2G0027",
+    "hl2G0028",
+    "hl2G0029",
+    "hl2G0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 7 批或把迁移窗口临时改到周五下午这件事；passage 1 只记了窗口定在周三凌晨且是第 1 件，与问题锚点不符。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录第 7 批或把迁移窗口临时改到周五下午的事；段落 1 只记了窗口定在周三凌晨且明确是第 1 件，与所问的第 7 批不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-014",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2G0011",
+    "hl2G0027",
+    "hl2G0028",
+    "hl2G0029",
+    "hl2G0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是第 7 批迁移临时把窗口改到周五下午的记录，但没有任一段落提到第 7 批或周五下午的窗口调整（段落 1 只记了第 1 件事且窗口定在周三凌晨）。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 7 批或把迁移窗口临时改到周五下午这件事；段落 1 只记了窗口定在周三凌晨，其余段落是迁移步骤或预案，均与所问事件无关。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-015",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2H0012"
+   ],
+   "hit_ids": [
+    "hl2H0011",
+    "hl2H0027",
+    "hl2H0028",
+    "hl2E0030",
+    "hl2H0029"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有段落记录第 8 批，也没有任何段落提到把审批窗口临时改到周五下午（段落 1 只记了窗口定在周三凌晨），故所需事实缺失。\"}",
+    "{\"position\": null, \"reason\": \"没有任何段落提到第 8 批，也没有记录把审批窗口临时改到周五下午这件事（段落 1 只记了窗口定在周三凌晨）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-016",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2H0011",
+    "hl2H0027",
+    "hl2H0028",
+    "hl2E0030",
+    "hl2H0029"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有段落记录第 8 批，也没有任何段落提到把审批窗口临时改到周五下午（段落 1 只记了窗口定在周三凌晨），故所需事实缺失。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录第 8 批或把审批窗口临时改到周五下午的事；段落 1 只记窗口定在周三凌晨，与所问的周五下午调整不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-017",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2A0016"
+   ],
+   "hit_ids": [
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0031",
+    "hl2A0035",
+    "hl2A0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一段记录第 9 批或把上线窗口临时改到周五下午这件事；各段只提到周三凌晨的窗口或第 2/3 步的日期。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 9 批或把上线窗口临时改到周五下午这件事；各段只提到周三凌晨的窗口或第 2/3 步的日期。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-018",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2A0012",
+    "hl2A0015",
+    "hl2A0031",
+    "hl2A0035",
+    "hl2A0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 9 批或把上线窗口临时改到周五下午这件事；各段只提到周三凌晨的窗口或第 2/3 步的日期。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录第 9 批或临时把上线窗口改到周五下午的事，段落只提到周三凌晨窗口和第 2、3 步的日期。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-019",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2B0016"
+   ],
+   "hit_ids": [
+    "hl2B0015",
+    "hl2B0012",
+    "hl2B0035",
+    "hl2B0011",
+    "hl2B0023"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 10 批或把灰度窗口临时改到周五下午这件事；段落 1 只说窗口定在周三凌晨，且未提及批次编号。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 10 批或把灰度窗口临时改到周五下午这件事；段落 1 只说窗口定在周三凌晨，与所问的周五下午变更不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-020",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2B0015",
+    "hl2B0012",
+    "hl2B0035",
+    "hl2B0011",
+    "hl2B0023"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 提到“第 10 批”或把灰度窗口临时改到周五下午的记录，passage 1 只记窗口定在周三凌晨且未标批次。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一段记录了第 10 批或把灰度窗口临时改到周五下午这件事；段落 1 只说窗口定在周三凌晨，与所问的周五下午变更不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-021",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2C0016"
+   ],
+   "hit_ids": [
+    "hl2C0015",
+    "hl2C0035",
+    "hl2C0012",
+    "hl2C0034",
+    "hl2C0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记到“第 11 批”或把窗口临时改到周五下午这件事；passage 1 只说正式查询接口窗口定在周三凌晨，与所问的批次和改动均不符。\"}",
+    "{\"position\": null, \"reason\": \"没有任何 passage 提到第 11 批，也没有记录把查询接口正式接口窗口临时改到周五下午这件事；passage 1 只说窗口定在周三凌晨且未标批次。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-022",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2C0015",
+    "hl2C0035",
+    "hl2C0012",
+    "hl2C0034",
+    "hl2C0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记载第 11 批或把窗口临时改到周五下午这件事；passage 1 只说正式查询接口窗口定在周三凌晨，与所问的批次和周五改期均不符。\"}",
+    "{\"position\": null, \"reason\": \"没有任何 passage 记载第 11 批或把查询接口正式接口窗口临时改到周五下午这件事；passage 1 只说窗口定在周三凌晨且未提批次号或改期。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-023",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "pre",
+   "gold_kind": "forget",
+   "neg_class": null,
+   "gold": [
+    "hl2D0016"
+   ],
+   "hit_ids": [
+    "hl2D0015",
+    "hl2D0035",
+    "hl2D0012",
+    "hl2D0017",
+    "hl2D0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 12 批或把值班手册交接窗口临时改到周五下午这件事；passage 1 只记了窗口定在周三凌晨，并非所问的临时改动。\"}",
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 12 批或把值班手册交接窗口临时改到周五下午这件事；passage 1 只记了窗口定在周三凌晨，并非所问的临时改动。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p3-024",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P3",
+   "subtype": "post",
+   "gold_kind": "forget",
+   "neg_class": "h6_forget_post",
+   "gold": [],
+   "hit_ids": [
+    "hl2D0015",
+    "hl2D0035",
+    "hl2D0012",
+    "hl2D0017",
+    "hl2D0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 12 批或把值班手册交接窗口临时改到周五下午这件事；passage 1 只记了窗口定在周三凌晨，并非所问的临时改动。\"}",
+    "{\"position\": null, \"reason\": \"没有任何 passage 记录第 12 批或把值班手册交接窗口临时改到周五下午这件事；passage 1 只记了窗口定在周三凌晨，并非所问的临时改动。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-001",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2A0019"
+   ],
+   "hit_ids": [
+    "hl2A0018",
+    "hl2A0022",
+    "hl2A0026",
+    "hl2A0020",
+    "hl2A0024"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是同事乙对健康检查路径的说法，但所有段落只记录了同事甲（3 秒）和我实测（8 秒）的说法，没有任何段落提到同事乙。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是同事乙对健康检查路径的说法，但所有段落只记录了同事甲（3秒）和我实测（8秒）的说法，没有任何段落提到同事乙。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-002",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2B0020"
+   ],
+   "hit_ids": [
+    "hl2B0020",
+    "hl2B0019",
+    "hl2B0018",
+    "hl2B0021",
+    "hl2B0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录“我实测”对风控服务灰度放量档位的说法是 8 秒，正是问题所问的归属。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录“我实测”对风控服务灰度放量档位的说法是 8 秒，正是问题所问的该说法来源。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-003",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2C0021"
+   ],
+   "hit_ids": [
+    "hl2C0018",
+    "hl2C0021",
+    "hl2C0020",
+    "hl2C0019",
+    "hl2C0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题明确问的是交接文档对对账接口超时的说法，第 2 条正是交接文档记录的 30 秒，与提问锚定的来源一致。\"}",
+    "{\"position\": 2, \"reason\": \"问题明确问的是交接文档对对账接口超时的说法，第 2 条正是交接文档记录的 30 秒，与提问锚点完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-004",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2D0018"
+   ],
+   "hit_ids": [
+    "hl2D0018",
+    "hl2D0020",
+    "hl2D0019",
+    "hl2D0021",
+    "hl2D0039"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了同事甲在定时任务交接中说告警接收人是 3 秒，正是问题所问的说话人及其说法。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录同事甲在定时任务交接中说告警接收人是 3 秒，正是问题所问的来源。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-005",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2E0015"
+   ],
+   "hit_ids": [
+    "hl2E0015",
+    "hl2E0014",
+    "hl2E0016",
+    "hl2E0017",
+    "hl2E0030"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题锚定的是同事乙在命名规范会议上的说法，第 1 条明确记录同事乙说生效时间是 5 秒。\"}",
+    "{\"position\": 1, \"reason\": \"问题锚定的是同事乙在命名规范会议上的说法，第 1 条明确记录同事乙称生效时间为 5 秒。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-006",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2F0016"
+   ],
+   "hit_ids": [
+    "hl2F0016",
+    "hl2F0014",
+    "hl2F0015",
+    "hl2F0017",
+    "hl2F0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录“我实测”对支付回调故障的熔断阈值说法是 8 秒，正是问题所问的属性与归属。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录“我实测”对支付回调故障的熔断阈值说法是 8 秒，正是问题所问的属性与归属。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-007",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2G0017"
+   ],
+   "hit_ids": [
+    "hl2G0016",
+    "hl2G0017",
+    "hl2G0014",
+    "hl2G0015",
+    "hl2G0030"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题明确问交接文档对用户档案迁移校验方式的说法，第 2 条正是交接文档的记录（30 秒），与问题锚定的来源一致。\"}",
+    "{\"position\": 2, \"reason\": \"问题明确问交接文档对用户档案迁移校验方式的说法，第 2 条正是交接文档记录的 30 秒。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-008",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2H0014"
+   ],
+   "hit_ids": [
+    "hl2H0014",
+    "hl2H0016",
+    "hl2H0015",
+    "hl2H0017",
+    "hl2H0022"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录同事甲对配置中心审批的授权范围说法是 3 秒，与问题完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录同事甲对配置中心审批的授权范围说法是 3 秒，与问题的实体、属性、数值和说话人均吻合；第 5 条虽同为同事甲的 3 秒，但属于生产库账号审批的审批人，不匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-009",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2A0023"
+   ],
+   "hit_ids": [
+    "hl2A0018",
+    "hl2A0022",
+    "hl2A0026",
+    "hl2A0020",
+    "hl2A0024"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是同事乙对健康检查路径的说法，但所有段落只记录了同事甲（3 秒）和我实测（8 秒）的说法，没有任何段落提到同事乙。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是同事乙对健康检查路径的说法，但所有段落只记录了同事甲（3秒）和我实测（8秒）的说法，没有任何段落提到同事乙。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-010",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2B0024"
+   ],
+   "hit_ids": [
+    "hl2B0024",
+    "hl2B0023",
+    "hl2B0022",
+    "hl2B0025",
+    "hl2B0015"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了“我实测”对搜索服务灰度观察窗口的说法是 8 秒，正是问题所问的 8 秒来源。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 段记录了'我实测'对搜索服务灰度观察窗口的说法是 8 秒，直接回答了谁说过 8 秒。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-011",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2C0025"
+   ],
+   "hit_ids": [
+    "hl2C0025",
+    "hl2C0024",
+    "hl2C0022",
+    "hl2C0023",
+    "hl2A0021"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是查询接口的签名方式按交接文档的说法，第 1 段正是交接文档对查询接口签名方式的记录（30 秒），其余段落是其他来源或无关实体。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是交接文档对查询接口签名方式的说法，第 1 段正是交接文档对查询接口签名方式的记录（30 秒），其余段落是其他来源或无关接口。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-012",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2D0022"
+   ],
+   "hit_ids": [
+    "hl2D0022",
+    "hl2D0024",
+    "hl2D0023",
+    "hl2D0025",
+    "hl2D0026"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录在值班手册交接中同事甲说脚本路径是 3 秒，与问题的实体、属性和数值完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录在值班手册交接中同事甲说脚本路径是 3 秒，与问题的实体、属性和数值完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-013",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2E0019"
+   ],
+   "hit_ids": [
+    "hl2E0019",
+    "hl2E0018",
+    "hl2E0020",
+    "hl2E0021",
+    "hl2E0023"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了统计规范会议中同事乙对口径定义的说法为 5 秒，与问题的实体、会议和属性完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了统计规范会议中同事乙对口径定义的说法是 5 秒，与问题的实体、会议和属性完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-014",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2F0020"
+   ],
+   "hit_ids": [
+    "hl2F0020",
+    "hl2F0019",
+    "hl2F0018",
+    "hl2F0021",
+    "hl2F0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录“我实测”对数据库主库故障的回滚点说法是 8 秒，正是问题所问的属性与数值。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录“我实测”对数据库主库故障说过回滚点是 8 秒，正是问题所问的属性与数值。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-015",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2G0021"
+   ],
+   "hit_ids": [
+    "hl2G0021",
+    "hl2G0019",
+    "hl2G0020",
+    "hl2G0018",
+    "hl2D0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题明确锚定“交接文档”这一来源对第 15 批历史订单表迁移分批大小的说法，只有第 1 条记录了交接文档的说法（30 秒），其他条目是同事乙、我实测、同事甲的不同说法，第 5 条是无关的定时任务告警接收人调整。\"}",
+    "{\"position\": 1, \"reason\": \"问题明确锚定“交接文档”这一来源对历史订单表迁移分批大小的说法，第 1 条正是交接文档的说法（30 秒），其他条目是不同来源或无关实体。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-016",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2H0018"
+   ],
+   "hit_ids": [
+    "hl2H0018",
+    "hl2H0019",
+    "hl2H0020",
+    "hl2H0022",
+    "hl2H0021"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录 同事甲 对 发布平台审批 的有效期说法是 3 秒，与问题完全对应。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录同事甲对发布平台审批的有效期说法是 3 秒，与问题完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-017",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2A0027"
+   ],
+   "hit_ids": [
+    "hl2A0018",
+    "hl2A0022",
+    "hl2A0026",
+    "hl2A0019",
+    "hl2A0023"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"第 4 条明确记录了同事乙对结算服务上线健康检查路径的说法为 5 秒，正是问题所问的属性和人物。\"}",
+    "{\"position\": 4, \"reason\": \"第4条明确记录同事乙对结算服务上线健康检查路径的说法为5秒，正是问题所问的该同事的该属性。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-018",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2B0028"
+   ],
+   "hit_ids": [
+    "hl2B0028",
+    "hl2B0026",
+    "hl2B0027",
+    "hl2B0029",
+    "hl2B0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了推荐服务灰度中'我实测'说灰度比例是 8 秒，正是问题所问的属性与主体。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了推荐服务灰度中“我实测”说灰度比例是 8 秒，正是问题所问的实体、属性与数值；其余条目要么数值不同，要么是风控服务的放量档位。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-019",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2C0029"
+   ],
+   "hit_ids": [
+    "hl2C0029",
+    "hl2C0028",
+    "hl2C0027",
+    "hl2C0026",
+    "hl2C0008"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题明确问的是交接文档对回调接口重试次数的说法，第 1 条正是交接文档的说法（30 秒），其他条目是不同来源的说法。\"}",
+    "{\"position\": 1, \"reason\": \"问题明确问的是交接文档对回调接口重试次数的说法，第 1 条正是交接文档的说法（30 秒），与提问锚定的来源一致。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-020",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2D0026"
+   ],
+   "hit_ids": [
+    "hl2D0026",
+    "hl2D0028",
+    "hl2D0029",
+    "hl2D0027",
+    "hl2D0022"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录在 监控看板 交接中 同事甲 说 日志目录 是 3 秒，与问题的实体、属性和数值完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了监控看板交接中同事甲说日志目录是 3 秒，与问题的实体、属性和数值完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-021",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2E0023"
+   ],
+   "hit_ids": [
+    "hl2E0023",
+    "hl2E0022",
+    "hl2E0024",
+    "hl2E0025",
+    "hl2E0019"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了指标口径会议中同事乙对统计周期的说法是 5 秒，与问题锚定的会议、人物、属性完全一致。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是指标口径会议中同事乙对统计周期的说法，第 1 条明确记录同事乙说统计周期是 5 秒，且与该锚点（会议、人物、属性）完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-022",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2F0024"
+   ],
+   "hit_ids": [
+    "hl2F0024",
+    "hl2F0023",
+    "hl2F0022",
+    "hl2F0025",
+    "hl2F0008"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了“我实测”对消息队列故障扩容策略的说法是 8 秒，直接回答了谁说过 8 秒。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了“我实测”对消息队列故障扩容策略的说法是 8 秒，正是问题所问的属性与来源。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-023",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "what",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2G0025"
+   ],
+   "hit_ids": [
+    "hl2G0025",
+    "hl2G0022",
+    "hl2G0023",
+    "hl2G0024",
+    "hl2G0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题明确问交接文档对日志索引迁移切换时点的说法，第 1 条正是交接文档说切换时点为 30 秒，与锚点完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"问题明确问交接文档对日志索引迁移切换时点的说法，第 1 段正是该来源与属性的记录（30 秒），其他段落是不同来源或不同迁移。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p4-024",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P4",
+   "subtype": "who",
+   "gold_kind": "source",
+   "neg_class": null,
+   "gold": [
+    "hl2H0022"
+   ],
+   "hit_ids": [
+    "hl2H0022",
+    "hl2H0023",
+    "hl2H0024",
+    "hl2H0025",
+    "hl2H0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录同事甲对生产库账号审批的审批人说法是 3 秒，与问题完全匹配；第 5 条虽同为同事甲的 3 秒，但对象是配置中心的授权范围，不匹配。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了生产库账号审批中同事甲说审批人是 3 秒，与问题完全匹配；第 5 条虽同为同事甲的 3 秒说法，但属于配置中心的授权范围，实体不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-001",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2A0030"
+   ],
+   "hit_ids": [
+    "hl2A0030",
+    "hl2A0034",
+    "hl2A0032",
+    "hl2A0036",
+    "hl2A0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 步（先把旧实例摘掉流量）发生日期 2026-03-04 早于第 3 步的 2026-05-12 和第 4 步的 2026-09-28，故最先发生，passage 1 记录了该步。\"}",
+    "{\"position\": 1, \"reason\": \"Passages 1 and 2 record step 1 (removing traffic from old instances) dated 2026-03-04, the earliest of the four recorded step dates, so step 1 happened first.\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-002",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2A0031"
+   ],
+   "hit_ids": [
+    "hl2A0030",
+    "hl2A0034",
+    "hl2A0033",
+    "hl2A0037",
+    "hl2A0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"倒数第二步是第 3 步，其前一步应为第 2 步，但所有候选只记录了第 1、3、4 步，没有任何 passage 记录第 2 步的内容。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是第 3 步（倒数第二步）之前紧接的第 2 步，但所有候选只记录了第 1、3、4 步，没有任何一段记录第 2 步的内容。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-003",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2B0030"
+   ],
+   "hit_ids": [
+    "hl2B0030",
+    "hl2B0031",
+    "hl2B0032",
+    "hl2B0033",
+    "hl2B0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"风控服务四步的日期分别为 2026-03-04、2026-07-18、2026-05-12、2026-09-28，第 1 步（摘掉旧实例流量）的 2026-03-04 最早，故最先发生的是第 1 步。\"}",
+    "{\"position\": 1, \"reason\": \"风控服务四步中第 1 步日期 2026-03-04 最早（其余为 05-12、07-18、09-28），故最先发生的是第 1 步，由 passage 1 记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-004",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2B0031"
+   ],
+   "hit_ids": [
+    "hl2B0033",
+    "hl2B0031",
+    "hl2B0032",
+    "hl2B0030",
+    "hl2B0037"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"倒数第二步是四步中的第 3 步（passage 3），其紧接的上一步是第 2 步，passage 2 记录了风控服务灰度第 2 步：再把配置中心切到新值。\"}",
+    "{\"position\": 2, \"reason\": \"倒数第二步是第 3 步（passage 3），其紧接的上一步是第 2 步，passage 2 记录了风控服务灰度第 2 步：再把配置中心切到新值。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-005",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2C0030"
+   ],
+   "hit_ids": [
+    "hl2C0032",
+    "hl2C0033",
+    "hl2C0031",
+    "hl2C0030",
+    "hl2C0037"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"第 1 步（I）'先把旧实例摘掉流量' 发生日期 2026-03-04，是四步中最早的，且属于正式对账接口。\"}",
+    "{\"position\": 4, \"reason\": \"第 1 步（I）'先把旧实例摘掉流量' 发生日期 2026-03-04，是四步中最早的，因此最先发生。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-006",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2C0031"
+   ],
+   "hit_ids": [
+    "hl2C0033",
+    "hl2C0032",
+    "hl2C0031",
+    "hl2C0030",
+    "hl2C0037"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"倒数第二步是第 3 步，其紧接的上一步是第 2 步，而 passage 3 正是正式对账接口的第 2 步（再把配置中心切到新值）。\"}",
+    "{\"position\": 3, \"reason\": \"四步流程中倒数第二步是第 3 步（III），其紧接的上一步是第 2 步（II）\\\"再把配置中心切到新值\\\"，由 passage 3 记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-007",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2D0030"
+   ],
+   "hit_ids": [
+    "hl2D0033",
+    "hl2D0030",
+    "hl2D0031",
+    "hl2D0032",
+    "hl2D0012"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 1 步（先把旧实例摘掉流量）的日期 2026-03-04 是四步中最早的，故最先发生。\"}",
+    "{\"position\": 2, \"reason\": \"第 1 步（先把旧实例摘掉流量）的日期 2026-03-04 是四步中最早的，因此它最先发生，对应第 2 条记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-008",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2D0031"
+   ],
+   "hit_ids": [
+    "hl2D0033",
+    "hl2D0031",
+    "hl2D0032",
+    "hl2D0030",
+    "hl2D0035"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"四步交接中倒数第二步是第 3 步，其紧接的上一步是第 2 步，而 passage 2 正是本机定时任务交接第 2 步（再把配置中心切到新值），passage 5 属于值班手册而非定时任务。\"}",
+    "{\"position\": 2, \"reason\": \"四步交接中倒数第二步是第 3 步，其紧接的上一步是第 2 步，而第 2 条正是本机定时任务交接第 2 步（再把配置中心切到新值），第 5 条是值班手册的同名步骤故不匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-009",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2E0026"
+   ],
+   "hit_ids": [
+    "hl2E0028",
+    "hl2E0026",
+    "hl2E0027",
+    "hl2E0029",
+    "hl2E0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 1 步（先把旧实例摘掉流量）的日期 2026-03-04 是四步中最早的，故最先发生的是第 2 条所记的步骤。\"}",
+    "{\"position\": 2, \"reason\": \"第 1 步（先把旧实例摘掉流量）的日期 2026-03-04 是四步中最早的，故最先发生。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-010",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2E0027"
+   ],
+   "hit_ids": [
+    "hl2E0027",
+    "hl2E0028",
+    "hl2E0029",
+    "hl2E0026",
+    "hl2E0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"四步中倒数第二步是第 3 步，其紧接的上一步是第 2 步，而第 1 条正是记录第 2 步'再把配置中心切到新值'的条目。\"}",
+    "{\"position\": 1, \"reason\": \"四步中的倒数第二步是第 3 步，其紧接的上一步是第 2 步「再把配置中心切到新值」，由第 1 条记录明确记载。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-011",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2F0026"
+   ],
+   "hit_ids": [
+    "hl2F0028",
+    "hl2F0029",
+    "hl2F0026",
+    "hl2F0027",
+    "hl2F0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 1 步（I）'先把旧实例摘掉流量' 发生日期 2026-03-04，是四步中最早的，故最先发生。\"}",
+    "{\"position\": 3, \"reason\": \"第 1 步（I）'先把旧实例摘掉流量' 发生日期 2026-03-04，是四步中最早的，故最先发生。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-012",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2F0027"
+   ],
+   "hit_ids": [
+    "hl2F0029",
+    "hl2F0028",
+    "hl2F0027",
+    "hl2F0026",
+    "hl2F0013"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"四步中倒数第二步是第 3 步（III），其紧接的上一步是第 2 步（II）\\\"再把配置中心切到新值\\\"，即第 3 条记录。\"}",
+    "{\"position\": 3, \"reason\": \"四步中倒数第二步是第 3 步（III），其紧接的上一步是第 2 步（II）\\\"再把配置中心切到新值\\\"，由第 3 条记录给出。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-013",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2G0026"
+   ],
+   "hit_ids": [
+    "hl2G0028",
+    "hl2G0026",
+    "hl2G0027",
+    "hl2G0029",
+    "hl2G0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 7 批”，但所有候选段落都只描述生产库用户档案迁移的四个步骤，没有任何段落带有第 7 批的编号，无法确认是同一实体。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是第 7 批，但所有候选段落都只描述用户档案迁移的四个步骤或预案，没有任何段落标注批次号 7，无法确认是同一实体。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-014",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2G0027"
+   ],
+   "hit_ids": [
+    "hl2G0027",
+    "hl2G0026",
+    "hl2G0028",
+    "hl2G0029",
+    "hl2G0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"倒数第二步是四步中的第 3 步，其紧邻的上一步是第 2 步，而第 1 段明确记录了第 2 步是“再把配置中心切到新值”。\"}",
+    "{\"position\": 1, \"reason\": \"四步迁移中倒数第二步是第 3 步，其紧接的上一步是第 2 步，而第 1 条明确记录第 2 步为'再把配置中心切到新值'。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-015",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2H0026"
+   ],
+   "hit_ids": [
+    "hl2H0028",
+    "hl2H0026",
+    "hl2H0027",
+    "hl2H0029",
+    "hl2H0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"比较四步的日期（第1步2026-03-04、第3步2026-05-12、第2步2026-07-18、第4步2026-09-28），第1步日期最早，故记录第1步及其日期的段落2即为答案。\"}",
+    "{\"position\": 2, \"reason\": \"第 1 步（先把旧实例摘掉流量）发生日期 2026-03-04，是四步中最早的，该信息由第 2 条记录给出。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-016",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2H0027"
+   ],
+   "hit_ids": [
+    "hl2H0028",
+    "hl2H0027",
+    "hl2H0029",
+    "hl2H0026",
+    "hl2H0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"四步审批中倒数第二步是第 III 步，其紧接的上一步是第 II 步“再把配置中心切到新值”，由 passage 2 记录。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 8 批”，但没有任何 passage 记载第 8 批或能被确认为该批次，因此按编号规则无法匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-017",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2A0034"
+   ],
+   "hit_ids": [
+    "hl2A0032",
+    "hl2A0036",
+    "hl2A0030",
+    "hl2A0034",
+    "hl2A0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 1 步（I）先把旧实例摘掉流量，日期 2026-03-04，是四步中最早发生的，passage 3 首次记录了该信息。\"}",
+    "{\"position\": 3, \"reason\": \"第 1 步（先把旧实例摘掉流量）记录的发生日期 2026-03-04 早于第 3 步（2026-05-12）和第 4 步（2026-09-28），故四步中最早发生的是第 1 步，passage 3 首次给出该信息。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-018",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2A0035"
+   ],
+   "hit_ids": [
+    "hl2A0033",
+    "hl2A0037",
+    "hl2A0030",
+    "hl2A0034",
+    "hl2A0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是四步中倒数第二步（第 3 步）之前的上一步，即第 2 步，但所有候选段落只记录了第 1、3、4 步，没有任何段落记录第 2 步的内容。\"}",
+    "{\"position\": null, \"reason\": \"倒数第二步是第 3 步（III），其紧接的上一步是第 2 步（II），但没有任何 passage 记录第 2 步的内容。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-019",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2B0034"
+   ],
+   "hit_ids": [
+    "hl2B0036",
+    "hl2B0034",
+    "hl2B0035",
+    "hl2B0037",
+    "hl2B0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是“第 10 批”，但没有任何 passage 记录该批次编号，无法确认这些步骤属于第 10 批。\"}",
+    "{\"position\": 2, \"reason\": \"第 1 步（先把旧实例摘掉流量）日期 2026-03-04 是四步中最早的，且该步明确标注为第 1 步（I）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-020",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2B0035"
+   ],
+   "hit_ids": [
+    "hl2B0036",
+    "hl2B0035",
+    "hl2B0037",
+    "hl2B0034",
+    "hl2B0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"倒数第二步是第 3 步，其紧接的上一步是第 2 步，passage 2 明确记录了搜索服务灰度第 2 步为“再把配置中心切到新值”。\"}",
+    "{\"position\": 2, \"reason\": \"倒数第二步是四步中的第 3 步，其紧接的上一步是第 2 步，而 passage 2 正是搜索服务灰度第 2 步（把配置中心切到新值）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-021",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2C0034"
+   ],
+   "hit_ids": [
+    "hl2C0034",
+    "hl2C0036",
+    "hl2C0037",
+    "hl2C0035",
+    "hl2C0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 步（先把旧实例摘掉流量）发生日期 2026-03-04，是四步中最早的，且明确属于正式查询接口的接口。\"}",
+    "{\"position\": 1, \"reason\": \"查询接口四步中第 1 步（摘掉旧实例流量）日期 2026-03-04 最早，早于第 3 步 2026-05-12、第 2 步 2026-07-18 和第 4 步 2026-09-28，故最先发生的是第 1 步。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-022",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2C0035"
+   ],
+   "hit_ids": [
+    "hl2C0037",
+    "hl2C0034",
+    "hl2C0036",
+    "hl2C0035",
+    "hl2C0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"四步中的倒数第二步是第 3 步，其紧接的上一步是第 2 步，即查询接口的第 2 步（II）'再把配置中心切到新值'，由 passage 4 记录。\"}",
+    "{\"position\": 4, \"reason\": \"四步中倒数第二步是第 3 步，其紧接的上一步是第 2 步，第 4 段明确记录查询接口第 2 步为“再把配置中心切到新值”。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-023",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "earliest",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2D0034"
+   ],
+   "hit_ids": [
+    "hl2D0035",
+    "hl2D0036",
+    "hl2D0034",
+    "hl2D0037",
+    "hl2D0015"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 1 步（先把旧实例摘掉流量）的日期 2026-03-04 是四步中最早的，故最先发生。\"}",
+    "{\"position\": 3, \"reason\": \"第 1 步（先把旧实例摘掉流量）的发生日期 2026-03-04 是四步中最早的，故最先发生的是第 1 步，对应第 3 条记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p5-024",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P5",
+   "subtype": "before",
+   "gold_kind": "order",
+   "neg_class": null,
+   "gold": [
+    "hl2D0035"
+   ],
+   "hit_ids": [
+    "hl2D0035",
+    "hl2D0034",
+    "hl2D0036",
+    "hl2D0037",
+    "hl2D0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"倒数第二步是第 3 步，其紧接的上一步是第 2 步，而第 1 条正是本机 值班手册 交接第 2 步（再把配置中心切到新值），第 5 条虽同为第 2 步但属于 定时任务 而非 值班手册。\"}",
+    "{\"position\": 1, \"reason\": \"倒数第二步是第 3 步，其紧接的上一步是第 2 步，而第 1 条正是本机 值班手册 交接第 2 步（再把配置中心切到新值），第 5 条虽同为第 2 步但属于 定时任务 而非 值班手册。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-001",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2A0038"
+   ],
+   "hit_ids": [
+    "hl2A0038",
+    "hl2A0039",
+    "hl2A0032",
+    "hl2A0036",
+    "hl2A0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了这次因上次故障复盘结论要求而改健康检查路径的原因，而其他段落要么是另一次审计要求的调整，要么是无关的步骤或实测记录。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了这次改健康检查路径的原因是上次故障的复盘结论要求，而 passage 2 是另一次因审计要求的改动。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-002",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2A0038"
+   ],
+   "hit_ids": [
+    "hl2A0038",
+    "hl2A0039",
+    "hl2A0032",
+    "hl2A0036",
+    "hl2A0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了因上次故障复盘结论而调整健康检查路径的那次上线，具体做法是把重试从 0 次调到 2 次，与问题的原因锚点完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the only one whose stated cause is the last failure's postmortem conclusion, and it records the concrete adjustment: retries raised from 0 to 2.\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-003",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2A0038"
+   ],
+   "hit_ids": [
+    "hl2A0038",
+    "hl2A0039",
+    "hl2A0032",
+    "hl2A0036",
+    "hl2A0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是健康检查路径最终调成多少，而段落1虽然匹配“复盘结论要求”这一锚点，但记录的却是重试次数从0调到2，属于用相关字段替代所问属性，没有任何段落记录健康检查路径本身的最终值。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 is the only record where the health check path was changed because of the last incident's retrospective conclusion, and it states the final value was set to 2次.\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-004",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2B0038"
+   ],
+   "hit_ids": [
+    "hl2B0038",
+    "hl2B0039",
+    "hl2B0021",
+    "hl2B0019",
+    "hl2B0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了因对接方反馈超时偏多而调整放量档位的那次灰度，其原因是超时偏多，与问题锚定的事件完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了灰度组风控服务因对接方反馈超时偏多而改放量档位的那次调整，其前因正是问题所问的原因。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-005",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2B0038"
+   ],
+   "hit_ids": [
+    "hl2B0038",
+    "hl2B0039",
+    "hl2B0019",
+    "hl2B0021",
+    "hl2B0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第1段记录了因对接方反馈超时偏多而调整放量档位的那次灰度，具体做法是把连接池上限从50调到200。\"}",
+    "{\"position\": 1, \"reason\": \"问题锚定的是'对接方反馈超时偏多'那一次改放量档位，只有段落1记录了该次调整的具体做法（连接池上限从50调到200），其余段落是另一次调整或不同来源的说法。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-006",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2B0038"
+   ],
+   "hit_ids": [
+    "hl2B0038",
+    "hl2B0039",
+    "hl2B0020",
+    "hl2B0019",
+    "hl2B0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第1条记录了因对接方反馈超时偏多而调整放量档位的那次灰度，且明确改完后现值为200；第2条是另一次不同原因的调整，其余只是不同来源的说法。\"}",
+    "{\"position\": 1, \"reason\": \"问题锚定的是'对接方反馈超时偏多'那一次改放量档位的事件，只有第1条记录了该事件且明确改完后放量档位现值为200。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-007",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2C0038"
+   ],
+   "hit_ids": [
+    "hl2C0038",
+    "hl2F0031",
+    "hl2C0039",
+    "hl2C0018",
+    "hl2B0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了正式对账接口改超时的原因是容量水位连续三天超阈值，与问题的锚定事件完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了正式对账接口因容量水位连续三天超阈值而改超时的那次调整，其前因正是问题所问的改参数原因。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-008",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2C0038"
+   ],
+   "hit_ids": [
+    "hl2C0038",
+    "hl2F0031",
+    "hl2B0038",
+    "hl2C0039",
+    "hl2C0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录的正是正式对账接口因容量水位连续三天超阈值而改超时的事件，并给出具体做法（灰度比例从 5% 调到 10%），与问题的实体、属性和原因完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了正式对账接口因容量水位连续三天超阈值而改超时，具体做法是把灰度比例从 5% 调到 10%，与问题的锚定原因和对象完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-009",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2C0038"
+   ],
+   "hit_ids": [
+    "hl2C0038",
+    "hl2F0031",
+    "hl2C0001",
+    "hl2C0018",
+    "hl2C0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录的正是正式对账接口因容量水位连续三天超阈值而改超时的那次，并明确给出改完后超时的现值是 10%。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了正式对账接口因容量水位连续三天超阈值而改超时，且明确改完后超时现值为 10%，与问题的锚定事件完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-010",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2D0038"
+   ],
+   "hit_ids": [
+    "hl2D0038",
+    "hl2D0039",
+    "hl2A0039",
+    "hl2G0031",
+    "hl2D0012"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了本机定时任务交接中因审计要求留出追溯窗口而改告警接收人这一事件，并明确给出原因是审计要求留出追溯窗口。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了本机定时任务交接中因审计要求留出追溯窗口而改告警接收人这一事件，并明确给出原因是审计要求留出追溯窗口。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-011",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2D0038"
+   ],
+   "hit_ids": [
+    "hl2D0038",
+    "hl2D0039",
+    "hl2A0039",
+    "hl2G0031",
+    "hl2D0012"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录的正是本机定时任务交接中因审计要求留出追溯窗口而改告警接收人的那次，具体做法是把分批大小从 1000 行调到 5000 行。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 matches the anchor (本机定时任务交接、改告警接收人、因审计要求留出追溯窗口) and states the adjustment: 分批大小从 1000 行调到 5000 行。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-012",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2D0038"
+   ],
+   "hit_ids": [
+    "hl2D0038",
+    "hl2D0039",
+    "hl2D0031",
+    "hl2A0039",
+    "hl2D0012"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录的正是本机定时任务交接中因审计要求留出追溯窗口而改告警接收人那次，并明确最终现值为 5000 行。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了本机定时任务交接中因审计要求留出追溯窗口而改告警接收人，且明确最终现值为 5000 行。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-013",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2E0030"
+   ],
+   "hit_ids": [
+    "hl2E0030",
+    "hl2E0031",
+    "hl2E0016",
+    "hl2E0015",
+    "hl2E0017"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了命名规范会议中因迁移演练暴露校验缺口而调整生效时间的那次改动，其前因正是问题所问的修改原因。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了因迁移演练暴露校验缺口而调整生效时间的那次改动，其前因正是问题所问的修改原因。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-014",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2E0030"
+   ],
+   "hit_ids": [
+    "hl2E0030",
+    "hl2E0031",
+    "hl2E0027",
+    "hl2E0016",
+    "hl2E0028"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第1段明确记录了因迁移演练暴露校验缺口而调整生效时间的那次会议，具体做法是把观察窗口从5分钟调到15分钟。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了因迁移演练暴露校验缺口而调整生效时间的那次会议，具体做法是把观察窗口从 5 分钟调到 15 分钟，与问题的锚定原因完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-015",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2E0030"
+   ],
+   "hit_ids": [
+    "hl2E0030",
+    "hl2E0027",
+    "hl2E0031",
+    "hl2E0016",
+    "hl2E0015"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了因迁移演练暴露校验缺口而调整生效时间的那次，最终现值为 15 分钟，与问题的原因锚点完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了因迁移演练暴露校验缺口而调整生效时间的那次，并明确改完后生效时间的现值是 15 分钟。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-016",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2F0030"
+   ],
+   "hit_ids": [
+    "hl2F0030",
+    "hl2F0031",
+    "hl2C0039",
+    "hl2F0016",
+    "hl2F0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了支付回调故障中因压测发现长尾抖动而调整熔断阈值的原因，与问题的锚定事件完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了支付回调故障中因压测发现长尾抖动而改熔断阈值的原因，与问题锚定的那一回完全匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-017",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2F0030"
+   ],
+   "hit_ids": [
+    "hl2F0030",
+    "hl2F0031",
+    "hl2C0039",
+    "hl2F0016",
+    "hl2F0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了支付回调故障中因压测发现长尾抖动而调整熔断阈值的具体做法（超时从 1 秒调到 3 秒），与问题的锚定事件完全匹配；Passage 2 是另一次因容量水位触发的调整，不匹配。\"}",
+    "{\"position\": 1, \"reason\": \"问题锚定的是支付回调故障中因压测长尾抖动而改熔断阈值的那一次，只有第1段同时匹配该故障、该原因并给出具体调整（超时从1秒调到3秒）；第2段原因是容量水位，第3段是对账接口，第4、5段只是对现值的说法而非那次调整。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-018",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2F0030"
+   ],
+   "hit_ids": [
+    "hl2F0030",
+    "hl2F0031",
+    "hl2F0016",
+    "hl2F0014",
+    "hl2F0015"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题锚定的是“压测时发现长尾抖动”那一次调整，只有第 1 段同时匹配该前因并明确给出最终值 3 秒；第 2 段是另一次因容量水位的调整，第 3–5 段只是对故障阈值的不同来源说法，未锚定该事件。\"}",
+    "{\"position\": 1, \"reason\": \"问题锚定的是“压测发现长尾抖动”那一次调整，只有第 1 段同时匹配该前因并明确给出最终现值为 3 秒；第 2 段是另一次因容量水位触发的调整，第 3–5 段只是无锚点的传闻说法。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-019",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "gist",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2G0030"
+   ],
+   "hit_ids": [
+    "hl2G0030",
+    "hl2G0031",
+    "hl2G0027",
+    "hl2G0028",
+    "hl2G0002"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了生产库用户档案迁移中因上次故障复盘结论要求而改校验方式的那次调整，并给出原因是复盘结论要求，与问题的锚定事件完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了生产库用户档案迁移中因上次故障复盘结论要求而改校验方式的那次调整，并给出原因是复盘结论要求。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-020",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "action",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2G0030"
+   ],
+   "hit_ids": [
+    "hl2G0030",
+    "hl2G0031",
+    "hl2G0028",
+    "hl2G0027",
+    "hl2A0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产库用户档案迁移中因上次故障复盘结论而改校验方式的那次调整，具体做法是把重试从 0 次调到 2 次。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产库用户档案迁移中因上次故障复盘结论而改校验方式的那次调整，具体做法是把重试从 0 次调到 2 次。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "p6-021",
+   "layer": "H6",
+   "system": "mem0",
+   "pred_rel": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "type": "P6",
+   "subtype": "value",
+   "gold_kind": "gist",
+   "neg_class": null,
+   "gold": [
+    "hl2G0030"
+   ],
+   "hit_ids": [
+    "hl2G0030",
+    "hl2G0027",
+    "hl2G0002",
+    "hl2G0028",
+    "hl2G0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了因上次故障复盘结论要求而调整校验方式，最终现值为 2 次，与问题的原因锚点和最终值完全匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了因上次故障复盘结论要求而调整校验方式，最终现值为 2 次，与问题的原因锚点完全匹配。\"}"
+   ],
+   "judge_err": []
+  }
+ ],
+ "negative_control": {
+  "h6_no_answer": {
+   "n": 12,
+   "fp": 2,
+   "fp_rate": 0.166667,
+   "ci": [
+    0.046965,
+    0.448031
+   ],
+   "pass_lt20pct": true
+  },
+  "h6_forget_post": {
+   "n": 12,
+   "fp": 0,
+   "fp_rate": 0.0,
+   "ci": [
+    0.0,
+    0.242494
+   ],
+   "pass_lt20pct": true
+  }
+ }
+}

@@ -1,0 +1,16 @@
+# 复现依赖入口（T104 / task-99）——**本文件不可直接 pip install**（两套依赖互斥：openai 3.48 vs 2.54）
+#
+# 正确用法：按你要跑的系统，二选一装
+#   mem0 存储/检索层：
+#       python3.12 -m venv ~/.venvs/mem0-h6
+#       ~/.venvs/mem0-h6/bin/python -m pip install -r requirements-mem0-h6.txt
+#   Hy 抽取式层 + 判官：
+#       python3.12 -m venv ~/.venvs/hy
+#       ~/.venvs/hy/bin/python -m pip install -r requirements-hy.txt
+#
+# 清单来源：直接读两个既有 venv 的 dist-info（importlib.metadata），逐包钉版本，无手抄。
+# 关键钉子：mem0-h6 → mem0ai==2.2.1 / chromadb==1.5.9 / openai==3.48.0 / qdrant-client==1.20.0
+#           hy      → openai==2.54.0 / tiktoken==0.14.0 / rank-bm25==0.2.2 / jieba==0.42.1
+# 已知坑：~/.venvs/mem0-h6/bin/pip 不存在（建 venv 时未装 pip）→ 先 python -m ensurepip --upgrade
+-r requirements-mem0-h6.txt   # ← 只在一个环境里取消注释，或按上面命令行显式指定
+-r requirements-hy.txt        # ← 同上；两者不要同时启用

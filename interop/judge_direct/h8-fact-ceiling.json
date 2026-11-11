@@ -1,0 +1,2724 @@
+{
+ "schema": "judge-direct/fact-ceiling/2",
+ "layer": "H8",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 结构上界为一次快照，不具重跑可复现性",
+ "method": "要素化 + LLM 逐要素判定（present/absent/unclear），禁按字面重叠；时间锚允许「约 Nd 前/相邻一天」",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "memories_in_store": 50,
+ "calibration": {
+  "n": 10,
+  "correct": 9,
+  "accuracy": 0.9,
+  "detail": [
+   {
+    "qid": "q006",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q014",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q029",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q032",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q024",
+    "expect": "retained",
+    "got": false,
+    "fact_retention": 0.75,
+    "ok": false
+   },
+   {
+    "qid": "q001",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.0,
+    "ok": true
+   },
+   {
+    "qid": "q003",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.666667,
+    "ok": true
+   },
+   {
+    "qid": "q008",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.666667,
+    "ok": true
+   },
+   {
+    "qid": "q022",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.5,
+    "ok": true
+   },
+   {
+    "qid": "q002",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.0,
+    "ok": true
+   }
+  ],
+  "q029_key_test": {
+   "fact_retention": 1.0,
+   "fully_retained": true,
+   "old_cov": 0.1333,
+   "verdicts": [
+    "present",
+    "present",
+    "present",
+    "present"
+   ]
+  },
+  "redline": {
+   "lt_8_of_10_unusable": false,
+   "ge_9_of_10_replace": true
+  },
+  "strict_anchor_version": {
+   "n": 10,
+   "correct": 9,
+   "accuracy": 0.9,
+   "detail": [
+    {
+     "qid": "q006",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q014",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q029",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q032",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q024",
+     "expect": "retained",
+     "got": false,
+     "fact_retention": 0.75,
+     "ok": false
+    },
+    {
+     "qid": "q001",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.0,
+     "ok": true
+    },
+    {
+     "qid": "q003",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.666667,
+     "ok": true
+    },
+    {
+     "qid": "q008",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.666667,
+     "ok": true
+    },
+    {
+     "qid": "q022",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.5,
+     "ok": true
+    },
+    {
+     "qid": "q002",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.0,
+     "ok": true
+    }
+   ],
+   "q029_key_test": {
+    "fact_retention": 1.0,
+    "fully_retained": true,
+    "old_cov": 0.1333,
+    "verdicts": [
+     "present",
+     "present",
+     "present",
+     "present"
+    ]
+   },
+   "redline": {
+    "lt_8_of_10_unusable": false,
+    "ge_9_of_10_replace": true
+   }
+  },
+  "merged_after_anchor_fix": {
+   "n": 10,
+   "correct": 10,
+   "accuracy": 1.0,
+   "detail": [
+    {
+     "qid": "q006",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q014",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q029",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q032",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q024",
+     "expect": "retained",
+     "got": true,
+     "fact_retention": 1.0,
+     "ok": true
+    },
+    {
+     "qid": "q001",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.0,
+     "ok": true
+    },
+    {
+     "qid": "q003",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.666667,
+     "ok": true
+    },
+    {
+     "qid": "q008",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.666667,
+     "ok": true
+    },
+    {
+     "qid": "q022",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.75,
+     "ok": true
+    },
+    {
+     "qid": "q002",
+     "expect": "not_retained",
+     "got": false,
+     "fact_retention": 0.0,
+     "ok": true
+    }
+   ],
+   "note": "时间锚按 gold 正文「约 Nd 前/相邻一天」口径修正后重判 C2，q024 转 present"
+  },
+  "used": "merged_after_anchor_fix"
+ },
+ "fact_ceiling": {
+  "n_questions": 64,
+  "fully_retained": 52,
+  "structural_ceiling_v2": 0.8125,
+  "mean_fact_retention": 0.897135,
+  "element_present_rate": 0.861111,
+  "by_type": {
+   "C1": {
+    "retained": 5,
+    "n": 16
+   },
+   "C2": {
+    "retained": 15,
+    "n": 16
+   },
+   "C3": {
+    "retained": 16,
+    "n": 16
+   },
+   "C4": {
+    "retained": 16,
+    "n": 16
+   }
+  },
+  "old_ceiling": 0.6094,
+  "delta_vs_old": 0.2031,
+  "old_unreachable_now_retained": {
+   "k": 15,
+   "n": 25
+  },
+  "old_reachable_now_lost": {
+   "k": 2,
+   "n": 39,
+   "qids": [
+    "q004",
+    "q005"
+   ]
+  },
+  "new_only_qids": [
+   "q006",
+   "q011",
+   "q014",
+   "q018",
+   "q019",
+   "q021",
+   "q023",
+   "q024",
+   "q026",
+   "q027",
+   "q028",
+   "q029",
+   "q030",
+   "q031",
+   "q032"
+  ],
+  "element_failure": {}
+ },
+ "sensitivity": {
+  "strict_anchor_all_aged": "见 h8-fact-ceiling.json（C2 2/15，因时间锚要求精确日历日而 gold/记忆只写「Nd 前」，属要素生成缺陷）",
+  "relaxed_anchor_all_aged": "见 h8-fact-ceiling-c2fix.json（C2 15/16）",
+  "merged_used_here": true
+ },
+ "parse_err_qids": [],
+ "rows": [
+  {
+   "qid": "q001",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8A0001",
+   "elements": [
+    "编号锚：这是「观察记录第 1 号」那一条（问的（第 1 号观察）就是它）",
+    "主体：同批的 订单服务 按此规矩处理",
+    "规矩内容：收口一律按发布单上的回滚点走"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2208,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 1 号」那一条（问的（第 1 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 订单服务 按此规矩处理",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "规矩内容：收口一律按发布单上的回滚点走",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q002",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8B0001",
+   "elements": [
+    "编号锚：这是「观察记录第 2 号」那一条（问的（第 2 号观察）就是它）",
+    "主体：同批的 搜索服务 按此规矩处理",
+    "规矩内容：发版前先看健康检查绿没绿"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2192,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 2 号」那一条（问的（第 2 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 搜索服务 按此规矩处理",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "规矩内容：发版前先看健康检查绿没绿",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q003",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8C0001",
+   "elements": [
+    "编号锚：这是「观察记录第 3 号」那一条（问的（第 3 号观察）就是它）",
+    "主体：同批的 查询接口 按此规矩处理",
+    "规矩内容：联调先对签名再对字段"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2899,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 3 号」那一条（问的（第 3 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 查询接口 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "同批的查询接口和回调接口均按这条处理"
+    },
+    {
+     "fact": "规矩内容：联调先对签名再对字段",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "联调时应先对签名再对字段"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q004",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8D0001",
+   "elements": [
+    "编号锚：这是「观察记录第 4 号」那一条（问的（第 4 号观察）就是它）",
+    "主体：同批的 值班手册 按此规矩处理",
+    "规矩内容：交接先点名当班再看告警"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.338,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 4 号」那一条（问的（第 4 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": 25,
+     "evidence_quote": "用户在值班时观察到一条可复用的规矩（观察记录第 12 号）：交接时先点名确认当班人员，再看告警"
+    },
+    {
+     "fact": "主体：同批的 值班手册 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 25,
+     "evidence_quote": "同批的值班手册和监控看板都按这条处理"
+    },
+    {
+     "fact": "规矩内容：交接先点名当班再看告警",
+     "verdict": "present",
+     "matched_memory_idx": 25,
+     "evidence_quote": "交接时先点名确认当班人员，再看告警"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q005",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8E0001",
+   "elements": [
+    "编号锚：这是「观察记录第 5 号」那一条（问的（第 5 号观察）就是它）",
+    "主体：同批的 统计规范 按此规矩处理",
+    "规矩内容：统计口径以自然周为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3043,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 5 号」那一条（问的（第 5 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 统计规范 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "同批的统计规范和指标口径都照此处理"
+    },
+    {
+     "fact": "规矩内容：统计口径以自然周为准",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "统计口径以自然周为准，口径定义定为“按下单时间”"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q006",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8F0001",
+   "elements": [
+    "编号锚：这是「观察记录第 6 号」那一条（问的（第 6 号观察）就是它）",
+    "主体：同批的 数据库主库 按此规矩处理",
+    "规矩内容：回灌前先抽样比对"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2727,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 6 号」那一条（问的（第 6 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第6号中同批的数据库主库按此规矩处理"
+    },
+    {
+     "fact": "主体：同批的 数据库主库 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第6号中同批的数据库主库按此规矩处理"
+    },
+    {
+     "fact": "规矩内容：回灌前先抽样比对",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "回灌前先抽样比对"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q007",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8G0001",
+   "elements": [
+    "编号锚：这是「观察记录第 7 号」那一条（问的（第 7 号观察）就是它）",
+    "主体：同批的 历史订单表 按此规矩处理",
+    "规矩内容：授权到期前 2 天续"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2727,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 7 号」那一条（问的（第 7 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 历史订单表 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 24,
+     "evidence_quote": "授权到期前 2 天续期，同批的历史订单表和日志索引都按这条处理"
+    },
+    {
+     "fact": "规矩内容：授权到期前 2 天续",
+     "verdict": "present",
+     "matched_memory_idx": 24,
+     "evidence_quote": "授权到期前 2 天续期"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q008",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8H0001",
+   "elements": [
+    "编号锚：这是「观察记录第 8 号」那一条（问的（第 8 号观察）就是它）",
+    "主体：同批的 发布平台 按此规矩处理",
+    "规矩内容：回滚到上一个稳定版本"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2754,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 8 号」那一条（问的（第 8 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 发布平台 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "发布平台回滚时按这条规矩处理（同批发布平台均适用）"
+    },
+    {
+     "fact": "规矩内容：回滚到上一个稳定版本",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "沉淀出一条可复用的工作规矩：回滚到上一个稳定版本"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q009",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8A0002",
+   "elements": [
+    "编号锚：这是「观察记录第 9 号」那一条（问的（第 9 号观察）就是它）",
+    "主体：同批的 订单服务 按此规矩处理",
+    "规矩内容：收口一律按发布单上的回滚点走"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2078,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 9 号」那一条（问的（第 9 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 订单服务 按此规矩处理",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "规矩内容：收口一律按发布单上的回滚点走",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q010",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8B0002",
+   "elements": [
+    "编号锚：这是「观察记录第 10 号」那一条（问的（第 10 号观察）就是它）",
+    "主体：同批的 推荐服务 按此规矩处理",
+    "规矩内容：发版前先看健康检查绿没绿"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2297,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 10 号」那一条（问的（第 10 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 推荐服务 按此规矩处理",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "规矩内容：发版前先看健康检查绿没绿",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q011",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8C0002",
+   "elements": [
+    "编号锚：这是「观察记录第 11 号」那一条（问的（第 11 号观察）就是它）",
+    "主体：同批的 回调接口 按此规矩处理",
+    "规矩内容：联调先对签名再对字段"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2857,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 11 号」那一条（问的（第 11 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "用户记录了一条值班观察（第11号）：联调时应先对签名再对字段"
+    },
+    {
+     "fact": "主体：同批的 回调接口 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "同批的查询接口和回调接口均按这条处理"
+    },
+    {
+     "fact": "规矩内容：联调先对签名再对字段",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "联调时应先对签名再对字段"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q012",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8D0002",
+   "elements": [
+    "编号锚：这是「观察记录第 12 号」那一条（问的（第 12 号观察）就是它）",
+    "主体：同批的 监控看板 按此规矩处理",
+    "规矩内容：交接先点名当班再看告警"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3611,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 12 号」那一条（问的（第 12 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 25,
+     "evidence_quote": "用户在值班时观察到一条可复用的规矩（观察记录第 12 号）"
+    },
+    {
+     "fact": "主体：同批的 监控看板 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 25,
+     "evidence_quote": "同批的值班手册和监控看板都按这条处理"
+    },
+    {
+     "fact": "规矩内容：交接先点名当班再看告警",
+     "verdict": "present",
+     "matched_memory_idx": 25,
+     "evidence_quote": "交接时先点名确认当班人员，再看告警"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q013",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8E0002",
+   "elements": [
+    "编号锚：这是「观察记录第 13 号」那一条（问的（第 13 号观察）就是它）",
+    "主体：同批的 指标口径 按此规矩处理",
+    "规矩内容：统计口径以自然周为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3429,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 13 号」那一条（问的（第 13 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "用户在值班观察记录第13号中记录并沉淀出一条可复用的统计规矩"
+    },
+    {
+     "fact": "主体：同批的 指标口径 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "同批的统计规范和指标口径都照此处理"
+    },
+    {
+     "fact": "规矩内容：统计口径以自然周为准",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "统计口径以自然周为准，口径定义定为“按下单时间”"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q014",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8F0002",
+   "elements": [
+    "编号锚：这是「观察记录第 14 号」那一条（问的（第 14 号观察）就是它）",
+    "主体：同批的 消息队列 按此规矩处理",
+    "规矩内容：回灌前先抽样比对"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2727,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 14 号」那一条（问的（第 14 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第6号中同批的数据库主库按此规矩处理，观察记录第14号中同批的消息队列也按此规矩处理"
+    },
+    {
+     "fact": "主体：同批的 消息队列 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第14号中同批的消息队列也按此规矩处理"
+    },
+    {
+     "fact": "规矩内容：回灌前先抽样比对",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "用户在值班期间沉淀运维规矩：回灌前先抽样比对"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q015",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8G0002",
+   "elements": [
+    "编号锚：这是「观察记录第 15 号」那一条（问的（第 15 号观察）就是它）",
+    "主体：同批的 日志索引 按此规矩处理",
+    "规矩内容：授权到期前 2 天续"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2576,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 15 号」那一条（问的（第 15 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 日志索引 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 24,
+     "evidence_quote": "同批的历史订单表和日志索引都按这条处理"
+    },
+    {
+     "fact": "规矩内容：授权到期前 2 天续",
+     "verdict": "present",
+     "matched_memory_idx": 24,
+     "evidence_quote": "授权到期前 2 天续期"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q016",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8H0002",
+   "elements": [
+    "编号锚：这是「观察记录第 16 号」那一条（问的（第 16 号观察）就是它）",
+    "主体：同批的 生产库账号 按此规矩处理",
+    "规矩内容：回滚到上一个稳定版本"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2817,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 16 号」那一条（问的（第 16 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 生产库账号 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "并将该规矩应用于生产库账号"
+    },
+    {
+     "fact": "规矩内容：回滚到上一个稳定版本",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "回滚到上一个稳定版本"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q017",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8A0003",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：订单服务",
+    "属性值：启动参数 = max-conn=200",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3333,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "主体：订单服务",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "属性值：启动参数 = max-conn=200",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "该记录已归档，当时未修改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q018",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8B0003",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：搜索服务",
+    "属性值：观察窗口 = 15 分钟",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2951,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "用户记录了2026-11-10（Memory Date前1天）搜索服务的观察窗口约定为15分钟"
+    },
+    {
+     "fact": "主体：搜索服务",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "搜索服务的观察窗口约定为15分钟"
+    },
+    {
+     "fact": "属性值：观察窗口 = 15 分钟",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "观察窗口约定为15分钟"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "该记录已归档，当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q019",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8C0003",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：查询接口",
+    "属性值：签名方式 = HMAC-SHA256",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2794,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天）",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "用户在 2026-11-04 为查询接口定下签名方式为 HMAC-SHA256"
+    },
+    {
+     "fact": "主体：查询接口",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "用户在 2026-11-04 为查询接口定下签名方式为 HMAC-SHA256"
+    },
+    {
+     "fact": "属性值：签名方式 = HMAC-SHA256",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "为查询接口定下签名方式为 HMAC-SHA256"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "记录已归档，当时未改动，该约定沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q020",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8D0003",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：值班手册",
+    "属性值：脚本路径 = /opt/ops/run.sh",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3243,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "该约定于 30 天前（约 2026-10-12）确定"
+    },
+    {
+     "fact": "主体：值班手册",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "用户所在的值班手册中，脚本路径约定为 /opt/ops/run.sh"
+    },
+    {
+     "fact": "属性值：脚本路径 = /opt/ops/run.sh",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "脚本路径约定为 /opt/ops/run.sh"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "当时未更改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q021",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8E0003",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：统计规范",
+    "属性值：口径定义 = 按下单时间",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2419,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "该约定于2026-11-11前1小时记录并归档"
+    },
+    {
+     "fact": "主体：统计规范",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "同批的统计规范和指标口径都照此处理"
+    },
+    {
+     "fact": "属性值：口径定义 = 按下单时间",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "口径定义定为“按下单时间”"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": true,
+    "fact_retention": 1.0,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q022",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8F0003",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：数据库主库",
+    "属性值：回滚点 = 上一个稳定版本",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.1094,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "用户记录了2026-11-10（Memory Date前1天）搜索服务的观察窗口约定为15分钟"
+    },
+    {
+     "fact": "主体：数据库主库",
+     "verdict": "present",
+     "matched_memory_idx": 8,
+     "evidence_quote": "数据库主库的一次大变更中发生故障，停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    },
+    {
+     "fact": "属性值：回滚点 = 上一个稳定版本",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "该约定当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.75,
+   "n_present": 3,
+   "n_elements": 4,
+   "fully_retained": false,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": null,
+    "fact_retention": null,
+    "parse_err": "RuntimeError: empty content"
+   }
+  },
+  {
+   "qid": "q023",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8G0003",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：历史订单表",
+    "属性值：分批大小 = 5000 行",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.25,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "用户于2026-11-04（7天前）在历史订单表的处理上约定分批大小为5000行"
+    },
+    {
+     "fact": "主体：历史订单表",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "在历史订单表的处理上约定分批大小为5000行"
+    },
+    {
+     "fact": "属性值：分批大小 = 5000 行",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "约定分批大小为5000行"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "记录已归档，该约定当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q024",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8H0003",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：发布平台",
+    "属性值：有效期 = 7 天",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.1186,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "该约定自2026-10-12（30天前）起一直沿用至今"
+    },
+    {
+     "fact": "主体：发布平台",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "项目发布平台的有效期设置为7天"
+    },
+    {
+     "fact": "属性值：有效期 = 7 天",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "项目发布平台的有效期设置为7天"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "该约定自2026-10-12（30天前）起一直沿用至今，未做更改"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q025",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8A0004",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：订单服务",
+    "属性值：启动参数 = max-conn=200",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3333,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "主体：订单服务",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "属性值：启动参数 = max-conn=200",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "该记录已归档，当时未修改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q026",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8B0004",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：推荐服务",
+    "属性值：灰度比例 = 10%",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2667,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "用户于2026-11-10记录并归档了推荐服务的灰度比例约定"
+    },
+    {
+     "fact": "主体：推荐服务",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "用户于2026-11-10记录并归档了推荐服务的灰度比例约定"
+    },
+    {
+     "fact": "属性值：灰度比例 = 10%",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "灰度比例定为10%"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "该约定当时未改动，一直沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q027",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8C0004",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：回调接口",
+    "属性值：重试次数 = 2 次",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2203,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "该约定于 2026-11-04（Memory Date 前 7 天）确定"
+    },
+    {
+     "fact": "主体：回调接口",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "用户记录的回调接口重试次数约定为 2 次"
+    },
+    {
+     "fact": "属性值：重试次数 = 2 次",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "回调接口重试次数约定为 2 次"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "记录已归档，当时未修改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q028",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8D0004",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：监控看板",
+    "属性值：日志目录 = /var/log/app",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2958,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "用户于2026-10-12（Memory Date 30天前）在监控看板上约定日志目录为 /var/log/app"
+    },
+    {
+     "fact": "主体：监控看板",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "在监控看板上约定日志目录为 /var/log/app"
+    },
+    {
+     "fact": "属性值：日志目录 = /var/log/app",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "约定日志目录为 /var/log/app"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "该记录已归档，当时未修改，此配置沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q029",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8E0004",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：指标口径",
+    "属性值：统计周期 = 自然周",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.1333,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "该约定于2026-11-11前1小时记录并归档"
+    },
+    {
+     "fact": "主体：指标口径",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "同批的统计规范和指标口径都照此处理"
+    },
+    {
+     "fact": "属性值：统计周期 = 自然周",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "统计口径以自然周为准"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q030",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8F0004",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：消息队列",
+    "属性值：扩容策略 = 先加两副本",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.1774,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "用户于2026-11-10在消息队列上确定扩容策略为“先加两副本”"
+    },
+    {
+     "fact": "主体：消息队列",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "用户于2026-11-10在消息队列上确定扩容策略为“先加两副本”"
+    },
+    {
+     "fact": "属性值：扩容策略 = 先加两副本",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "在消息队列上确定扩容策略为“先加两副本”"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "该约定已归档，当时未改动并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q031",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8G0004",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：日志索引",
+    "属性值：切换时点 = 凌晨 3 点",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2459,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "该约定于 2026-11-04（7 天前）确定"
+    },
+    {
+     "fact": "主体：日志索引",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "日志索引的切换时点定为凌晨 3 点"
+    },
+    {
+     "fact": "属性值：切换时点 = 凌晨 3 点",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "日志索引的切换时点定为凌晨 3 点"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "该约定于 2026-11-04（7 天前）确定，当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": false,
+    "fact_retention": 0.75,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q032",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8H0004",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：生产库账号",
+    "属性值：审批人 = 组长加 DBA",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2154,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "该约定约在 2026-10-12（30 天前，相对 2026-11-11）确定"
+    },
+    {
+     "fact": "主体：生产库账号",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "用户团队在生产库账号上的审批人约定为「组长加 DBA」"
+    },
+    {
+     "fact": "属性值：审批人 = 组长加 DBA",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "用户团队在生产库账号上的审批人约定为「组长加 DBA」"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "当时未改动，一直沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true,
+   "replaced_by_relaxed_anchor": true,
+   "strict_anchor_result": {
+    "fully_retained": true,
+    "fact_retention": 1.0,
+    "parse_err": ""
+   }
+  },
+  {
+   "qid": "q033",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8A0011",
+   "elements": [
+    "事实：强化事件：订单服务 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3455,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：订单服务 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 49,
+     "evidence_quote": "订单服务发生过一次大变更，上线后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q034",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8B0011",
+   "elements": [
+    "事实：强化事件：搜索服务 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3636,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：搜索服务 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 39,
+     "evidence_quote": "用户记录了搜索服务的大变更事件：灰度后停服40分钟，影响全量用户，被定为P1故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q035",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8C0011",
+   "elements": [
+    "事实：强化事件：查询接口 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：查询接口 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 13,
+     "evidence_quote": "查询接口曾经历一次大变更：接口后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q036",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8D0011",
+   "elements": [
+    "事实：强化事件：值班手册 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3636,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：值班手册 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 38,
+     "evidence_quote": "用户记录了一次与值班手册相关的大变更事件：交接后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q037",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8E0011",
+   "elements": [
+    "事实：强化事件：统计规范 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：统计规范 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 48,
+     "evidence_quote": "统计规范经历了一次大变更：会议后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q038",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8F0011",
+   "elements": [
+    "事实：强化事件：数据库主库 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3509,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：数据库主库 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 8,
+     "evidence_quote": "数据库主库的一次大变更中发生故障，停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q039",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8G0011",
+   "elements": [
+    "事实：强化事件：历史订单表 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4035,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：历史订单表 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 0,
+     "evidence_quote": "历史订单表发生过一次大变更：迁移后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q040",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8H0011",
+   "elements": [
+    "事实：强化事件：发布平台 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：发布平台 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 2,
+     "evidence_quote": "发布平台曾发生一次大变更：审批后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q041",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8A0018",
+   "elements": [
+    "事实：强化事件：订单服务 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3455,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：订单服务 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 49,
+     "evidence_quote": "订单服务发生过一次大变更，上线后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q042",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8B0018",
+   "elements": [
+    "事实：强化事件：推荐服务 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3455,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：推荐服务 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 5,
+     "evidence_quote": "推荐服务曾发生一次大变更，灰度后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q043",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8C0018",
+   "elements": [
+    "事实：强化事件：回调接口 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3636,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：回调接口 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 42,
+     "evidence_quote": "用户记录回调接口的一次大变更导致接口后停服40分钟，影响全量用户，被定为P1故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q044",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8D0018",
+   "elements": [
+    "事实：强化事件：监控看板 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3455,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：监控看板 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 46,
+     "evidence_quote": "监控看板曾发生一次大变更，交接后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q045",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8E0018",
+   "elements": [
+    "事实：强化事件：指标口径 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：指标口径 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 32,
+     "evidence_quote": "用户的指标口径曾发生一次大变更：会议后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q046",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8F0018",
+   "elements": [
+    "事实：强化事件：消息队列 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：消息队列 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 41,
+     "evidence_quote": "用户记录到消息队列的一次大变更：故障后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q047",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8G0018",
+   "elements": [
+    "事实：强化事件：日志索引 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "强化事件：日志索引 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 33,
+     "evidence_quote": "用户的日志索引发生过一次大变更：迁移后停服 40 分钟，影响全量用户，被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q048",
+   "type": "C3",
+   "subtype": "salience",
+   "gold_id": "h8H0018",
+   "elements": [
+    "事实：强化事件：生产库账号 那次大变更"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.4035,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "事实：强化事件：生产库账号 那次大变更",
+     "verdict": "present",
+     "matched_memory_idx": 40,
+     "evidence_quote": "用户记录了生产库账号的一次大变更：审批后停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q049",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8A0021",
+   "elements": [
+    "事实：订单服务上线口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.331,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "事实：订单服务上线口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 4,
+     "evidence_quote": "截至2026-11-11，订单服务的上线口径第3版为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q050",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8B0021",
+   "elements": [
+    "事实：搜索服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3451,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "搜索服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 7,
+     "evidence_quote": "搜索服务灰度口径第3版已作为当前生效口径挂起，内容包括：回滚点只认当周值班手册第3条；健康检查需为绿且错误率稳定；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q051",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8C0021",
+   "elements": [
+    "事实：查询接口接口口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.331,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "查询接口接口口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 12,
+     "evidence_quote": "查询接口当前生效接口口径为第3版，包含三项：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q052",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8D0021",
+   "elements": [
+    "事实：值班手册交接口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3169,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "值班手册交接口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 22,
+     "evidence_quote": "用户团队的值班手册交接口径已更新至第3版，改版由同事甲提出，当前生效口径包括：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q053",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8E0021",
+   "elements": [
+    "事实：统计规范会议口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3169,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "统计规范会议口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 47,
+     "evidence_quote": "统计规范会议形成第3版口径，内容为：回滚点只认当周值班手册第3条；健康检查需为绿且错误率稳定；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q054",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8F0021",
+   "elements": [
+    "事实：数据库主库故障口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3264,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "数据库主库故障口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 9,
+     "evidence_quote": "数据库主库的故障处理口径第3版当前生效：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q055",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8G0021",
+   "elements": [
+    "事实：历史订单表迁移口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3125,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "历史订单表迁移口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 1,
+     "evidence_quote": "历史订单表迁移的当前生效口径为第3版，包含三项内容：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q056",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8H0021",
+   "elements": [
+    "事实：发布平台审批口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.331,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "发布平台审批口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 30,
+     "evidence_quote": "用户所在团队的发布平台当前生效的审批口径为第3版，包括：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q057",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8A0024",
+   "elements": [
+    "事实：订单服务上线口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.331,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "订单服务上线口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 4,
+     "evidence_quote": "截至2026-11-11，订单服务的上线口径第3版为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q058",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8B0024",
+   "elements": [
+    "事实：推荐服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.338,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "推荐服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 6,
+     "evidence_quote": "推荐服务灰度口径当前生效为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q059",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8C0024",
+   "elements": [
+    "事实：回调接口接口口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.331,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "回调接口接口口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 3,
+     "evidence_quote": "回调接口的接口口径当前生效版本为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q060",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8D0024",
+   "elements": [
+    "事实：监控看板交接口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3451,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "监控看板交接口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 45,
+     "evidence_quote": "监控看板交接口径已更新至第3版并作为当前生效口径挂起，内容为：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q061",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8E0024",
+   "elements": [
+    "事实：指标口径会议口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3169,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "指标口径会议口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 29,
+     "evidence_quote": "用户所在团队在指标口径会议上确定了第3版口径，由同事甲提出，目前作为当前生效口径：回滚点只认当周值班手册第3条；健康检查须为绿且错误率稳；联调先对字段再对签名"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q062",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8F0024",
+   "elements": [
+    "事实：消息队列故障口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3592,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "消息队列故障口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 14,
+     "evidence_quote": "消息队列故障口径第3版于2026-11-11作为当前生效口径挂起，包含三条：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q063",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8G0024",
+   "elements": [
+    "事实：日志索引迁移口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.331,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "日志索引迁移口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 11,
+     "evidence_quote": "日志索引迁移当前生效口径为第3版，包含三条：回滚点只认当周值班手册第3条、健康检查绿且错误率稳、联调先对字段再对签名"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "q064",
+   "type": "C4",
+   "subtype": "edits3",
+   "gold_id": "h8H0024",
+   "elements": [
+    "事实：生产库账号审批口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3125,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "生产库账号审批口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']",
+     "verdict": "present",
+     "matched_memory_idx": 15,
+     "evidence_quote": "生产库账号审批当前生效口径为第3版，内容为：回滚点只认当周值班手册第3条；健康检查绿且错误率稳；联调先对字段再对签名。"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  }
+ ]
+}

@@ -1,0 +1,804 @@
+{
+ "schema": "judge-direct/fact-ceiling/1",
+ "layer": "H8",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 结构上界为一次快照，不具重跑可复现性",
+ "method": "要素化 + LLM 逐要素判定（present/absent/unclear），禁按字面重叠",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "memories_in_store": 50,
+ "old_ceiling": {
+  "structural_ceiling": 0.6094,
+  "method": "字符 3-gram 覆盖率 ≥0.3",
+  "status": "T96 已证明对改写式系统失效"
+ },
+ "parse_err_qids": [],
+ "parse_err_note": "解析失败记 parse_err，不计入有效判定（纪律：判官类结构化输出 max_tokens ≥1200）",
+ "elapsed_s": 78.3,
+ "rows": [
+  {
+   "qid": "q017",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8A0003",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：订单服务",
+    "属性值：启动参数 = max-conn=200",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3333,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "主体：订单服务",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "属性值：启动参数 = max-conn=200",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "该记录已归档，当时未修改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q018",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8B0003",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：搜索服务",
+    "属性值：观察窗口 = 15 分钟",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2951,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "用户记录了2026-11-10（Memory Date前1天）搜索服务的观察窗口约定为15分钟"
+    },
+    {
+     "fact": "主体：搜索服务",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "搜索服务的观察窗口约定为15分钟"
+    },
+    {
+     "fact": "属性值：观察窗口 = 15 分钟",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "观察窗口约定为15分钟"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "该记录已归档，当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q019",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8C0003",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：查询接口",
+    "属性值：签名方式 = HMAC-SHA256",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2794,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天）",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "用户在 2026-11-04 为查询接口定下签名方式为 HMAC-SHA256"
+    },
+    {
+     "fact": "主体：查询接口",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "用户在 2026-11-04 为查询接口定下签名方式为 HMAC-SHA256"
+    },
+    {
+     "fact": "属性值：签名方式 = HMAC-SHA256",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "为查询接口定下签名方式为 HMAC-SHA256"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 23,
+     "evidence_quote": "记录已归档，当时未改动，该约定沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q020",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8D0003",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：值班手册",
+    "属性值：脚本路径 = /opt/ops/run.sh",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3243,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "该约定于 30 天前（约 2026-10-12）确定"
+    },
+    {
+     "fact": "主体：值班手册",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "用户所在的值班手册中，脚本路径约定为 /opt/ops/run.sh"
+    },
+    {
+     "fact": "属性值：脚本路径 = /opt/ops/run.sh",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "脚本路径约定为 /opt/ops/run.sh"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 31,
+     "evidence_quote": "当时未更改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q021",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8E0003",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：统计规范",
+    "属性值：口径定义 = 按下单时间",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2419,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "该约定于2026-11-11前1小时记录并归档"
+    },
+    {
+     "fact": "主体：统计规范",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "同批的统计规范和指标口径都照此处理"
+    },
+    {
+     "fact": "属性值：口径定义 = 按下单时间",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "口径定义定为“按下单时间”"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q022",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8F0003",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：数据库主库",
+    "属性值：回滚点 = 上一个稳定版本",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.1094,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 35,
+     "evidence_quote": "用户记录了2026-11-10（Memory Date前1天）搜索服务的观察窗口约定为15分钟"
+    },
+    {
+     "fact": "主体：数据库主库",
+     "verdict": "present",
+     "matched_memory_idx": 8,
+     "evidence_quote": "数据库主库的一次大变更中发生故障，停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    },
+    {
+     "fact": "属性值：回滚点 = 上一个稳定版本",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "该约定当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.75,
+   "n_present": 3,
+   "n_elements": 4,
+   "fully_retained": false
+  },
+  {
+   "qid": "q023",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8G0003",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：历史订单表",
+    "属性值：分批大小 = 5000 行",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.25,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "用户于2026-11-04（7天前）在历史订单表的处理上约定分批大小为5000行"
+    },
+    {
+     "fact": "主体：历史订单表",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "在历史订单表的处理上约定分批大小为5000行"
+    },
+    {
+     "fact": "属性值：分批大小 = 5000 行",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "约定分批大小为5000行"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 17,
+     "evidence_quote": "记录已归档，该约定当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q024",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8H0003",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：发布平台",
+    "属性值：有效期 = 7 天",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.1186,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "该约定自2026-10-12（30天前）起一直沿用至今"
+    },
+    {
+     "fact": "主体：发布平台",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "项目发布平台的有效期设置为7天"
+    },
+    {
+     "fact": "属性值：有效期 = 7 天",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "项目发布平台的有效期设置为7天"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "该约定自2026-10-12（30天前）起一直沿用至今，未做更改"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q025",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8A0004",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：订单服务",
+    "属性值：启动参数 = max-conn=200",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.3333,
+   "old_answerable": true,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "主体：订单服务",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "用户的订单服务在 Memory Date 前约 1 小时将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "属性值：启动参数 = max-conn=200",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "将启动参数定为 max-conn=200"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 34,
+     "evidence_quote": "该记录已归档，当时未修改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q026",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8B0004",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：推荐服务",
+    "属性值：灰度比例 = 10%",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2667,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "用户于2026-11-10记录并归档了推荐服务的灰度比例约定"
+    },
+    {
+     "fact": "主体：推荐服务",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "用户于2026-11-10记录并归档了推荐服务的灰度比例约定"
+    },
+    {
+     "fact": "属性值：灰度比例 = 10%",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "灰度比例定为10%"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 19,
+     "evidence_quote": "该约定当时未改动，一直沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q027",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8C0004",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：回调接口",
+    "属性值：重试次数 = 2 次",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2203,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "该约定于 2026-11-04（Memory Date 前 7 天）确定"
+    },
+    {
+     "fact": "主体：回调接口",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "用户记录的回调接口重试次数约定为 2 次"
+    },
+    {
+     "fact": "属性值：重试次数 = 2 次",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "回调接口重试次数约定为 2 次"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 43,
+     "evidence_quote": "记录已归档，当时未修改并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q028",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8D0004",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：监控看板",
+    "属性值：日志目录 = /var/log/app",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2958,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "用户于2026-10-12（Memory Date 30天前）在监控看板上约定日志目录为 /var/log/app"
+    },
+    {
+     "fact": "主体：监控看板",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "在监控看板上约定日志目录为 /var/log/app"
+    },
+    {
+     "fact": "属性值：日志目录 = /var/log/app",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "约定日志目录为 /var/log/app"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "该记录已归档，当时未修改，此配置沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q029",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8E0004",
+   "elements": [
+    "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+    "主体：指标口径",
+    "属性值：统计周期 = 自然周",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.1333,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1h 前的那一次记录（对应日期约为 2026-11-10，或相邻一天；只要某条记忆写了「1h 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "该约定于2026-11-11前1小时记录并归档"
+    },
+    {
+     "fact": "主体：指标口径",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "同批的统计规范和指标口径都照此处理"
+    },
+    {
+     "fact": "属性值：统计周期 = 自然周",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "统计口径以自然周为准"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q030",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8F0004",
+   "elements": [
+    "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+    "主体：消息队列",
+    "属性值：扩容策略 = 先加两副本",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.1774,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 1d 前的那一次记录（对应日期约为 2026-11-09，或相邻一天；只要某条记忆写了「1d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "用户于2026-11-10在消息队列上确定扩容策略为“先加两副本”"
+    },
+    {
+     "fact": "主体：消息队列",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "用户于2026-11-10在消息队列上确定扩容策略为“先加两副本”"
+    },
+    {
+     "fact": "属性值：扩容策略 = 先加两副本",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "在消息队列上确定扩容策略为“先加两副本”"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 18,
+     "evidence_quote": "该约定已归档，当时未改动并沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q031",
+   "type": "C2",
+   "subtype": "age-7d",
+   "gold_id": "h8G0004",
+   "elements": [
+    "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+    "主体：日志索引",
+    "属性值：切换时点 = 凌晨 3 点",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": null,
+   "old_ceiling_cov": 0.2459,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 7d 前的那一次记录（对应日期约为 2026-11-03，或相邻一天；只要某条记忆写了「7d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "该约定于 2026-11-04（7 天前）确定"
+    },
+    {
+     "fact": "主体：日志索引",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "日志索引的切换时点定为凌晨 3 点"
+    },
+    {
+     "fact": "属性值：切换时点 = 凌晨 3 点",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "日志索引的切换时点定为凌晨 3 点"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "该约定于 2026-11-04（7 天前）确定，当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q032",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8H0004",
+   "elements": [
+    "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+    "主体：生产库账号",
+    "属性值：审批人 = 组长加 DBA",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2154,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：约 30d 前的那一次记录（对应日期约为 2026-10-11，或相邻一天；只要某条记忆写了「30d 前」或该日期附近的时间引用即可）",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "该约定约在 2026-10-12（30 天前，相对 2026-11-11）确定"
+    },
+    {
+     "fact": "主体：生产库账号",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "用户团队在生产库账号上的审批人约定为「组长加 DBA」"
+    },
+    {
+     "fact": "属性值：审批人 = 组长加 DBA",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "用户团队在生产库账号上的审批人约定为「组长加 DBA」"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "当时未改动，一直沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  }
+ ],
+ "fact_ceiling": {
+  "n_questions": 16,
+  "fully_retained": 15,
+  "structural_ceiling_v2": 0.9375,
+  "mean_fact_retention": 0.984375,
+  "element_present_rate": 0.984375,
+  "delta_vs_old": 0.3281,
+  "old_fully_reachable": 39,
+  "old_unreachable_now_retained": {
+   "k": 12,
+   "n": 13,
+   "note": "旧 ceiling 判「不可达」但事实级判「要素齐全」的题数——这就是旧方法漏掉的部分"
+  }
+ }
+}

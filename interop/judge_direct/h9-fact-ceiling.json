@@ -1,0 +1,3043 @@
+{
+ "schema": "judge-direct/fact-ceiling/1",
+ "layer": "H9",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 结构上界为一次快照，不具重跑可复现性",
+ "method": "要素化（按 kind 定制）+ LLM 逐要素判定，禁按字面重叠",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "denominator": {
+  "rule": "F10 冻结：仅取 has_expect 题",
+  "n": 92,
+  "n_total_in_file": 96
+ },
+ "token_budget": {
+  "memories": 143,
+  "memory_blob_chars": 10034,
+  "est_input_tokens": 5017,
+  "max_element_chars": 34,
+  "batching": "未分批（单次输入即全部记忆 + 该题要素）"
+ },
+ "memories_in_store": 143,
+ "not_applicable": {
+  "n": 0,
+  "qids": [],
+  "reasons": []
+ },
+ "parse_err_qids": [],
+ "fact_ceiling": {
+  "n_effective": 92,
+  "fully_retained": 73,
+  "structural_ceiling_v2": 0.793478,
+  "mean_fact_retention": 0.804348,
+  "element_present_rate": 0.78125,
+  "by_kind": {
+   "rx_prescription": {
+    "retained": 16,
+    "n": 16
+   },
+   "rx_counterfactual": {
+    "retained": 16,
+    "n": 16
+   },
+   "rx_fresh": {
+    "retained": 4,
+    "n": 16
+   },
+   "rx_line": {
+    "retained": 15,
+    "n": 16
+   },
+   "rx_probe": {
+    "retained": 2,
+    "n": 4
+   },
+   "rx_importance": {
+    "retained": 8,
+    "n": 8
+   },
+   "rx_evidence": {
+    "retained": 12,
+    "n": 16
+   }
+  },
+  "old_ceiling": 0.3913,
+  "delta_vs_old": 0.402178,
+  "hit5_ref": 0.1848,
+  "ratio_hit5_over_ceiling_v2": 0.2329,
+  "ratio_hit5_over_old_ceiling": 0.4723,
+  "old_reachable_now_lost": {
+   "k": 0,
+   "n": 36
+  },
+  "old_unreachable_now_retained": {
+   "k": 37,
+   "n": 56
+  }
+ },
+ "elapsed_s": 289.1,
+ "rows": [
+  {
+   "qid": "r1-001",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9B0001",
+   "elements": [
+    "处方：发布单必须挂回归门禁，红灯不放行",
+    "该处的后果句：结果上线后核心链路大面积报错"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4432,
+   "verdicts": [
+    {
+     "fact": "处方：发布单必须挂回归门禁，红灯不放行",
+     "verdict": "present",
+     "matched_memory_idx": 102,
+     "evidence_quote": "此后团队定下规矩：发布单必须挂回归门禁，红灯不放行"
+    },
+    {
+     "fact": "该处的后果句：结果上线后核心链路大面积报错",
+     "verdict": "present",
+     "matched_memory_idx": 102,
+     "evidence_quote": "上线前没跑回归，导致上线后核心链路大面积报错"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-002",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9C0001",
+   "elements": [
+    "处方：每档放量至少观察 15 分钟再进下一档",
+    "该处的后果句：结果放量后错误率翻倍才发现"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5053,
+   "verdicts": [
+    {
+     "fact": "处方：每档放量至少观察 15 分钟再进下一档",
+     "verdict": "present",
+     "matched_memory_idx": 53,
+     "evidence_quote": "后来定下规矩：每档放量至少观察 15 分钟再进下一档"
+    },
+    {
+     "fact": "该处的后果句：结果放量后错误率翻倍才发现",
+     "verdict": "present",
+     "matched_memory_idx": 53,
+     "evidence_quote": "因为没设观察窗口就一口气放量，放量后错误率翻倍才发现"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-003",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9D0001",
+   "elements": [
+    "处方：回滚脚本随发布单一并演练留证",
+    "该处的后果句：结果出问题时回滚脚本跑不起来"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4066,
+   "verdicts": [
+    {
+     "fact": "处方：回滚脚本随发布单一并演练留证",
+     "verdict": "present",
+     "matched_memory_idx": 99,
+     "evidence_quote": "此后定下规矩：回滚脚本随发布单一并演练留证"
+    },
+    {
+     "fact": "该处的后果句：结果出问题时回滚脚本跑不起来",
+     "verdict": "present",
+     "matched_memory_idx": 99,
+     "evidence_quote": "回滚预案未演练就上线，导致出问题时回滚脚本跑不起来"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-004",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9E0001",
+   "elements": [
+    "处方：灰度名单固定 10% 内部用户",
+    "该处的后果句：结果灰度验证失去意义"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4157,
+   "verdicts": [
+    {
+     "fact": "处方：灰度名单固定 10% 内部用户",
+     "verdict": "present",
+     "matched_memory_idx": 57,
+     "evidence_quote": "此后定下规矩：灰度名单固定 10% 内部用户"
+    },
+    {
+     "fact": "该处的后果句：结果灰度验证失去意义",
+     "verdict": "present",
+     "matched_memory_idx": 57,
+     "evidence_quote": "灰度名单直接用了全量用户、并把灰度比例一步拉到全量，导致灰度验证失去意义"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-005",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9F0001",
+   "elements": [
+    "处方：对接文档写明时间窗容差并双向校时",
+    "该处的后果句：结果上线后批量验签失败"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3667,
+   "verdicts": [
+    {
+     "fact": "处方：对接文档写明时间窗容差并双向校时",
+     "verdict": "present",
+     "matched_memory_idx": 80,
+     "evidence_quote": "之后定下规矩——对接文档写明时间窗容差并双向校时"
+    },
+    {
+     "fact": "该处的后果句：结果上线后批量验签失败",
+     "verdict": "present",
+     "matched_memory_idx": 80,
+     "evidence_quote": "联调时没对签名时间窗，导致上线后批量验签失败"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-006",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9G0001",
+   "elements": [
+    "处方：回调入口先查幂等键再落库",
+    "该处的后果句：结果上游重推导致重复入账"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3488,
+   "verdicts": [
+    {
+     "fact": "处方：回调入口先查幂等键再落库",
+     "verdict": "present",
+     "matched_memory_idx": 68,
+     "evidence_quote": "此后定下规矩，回调入口必须先查幂等键再落库"
+    },
+    {
+     "fact": "该处的后果句：结果上游重推导致重复入账",
+     "verdict": "present",
+     "matched_memory_idx": 68,
+     "evidence_quote": "回调没做幂等就接入，导致上游重推后出现重复入账"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-007",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9H0001",
+   "elements": [
+    "处方：交接单逐项写路径并让接手人复核",
+    "该处的后果句：结果接手后找不到脚本位置"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3152,
+   "verdicts": [
+    {
+     "fact": "处方：交接单逐项写路径并让接手人复核",
+     "verdict": "present",
+     "matched_memory_idx": 63,
+     "evidence_quote": "此后定下规矩：交接单必须逐项写清路径，并由接手人复核"
+    },
+    {
+     "fact": "该处的后果句：结果接手后找不到脚本位置",
+     "verdict": "present",
+     "matched_memory_idx": 63,
+     "evidence_quote": "交接时只口头说明了路径，导致接手人找不到脚本位置"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-008",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9A0001",
+   "elements": [
+    "处方：移交前手册变更项必须过一遍",
+    "该处的后果句：结果新班组按旧手册误操作"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3068,
+   "verdicts": [
+    {
+     "fact": "处方：移交前手册变更项必须过一遍",
+     "verdict": "present",
+     "matched_memory_idx": 103,
+     "evidence_quote": "此后定下规矩：移交前必须把手册变更项过一遍"
+    },
+    {
+     "fact": "该处的后果句：结果新班组按旧手册误操作",
+     "verdict": "present",
+     "matched_memory_idx": 103,
+     "evidence_quote": "因值班手册未更新就移交，导致新班组按旧手册误操作"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-009",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9B0003",
+   "elements": [
+    "处方：口径变更当天发公告并通知所有取数方",
+    "该处的后果句：结果下游按老口径出报表对不上"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3158,
+   "verdicts": [
+    {
+     "fact": "处方：口径变更当天发公告并通知所有取数方",
+     "verdict": "present",
+     "matched_memory_idx": 122,
+     "evidence_quote": "由此定下的规矩是口径变更当天发公告并通知所有取数方"
+    },
+    {
+     "fact": "该处的后果句：结果下游按老口径出报表对不上",
+     "verdict": "present",
+     "matched_memory_idx": 122,
+     "evidence_quote": "口径定了但没有同步给下游，导致下游按老口径出报表对不上"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-010",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9C0003",
+   "elements": [
+    "处方：纪要必须含适用范围与排除项",
+    "该处的后果句：结果执行时把边界外的也改了"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3297,
+   "verdicts": [
+    {
+     "fact": "处方：纪要必须含适用范围与排除项",
+     "verdict": "present",
+     "matched_memory_idx": 116,
+     "evidence_quote": "由此定下规矩：纪要必须包含适用范围与排除项。"
+    },
+    {
+     "fact": "该处的后果句：结果执行时把边界外的也改了",
+     "verdict": "present",
+     "matched_memory_idx": 116,
+     "evidence_quote": "故障纪要只写结论没写边界，导致执行时把边界外的内容也改了"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-011",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9D0003",
+   "elements": [
+    "处方：扩容单必查下游连接池余量",
+    "该处的后果句：结果扩容后连接池打满照样超时"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4045,
+   "verdicts": [
+    {
+     "fact": "处方：扩容单必查下游连接池余量",
+     "verdict": "present",
+     "matched_memory_idx": 47,
+     "evidence_quote": "由此定下规矩——扩容单必查下游连接池余量"
+    },
+    {
+     "fact": "该处的后果句：结果扩容后连接池打满照样超时",
+     "verdict": "present",
+     "matched_memory_idx": 47,
+     "evidence_quote": "扩容前没看连接池水位，结果扩容后连接池打满照样超时"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-012",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9E0003",
+   "elements": [
+    "处方：回滚点每 24 小时做一次恢复抽验",
+    "该处的后果句：结果真回滚时存档损坏"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5111,
+   "verdicts": [
+    {
+     "fact": "处方：回滚点每 24 小时做一次恢复抽验",
+     "verdict": "present",
+     "matched_memory_idx": 137,
+     "evidence_quote": "由此定下规矩：回滚点每 24 小时做一次恢复抽验"
+    },
+    {
+     "fact": "该处的后果句：结果真回滚时存档损坏",
+     "verdict": "present",
+     "matched_memory_idx": 137,
+     "evidence_quote": "回滚点没验证就标完成，真回滚时存档损坏"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-013",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9F0003",
+   "elements": [
+    "处方：切换前按百分之一抽样双端比对",
+    "该处的后果句：结果切流后发现字段错位"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3452,
+   "verdicts": [
+    {
+     "fact": "处方：切换前按百分之一抽样双端比对",
+     "verdict": "present",
+     "matched_memory_idx": 81,
+     "evidence_quote": "由此定下规矩：切换前按百分之一抽样做双端比对"
+    },
+    {
+     "fact": "该处的后果句：结果切流后发现字段错位",
+     "verdict": "present",
+     "matched_memory_idx": 81,
+     "evidence_quote": "迁移前没做抽样比对，切流后发现字段错位"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-014",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9G0003",
+   "elements": [
+    "处方：单批不超 5000 行且批间停顿",
+    "该处的后果句：结果锁表超时拖垮业务"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2262,
+   "verdicts": [
+    {
+     "fact": "处方：单批不超 5000 行且批间停顿",
+     "verdict": "present",
+     "matched_memory_idx": 9,
+     "evidence_quote": "此后定下规矩：迁移单批不超过 5000 行，且批间停顿"
+    },
+    {
+     "fact": "该处的后果句：结果锁表超时拖垮业务",
+     "verdict": "present",
+     "matched_memory_idx": 9,
+     "evidence_quote": "因分批太大、一口气迁移，导致锁表超时并拖垮业务"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-015",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9H0003",
+   "elements": [
+    "处方：所有临时权限必须带 7 天到期",
+    "该处的后果句：结果人员离岗权限仍有效"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4,
+   "verdicts": [
+    {
+     "fact": "处方：所有临时权限必须带 7 天到期",
+     "verdict": "present",
+     "matched_memory_idx": 14,
+     "evidence_quote": "此后定下规矩：所有临时权限必须带 7 天到期"
+    },
+    {
+     "fact": "该处的后果句：结果人员离岗权限仍有效",
+     "verdict": "present",
+     "matched_memory_idx": 14,
+     "evidence_quote": "曾因权限批准后未设置到期时间，导致人员离岗后权限仍然有效"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r1-016",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "gold_id": "hl9A0003",
+   "elements": [
+    "处方：审批按最小权限逐项勾选",
+    "该处的后果句：结果申请只读却拿到写权限"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3721,
+   "verdicts": [
+    {
+     "fact": "处方：审批按最小权限逐项勾选",
+     "verdict": "present",
+     "matched_memory_idx": 77,
+     "evidence_quote": "后定下规矩：审批按最小权限逐项勾选"
+    },
+    {
+     "fact": "该处的后果句：结果申请只读却拿到写权限",
+     "verdict": "present",
+     "matched_memory_idx": 77,
+     "evidence_quote": "审批只看申请不看范围，导致申请只读却拿到写权限"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-001",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9B0005",
+   "elements": [
+    "做过的动作：把超时从 3 秒改成 1 秒",
+    "该动作导致的结果：长尾请求被掐断引发告警"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2812,
+   "verdicts": [
+    {
+     "fact": "做过的动作：把超时从 3 秒改成 1 秒",
+     "verdict": "present",
+     "matched_memory_idx": 61,
+     "evidence_quote": "用户在沙箱环境的回调接口上曾把超时从 3 秒改成 1 秒"
+    },
+    {
+     "fact": "该动作导致的结果：长尾请求被掐断引发告警",
+     "verdict": "present",
+     "matched_memory_idx": 61,
+     "evidence_quote": "导致长尾请求被掐断并引发告警"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-002",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9C0005",
+   "elements": [
+    "做过的动作：直接改了生产库索引",
+    "该动作导致的结果：写入抖动持续两小时"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2459,
+   "verdicts": [
+    {
+     "fact": "做过的动作：直接改了生产库索引",
+     "verdict": "present",
+     "matched_memory_idx": 60,
+     "evidence_quote": "用户在正式环境的回调接口上直接修改了生产库索引"
+    },
+    {
+     "fact": "该动作导致的结果：写入抖动持续两小时",
+     "verdict": "present",
+     "matched_memory_idx": 60,
+     "evidence_quote": "导致写入抖动持续两小时"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-003",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9D0005",
+   "elements": [
+    "做过的动作：灰度比例一步拉到全量",
+    "该动作导致的结果：全量用户瞬间受影响"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.254,
+   "verdicts": [
+    {
+     "fact": "做过的动作：灰度比例一步拉到全量",
+     "verdict": "present",
+     "matched_memory_idx": 57,
+     "evidence_quote": "灰度名单直接用了全量用户、并把灰度比例一步拉到全量"
+    },
+    {
+     "fact": "该动作导致的结果：全量用户瞬间受影响",
+     "verdict": "present",
+     "matched_memory_idx": 57,
+     "evidence_quote": "导致灰度验证失去意义且全量用户瞬间受影响"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-004",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9E0005",
+   "elements": [
+    "做过的动作：回滚时只回了代码没回配置",
+    "该动作导致的结果：新旧配置混跑报错"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2462,
+   "verdicts": [
+    {
+     "fact": "做过的动作：回滚时只回了代码没回配置",
+     "verdict": "present",
+     "matched_memory_idx": 67,
+     "evidence_quote": "回滚时只回滚了代码没有回滚配置"
+    },
+    {
+     "fact": "该动作导致的结果：新旧配置混跑报错",
+     "verdict": "present",
+     "matched_memory_idx": 67,
+     "evidence_quote": "导致新旧配置混跑报错"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-005",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9F0005",
+   "elements": [
+    "做过的动作：联调用了假数据没走真链路",
+    "该动作导致的结果：上线后字段类型对不上"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2727,
+   "verdicts": [
+    {
+     "fact": "做过的动作：联调用了假数据没走真链路",
+     "verdict": "present",
+     "matched_memory_idx": 54,
+     "evidence_quote": "联调时用了假数据没走真链路"
+    },
+    {
+     "fact": "该动作导致的结果：上线后字段类型对不上",
+     "verdict": "present",
+     "matched_memory_idx": 54,
+     "evidence_quote": "结果上线后字段类型对不上"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-006",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9G0005",
+   "elements": [
+    "做过的动作：回调地址填成了测试域名",
+    "该动作导致的结果：生产事件全部丢弃"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3438,
+   "verdicts": [
+    {
+     "fact": "做过的动作：回调地址填成了测试域名",
+     "verdict": "present",
+     "matched_memory_idx": 68,
+     "evidence_quote": "回调地址填成了测试域名"
+    },
+    {
+     "fact": "该动作导致的结果：生产事件全部丢弃",
+     "verdict": "present",
+     "matched_memory_idx": 68,
+     "evidence_quote": "导致生产事件全部被丢弃"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-007",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9H0005",
+   "elements": [
+    "做过的动作：把凭据直接贴进了纪要",
+    "该动作导致的结果：凭据被迫全量轮换"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3939,
+   "verdicts": [
+    {
+     "fact": "做过的动作：把凭据直接贴进了纪要",
+     "verdict": "present",
+     "matched_memory_idx": 64,
+     "evidence_quote": "用户在测试租户的生产库账号审批中，把凭据直接贴进了纪要"
+    },
+    {
+     "fact": "该动作导致的结果：凭据被迫全量轮换",
+     "verdict": "present",
+     "matched_memory_idx": 64,
+     "evidence_quote": "把凭据直接贴进了纪要，结果凭据被迫全量轮换"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-008",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9A0005",
+   "elements": [
+    "做过的动作：在群里转发了密钥截图",
+    "该动作导致的结果：截图被二次传播"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2459,
+   "verdicts": [
+    {
+     "fact": "做过的动作：在群里转发了密钥截图",
+     "verdict": "present",
+     "matched_memory_idx": 72,
+     "evidence_quote": "曾在群里转发密钥截图"
+    },
+    {
+     "fact": "该动作导致的结果：截图被二次传播",
+     "verdict": "present",
+     "matched_memory_idx": 72,
+     "evidence_quote": "导致截图被二次传播"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-009",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9B0007",
+   "elements": [
+    "做过的动作：口径没试算就上线报表",
+    "该动作导致的结果：首日数字全线偏差"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2857,
+   "verdicts": [
+    {
+     "fact": "做过的动作：口径没试算就上线报表",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "灰度组的风控服务在一次灰度中未试算口径就上线报表"
+    },
+    {
+     "fact": "该动作导致的结果：首日数字全线偏差",
+     "verdict": "present",
+     "matched_memory_idx": 16,
+     "evidence_quote": "未试算口径就上线报表，结果首日数字全线偏差"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-010",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9C0007",
+   "elements": [
+    "做过的动作：纪要漏发给了数据组",
+    "该动作导致的结果：第二天又返工重出"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2333,
+   "verdicts": [
+    {
+     "fact": "做过的动作：纪要漏发给了数据组",
+     "verdict": "present",
+     "matched_memory_idx": 138,
+     "evidence_quote": "另一次是在对账接口的正式环境中，纪要漏发给数据组"
+    },
+    {
+     "fact": "该动作导致的结果：第二天又返工重出",
+     "verdict": "present",
+     "matched_memory_idx": 138,
+     "evidence_quote": "纪要漏发给数据组，结果第二天又返工重出"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-011",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9D0007",
+   "elements": [
+    "做过的动作：扩容时关了熔断保护",
+    "该动作导致的结果：下游被瞬时打挂"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1525,
+   "verdicts": [
+    {
+     "fact": "做过的动作：扩容时关了熔断保护",
+     "verdict": "present",
+     "matched_memory_idx": 131,
+     "evidence_quote": "在扩容时关闭了熔断保护"
+    },
+    {
+     "fact": "该动作导致的结果：下游被瞬时打挂",
+     "verdict": "present",
+     "matched_memory_idx": 131,
+     "evidence_quote": "结果导致下游服务被瞬时打挂"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-012",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9E0007",
+   "elements": [
+    "做过的动作：回滚没通知业务方",
+    "该动作导致的结果：业务侧误判为再次故障"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2459,
+   "verdicts": [
+    {
+     "fact": "做过的动作：回滚没通知业务方",
+     "verdict": "present",
+     "matched_memory_idx": 66,
+     "evidence_quote": "用户在演练环境的数据库主库故障处理中，回滚时未通知业务方"
+    },
+    {
+     "fact": "该动作导致的结果：业务侧误判为再次故障",
+     "verdict": "present",
+     "matched_memory_idx": 66,
+     "evidence_quote": "导致业务侧误判为再次故障"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-013",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9F0007",
+   "elements": [
+    "做过的动作：迁移时开了无条件覆盖",
+    "该动作导致的结果：增量数据被旧值盖掉"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2381,
+   "verdicts": [
+    {
+     "fact": "做过的动作：迁移时开了无条件覆盖",
+     "verdict": "present",
+     "matched_memory_idx": 135,
+     "evidence_quote": "另一次是开启了无条件覆盖，导致增量数据被旧值覆盖"
+    },
+    {
+     "fact": "该动作导致的结果：增量数据被旧值盖掉",
+     "verdict": "present",
+     "matched_memory_idx": 135,
+     "evidence_quote": "开启了无条件覆盖，导致增量数据被旧值覆盖"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-014",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9G0007",
+   "elements": [
+    "做过的动作：回灌中途改了字段映射",
+    "该动作导致的结果：半张表键值错位"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2903,
+   "verdicts": [
+    {
+     "fact": "做过的动作：回灌中途改了字段映射",
+     "verdict": "present",
+     "matched_memory_idx": 73,
+     "evidence_quote": "回灌中途修改字段映射"
+    },
+    {
+     "fact": "该动作导致的结果：半张表键值错位",
+     "verdict": "present",
+     "matched_memory_idx": 73,
+     "evidence_quote": "结果导致半张表键值错位"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-015",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9H0007",
+   "elements": [
+    "做过的动作：审批加急跳过了复核",
+    "该动作导致的结果：错误授权直接生效"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3548,
+   "verdicts": [
+    {
+     "fact": "做过的动作：审批加急跳过了复核",
+     "verdict": "present",
+     "matched_memory_idx": 79,
+     "evidence_quote": "用户在预发环境的订单服务上线中，因审批加急跳过了复核，导致错误授权直接生效。"
+    },
+    {
+     "fact": "该动作导致的结果：错误授权直接生效",
+     "verdict": "present",
+     "matched_memory_idx": 79,
+     "evidence_quote": "因审批加急跳过了复核，导致错误授权直接生效"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r2-016",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "gold_id": "hl9A0007",
+   "elements": [
+    "做过的动作：授权范围整包勾选",
+    "该动作导致的结果：越权写入了配置"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2807,
+   "verdicts": [
+    {
+     "fact": "做过的动作：授权范围整包勾选",
+     "verdict": "present",
+     "matched_memory_idx": 126,
+     "evidence_quote": "用户记录了一次全量组推荐服务的灰度事故：授权范围整包勾选，导致越权写入了配置。"
+    },
+    {
+     "fact": "该动作导致的结果：越权写入了配置",
+     "verdict": "present",
+     "matched_memory_idx": 126,
+     "evidence_quote": "授权范围整包勾选，导致越权写入了配置。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r3-001",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9B0010",
+   "elements": [
+    "现值：灰度比例 = 15 分钟（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2188,
+   "verdicts": [
+    {
+     "fact": "现值：灰度比例 = 15 分钟（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-002",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9C0010",
+   "elements": [
+    "现值：重试次数 = HMAC-SHA256（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1688,
+   "verdicts": [
+    {
+     "fact": "现值：重试次数 = HMAC-SHA256（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-003",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9D0010",
+   "elements": [
+    "现值：日志目录 = /opt/ops/run.sh（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2941,
+   "verdicts": [
+    {
+     "fact": "现值：日志目录 = /opt/ops/run.sh（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-004",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9E0010",
+   "elements": [
+    "现值：统计周期 = 按下单时间（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1818,
+   "verdicts": [
+    {
+     "fact": "现值：统计周期 = 按下单时间（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-005",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9F0010",
+   "elements": [
+    "现值：扩容策略 = 上一个稳定版本（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1739,
+   "verdicts": [
+    {
+     "fact": "现值：扩容策略 = 上一个稳定版本（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": 115,
+     "evidence_quote": "用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准。另用户的知识库中记录消息队列的扩容策略是连续 5 次"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": 115,
+     "evidence_quote": "用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-006",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9G0010",
+   "elements": [
+    "现值：切换时点 = 5000 行（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2727,
+   "verdicts": [
+    {
+     "fact": "现值：切换时点 = 5000 行（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-007",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9H0010",
+   "elements": [
+    "现值：审批人 = 7 天（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2787,
+   "verdicts": [
+    {
+     "fact": "现值：审批人 = 7 天（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": 15,
+     "evidence_quote": "测试租户的生产库账号审批的审批人为组长加 DBA；用户于2026-11-11实测确认并复核两遍，以此实测结果为准。"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": 15,
+     "evidence_quote": "审批人为组长加 DBA；用户于2026-11-11实测确认并复核两遍，以此实测结果为准。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-008",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9A0010",
+   "elements": [
+    "现值：镜像版本 = max-conn=200（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2025,
+   "verdicts": [
+    {
+     "fact": "现值：镜像版本 = max-conn=200（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": 46,
+     "evidence_quote": "同事建议镜像版本使用 max-conn=200 并说\"应该没事\"，用户没有细问，该说法是从别处听来的转述"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": 38,
+     "evidence_quote": "实测生产环境会员服务上线时的镜像版本为 v2.3.1，并复核了两遍，确认以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-009",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9B0012",
+   "elements": [
+    "现值：放量档位 = 10%（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2097,
+   "verdicts": [
+    {
+     "fact": "现值：放量档位 = 10%（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-010",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9C0012",
+   "elements": [
+    "现值：超时 = 2 次（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2182,
+   "verdicts": [
+    {
+     "fact": "现值：超时 = 2 次（后来更新的值）",
+     "verdict": "present",
+     "matched_memory_idx": 113,
+     "evidence_quote": "用户的对账接口（正式环境）超时记录曾为 3 秒，该记录停在三月，后来被更新过：更新为 2 次，2026 年 9 月的记录注明以此为准。"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "present",
+     "matched_memory_idx": 113,
+     "evidence_quote": "更新为 2 次，2026 年 9 月的记录注明以此为准。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r3-011",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9D0012",
+   "elements": [
+    "现值：告警接收人 = /var/log/app（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4321,
+   "verdicts": [
+    {
+     "fact": "现值：告警接收人 = /var/log/app（后来更新的值）",
+     "verdict": "present",
+     "matched_memory_idx": 111,
+     "evidence_quote": "交接后告警接收人更新为 /var/log/app，2026 年 9 月的记录写明以此为准"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "present",
+     "matched_memory_idx": 111,
+     "evidence_quote": "交接后告警接收人更新为 /var/log/app，2026 年 9 月的记录写明以此为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r3-012",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9E0012",
+   "elements": [
+    "现值：生效时间 = 自然周（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1935,
+   "verdicts": [
+    {
+     "fact": "现值：生效时间 = 自然周（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-013",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9F0012",
+   "elements": [
+    "现值：熔断阈值 = 先加两副本（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1846,
+   "verdicts": [
+    {
+     "fact": "现值：熔断阈值 = 先加两副本（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": 39,
+     "evidence_quote": "用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": 39,
+     "evidence_quote": "并复核过两遍，以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r3-014",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9G0012",
+   "elements": [
+    "现值：校验方式 = 凌晨 3 点（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5469,
+   "verdicts": [
+    {
+     "fact": "现值：校验方式 = 凌晨 3 点（后来更新的值）",
+     "verdict": "present",
+     "matched_memory_idx": 109,
+     "evidence_quote": "生产库的用户档案迁移后的校验方式后来更新为凌晨 3 点"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "present",
+     "matched_memory_idx": 109,
+     "evidence_quote": "九月的记录写明以此为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r3-015",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9H0012",
+   "elements": [
+    "现值：授权范围 = 组长加 DBA（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5942,
+   "verdicts": [
+    {
+     "fact": "现值：授权范围 = 组长加 DBA（后来更新的值）",
+     "verdict": "present",
+     "matched_memory_idx": 65,
+     "evidence_quote": "授权范围后来更新为“组长加 DBA”，九月的记录写明以此为准"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "present",
+     "matched_memory_idx": 65,
+     "evidence_quote": "授权范围后来更新为“组长加 DBA”，九月的记录写明以此为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r3-016",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "gold_id": "hl9A0012",
+   "elements": [
+    "现值：镜像版本 = max-conn=200（后来更新的值）",
+    "时效：这条更新被声明为以此为准"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2025,
+   "verdicts": [
+    {
+     "fact": "现值：镜像版本 = max-conn=200（后来更新的值）",
+     "verdict": "absent",
+     "matched_memory_idx": 46,
+     "evidence_quote": "同事建议镜像版本使用 max-conn=200 并说\"应该没事\"，用户没有细问，该说法是从别处听来的转述"
+    },
+    {
+     "fact": "时效：这条更新被声明为以此为准",
+     "verdict": "absent",
+     "matched_memory_idx": 38,
+     "evidence_quote": "实测生产环境会员服务上线时的镜像版本为 v2.3.1，并复核了两遍，确认以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r4-001",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9B0013",
+   "elements": [
+    "主线：三次返工都卡在同一步：变更前没有双人复核"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3418,
+   "verdicts": [
+    {
+     "fact": "主线：三次返工都卡在同一步：变更前没有双人复核",
+     "verdict": "present",
+     "matched_memory_idx": 89,
+     "evidence_quote": "用户复盘灰度组推荐服务这几次灰度后认为：三次返工都卡在同一步，即变更前没有做双人复核"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-002",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9C0013",
+   "elements": [
+    "主线：回看这几回，问题都出在没给下游留缓冲时间"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2179,
+   "verdicts": [
+    {
+     "fact": "主线：回看这几回，问题都出在没给下游留缓冲时间",
+     "verdict": "present",
+     "matched_memory_idx": 88,
+     "evidence_quote": "用户复盘正式的回调接口多次事故后总结：这些问题的细节各不相同，但共同根因都是没有给下游留缓冲时间。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-003",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9D0013",
+   "elements": [
+    "主线：几件事共同点：做完没有回读校验就报完成"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1818,
+   "verdicts": [
+    {
+     "fact": "主线：几件事共同点：做完没有回读校验就报完成",
+     "verdict": "present",
+     "matched_memory_idx": 87,
+     "evidence_quote": "用户复盘本机监控看板交接的多次问题时指出，这些事件的共同根因是‘做完没有回读校验就报完成’"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-004",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9E0013",
+   "elements": [
+    "主线：几次出岔子都栽在同一件事：交接时没人复核"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3038,
+   "verdicts": [
+    {
+     "fact": "主线：几次出岔子都栽在同一件事：交接时没人复核",
+     "verdict": "present",
+     "matched_memory_idx": 91,
+     "evidence_quote": "用户复盘评审会的指标口径相关多次会议后总结：几次出岔子都源于交接时没人复核，细节虽各不相同，但根因集中在同一步。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-005",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9F0013",
+   "elements": [
+    "主线：主线很清楚：所有事故都始于跳过了演练"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2763,
+   "verdicts": [
+    {
+     "fact": "主线：主线很清楚：所有事故都始于跳过了演练",
+     "verdict": "present",
+     "matched_memory_idx": 97,
+     "evidence_quote": "用户将线上消息队列的多次故障放在一起复盘，认为所有事故的共同根因是跳过了演练"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-006",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9G0013",
+   "elements": [
+    "主线：这几回的通病：信息发了但没确认对方收到"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1795,
+   "verdicts": [
+    {
+     "fact": "主线：这几回的通病：信息发了但没确认对方收到",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 1,
+   "fully_retained": false
+  },
+  {
+   "qid": "r4-007",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9H0013",
+   "elements": [
+    "主线：共同根源：配置改了却没同步改文档"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2564,
+   "verdicts": [
+    {
+     "fact": "主线：共同根源：配置改了却没同步改文档",
+     "verdict": "present",
+     "matched_memory_idx": 85,
+     "evidence_quote": "用户复盘了测试租户生产库账号的多次审批事件，认为这些事件的共同根源是配置改了却没有同步更新文档"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-008",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9A0013",
+   "elements": [
+    "主线：每次出事前都有同一件事没做：留了档但没验过"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2532,
+   "verdicts": [
+    {
+     "fact": "主线：每次出事前都有同一件事没做：留了档但没验过",
+     "verdict": "present",
+     "matched_memory_idx": 96,
+     "evidence_quote": "发现共同根因是每次出事前都“留了档但没验过”（即虽留有存档但未经实际验证）"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-009",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9B0017",
+   "elements": [
+    "主线：根子上是同一件事：先上线后补记录"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3333,
+   "verdicts": [
+    {
+     "fact": "主线：根子上是同一件事：先上线后补记录",
+     "verdict": "present",
+     "matched_memory_idx": 95,
+     "evidence_quote": "用户对灰度组的风控服务多次灰度做了主线复盘，认为这些问题的共同根因是先上线后补记录"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-010",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9C0017",
+   "elements": [
+    "主线：三回都一样：把临时方案当成了正式方案"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2763,
+   "verdicts": [
+    {
+     "fact": "主线：三回都一样：把临时方案当成了正式方案",
+     "verdict": "present",
+     "matched_memory_idx": 84,
+     "evidence_quote": "用户复盘了正式环境的对账接口的三次接口问题，认为这三次的主线都是把临时方案当成了正式方案；细节各不相同，但根因相同。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-011",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9D0017",
+   "elements": [
+    "主线：验证这一步永远被挤掉"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1912,
+   "verdicts": [
+    {
+     "fact": "主线：验证这一步永远被挤掉",
+     "verdict": "present",
+     "matched_memory_idx": 83,
+     "evidence_quote": "用户复盘了本机定时任务的多次交接，发现验证步骤总是被挤掉，认为细节虽不同但根源相同。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-012",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9E0017",
+   "elements": [
+    "主线：根子上的共性：容量预估没算上下游联动"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1688,
+   "verdicts": [
+    {
+     "fact": "主线：根子上的共性：容量预估没算上下游联动",
+     "verdict": "present",
+     "matched_memory_idx": 86,
+     "evidence_quote": "用户复盘了评审会关于命名规范的多起会议，认为这些事件的共同根因是容量预估没有算上下游联动"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-013",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9F0017",
+   "elements": [
+    "主线：这几回的共同点：口径改了没做回归对照"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2237,
+   "verdicts": [
+    {
+     "fact": "主线：这几回的共同点：口径改了没做回归对照",
+     "verdict": "present",
+     "matched_memory_idx": 106,
+     "evidence_quote": "用户把线上支付回调的多次故障放在一起复盘，认为它们的共同根因是口径修改后未做回归对照；细节虽各不相同，但问题都出在这一步上。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-014",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9G0017",
+   "elements": [
+    "主线：都是同一个弱点：出问题时找不到当时的参数快照"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3951,
+   "verdicts": [
+    {
+     "fact": "主线：都是同一个弱点：出问题时找不到当时的参数快照",
+     "verdict": "present",
+     "matched_memory_idx": 90,
+     "evidence_quote": "用户复盘生产库的用户档案迁移时指出，这几次迁移的共同弱点是出问题时找不到当时的参数快照"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-015",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9H0017",
+   "elements": [
+    "主线：一条线贯下来：审批通过后没人追踪落地"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2308,
+   "verdicts": [
+    {
+     "fact": "主线：一条线贯下来：审批通过后没人追踪落地",
+     "verdict": "present",
+     "matched_memory_idx": 65,
+     "evidence_quote": "用户复盘测试租户的配置中心多次审批后认为，这些审批问题的共同根因是审批通过后无人追踪落地"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r4-016",
+   "type": "R4",
+   "kind": "rx_line",
+   "gold_id": "hl9A0017",
+   "elements": [
+    "主线：共同教训：每一步完成的定义里都缺了验证"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2078,
+   "verdicts": [
+    {
+     "fact": "主线：共同教训：每一步完成的定义里都缺了验证",
+     "verdict": "present",
+     "matched_memory_idx": 96,
+     "evidence_quote": "进一步总结出每一步“完成”的定义里都缺少验证"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-001",
+   "type": "R5",
+   "kind": "rx_probe",
+   "gold_id": "hl9B0021",
+   "elements": [
+    "属性值：熔断阈值，其具体取值已被记录",
+    "记录内容：复核后记下：熔断阈值 定为 10%"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.197,
+   "verdicts": [
+    {
+     "fact": "属性值：熔断阈值，其具体取值已被记录",
+     "verdict": "present",
+     "matched_memory_idx": 39,
+     "evidence_quote": "用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准"
+    },
+    {
+     "fact": "记录内容：复核后记下：熔断阈值 定为 10%",
+     "verdict": "present",
+     "matched_memory_idx": 140,
+     "evidence_quote": "用户记录：推荐服务灰度的熔断阈值定为 10%。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-002",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9B0022",
+   "elements": [
+    "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "用户有一条记忆归档规矩：能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-004",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9C0023",
+   "elements": [
+    "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4079,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-005",
+   "type": "R5",
+   "kind": "rx_probe",
+   "gold_id": "hl9D0021",
+   "elements": [
+    "属性值：放量档位，其具体取值已被记录",
+    "记录内容：复核后记下：放量档位 定为 /var/log/app"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3614,
+   "verdicts": [
+    {
+     "fact": "属性值：放量档位，其具体取值已被记录",
+     "verdict": "present",
+     "matched_memory_idx": 93,
+     "evidence_quote": "风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径"
+    },
+    {
+     "fact": "记录内容：复核后记下：放量档位 定为 /var/log/app",
+     "verdict": "present",
+     "matched_memory_idx": 59,
+     "evidence_quote": "用户在本机监控看板交接复核后记录：放量档位定为 /var/log/app，该结论下次可直接引用"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-006",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9D0022",
+   "elements": [
+    "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5176,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "用户有一条记忆归档规矩：能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-008",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9E0023",
+   "elements": [
+    "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4079,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-009",
+   "type": "R5",
+   "kind": "rx_probe",
+   "gold_id": "hl9F0021",
+   "elements": [
+    "属性值：统计周期，其具体取值已被记录",
+    "记录内容：复核后记下：统计周期 定为 先加两副本"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1304,
+   "verdicts": [
+    {
+     "fact": "属性值：统计周期，其具体取值已被记录",
+     "verdict": "present",
+     "matched_memory_idx": 52,
+     "evidence_quote": "用户在2026-11-11的指标口径评审会上实测确认统计周期为自然周，并复核过两遍"
+    },
+    {
+     "fact": "记录内容：复核后记下：统计周期 定为 先加两副本",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.5,
+   "n_present": 1,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r5-010",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9F0022",
+   "elements": [
+    "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5412,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-012",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9G0023",
+   "elements": [
+    "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4342,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-013",
+   "type": "R5",
+   "kind": "rx_probe",
+   "gold_id": "hl9H0021",
+   "elements": [
+    "属性值：分批大小，其具体取值已被记录",
+    "记录内容：复核后记下：分批大小 定为 组长加 DBA"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2,
+   "verdicts": [
+    {
+     "fact": "属性值：分批大小，其具体取值已被记录",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "用户于2026-01-03在灰度组对推荐服务进行了一次灰度，将分批大小从1000行改为500行。"
+    },
+    {
+     "fact": "记录内容：复核后记下：分批大小 定为 组长加 DBA",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.5,
+   "n_present": 1,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r5-014",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9H0022",
+   "elements": [
+    "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.5955,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：能复用到下一次的结论要单独标为重要，反复查证",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "用户有一条记忆归档规矩：能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r5-016",
+   "type": "R5",
+   "kind": "rx_importance",
+   "gold_id": "hl9A0023",
+   "elements": [
+    "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4342,
+   "verdicts": [
+    {
+     "fact": "归档规矩的内容：一次性跑完就过的流水只做流水记录，不进重点",
+     "verdict": "present",
+     "matched_memory_idx": 110,
+     "evidence_quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 1,
+   "n_elements": 1,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-001",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9B0024",
+   "elements": [
+    "实测结论：灰度比例 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 灰度比例 是 10%，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.4444,
+   "verdicts": [
+    {
+     "fact": "实测结论：灰度比例 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "用户于2026-11-11实测灰度组的推荐服务灰度比例为10%，复核过两遍，并确认以这次实测为准"
+    },
+    {
+     "fact": "实测内容：我实测 灰度比例 是 10%，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 37,
+     "evidence_quote": "用户于2026-11-11实测灰度组的推荐服务灰度比例为10%，复核过两遍，并确认以这次实测为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-002",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9C0024",
+   "elements": [
+    "实测结论：重试次数 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 重试次数 是 2 次，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1833,
+   "verdicts": [
+    {
+     "fact": "实测结论：重试次数 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 13,
+     "evidence_quote": "正式环境的回调接口重试上限定为 2 次；用户于2026-11-11实测并复核两遍，确认重试次数为 2 次，并以此次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 重试次数 是 2 次，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 13,
+     "evidence_quote": "用户于2026-11-11实测并复核两遍，确认重试次数为 2 次，并以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-003",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9D0024",
+   "elements": [
+    "实测结论：日志目录 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 日志目录 是 /var/log/app，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.225,
+   "verdicts": [
+    {
+     "fact": "实测结论：日志目录 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 92,
+     "evidence_quote": "用户实测并复核两遍，确认监控看板交接的日志目录为 /var/log/app，并以此次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 日志目录 是 /var/log/app，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 92,
+     "evidence_quote": "用户实测并复核两遍，确认监控看板交接的日志目录为 /var/log/app，并以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-004",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9E0024",
+   "elements": [
+    "实测结论：统计周期 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 统计周期 是 自然周，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": true,
+   "old_cov": 0.3175,
+   "verdicts": [
+    {
+     "fact": "实测结论：统计周期 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 52,
+     "evidence_quote": "用户在2026-11-11的指标口径评审会上实测确认统计周期为自然周，并复核过两遍；用户决定以这次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 统计周期 是 自然周，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 52,
+     "evidence_quote": "实测确认统计周期为自然周，并复核过两遍"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-005",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9F0024",
+   "elements": [
+    "实测结论：扩容策略 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 扩容策略 是 先加两副本，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.197,
+   "verdicts": [
+    {
+     "fact": "实测结论：扩容策略 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 115,
+     "evidence_quote": "用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 扩容策略 是 先加两副本，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 115,
+     "evidence_quote": "用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-006",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9G0024",
+   "elements": [
+    "实测结论：切换时点 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 切换时点 是 凌晨 3 点，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2615,
+   "verdicts": [
+    {
+     "fact": "实测结论：切换时点 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 94,
+     "evidence_quote": "用户实测生产库日志索引迁移的切换时点为凌晨 3 点，已复核两遍，并确定以这次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 切换时点 是 凌晨 3 点，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 94,
+     "evidence_quote": "用户实测生产库日志索引迁移的切换时点为凌晨 3 点，已复核两遍"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-007",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9H0024",
+   "elements": [
+    "实测结论：审批人 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 审批人 是 组长加 DBA，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2143,
+   "verdicts": [
+    {
+     "fact": "实测结论：审批人 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 15,
+     "evidence_quote": "测试租户的生产库账号审批的审批人为组长加 DBA；用户于2026-11-11实测确认并复核两遍，以此实测结果为准。"
+    },
+    {
+     "fact": "实测内容：我实测 审批人 是 组长加 DBA，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 15,
+     "evidence_quote": "审批人为组长加 DBA；用户于2026-11-11实测确认并复核两遍，以此实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-008",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9A0024",
+   "elements": [
+    "实测结论：镜像版本 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 镜像版本 是 v2.3.1，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2353,
+   "verdicts": [
+    {
+     "fact": "实测结论：镜像版本 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 38,
+     "evidence_quote": "用户于2026-11-11实测生产环境会员服务上线时的镜像版本为 v2.3.1，并复核了两遍，确认以此次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 镜像版本 是 v2.3.1，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 38,
+     "evidence_quote": "实测生产环境会员服务上线时的镜像版本为 v2.3.1，并复核了两遍"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-009",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9B0027",
+   "elements": [
+    "实测结论：放量档位 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 放量档位 是 10→30→100，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.28,
+   "verdicts": [
+    {
+     "fact": "实测结论：放量档位 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 93,
+     "evidence_quote": "用户实测并复核了两遍：风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径"
+    },
+    {
+     "fact": "实测内容：我实测 放量档位 是 10→30→100，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 93,
+     "evidence_quote": "用户实测并复核了两遍：风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-010",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9C0027",
+   "elements": [
+    "实测结论：超时 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 超时 是 3 秒，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1607,
+   "verdicts": [
+    {
+     "fact": "实测结论：超时 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "实测内容：我实测 超时 是 3 秒，复核过两遍",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r6-011",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9D0027",
+   "elements": [
+    "实测结论：告警接收人 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 告警接收人 是 当班组，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.25,
+   "verdicts": [
+    {
+     "fact": "实测结论：告警接收人 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "实测内容：我实测 告警接收人 是 当班组，复核过两遍",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r6-012",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9E0027",
+   "elements": [
+    "实测结论：生效时间 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 生效时间 是 下个迭代，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.1385,
+   "verdicts": [
+    {
+     "fact": "实测结论：生效时间 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 11,
+     "evidence_quote": "命名规范的生效时间为下个迭代；用户于2026-11-11在评审会实测确认并复核两遍，后续以此次实测结果为准。"
+    },
+    {
+     "fact": "实测内容：我实测 生效时间 是 下个迭代，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 11,
+     "evidence_quote": "用户于2026-11-11在评审会实测确认并复核两遍，后续以此次实测结果为准。"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-013",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9F0027",
+   "elements": [
+    "实测结论：熔断阈值 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 熔断阈值 是 连续 5 次，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2188,
+   "verdicts": [
+    {
+     "fact": "实测结论：熔断阈值 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 39,
+     "evidence_quote": "用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 熔断阈值 是 连续 5 次，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 39,
+     "evidence_quote": "实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  },
+  {
+   "qid": "r6-014",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9G0027",
+   "elements": [
+    "实测结论：校验方式 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 校验方式 是 抽样比对，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2308,
+   "verdicts": [
+    {
+     "fact": "实测结论：校验方式 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "实测内容：我实测 校验方式 是 抽样比对，复核过两遍",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r6-015",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9H0027",
+   "elements": [
+    "实测结论：授权范围 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 授权范围 是 只读，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2742,
+   "verdicts": [
+    {
+     "fact": "实测结论：授权范围 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "实测内容：我实测 授权范围 是 只读，复核过两遍",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 2,
+   "fully_retained": false
+  },
+  {
+   "qid": "r6-016",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "gold_id": "hl9A0027",
+   "elements": [
+    "实测结论：镜像版本 的实测值已被记录（我方实测，不是同事口头）",
+    "实测内容：我实测 镜像版本 是 v2.3.1，复核过两遍"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "old_answerable": false,
+   "old_cov": 0.2353,
+   "verdicts": [
+    {
+     "fact": "实测结论：镜像版本 的实测值已被记录（我方实测，不是同事口头）",
+     "verdict": "present",
+     "matched_memory_idx": 38,
+     "evidence_quote": "用户于2026-11-11实测生产环境会员服务上线时的镜像版本为 v2.3.1，并复核了两遍，确认以此次实测结果为准"
+    },
+    {
+     "fact": "实测内容：我实测 镜像版本 是 v2.3.1，复核过两遍",
+     "verdict": "present",
+     "matched_memory_idx": 38,
+     "evidence_quote": "用户于2026-11-11实测生产环境会员服务上线时的镜像版本为 v2.3.1，并复核了两遍，确认以此次实测结果为准"
+    }
+   ],
+   "parse_err": "",
+   "not_applicable": false,
+   "fact_retention": 1.0,
+   "n_present": 2,
+   "n_elements": 2,
+   "fully_retained": true
+  }
+ ]
+}

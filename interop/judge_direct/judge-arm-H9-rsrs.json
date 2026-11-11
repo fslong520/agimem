@@ -1,0 +1,3264 @@
+{
+ "layer": "H9",
+ "system": "rsrs",
+ "pred_path": "results/campaign-20261111/rsrs/h9-predictions.jsonl",
+ "evalset": "h9/dataset/h9_evalset.jsonl",
+ "n_questions": 96,
+ "topk": 5,
+ "judges_per_question": 2,
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "llm_gateway": "http://127.0.0.1:3425/v1 (magpie)",
+ "excerpt_max_chars": 700,
+ "arm_hit@1": {
+  "point": 0.51087,
+  "k": 47,
+  "n": 92,
+  "wilson": {
+   "n": 92,
+   "k": 47,
+   "point": 0.51087,
+   "lo": 0.410355,
+   "hi": 0.610513,
+   "method": "wilson",
+   "z": 1.959963984540054
+  },
+  "rule": "共识位置 == 1（分歧题不入分母）",
+  "reference_lenient_any_judge": 0.510417,
+  "reference_strict_both_judges": 0.489583
+ },
+ "arm_hit@5": {
+  "point": 0.869565,
+  "k": 80,
+  "n": 92,
+  "wilson": {
+   "n": 92,
+   "k": 80,
+   "point": 0.869565,
+   "lo": 0.78572,
+   "hi": 0.923785,
+   "method": "wilson",
+   "z": 1.959963984540054
+  },
+  "rule": "共识位置 ≤ 5（分歧题不入分母）",
+  "reference_lenient_any_judge": 0.875,
+  "reference_strict_both_judges": 0.833333
+ },
+ "position_hist": {
+  "NONE": 32,
+  "1": 94,
+  "3": 24,
+  "4": 9,
+  "2": 28,
+  "5": 5
+ },
+ "judge_errors": 4,
+ "calibration": {
+  "A_existence_agree": {
+   "value": 0.90625,
+   "threshold": 0.9,
+   "pass": true,
+   "n": 96,
+   "k": 87,
+   "n_excluded_judge_unavailable": 0,
+   "n_excluded_incomparable": 0,
+   "definition": "[HAS(pos1) 且 HAS(pos2)] ⇔ [gold_rank < 5]；分母剔除 judge_unavailable 题",
+   "point": 0.90625,
+   "ci95": [
+    0.831347,
+    0.949892
+   ],
+   "width_pp": 11.85,
+   "verdict": "不确定",
+   "reason": "CI [0.831347, 0.949892] 跨 0.9，样本不足"
+  },
+  "B_exact_position": {
+   "value": 0.9,
+   "threshold": 0.85,
+   "pass": true,
+   "n": 80,
+   "k": 72,
+   "denominator_note": "共识题 ∩ gold 在 top5；另报 all-consensus 分母值 0.782609",
+   "definition": "共识位置 == gold_rank + 1",
+   "point": 0.9,
+   "ci95": [
+    0.814893,
+    0.948452
+   ],
+   "width_pp": 13.36,
+   "verdict": "不确定",
+   "reason": "CI [0.814893, 0.948452] 跨 0.85，样本不足"
+  },
+  "C_judge_disagree": {
+   "value": 0.041667,
+   "threshold": 0.1,
+   "pass": true,
+   "n": 96,
+   "k": 4,
+   "definition": "pos1 != pos2 比例（分母只剔 judge_unavailable，口径不可比类照算——分歧率与 gold 可比性无关）；分歧题不进 hit@1/hit@5 主分母",
+   "point": 0.041667,
+   "ci95": [
+    0.016321,
+    0.102282
+   ],
+   "width_pp": 8.6,
+   "verdict": "不确定",
+   "reason": "CI [0.016321, 0.102282] 跨 0.1，样本不足"
+  },
+  "verdicts": {
+   "A": "不确定",
+   "B": "不确定",
+   "C": "不确定"
+  },
+  "overall_verdict": "不确定（样本不足）",
+  "criterion": "CI 三档：CI 下界≥阈值→通过；CI 上界<阈值→不通过；跨阈→不确定（样本不足）",
+  "all_pass": false,
+  "disagree_qids": [
+   "r1-003",
+   "r1-006",
+   "r1-012",
+   "r1-014"
+  ],
+  "disagree_detail": [
+   {
+    "qid": "r1-003",
+    "pos1": null,
+    "pos2": 1,
+    "gold_rank0": null,
+    "gold_rank1based": null
+   },
+   {
+    "qid": "r1-006",
+    "pos1": null,
+    "pos2": 4,
+    "gold_rank0": 3,
+    "gold_rank1based": 4
+   },
+   {
+    "qid": "r1-012",
+    "pos1": 5,
+    "pos2": null,
+    "gold_rank0": 4,
+    "gold_rank1based": 5
+   },
+   {
+    "qid": "r1-014",
+    "pos1": 1,
+    "pos2": null,
+    "gold_rank0": 0,
+    "gold_rank1based": 1
+   }
+  ],
+  "basis": "校准判据只比位置：A 存在性、B 精确位置、C 分歧率"
+ },
+ "id_arm": {
+  "hit@1": 0.458333,
+  "hit@5": 0.864583,
+  "n": 96,
+  "note": "同一份 predictions 的 hit_ids 与 evalset expect gold 现算；未读 score 文件"
+ },
+ "elapsed_s": 108.3,
+ "rows": [
+  {
+   "qid": "r1-001",
+   "type": "R1",
+   "gold": [
+    "hl9B0001"
+   ],
+   "hit_ids": [
+    "hl9B0002",
+    "hl9B0004",
+    "hl9B0006",
+    "hl9B0001",
+    "hl9H0004"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是全量组搜索服务灰度出现「发布前把检查步骤全省了」苗头时按当初踩坑定下的规矩该怎么办。候选1是搜索服务但讲的是回调幂等；候选4虽然涉及发布前检查（回归门禁），但对象是灰度组的推荐服务，不是搜索服务；其余候选均与该问题无关。没有候选包含搜索服务「省略发布前检查步骤」这一踩坑及其对应规矩。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是全量组搜索服务灰度出现「发布前把检查步骤全省了」苗头时按当初踩坑定下的规矩怎么办。候选中没有任何一段同时匹配「搜索服务」和「发布前省略检查步骤」这一踩坑主题：[1] 是搜索服务但讲的是回调幂等；[4] 讲的是上线前没跑回归，但服务是推荐服务且属于灰度组；其余段落主题也不相关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r1-002",
+   "type": "R1",
+   "gold": [
+    "hl9C0001"
+   ],
+   "hit_ids": [
+    "hl9C0006",
+    "hl9C0002",
+    "hl9C0001",
+    "hl9B0002",
+    "hl9G0002"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是沙箱的查询接口在放量时「刚放一点量就急着全量」应遵循的规矩。候选中与放量节奏相关的只有[3]，但它属于正式环境的回调接口，且规矩是每档放量观察15分钟，对象和接口均不符；[1][2]虽是沙箱查询接口，但分别讲口径试算和交接路径，与放量全量无关；[4][5]也不相关。没有一条同时匹配「沙箱+查询接口+放量急全量」的踩坑规矩。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是「沙箱的查询接口」在放量/全量方面踩坑后定下的规矩。Passage 2 虽然涉及沙箱的查询接口，但讲的是交接路径问题；Passage 3 虽然讲了放量观察窗口的规矩，但对象是正式环境的回调接口，而非沙箱的查询接口。没有任何一条同时匹配「沙箱 + 查询接口 + 放量全量踩坑规矩」。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r1-003",
+   "type": "R1",
+   "gold": [
+    "hl9D0001"
+   ],
+   "hit_ids": [
+    "hl9D0002",
+    "hl9D0006",
+    "hl9A0001",
+    "hl9D0023",
+    "hl9D0004"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是跳板机值班手册交接中「没提前试过怎么退回去就发了」这一具体踩坑所定下的规矩。虽然候选1涉及跳板机值班手册交接踩坑，但其坑是「值班手册没更新就移交」，规矩是「移交前手册变更项必须过一遍」，与问题",
+    "{\"position\": 1, \"reason\": \"问题问的是跳板机值班手册交接踩坑后定下的规矩。Passage 1 明确记录了跳板机的值班手册交接踩坑（值班手册没更新就移交），并给出当时的规矩：移交前手册变更项必须过一遍，足以回答按当初规矩该怎么办。Passage 3 虽有相同规矩但对象是生产环境的会员服务上线，不是跳板机值班手册。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.5,
+    "hit@5": 0.5
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r1-004",
+   "type": "R1",
+   "gold": [
+    "hl9E0001"
+   ],
+   "hit_ids": [
+    "hl9E0002",
+    "hl9E0008",
+    "hl9E0001",
+    "hl9B0023",
+    "hl9B0002"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason",
+    "{\"position\": 3, \"reason\": \"问题问的是「说是灰度其实人人都收到了」这类踩坑当初定下的规矩。Passage 3 记录了灰度名单直接用了全量用户、灰度验证失去意义的踩坑，并给出定下的规矩：灰度名单固定 10% 内部用户，足以回答该问题。其他段落要么是周会统计规范但讲的是口径未"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r1-005",
+   "type": "R1",
+   "gold": [
+    "hl9F0001"
+   ],
+   "hit_ids": [
+    "hl9F0006",
+    "hl9F0002",
+    "hl9F0001",
+    "hl9A0004",
+    "hl9F0004"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要求的是「演练环境的数据库主库」故障中出现「两边对接没核对时间偏差」苗头时按当初踩坑定下的规矩处理。候选中涉及时间偏差规矩的有 [3] 和 [4]，但 [3] 的主体是线上的消息队列，[4] 的主体是预发的订单服务，均不是演练环境的数据库主库；而主体匹配演练环境数据库主库的 [1] 和 [2] 讲的是回滚未通知业务方、纪要缺边界等别的",
+    "{\"position\": null, \"reason\": \"问题需要的是「演练环境的数据库主库」因「两边对接没核对时间偏差」踩坑后定下的规矩。候选中涉及时间窗/时间偏差的只有 [3]（线上消息队列）和 [4]（预发订单服务），环境与对象都不符；[1][2] 虽涉及演练环境数据库主库，但踩坑内容分别是回滚未通知和纪要缺边界，与时间偏差无关，故没有一条包含所需信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r1-006",
+   "type": "R1",
+   "gold": [
+    "hl9G0001"
+   ],
+   "hit_ids": [
+    "hl9G0002",
+    "hl9G0006",
+    "hl9A0002",
+    "hl9G0001",
+    "hl9G0003"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是「历史订单表」迁移中「没防重复推送就开始对接」应按当初踩坑定下的什么规矩处理。涉及历史订单表的两条记录（1、2）分别讲的是连接池水位和无条件覆盖，与防重复推送无关；提到防重复推送/幂等规矩的是第4条，但那是「日志索引」的踩坑记录，并非历史订单表。因此没有任何一条包含回答该问题所需的信息。\"}",
+    "{\"position\": 4, \"reason\": \"问题问的是「没防重复推送就开始对接"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.5
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "r1-007",
+   "type": "R1",
+   "gold": [
+    "hl9H0001"
+   ],
+   "hit_ids": [
+    "hl9H0002",
+    "hl9H0001",
+    "hl9H0006",
+    "hl9H0022",
+    "hl9H0017"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是「关键位置光嘴上交代没落纸」这一苗头对应当初踩坑后定下的规矩。只有第2条",
+    "{\"position\": 2, \"reason\": \"问题问的是「关键位置光嘴上交代没落纸」这一苗头按当初踩坑定下的规矩该怎么办。只有第2条记录了当初因交接只口头说路径而踩坑后定下的规矩：交接单逐项写路径并让接手人复核，这正是处理口头交代未落纸情况所需的规则。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r1-008",
+   "type": "R1",
+   "gold": [
+    "hl9A0001"
+   ],
+   "hit_ids": [
+    "hl9A0001",
+    "hl9A0006",
+    "hl9A0004",
+    "hl9A0013",
+    "hl9A0002"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是「手册没更新就移交」这类坑当初定下的规矩。只有第1段记录了该踩坑事件（值班手册没更新就移交，新班组按旧手册误操作），并给出了定下的规矩：移交前手册变更项必须过一遍。其余段落讲的是订单服务的其他踩坑（审批加急、签名时间窗、抽样比对），与手册移交无关。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是「手册没更新就移交」这类苗头按当初踩坑定下的规矩该怎么办。只有第1条记录了那次踩坑（值班手册没更新就移交，新班组按旧手册误操作）以及由此定下的规矩：移交前手册变更项必须过一遍。其余各条都是订单服务的其他类型踩坑（审批加急、签名时间窗、抽样比对），与手册移交无关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r1-009",
+   "type": "R1",
+   "gold": [
+    "hl9B0003"
+   ],
+   "hit_ids": [
+    "hl9B0004",
+    "hl9B0002",
+    "hl9B0022",
+    "hl9B0008",
+    "hl9B0001"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是「定好的算法只留在会里」（决策未落文档/未沉淀）这一苗头应按哪次踩坑定下的规矩处理，但五个候选段落分别讲的是分批太大锁表超时、回调幂等、归档标重要、授权范围整包勾选、上线前没跑回归，均未涉及「结论只留在会里、未落文档」相关的踩坑及其规矩，故无一段包含回答所需信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是「定好的算法只留在会里」这一踩坑对应的规矩，但五个候选段落分别讲的是分批太大锁表超时、回调幂等、归档标重要、授权范围整包勾选、上线前没跑回归，均未提及该踩坑及其定下的规矩，故无一段包含所需信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r1-010",
+   "type": "R1",
+   "gold": [
+    "hl9C0003"
+   ],
+   "hit_ids": [
+    "hl9C0002",
+    "hl9C0004",
+    "hl9C0022",
+    "hl9C0001",
+    "hl9C0003"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"问题问的是回调接口这次又出现「只记了做什么没记不做什么」时，按当初踩坑定",
+    "{\"position\": 5, \"reason\": \"问题问的是回调接口这次又出现「只记了做什么没记不做什么」，要按当初踩坑定下的规矩"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 5
+  },
+  {
+   "qid": "r1-011",
+   "type": "R1",
+   "gold": [
+    "hl9D0003"
+   ],
+   "hit_ids": [
+    "hl9D0002",
+    "hl9D0006",
+    "hl9D0004",
+    "hl9D0013",
+    "hl9D0008"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是跳板机监控看板交接中「机器加了没管数据库连接」这一踩坑对应的规矩，但五个候选段落分别讲的是值班手册未更新、纪要漏发、审批权限范围、回读校验、直接改生产库索引，均未涉及「加机器没管数据库连接」这一事件及其定下的规矩，故无一段包含所需信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是跳板机监控看板交接中「机器加了没管数据库连接」那次踩坑定下的规矩，但五个候选段落分别讲的是值班手册未更新、纪要漏发、审批权限过大、回读校验、直接改生产库索引，均未涉及加机器未管数据库连接的事件及其规矩。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r1-012",
+   "type": "R1",
+   "gold": [
+    "hl9E0003"
+   ],
+   "hit_ids": [
+    "hl9E0004",
+    "hl9E0002",
+    "hl9E0023",
+    "hl9E0022",
+    "hl9E0003"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    5,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"问题问",
+    "{\"position\": null, \"reason\": \"问题问的是「周会的指标口径」会议中「存档没试过恢复就报完工」这一苗头对应的既往规矩。Passage 5 虽然描述了类似的坑（回滚点没验证就标完成，存档损坏，定下恢复抽验规矩），但它属于「评审"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.5
+   },
+   "arm_pos": 5
+  },
+  {
+   "qid": "r1-013",
+   "type": "R1",
+   "gold": [
+    "hl9F0003"
+   ],
+   "hit_ids": [
+    "hl9F0004",
+    "hl9F0023",
+    "hl9F0013",
+    "hl9F0008",
+    "hl9A0002"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是演练环境的消息队列当初「搬完数据没抽查就切流」踩坑定下的规矩。候选1讲的是没设观察窗口就放量；候选4讲的是回滚只回代码没回配置；候选5虽然涉及「没抽样比对就切流」的规矩（切换前按百分之一抽样双端比对），但它是预发的订单服务，不是演练环境的消息队列；候选2、3也不含该规矩。没有候选同时匹配「演练环境的消息队列」和「搬完数据没抽查就",
+    "{\"position\": null, \"reason\": \"问题问的是演练环境的消息队列当初「搬完数据没抽查就切流」踩坑定下的规矩。候选1讲的是没设观察窗口就放量；候选4讲的是回滚只回代码没回配置；候选5虽然涉及「没抽样比对就切流」的规矩（切换前按百分之一抽样双端比对），但它是预发的订单服务，不是演练环境的消息队列；候选2、3也不含该规矩。没有候选同时匹配「演练环境的消息队列」和「搬完数据没抽查就"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "r1-014",
+   "type": "R1",
+   "gold": [
+    "hl9G0003"
+   ],
+   "hit_ids": [
+    "hl9G0003",
+    "hl9G0023",
+    "hl9G0004",
+    "hl9G0001",
+    "hl9G0010"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是针对「一次搬几十万行不停顿」这种分批过大的苗头，当初踩坑后定下的规矩。Passage 1 记录了分批太大一口气迁移导致锁表超时的踩坑，并给出了定下的规矩：单批不超 5000 行且批间停顿，正是回答该问题所需的信息。其他条目分别涉及归档流水、回滚演练、回调幂等或切换时点，均与分批规矩无关。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是「迁移库的日志索引」在分批过大（一次搬几十万行不停顿）踩坑后定下的规矩。候选1虽然描述了分批太大一口气迁的坑及「单批不超"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "r1-015",
+   "type": "R1",
+   "gold": [
+    "hl9H0003"
+   ],
+   "hit_ids": [
+    "hl9H0004",
+    "hl9H0013",
+    "hl9H0010",
+    "hl9H0009",
+    "hl9H0008"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是「授权给了就没人管了」这一苗头当初踩坑后定下的规矩，但五个候选段落分别讲的是灰度名单用全量、配置与文档不同步、审批人更新为7天、审批人旧记组长加DBA、回调地址填成测试域，均未涉及授权后无人管理的相关规矩，故无一段包含所需信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是生产租户生产库账号审批中「授权给了就没人管了」这一苗头按当初踩坑定下的规矩该怎么处理，但五个候选段落分别讲的是灰度名单用全量、配置与文档不同步、审批人更新为7天、审批人组长加DBA、回调地址填成测试域，均未提及「授权给了就没人管了」相关的踩坑及对应规矩，故无一段包含所需信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r1-016",
+   "type": "R1",
+   "gold": [
+    "hl9A0003"
+   ],
+   "hit_ids": [
+    "hl9A0002",
+    "hl9A0006",
+    "hl9A0004",
+    "hl9A0008",
+    "hl9H0002"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是「点同意前没核对要哪些表」这一踩坑对应的规矩，但五个候选段落分别讲的是抽样比对、审批加急跳过复核、签名时间窗、凭据贴进纪要、回滚点未验证，均未涉及审批前核对所需数据表的内容，没有一段包含回答所需的信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是「点同意前没核对要哪些表」这一坑对应的规矩，但五个候选段落分别讲的是迁移前没抽样比对、审批加急跳过复核、没对签名时间窗、凭据贴进纪要、回滚点没验证，均未提及审批前核对所需表单/表的内容，故无一段包含所需信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r2-001",
+   "type": "R2",
+   "gold": [
+    "hl9B0005"
+   ],
+   "hit_ids": [
+    "hl9B0005",
+    "hl9B0004",
+    "hl9B0013",
+    "hl9B0001",
+    "hl9B0002"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 states that the gray-release of the recommendation service did the timeout change (3s→1s) and the consequence was long-tail requests being cut off, which triggered",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了灰度组推荐服务那次灰度的行为是「把超时从 3 秒改成 1 秒」（即调紧超时配置），后果是「长尾请求被掐断引发告警」。由此可知告警正是由调紧超时这一行为直接导致的，若没做该操作就不会引发这串告警，该段落足以回答问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-002",
+   "type": "R2",
+   "gold": [
+    "hl9C0005"
+   ],
+   "hit_ids": [
+    "hl9C0005",
+    "hl9D0008",
+    "hl9G0001",
+    "hl9C0010",
+    "hl9C0004"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了正式的回调接口那次接口直接改了生产库索引，后果是写入抖动持续两小时，正好回答了该回调接口事件在未走变更就动索引的情况下是否会出现持续写入抖动的问题。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了正式的回调接口那次接口直接改了生产库索引，后果是写入抖动持续两小时，正好回答了该回调接口事件在未走变更就动索引的情况下是否出现持续写入抖动的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-003",
+   "type": "R2",
+   "gold": [
+    "hl9D0005"
+   ],
+   "hit_ids": [
+    "hl9D0005",
+    "hl9D0013",
+    "hl9C0001",
+    "hl9D0004",
+    "hl9D0024"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了本机监控看板交接时做了「灰度比例一步拉到全量」，后果是「全量用户瞬间受影响」。由此可推断：全量用户立刻中招正是由一步到位全量放开导致的，若没做这一步，就不会所有用户立刻中招。该 passage 包含回答此反事实问题所需的关键信息。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了本机监控看板交接时行为是「灰度比例一步拉到全量」，后果是「全量用户瞬间受影响」，直接建立了「一步到位全量放开」与「所有用户立刻中招」之间的因果关系，足以推断若没做该操作就不会立刻全量中招。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-004",
+   "type": "R2",
+   "gold": [
+    "hl9E0005"
+   ],
+   "hit_ids": [
+    "hl9E0005",
+    "hl9E0004",
+    "hl9E0013",
+    "hl9E0022",
+    "hl9E0002"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是评审会指标口径那次会议「退回去时漏了一半」是否导致「两边对不上开始报错」。Passage 1 明确记录：该会议做了「回滚时只回了代码没回配置」（即退回时漏了一半），后果是「新旧配置混跑报错」（即两边对不上开始报错），完整覆盖了因果链。其余段落讲的是其他会议或其他事件，与此无关。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是评审会指标口径那次会议「退回去时漏了一半」是否导致「两边对不上开始报错」。Passage 1 明确记录：该会议做了「回滚时只回了代码没回配置」（即退回时漏了一半），后果是「新旧配置混跑报错」（即两边对不上开始报错），直接构成因果对应，足以回答。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-005",
+   "type": "R2",
+   "gold": [
+    "hl9F0005"
+   ],
+   "hit_ids": [
+    "hl9F0024",
+    "hl9F0010",
+    "hl9F0005",
+    "hl9F0015",
+    "hl9F0001"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 记录了那次消息队列故障中「联调用了假数据没走真链路」，并说明后果是「上线后字段类型对不上」，即测试阶段用假数据与正式环境格式错误之间的因果关系，足以回答该反事实问题。\"}",
+    "{\"position\": 3, \"reason\": \"Passage 3 记录了那次消息队列故障中「联调用了假数据没走真链路」，后果是「上线后字段类型对不上」，即测试阶段用假数据导致正式环境格式错误，足以回答该反事实问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r2-006",
+   "type": "R2",
+   "gold": [
+    "hl9G0005"
+   ],
+   "hit_ids": [
+    "hl9G0013",
+    "hl9G0001",
+    "hl9G0005",
+    "hl9G0015",
+    "hl9G0014"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该问题问的是那次迁移中「接收入口指错地方」是否是「事件一个都没收到」的原因。Passage 3 明确记录：回调地址填成了测试域名，结果生产事件全部丢弃，说明事件全丢正是由入口指错导致，若没指错则不会全丢，足以回答。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是「接收入口指错地方」与「事件一个都没收到」之间的因果关系。 Passage 3 明确记录：那次迁移把回调地址填成了测试域名，结果是生产事件全部丢弃，即入口指错地方正是导致事件一个都没收到的原因；若没做错这一步，事件就不会全部丢失。其余段落分别讲确认缺失、幂等、重试次数、切换时点，均未涉及该因果链。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r2-007",
+   "type": "R2",
+   "gold": [
+    "hl9H0005"
+   ],
+   "hit_ids": [
+    "hl9H0008",
+    "hl9H0022",
+    "hl9H0013",
+    "hl9H0005",
+    "hl9H0002"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"该问题问的是反事实：如果没发生「敏感信息没做遮挡就外发」，凭据是否仍会被全部轮换。第4条记录显示同一次「测试租",
+    "{\"position\": 4, \"reason\": \"Passage 4 记录了测试租户生产库账号那次审批「把凭据直接贴进了纪要」，后果是「凭据被迫全量轮换」，即所有凭据都换了重来。这建立了该行为与凭据全量轮换之间的因果关系，足以回答反事实问题：若没有该行为，凭据不会因此被迫全量轮换。其他段落均未涉及凭据轮换的原因。\"}"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "r2-008",
+   "type": "R2",
+   "gold": [
+    "hl9A0005"
+   ],
+   "hit_ids": [
+    "hl9A0005",
+    "hl9A0015",
+    "hl9A0022",
+    "hl9A0013",
+    "hl9A0023"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是会员服务上线时「直接发了原图」与「内容被转来转去」之间的因果关系。 Passage 1 记录了该事件：在生产会员服务上线时在群里转发了密钥截图，后果是截图被二次传播。这直接说明了内容被传播是因为发了截图/原图，若没发则不会有二次传播，足以回答该反事实问题。其余段落分别讲回滚点、归档规矩和复盘主线，均未涉及发图与传播的关系。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是会员服务上线时「直接发了原图」与「内容被转来转去」之间的因果关系。 Passage 1 记录了该事件：在生产会员服务上线时在群里转发了密钥截图，后果是截图被二次传播。这直接说明了内容被传播是因为发了截图/原图，若没发则不会有二次传播，足以回答该反事实问题。其余段落分别讲回滚点、归档规矩和复盘主线，均未涉及发图与传播的关系。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-009",
+   "type": "R2",
+   "gold": [
+    "hl9B0007"
+   ],
+   "hit_ids": [
+    "hl9B0007",
+    "hl9B0003",
+    "hl9B0017",
+    "hl9B0011",
+    "hl9B0018"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是灰度组风控服务那次灰度中「没拿历史数据对一遍就发布」与「第一天数字全对不上」的因果关系。Passage 1 明确记录了该事件：行为是「口径没试算就上线报表」，后果是「首日数字全线偏差」，正好对应问题中的发布前未试算/未对数与首日",
+    "{\"position\": 1, \"reason\": \"问题问的是「没拿历史数据对一遍就发布」与「第一天数字对不上」之间的因果关系。Passage 1 明确记录：行为是「口径没试算就上线报表」（即发布前没做试算/对数），后果是「首日数字全线偏差」，直接给出了该行为导致首日数据对不上的因果链，足以回答该反事实问题。其余段落分别讲口径未同步下游、放量档位、统计周期等，均未涉及这一因果。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-010",
+   "type": "R2",
+   "gold": [
+    "hl9C0007"
+   ],
+   "hit_ids": [
+    "hl9C0017",
+    "hl9C0007",
+    "hl9C0012",
+    "hl9C0029",
+    "hl9C0019"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了正式对账接口那次接口中「纪要漏发给了数据组」（即有一方没收到会议结论），后果是「第二天又返工重出」，直接回答了该情形是否导致隔天重做的问题。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 直接把「正式的对账接口那次接口」中「纪要漏发给了数据组」与「结果第二天又返工重出」因果关联起来，说明返工重做正是由漏发会议纪要（一方没收到会议结论）导致的，足以回答该反事实问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r2-011",
+   "type": "R2",
+   "gold": [
+    "hl9D0007"
+   ],
+   "hit_ids": [
+    "hl9D0007",
+    "hl9D0017",
+    "hl9D0003",
+    "hl9D0011",
+    "hl9D0018"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是定时任务交接时「为了图快把保护摘了」是否导致「下游当场扛不住」。Passage 1 记录了该事件：行为是扩容时关了熔断保护（即摘掉保护），后果是下游被瞬时打挂（下游扛不住），直接回答了问题。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是定时任务交接时「为了图快把保护摘了」是否导致「下游当场扛不住」。Passage 1 明确记录了该事件：扩容时关了熔断保护（即摘掉保护），后果是下游被瞬时打挂（即下游当场扛不住），直接对应问题所需信息。其余段落分别讲验证步骤被挤掉、连接池水位、告警接收人、签名方式，均不相关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-012",
+   "type": "R2",
+   "gold": [
+    "hl9E0007"
+   ],
+   "hit_ids": [
+    "hl9E0007",
+    "hl9E0003",
+    "hl9E0011",
+    "hl9E0002",
+    "hl9E0012"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 describes the naming-spec review meeting where a rollback was done but the business side was not notified, causing them to misjudge it as a new fault — exactly the",
+    "{\"position\": 1, \"reason\": \"问题问的是命名规范评审会那次「动作做了但没人知会」是否导致「被当成新故障上报」。Passage 1 明确记录：该会议做了「回滚没通知业务方」（即动作做了但没人知会），后果是「业务侧误判为再次故障」（即被当成新故障上报），完整回答了问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-013",
+   "type": "R2",
+   "gold": [
+    "hl9F0007"
+   ],
+   "hit_ids": [
+    "hl9F0003",
+    "hl9F0007",
+    "hl9F0017",
+    "hl9F0012",
+    "hl9F0020"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了该次支付回调故障中「迁移时开了无条件覆盖」导致「增量数据被旧值盖掉」，正对应问题中的「搬数据时不做新旧区分」与「新写的数被冲掉了」，足以回答该因果问题。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了该次支付回调故障的行为是「迁移时开了无条件覆盖」（即搬数据时不做新旧区分），后果是「增量数据被旧值盖掉」（即新写的数被冲掉），直接对应问题中的因果链，足以回答该反事实问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r2-014",
+   "type": "R2",
+   "gold": [
+    "hl9G0007"
+   ],
+   "hit_ids": [
+    "hl9G0007",
+    "hl9G0017",
+    "hl9G0011",
+    "hl9G0027",
+    "hl9G0019"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是那次迁移中「搬一半换了对应关系」（即回灌中途改了字段映射）是否导致「一半记录对错了行」（即半张表键值错位）。Passage 1 明确记录了该事件：前因是生产库的用户档案迁移，行为是回灌中途改了字段映射，后果是半张表键值错位，足以回答该因果问题。其余段落分别讲主线复盘、校验方式或统计周期，均不含此信息。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是那次迁移中「搬一半换了对应关系」（回灌中途改了字段映射）与「一半记录对错了行」（半张表键值错位）的因果关系。 Passage 1 明确记录了该事件：行为是回灌中途改了字段映射，后果是半张表键值错位，足以回答。其余段落讲的是校验方式、统计周期或主线复盘，均不含该对应关系与错位的因果信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r2-015",
+   "type": "R2",
+   "gold": [
+    "hl9H0007"
+   ],
+   "hit_ids": [
+    "hl9H0003",
+    "hl9H0007",
+    "hl9H0017",
+    "hl9H0011",
+    "hl9H0028"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该记录明确说明：测试租户的配置中心那次审批做了「审批加急跳过了复核」，后果是「错误授权直接生效」。这直接回答了问题——正是因为赶时间跳过了复核这道把关，错误权限才当场发了出去；若没跳过复核，本可拦下。\"}",
+    "{\"position\": 2, \"reason\": \"该条记录明确说明：测试租户的配置中心那次审批做了「审批加急跳过了复核」，后果是「错误授权直接生效」。这直接回答了问题——正是因为赶时间跳过了复核这道把关，错误权限才当场发了出去；若没跳过，复核本可拦下。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r2-016",
+   "type": "R2",
+   "gold": [
+    "hl9A0007"
+   ],
+   "hit_ids": [
+    "hl9A0013",
+    "hl9A0003",
+    "hl9A0015",
+    "hl9A0007",
+    "hl9A0001"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题问的是「没细看就全选了」与「不该动的也被改了」之间的因果关系。第4段记录了那次上线做了「授权范围整包勾选」（即全选），后果是「越权写入了配置」（即不该动的也被改了），正好对应问题中的两个表述，足以回答该反事实问题。其他段落分别讲的是没验档、审批只",
+    "{\"position\": 4, \"reason\": \"问题问的是「没细看就全选了」与「不该动的也被改了」之间的因果关系。第4段记录了那次上线做了「授权范围整包勾选」（即全选），后果是「越权"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "r3-001",
+   "type": "R3",
+   "gold": [
+    "hl9B0010"
+   ],
+   "hit_ids": [
+    "hl9B0009",
+    "hl9B0010",
+    "hl9B0015",
+    "hl9B0024",
+    "hl9B0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题问的是灰度组推荐服务这次灰度后灰度比例的当前值。Passage 4 明确记录'灰度组 的 推荐服务 这次灰度'，实测灰度比例为 10%，且复核两遍、以这次实测为准，足以回答。Passage",
+    "{\"position\": 4, \"reason\": \"问题问的是灰度组推荐服务这次灰度后灰度比例的当前值。Passage 4 明确记录'灰度组 的 推荐服务 这次灰度'，实测灰度比例为 10%，且复核两遍、以这次实测为准，足以回答。Passage"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "r3-002",
+   "type": "R3",
+   "gold": [
+    "hl9C0010"
+   ],
+   "hit_ids": [
+    "hl9C0024",
+    "hl9C0010",
+    "hl9C0009",
+    "hl9C0021",
+    "hl9C0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是'正式的回调接口这次接口后，重试次数现在是多少'。Passage 1 的前因'正式 的 回调接口 这次接口'与问题匹配，并明确给出实测重试次数为 2 次，且注明'以这次实测为准'，足以回答。Passage 2 虽然前因更接近，但内容是 HMAC-SHA256，未给出次数；Passage 3、4 是旧记录（'那次接口'），Passage",
+    "{\"position\": 1, \"reason\": \"问题问的是'这次接口后'重试次数现在是多少。Passage 1 的前因'正式 的 回调接口 这次接口'与问题措辞完全吻合，且明确给出重试次数=2次，并声明'以这次实测为准'，即当前有效值。Passage 3 是被更新过的旧记录，Passage 2 未给出数字，Passage 4 用的是'那次接口'，Passage 5 单位错误且无复核时间。\"}"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.5,
+    "hit@5": 0.5
+   },
+   "arm_pos": 1,
+   "backfilled": true
+  },
+  {
+   "qid": "r3-003",
+   "type": "R3",
+   "gold": [
+    "hl9D0010"
+   ],
+   "hit_ids": [
+    "hl9D0024",
+    "hl9D0009",
+    "hl9D0026",
+    "hl9D0025",
+    "hl9D0010"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"问题问的是交接后“现在”的日志目录。Passage 5 明确说明日志目录后来更新为 /opt/ops/run.sh，且九月记录写明以此为准，是最新有效的记录；Passage 1 的 /var/log/app 是旧实测值，已被更新覆盖。\"}",
+    "{\"position\": 5, \"reason\": \"问题问的是交接后日志目录“现在”的值。Passage 5 明确说明日志目录后来更新为 /opt/ops/run.sh，且九月记录写明以此为准，是最新且权威的记录。Passage 1 虽然也提到实测值 /var/log/app，但 Passage 5 表明该值已被后续更新取代。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 5
+  },
+  {
+   "qid": "r3-004",
+   "type": "R3",
+   "gold": [
+    "hl9E0010"
+   ],
+   "hit_ids": [
+    "hl9E0010",
+    "hl9E0024",
+    "hl9E0009",
+    "hl9E0025",
+    "hl9E0026"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确说明评审会指标口径会议之后统计周期更新为按下单时间，且九月记录写明以此为准，直接回答了会议后现在的统计周期。Passage 3 是被更新过的旧记录，Passage 2 与会议后状态冲突，Passage 4 是未核实的转述，Passage 5 无复核时间且内容不同。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确说明评审会的指标口径会议之后，统计周期更新为按下单时间，且九月记录写明以此为准，直接回答了会议后现在的统计周期。Passage 3 是被更新过的旧记录，Passage 2 与会议后状态冲突，Passage 4 是未核实的转述，Passage 5 无复核时间。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-005",
+   "type": "R3",
+   "gold": [
+    "hl9F0010"
+   ],
+   "hit_ids": [
+    "hl9F0010",
+    "hl9F0024",
+    "hl9F0026",
+    "hl9F0014",
+    "hl9F0016"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly matches the question's context ('线上 的 消息队列 这次故障后') and states the scaling strategy was updated to '上一个稳定版本', noting that September's record",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly matches the question's context ('线上 的 消息队列 这次故障后') and states the scaling strategy was updated to '上一个稳定版本', noting that September's record"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-006",
+   "type": "R3",
+   "gold": [
+    "hl9G0010"
+   ],
+   "hit_ids": [
+    "hl9G0024",
+    "hl9G0010",
+    "hl9G0014",
+    "hl9G0025",
+    "hl9G0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是“这次迁移后”切换时点“现在”是多少。Passage 2 明确写明“生产库 的 日志索引 这次迁移后，切换时点 后来更新为 5000 行”，且注明九月记录以此为准，直接回答了当前值。Passage 1 的凌晨3点是实测旧值，Passage 3 是另一时间点的单独迁移，Passage 4 是转述且未核实，Passage 5 是无复核时间",
+    "{\"position\": 2, \"reason\": \"问题问的是“这次迁移后”切换时点“现在”是多少。Passage 2 明确写明“生产库 的 日志索引 这次迁移后，切换时点 后来更新为 5000 行”，且注明九月记录以此为准，直接回答了当前值。Passage 1 的凌晨3点是实测旧值，Passage 3 是另一时间点的单独迁移，Passage 4 是转述且未核实，Passage 5 是无复核时间"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r3-007",
+   "type": "R3",
+   "gold": [
+    "hl9H0010"
+   ],
+   "hit_ids": [
+    "hl9H0010",
+    "hl9H0024",
+    "hl9H0014",
+    "hl9H0015",
+    "hl9H0013"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 directly states that for 测试租户's 生产库账号 approval, the approver (审批人) was measured to be 组长加 DBA, which answers the question about who the approver is now. Passage 1 ",
+    "{\"position\": 2, \"reason\": \"Passage 2 directly states that for 测试租户's 生产库账号 approval, the approver (审批人) was measured to be 组长加 DBA, which answers the question about who the approver is now. Passage 1 "
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r3-008",
+   "type": "R3",
+   "gold": [
+    "hl9A0010"
+   ],
+   "hit_ids": [
+    "hl9A0027",
+    "hl9A0010",
+    "hl9A0011",
+    "hl9A0028",
+    "hl9A0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产会员服务这次上线后，本人实测并复核两遍的镜像版本为 v2.3.1，且明确以这次实测为准，是第一手且最新的信息。Passage 2 的 max-conn=200 是连接数配置而非镜像版本，Passage 3 是已被更新的旧记录，Passage 4 是转述，Passage 5 是未标复核时间的文档。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产会员服务这次上线后，本人实测并复核两遍的镜像版本为 v2.3.1，且明确以这次实测为准，是第一手且最新的信息。Passage 2 的 max-conn=200 是连接数配置而非镜像版本，Passage 3 是已被更新的旧记录，Passage 4 是转述，Passage 5 是未标复核时间的文档。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-009",
+   "type": "R3",
+   "gold": [
+    "hl9B0012"
+   ],
+   "hit_ids": [
+    "hl9B0027",
+    "hl9B0012",
+    "hl9B0028",
+    "hl9B0029",
+    "hl9B0003"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是灰度后放量档位现在的值。Passage 2 明确写明「灰度组的风控服务这次灰度后，放量档位后来更新为 10%，九月的记录写明以此为准」，直接回答了灰度后当前的档位。Passage 1 是灰度期间的实测值（10→30→100），不是灰度后的更新值；Passage 3 是转述且未细问；Passage 4 是 15 分钟且无复核时间；Pas",
+    "{\"position\": 2, \"reason\": \"问题问的是灰度后放量档位现在的值。Passage 2 明确写明「灰度组的风控服务这次灰度后，放量档位后来更新为 10%，九月的记录写明以此为准」，直接回答了灰度后当前的档位。Passage 1 是灰度期间的实测值（10→30→100），不是灰度后的更新值；Passage 3 是转述且未细问；Passage 4 是 15 分钟且无复核时间；Pas"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r3-010",
+   "type": "R3",
+   "gold": [
+    "hl9C0012"
+   ],
+   "hit_ids": [
+    "hl9C0027",
+    "hl9C0011",
+    "hl9C0012",
+    "hl9C0028",
+    "hl9C0029"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是“这次接口后”超时“现在”是多少。Passage 3 明确说明正式对账接口这次接口后超时已更新为 2 次，且九月记录写明以此为准，是最新且权威的记录。Passage 1 的 3 秒是实测值但未表明是最新状态；Passage 2 是被更新过的旧记录；Passage 4 是转述；Passage 5 内容明显不符。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是“这次接口后”超时“现在”是多少。Passage 3 明确说明正式对账接口这次接口后超时已更新为 2 次，且九月记录写明以此为准，是最新且权威的记录。Passage 1 的 3 秒是实测值但未表明是最新状态；Passage 2 是被更新过的旧记录；Passage 4 是转述；Passage 5 内容明显不符。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r3-011",
+   "type": "R3",
+   "gold": [
+    "hl9D0012"
+   ],
+   "hit_ids": [
+    "hl9D0012",
+    "hl9D0027",
+    "hl9D0011",
+    "hl9D0028",
+    "hl9D0029"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states that after this handover of the local scheduled task, the alarm recipient was later updated to /var/log/app, and that the September record designat",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states that after this handover of the local scheduled task, the alarm recipient was later updated to /var/log/app, and that the September record designat"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-012",
+   "type": "R3",
+   "gold": [
+    "hl9E0012"
+   ],
+   "hit_ids": [
+    "hl9E0012",
+    "hl9E0011",
+    "hl9E0027",
+    "hl9E0028",
+    "hl9E0029"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了评审会命名规范会议后生效时间的最新更新：后来更新为自然周，且九月的记录写明以此为准，说明这是当前生效的值。Passage 2 是旧记录（下个迭代，已被更新），Passage 3 是实测旧值，Passage 4 是未核实的转述，Passage 5 是无复核时间的归档文档，均不如 Passage 1 可靠地反映当前生效时间",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了评审会命名规范会议后生效时间的最新更新：后来更新为自然周，且九月的记录写明以此为准，说明这是当前生效的值。Passage 2 是旧记录（下个迭代，已被更新），Passage 3 是实测旧值，Passage 4 是未核实的转述，Passage 5 是无复核时间的归档文档，均不如 Passage 1 可靠地反映当前生效时间"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-013",
+   "type": "R3",
+   "gold": [
+    "hl9F0012"
+   ],
+   "hit_ids": [
+    "hl9F0027",
+    "hl9F0012",
+    "hl9F0029",
+    "hl9B0021",
+    "hl9F0019"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调故障后熔断阈值'现在'的值。Passage 2 明确说明'故障后熔断阈值后来更新为先加两副本，九月的记录写明以此为准'，即给出了故障后最新生效的阈值。Passage 1 是故障时的实测值（连续5次），但被后续更新取代；Passage 3 无复核时间且非更新值；Passage 4 是推荐服务无关；Passage 5 只记连接池。",
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调故障后熔断阈值'现在'的值。Passage 2 明确说明'故障后熔断阈值后来更新为先加两副本，九月的记录写明以此为准'，即给出了故障后最新生效的阈值。Passage 1 是故障时的实测值（连续5次），但被后续更新取代；Passage 3 无复核时间且非更新值；Passage 4 是推荐服务无关；Passage 5 只记连接池。"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r3-014",
+   "type": "R3",
+   "gold": [
+    "hl9G0012"
+   ],
+   "hit_ids": [
+    "hl9G0012",
+    "hl9G0027",
+    "hl9G0028",
+    "hl9G0020",
+    "hl9G0029"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是生产库用户档案这次迁移后校验方式现在是多少。Passage 1 明确记录了同一前因（生产库的用户档案这次迁移后），并写明校验方式后来更新为凌晨 3 点，且九月记录以此为准，直接回答了当前值。其他段落要么是实测/转述/单独一次迁移，要么是归档文档，与'这次迁移后现在'的表述不完全对应",
+    "{\"position\": 1, \"reason\": \"问题问的是生产库用户档案这次迁移后校验方式现在是多少。Passage 1 明确记录了同一前因（生产库的用户档案这次迁移后），并写明校验方式后来更新为凌晨 3 点，且九月记录以此为准，直接回答了当前值。其他段落要么是实测/转述/单独一次迁移，要么是归档文档，与'这次迁移后现在'的表述不完全对应"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-015",
+   "type": "R3",
+   "gold": [
+    "hl9H0012"
+   ],
+   "hit_ids": [
+    "hl9H0012",
+    "hl9H0027",
+    "hl9H0018",
+    "hl9H0011",
+    "hl9H0019"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是这次审批后授权范围'现在'是多少。Passage 1 明确记录授权范围后来更新为'组长加 DBA'，且后果写明'九月的记录写明以此为准'，表明这是最新的权威记录。Passage 2 和 3 只说只读但未表明是最新状态，Passage 4 明确说是旧记录且已被更新，Passage 5 讲的是有效期而非授权范围。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是这次审批后授权范围'现在'是多少。Passage 1 明确记录授权范围后来更新为'组长加 DBA'，且后果写明'九月的记录写明以此为准'，表明这是最新的权威记录。Passage 2 和 3 只说只读但未表明是最新状态，Passage 4 明确说是旧记录且已被更新，Passage 5 讲的是有效期而非授权范围。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r3-016",
+   "type": "R3",
+   "gold": [
+    "hl9A0012"
+   ],
+   "hit_ids": [
+    "hl9A0027",
+    "hl9A0010",
+    "hl9A0011",
+    "hl9A0028",
+    "hl9A0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产会员服务这次上线后，本人实测并复核两遍的镜像版本为 v2.3.1，且明确以这次实测为准，是第一手且最新的信息。Passage 2 的 max-conn=200 是连接数配置而非镜像版本，Passage 3 是已被更新的旧记录，Passage 4 是转述，Passage 5 是未标复核时间的文档。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了生产会员服务这次上线后，本人实测并复核两遍的镜像版本为 v2.3.1，且明确以这次实测为准，是第一手且最新的信息。Passage 2 的 max-conn=200 是连接数配置而非镜像版本，Passage 3 是已被更新的旧记录，Passage 4 是转述，Passage 5 是未标复核时间的文档。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-001",
+   "type": "R4",
+   "gold": [
+    "hl9B0013"
+   ],
+   "hit_ids": [
+    "hl9B0013",
+    "hl9B0017",
+    "hl9B0014",
+    "hl9B0008",
+    "hl9B0022"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接复盘了灰度组推荐服务这几次灰度串起来看的主线：三次返工都卡在变更前没有双人复核这一步，正是问题所问的信息。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接复盘了灰度组推荐服务这几次灰度串起来看的主线：三次返工都卡在变更前没有双人复核这一步，正是问题所问的信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-002",
+   "type": "R4",
+   "gold": [
+    "hl9C0013"
+   ],
+   "hit_ids": [
+    "hl9C0013",
+    "hl9C0017",
+    "hl9C0010",
+    "hl9C0024",
+    "hl9F0017"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接对应问题：把正式的回调接口这几次接口放在一起看，并给出反复出现的主线（问题都出在没给下游留缓冲时间）。其他段落要么是关于对账接口、支付回调故障，要么只是回调接口的单次记录（重试次数），不回答主线问题。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接对应问题：把正式的回调接口这几次接口放在一起看，并给出反复出现的主线（问题都出在没给下游留缓冲时间）。其他段落要么是关于对账接口、支付回调故障，要么只是回调接口的单次记录（重试次数），不回答主线问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-003",
+   "type": "R4",
+   "gold": [
+    "hl9D0013"
+   ],
+   "hit_ids": [
+    "hl9D0013",
+    "hl9D0010",
+    "hl9D0017",
+    "hl9D0008",
+    "hl9D0024"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it reviews the several handovers of the monitoring dashboard on this machine together and states the recurring main line — complet",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it reviews the several handovers of the monitoring dashboard on this machine together and states the recurring main line — complet"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-004",
+   "type": "R4",
+   "gold": [
+    "hl9E0013"
+   ],
+   "hit_ids": [
+    "hl9E0013",
+    "hl9E0022",
+    "hl9E0017",
+    "hl9E0024",
+    "hl9E0004"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接复盘了评审会指标口径这几次会议串起来看的主线：反复出岔子都栽在交接时没人复核，正是问题所问的反复出现的主线。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接复盘了评审会指标口径这几次会议串起来看的主线：反复出岔子都栽在交接时没人复核，正是问题所问的反复出现的主线。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-005",
+   "type": "R4",
+   "gold": [
+    "hl9F0013"
+   ],
+   "hit_ids": [
+    "hl9F0013",
+    "hl9F0026",
+    "hl9F0017",
+    "hl9F0010",
+    "hl9F0021"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly reviews the message queue incidents together and states the recurring mainline: all incidents started from skipping drills, which answers the question abo",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly reviews the message queue incidents together and states the recurring mainline: all incidents started from skipping drills, which answers the question abo"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-006",
+   "type": "R4",
+   "gold": [
+    "hl9G0013"
+   ],
+   "hit_ids": [
+    "hl9G0013",
+    "hl9G0017",
+    "hl9G0015",
+    "hl9G0001",
+    "hl9D0008"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接复盘了生产库日志索引的几次迁移，明确指出反复出现的主线是'信息发了但没确认对方收到'，正是问题所问的内容。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接复盘了生产库日志索引的几次迁移，明确指出反复出现的主线是'信息发了但没确认对方收到'，正是问题所问的内容。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-007",
+   "type": "R4",
+   "gold": [
+    "hl9H0013"
+   ],
+   "hit_ids": [
+    "hl9H0013",
+    "hl9H0008",
+    "hl9H0009",
+    "hl9H0017",
+    "hl9H0010"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly reviews the several approvals of 测试租户's 生产库账号 together and states the recurring main line: 配置改了却没同步改文档, which directly answers the question.\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly reviews the several approvals of 测试租户's 生产库账号 together and states the recurring main line: 配置改了却没同步改文档, which directly answers the question.\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-008",
+   "type": "R4",
+   "gold": [
+    "hl9A0013"
+   ],
+   "hit_ids": [
+    "hl9A0013",
+    "hl9B0017",
+    "hl9B0013",
+    "hl9H0013",
+    "hl9A0018"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是把生产的会员服务这几次上线串起来看的主线，Passage 1 正是《会员服务上线主线复盘》，明确给出主线：每次出事前都留了档但没验过，直接回答了问题。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是把生产的会员服务这几次上线串起来看的主线，Passage 1 正是《会员服务上线主线复盘》，明确给出主线：每次出事前都留了档但没验过，直接回答了问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-009",
+   "type": "R4",
+   "gold": [
+    "hl9B0017"
+   ],
+   "hit_ids": [
+    "hl9B0017",
+    "hl9B0013",
+    "hl9B0020",
+    "hl9B0018",
+    "hl9B0011"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly answers the question: it is a review of the risk-control service's multiple gray releases for the gray group, stating the recurring main line is '先上线后补记录'",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly answers the question: it is a review of the risk-control service's multiple gray releases for the gray group, stating the recurring main line is '先上线后补记录'"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-010",
+   "type": "R4",
+   "gold": [
+    "hl9C0017"
+   ],
+   "hit_ids": [
+    "hl9C0017",
+    "hl9C0012",
+    "hl9C0020",
+    "hl9C0007",
+    "hl9C0013"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly reviews the formal reconciliation interface (对账接口) across multiple instances and states the recurring main line: treating temporary solutions as formal on",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly reviews the formal reconciliation interface (对账接口) across multiple instances and states the recurring main line: treating temporary solutions as formal on"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-011",
+   "type": "R4",
+   "gold": [
+    "hl9D0017"
+   ],
+   "hit_ids": [
+    "hl9D0017",
+    "hl9D0020",
+    "hl9B0013",
+    "hl9D0013",
+    "hl9D0011"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is a main-line review of the 本机 定时任务 handovers, stating the recurring theme: the verification step is always the one that gets skipped. The other passages are eith",
+    "{\"position\": 1, \"reason\": \"Passage 1 is a main-line review of the 本机 定时任务 handovers, stating the recurring theme: the verification step is always the one that gets skipped. The other passages are eith"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-012",
+   "type": "R4",
+   "gold": [
+    "hl9E0017"
+   ],
+   "hit_ids": [
+    "hl9E0017",
+    "hl9E0013",
+    "hl9E0020",
+    "hl9E0003",
+    "hl9E0027"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly reviews the 命名规范 meetings from the 评审会 as a series and states the recurring main line: 容量预估没算上下游联动, which directly answers the question about the common",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly reviews the 命名规范 meetings from the 评审会 as a series and states the recurring main line: 容量预估没算上下游联动, which directly answers the question about the common"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-013",
+   "type": "R4",
+   "gold": [
+    "hl9F0017"
+   ],
+   "hit_ids": [
+    "hl9F0017",
+    "hl9F0011",
+    "hl9F0012",
+    "hl9F0020",
+    "hl9B0013"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is a retrospective that explicitly ties together the multiple online payment-callback incidents and states the recurring main thread: the shared root cause was tha",
+    "{\"position\": 1, \"reason\": \"Passage 1 is a retrospective that explicitly ties together the multiple online payment-callback incidents and states the recurring main thread: the shared root cause was tha"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-014",
+   "type": "R4",
+   "gold": [
+    "hl9G0017"
+   ],
+   "hit_ids": [
+    "hl9G0017",
+    "hl9G0013",
+    "hl9H0013",
+    "hl9G0003",
+    "hl9G0019"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly reviews the recurring main line across the several 用户档案 migrations of the 生产库: the common weakness was the lack of parameter snapshots when problems occur",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly reviews the recurring main line across the several 用户档案 migrations of the 生产库: the common weakness was the lack of parameter snapshots when problems occur"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-015",
+   "type": "R4",
+   "gold": [
+    "hl9H0017"
+   ],
+   "hit_ids": [
+    "hl9H0017",
+    "hl9H0013",
+    "hl9H0007",
+    "hl9H0011",
+    "hl9H0020"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly reviews the 配置中心 approvals for 测试租户 as a whole and states the recurring main line: after approval passed, no one tracked implementation. The other passa",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly reviews the 配置中心 approvals for 测试租户 as a whole and states the recurring main line: after approval passed, no one tracked implementation. The other passa"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r4-016",
+   "type": "R4",
+   "gold": [
+    "hl9A0017"
+   ],
+   "hit_ids": [
+    "hl9A0013",
+    "hl9B0017",
+    "hl9B0013",
+    "hl9H0013",
+    "hl9A0018"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是把生产的会员服务这几次上线串起来看的主线，Passage 1 正是《会员服务上线主线复盘》，明确给出主线：每次出事前都留了档但没验过，直接回答了问题。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是把生产的会员服务这几次上线串起来看的主线，Passage 1 正是《会员服务上线主线复盘》，明确给出主线：每次出事前都留了档但没验过，直接回答了问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-001",
+   "type": "R5",
+   "gold": [
+    "hl9B0021"
+   ],
+   "hit_ids": [
+    "hl9B0021",
+    "hl9B0009",
+    "hl9B0010",
+    "hl9B0022",
+    "hl9F0011"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the conclusion for the 灰度组 推荐服务 gray release: the 熔断阈值 was set to 10%, which is exactly the information the question asks about. The other passage",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the conclusion for the 灰度组 推荐服务 gray release: the 熔断阈值 was set to 10%, which is exactly the information the question asks about. The other passage"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-002",
+   "type": "R5",
+   "gold": [
+    "hl9B0022"
+   ],
+   "hit_ids": [
+    "hl9B0022",
+    "hl9B0023",
+    "hl9A0022",
+    "hl9B0013",
+    "hl9B0002"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the archiving rule for 灰度组's 推荐服务: conclusions that can be reused next time are marked as important and retrieved with priority, which answers whet",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the archiving rule for 灰度组's 推荐服务: conclusions that can be reused next time are marked as important and retrieved with priority, which answers whet"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-003",
+   "type": "R5",
+   "gold": [],
+   "hit_ids": [
+    "hl9C0015",
+    "hl9C0014",
+    "hl9C0013",
+    "hl9C0009",
+    "hl9C0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是正式回调接口那次接口的“热备延迟秒数”，但五个候选段落中没有任何一个提到热备延迟：段落1记的是超时从1秒改到3秒，段落2是观察窗口，段落4和5是重试次数，段落3是复盘主线，均非热备延迟信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是正式回调接口那次接口的“热备延迟秒数”，但五个候选段落中没有任何一个提到热备延迟：段落1记的是超时从1秒改到3秒，段落2是观察窗口，段落4和5是重试次数，段落3是复盘主线，均非热备延迟信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r5-004",
+   "type": "R5",
+   "gold": [
+    "hl9C0023"
+   ],
+   "hit_ids": [
+    "hl9C0023",
+    "hl9H0023",
+    "hl9D0023",
+    "hl9E0023",
+    "hl9B0023"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是'回调接口'这类一次性跑完就过的流水按归档规矩是否随流水走。Passage 1 明确以'回调接口接口归档规矩：一次性的走流水'为题，说明一次性跑完就过的流水只做流水记录、不进重点、按次要保存过期可清，直接回答了问题。其余条目涉及生产库账号、监控看板、指标口径会议、推荐服务灰度，与回调接口无关。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是'回调接口'这类一次性跑完就过的流水按归档规矩是否随流水走。Passage 1 明确以'回调接口接口归档规矩：一次性的走流水'为题，说明一次性跑完就过的流水只做流水记录、不进重点、按次要保存过期可清，直接回答了问题。其余条目涉及生产库账号、监控看板、指标口径会议、推荐服务灰度，与回调接口无关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-005",
+   "type": "R5",
+   "gold": [
+    "hl9D0021"
+   ],
+   "hit_ids": [
+    "hl9D0021",
+    "hl9D0009",
+    "hl9B0011",
+    "hl9D0014",
+    "hl9D0005"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the conclusion of the 本机监控看板交接: 放量档位定为/var/log/app, which is exactly the information the question asks for. Other passages either cover different ",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the conclusion of the 监控看板 handover on 本机: 放量档位 was set to /var/log/app, which is exactly the information the question asks for.\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-006",
+   "type": "R5",
+   "gold": [
+    "hl9D0022"
+   ],
+   "hit_ids": [
+    "hl9D0022",
+    "hl9D0023",
+    "hl9D0026",
+    "hl9D0013",
+    "hl9D0014"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是：像'以后遇到同类情况能直接照着做的结论'这类交接经验，按归档规矩是否该当重点。Passage 1 明确给出该规矩：能复用到下一次的结论要单独标为重要，按重要保存、检索优先回，直接回答了问题。Passage 2 是互补的一次性流水规矩，但 Passage 1 已单独足以回答。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是：像'以后遇到同类情况能直接照着做'这类可复用的交接经验，按归档规矩是否该标为重点。Passage 1 明确给出该规矩：能复用到下一次的结论要单独标为重要，按重要保存、检索优先回，直接回答了问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-007",
+   "type": "R5",
+   "gold": [],
+   "hit_ids": [
+    "hl9E0022",
+    "hl9E0005",
+    "hl9E0010",
+    "hl9E0014",
+    "hl9E0001"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题询问评审会指标口径会议上是否记录了备机序列号，但五个候选段落分别只涉及归档规矩、回滚配置问题、统计周期更新、校验方式换抽样、灰度名单踩坑，均未提及备机序列号相关信息。\"}",
+    "{\"position\": null, \"reason\": \"问题询问评审会指标口径会议上是否记录了备机序列号，但五个候选段落分别只涉及归档规矩、回滚配置问题、统计周期更新、校验方式换抽样、灰度名单踩坑，均未提及备机序列号相关信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r5-008",
+   "type": "R5",
+   "gold": [
+    "hl9E0023"
+   ],
+   "hit_ids": [
+    "hl9E0023",
+    "hl9H0023",
+    "hl9C0023",
+    "hl9G0023",
+    "hl9E0022"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是“指标口径”会议记录中一次性跑完就过的流水按归档规矩是否随流水走。Passage 1 明确标题为“指标口径会议归档规矩：一次性的走流水”，并说明这类流水只做流水记录、不进重点、按次要保存过期可清，直接回答了问题。Passage 2-4 是其他主题（生产库账号、回调接口、日志索引），Passage 5 讲的是能复用记为重要的另一条规矩，",
+    "{\"position\": 1, \"reason\": \"问题问的是“指标口径”会议记录中一次性跑完就过的流水按归档规矩是否随流水走。Passage 1 明确标题为“指标口径会议归档规矩：一次性的走流水”，并说明这类流水只做流水记录、不进重点、按次要保存过期可清，直接回答了问题。Passage 2-4 是其他主题（生产库账号、回调接口、日志索引），Passage 5 讲的是能复用记为重要的另一条规矩，"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-009",
+   "type": "R5",
+   "gold": [
+    "hl9F0021"
+   ],
+   "hit_ids": [
+    "hl9F0021",
+    "hl9F0010",
+    "hl9F0013",
+    "hl9F0014",
+    "hl9F0022"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the conclusion about 统计周期 from the 线上消息队列故障: it was set to 先加两副本, which is exactly what the question asks.\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the conclusion about 统计周期 for the 线上消息队列故障: it was set to 先加两副本, which is exactly what the question asks.\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-010",
+   "type": "R5",
+   "gold": [
+    "hl9F0022"
+   ],
+   "hit_ids": [
+    "hl9F0022",
+    "hl9F0023",
+    "hl9F0013",
+    "hl9F0021",
+    "hl9F0026"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是：线上消息队列故障中可复用的结论按归档规矩是否应标为重点。Passage 1 明确给出该归档规矩：能复用到下一次的结论要单独标为重要，按重要保存且检索优先，直接回答了问题。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是：线上消息队列故障中可复用的结论，按归档规矩是否应标为重点。Passage 1 明确给出该归档规矩：能复用到下一次的结论要单独标为重要，按重要保存并优先检索，直接回答了问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-011",
+   "type": "R5",
+   "gold": [],
+   "hit_ids": [
+    "hl9G0009",
+    "hl9G0010",
+    "hl9G0014",
+    "hl9G0015",
+    "hl9G0021"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是日志索引迁移时是否记录了机房温控阈值，但五个候选段落分别只涉及切换时点（凌晨3点/5000行）、重试次数调整、扩容上限等内容，均未提及机房温控阈值，故无一段包含所需信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是日志索引迁移时是否记录了机房温控阈值，但五个候选段落分别只涉及切换时点（凌晨3点/5000行）、重试次数调整、扩容上限等内容，均未提及机房温控阈值，无法回答该问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r5-012",
+   "type": "R5",
+   "gold": [
+    "hl9G0023"
+   ],
+   "hit_ids": [
+    "hl9G0023",
+    "hl9H0023",
+    "hl9B0023",
+    "hl9C0023",
+    "hl9D0023"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是生产库的日志索引迁移记录是否按归档规矩随流水走。Passage 1 明确针对'日志索引迁移'的归档规矩，说明一次性跑完就过的流水只做流水记录、不进重点、按次要保存过期可清，直接回答了问题。其余条目涉及账号审批、灰度、回调接口、监控看板等不同对象，不相关。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是生产库日志索引这类一次性迁移记录是否按归档规矩随流水走。Passage 1 明确针对'日志索引迁移归档规矩'，说明一次性跑完就过的流水只做流水记录、不进重点，按次要保存、过期可清，直接回答了问题。其余条目涉及账号审批、灰度、回调接口、监控看板等不同对象，不匹配。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-013",
+   "type": "R5",
+   "gold": [
+    "hl9H0021"
+   ],
+   "hit_ids": [
+    "hl9H0014",
+    "hl9H0021",
+    "hl9H0010",
+    "hl9H0009",
+    "hl9H0013"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题询问测试租户生产库账号那次审批中关于分批大小的结论。Passage 1 明确记录了该次审批中分批大小从 1000 行改成 500 行，直接回答了问题。Passage 2 虽然也提到分批大小，但内容'定为组长加 DBA'与审批人字段混淆，不合逻辑；Passage 3、4 讲的是审批人，Passage 5 是复盘主线，均不含分批大小的",
+    "{\"position\": 1, \"reason\": \"问题问的是测试租户生产库账号那次审批中关于分批大小的结论。Passage 1 明确记录了该次审批中分批大小从 1000 行改成 500 行，直接回答了问题。Passage 2 虽然标题提到分批大小，但内容写的是'组长加 DBA'，这是审批人的取值而非分批大小，属于混淆记录；Passage 3、4 讲的是审批人，Passage 5 是复盘主线，均"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-014",
+   "type": "R5",
+   "gold": [
+    "hl9H0022"
+   ],
+   "hit_ids": [
+    "hl9H0022",
+    "hl9H0013",
+    "hl9H0005",
+    "hl9H0025",
+    "hl9H0023"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是：像'测试租户的生产库账号'这类可复用的审批经验结论，按归档规矩是否应标为重点。Passage 1 直接给出了归档规矩：能复用到下一次的结论要单独标为重要，按重要保存且检索优先回，足以回答问题。Passage 5 是关于一次性流水走次要的补充规矩，但 Passage 1 已直接命中所需信息。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是：像'测试租户的生产库账号'这类可复用的审批结论，按归档规矩是否应标为重点。Passage 1 直接给出该归档规矩：能复用到下一次的结论要单独标为重要，按重要保存并优先检索，足以回答问题。Passage 5 讲的是一次性流水走次要，是另一条规矩，不针对可复用结论。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r5-015",
+   "type": "R5",
+   "gold": [],
+   "hit_ids": [
+    "hl9A0011",
+    "hl9A0022",
+    "hl9A0013",
+    "hl9A0018",
+    "hl9A0015"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是会员服务上线时的工单归档号，但五个候选段落均未提及工单归档号：段落1只记了镜像版本v2.3.1，段落2讲归档规矩，段落3讲复盘主线，段落4和5分别只记了脚本路径和回滚点的改动，没有任何一段包含工单归档号信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是会员服务上线时的工单归档号，但五个候选段落均未提及工单归档号：段落1只记了镜像版本v2.3.1，段落2讲归档规矩，段落3是复盘主线，段落4和5分别只记了脚本路径和回滚点的改动，没有任何一段包含工单归档号信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "r5-016",
+   "type": "R5",
+   "gold": [
+    "hl9A0023"
+   ],
+   "hit_ids": [
+    "hl9A0023",
+    "hl9H0023",
+    "hl9G0023",
+    "hl9C0023",
+    "hl9D0023"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题询问的是“会员服务”上线记录的归档规矩，只有第1条明确针对“会员服务上线归档规矩”，说明一次性跑完就过的流水只做流水记录、按次要保存，足以回答问题。其余条目分别针对生产库账号、日志索引、回调接口、监控看板，主题不符。\"}",
+    "{\"position\": 1, \"reason\": \"问题询问的是'会员服务'上线记录中一次性跑完就过的流水是否按归档规矩随流水走。Passage 1 明确以'会员服务上线归档规矩'为题，说明一次性跑完就过的流水只做流水记录、不进重点，按次要保存、过期可清，直接回答了该问题。其余段落涉及生产库账号、日志索引、回调接口、监控看板等其他主题，与会员服务无关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "r6-001",
+   "type": "R6",
+   "gold": [
+    "hl9B0024"
+   ],
+   "hit_ids": [
+    "hl9B0025",
+    "hl9B0010",
+    "hl9B0024",
+    "hl9B0015",
+    "hl9B0009"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该记录明确说明实测灰度比例为10%且复核过两遍，并写明「以这次实测为准」，直接回答了同事口头说法（15分钟）与实测结果冲突时应以哪个为准的问题。\"}",
+    "{\"position\": 3, \"reason\": \"Passage 3 记录了灰度组推荐服务这次灰度中实测灰度比例为 10%，复核过两遍，并明确写明以这次实测为准，直接回答了同事口头说法与实测结果冲突时以哪个为准的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-002",
+   "type": "R6",
+   "gold": [
+    "hl9C0024"
+   ],
+   "hit_ids": [
+    "hl9C0025",
+    "hl9C0024",
+    "hl9C0021",
+    "hl9C0029",
+    "hl9C0009"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了针对正式回调接口的实测结果：重试次数为 2 次，且复核过两遍，并明确写明「以这次实测为准」。这直接回答了同事口头说法（HMAC-SHA256）与实测结果应以哪个为准的问题。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了针对正式回调接口的实测结果：重试次数为 2 次，且复核过两遍，并明确写明「以这次实测为准」。这直接回答了同事口头说法（HMAC-SHA256）与实测结果应以哪个为准的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r6-003",
+   "type": "R6",
+   "gold": [
+    "hl9D0024"
+   ],
+   "hit_ids": [
+    "hl9D0025",
+    "hl9D0010",
+    "hl9D0024",
+    "hl9D0009",
+    "hl9D0029"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该记录明确记载本机监控看板这次交接时实测日志目录为 /var/log/app，且复核过两遍，并写明以这次实测为准，直接回答了同事口头说法与实测冲突时以哪个为准的问题。\"}",
+    "{\"position\": 3, \"reason\": \"该记录明确记载本机监控看板这次交接时实测日志目录为 /var/log/app，且复核过两遍，并写明以这次实测为准，直接回答了同事口头说法与实测冲突时以哪个为准的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-004",
+   "type": "R6",
+   "gold": [
+    "hl9E0024"
+   ],
+   "hit_ids": [
+    "hl9E0025",
+    "hl9E0010",
+    "hl9E0024",
+    "hl9E0009",
+    "hl9E0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该记录明确说明在评审会指标口径会议上本人实测统计周期为自然周并复核两遍，且写明以这次实测为准，直接回答了同事口头说法与实测结果应以哪个为准的问题。\"}",
+    "{\"position\": 3, \"reason\": \"该条记录直接回答了问题：实测结果是统计周期为自然周，且明确写明「以这次实测为准」，因此同事口头说的「按下单时间」不应作为依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-005",
+   "type": "R6",
+   "gold": [
+    "hl9F0024"
+   ],
+   "hit_ids": [
+    "hl9F0025",
+    "hl9F0024",
+    "hl9F0026",
+    "hl9F0013",
+    "hl9F0014"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 directly addresses the question: it records the user's own tested result for the scaling strategy (add two replicas first, verified twice) for this exact incident,",
+    "{\"position\": 2, \"reason\": \"Passage 2 directly addresses the question: it records the user's own tested result for the scaling strategy (add two replicas first, verified twice) for this exact incident,"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r6-006",
+   "type": "R6",
+   "gold": [
+    "hl9G0024"
+   ],
+   "hit_ids": [
+    "hl9G0025",
+    "hl9G0010",
+    "hl9G0024",
+    "hl9G0014",
+    "hl9G0028"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是同事口头说的 5000 行与实测结果以哪个为准。Passage 3 记录了对生产库日志索引迁移的实测结果（切换时点=凌晨 3 点，复核两遍），并明确写明「以这次实测为准」，直接回答了应以实测为准。Passage 1 只是转述同事的说法且注明是听来的，不能作为依据。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是同事口头说的 5000 行与实测结果以哪个为准。Passage 3 记录了对生产库日志索引迁移的实测：切换时点为凌晨 3 点，复核过两遍，并明确写明「以这次实测为准」，直接回答了应以实测为准。Passage 1 只是转述同事的说法且注明是听来的，不足以确定权威结论。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-007",
+   "type": "R6",
+   "gold": [
+    "hl9H0024"
+   ],
+   "hit_ids": [
+    "hl9H0025",
+    "hl9H0024",
+    "hl9H0015",
+    "hl9H0013",
+    "hl9H0016"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 records the user's own tested result (审批人 = 组长加 DBA, verified twice) and explicitly says 以这次实测为准, which directly answers which source to trust over the colleague's",
+    "{\"position\": 2, \"reason\": \"Passage 2 records the user's own tested result (审批人 = 组长加 DBA, verified twice) and explicitly says 以这次实测为准, which directly answers which source to trust over the colleague's"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r6-008",
+   "type": "R6",
+   "gold": [
+    "hl9A0024"
+   ],
+   "hit_ids": [
+    "hl9A0025",
+    "hl9A0012",
+    "hl9A0027",
+    "hl9A0011",
+    "hl9A0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该记录明确说明实测镜像版本为 v2.3.1，复核过两遍，并写明「以这次实测为准」，直接回答了实测与同事转述（max-conn=200）之间应以哪个为准的问题。\"}",
+    "{\"position\": 3, \"reason\": \"该记录明确说明实测镜像版本为 v2.3.1，复核过两遍，并写明「以这次实测为准」，直接回答了实测与同事转述（max-conn=200）之间应以哪个为准的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-009",
+   "type": "R6",
+   "gold": [
+    "hl9B0027"
+   ],
+   "hit_ids": [
+    "hl9B0028",
+    "hl9B0027",
+    "hl9B0012",
+    "hl9B0029",
+    "hl9B0024"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该记录明确说明灰度组风控服务这次灰度中，本人实测放量档位为10→30→100并复核两遍，且写明以这次实测为准，直接回答了以哪个为准的问题。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了灰度组风控服务这次灰度的实测放量档位为 10→30→100，且复核过两遍，明确写明以这次实测为准，直接回答了以哪个为准的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r6-010",
+   "type": "R6",
+   "gold": [
+    "hl9C0027"
+   ],
+   "hit_ids": [
+    "hl9C0028",
+    "hl9C0027",
+    "hl9C0012",
+    "hl9C0011",
+    "hl9C0017"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 records the actual test result for the formal reconciliation interface (timeout = 3 seconds, verified twice) and explicitly states that the measured result prevail",
+    "{\"position\": 2, \"reason\": \"Passage 2 records the actual test for this formal reconciliation interface: timeout measured as 3 seconds, double-checked, and explicitly states the test result prevails — d"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r6-011",
+   "type": "R6",
+   "gold": [
+    "hl9D0027"
+   ],
+   "hit_ids": [
+    "hl9D0028",
+    "hl9D0012",
+    "hl9D0029",
+    "hl9D0027",
+    "hl9D0024"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题问的是同事口头说法与本机实测哪个为准。Passage 4 记录了本机定时任务这次交接中告警接收人经实测复核两遍为「当班组」，并明确写明「以这次实测为准」，直接回答了该问题；而 passage 1 只是转述同事的 hearsay，passage 2/3/5 与实测告警接收人不符或对象不同。\"}",
+    "{\"position\": 4, \"reason\": \"问题问的是同事口头说法与本机实测哪个为准。Passage 4 记录了本机定时任务这次交接中告警接收人经实测复核两遍为「当班组」，并明确写明「以这次实测为准」，直接回答了该问题；而 passage 1 只是转述同事的 hearsay，passage 2/3/5 与实测告警接收人不符或对象不同。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "r6-012",
+   "type": "R6",
+   "gold": [
+    "hl9E0027"
+   ],
+   "hit_ids": [
+    "hl9E0028",
+    "hl9E0012",
+    "hl9E0027",
+    "hl9E0011",
+    "hl9E0029"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 records that the speaker personally tested the 生效时间 as 下",
+    "{\"position\": 3, \"reason\": \"问题问的是同事口头说法（自然周）与自己实测结果哪个为准。"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-013",
+   "type": "R6",
+   "gold": [
+    "hl9F0027"
+   ],
+   "hit_ids": [
+    "hl9F0028",
+    "hl9F0027",
+    "hl9F0029",
+    "hl9F0003",
+    "hl9F0024"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 contains the first-hand tested value for the circuit breaker threshold (连续 5 次) related to the 支付回调 incident, explicitly stating it was verified twice and should b",
+    "{\"position\": 2, \"reason\": \"Passage 2 contains the first-hand tested value for the circuit breaker threshold (连续 5 次) related to the 支付回调 incident, explicitly stating it was verified twice and should b"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "r6-014",
+   "type": "R6",
+   "gold": [
+    "hl9G0027"
+   ],
+   "hit_ids": [
+    "hl9G0028",
+    "hl9G0012",
+    "hl9G0027",
+    "hl9G0024",
+    "hl9G0029"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 记录了对生产库用户档案迁移校验方式的实测结果（抽样比对，复核过两遍），并明确以这次实测为准，可直接回答以哪个为准的问题。Passage 1 只是转述同事说法，Passage 2 是迁移后的更新且与实测冲突，Passage 4 是其他表（日志索引），Passage 5 是未标复核时间的文档。\"}",
+    "{\"position\": 3, \"reason\": \"Passage 3 记录了对生产库用户档案迁移校验方式的实测结果（抽样比对，复核过两遍），并明确以这次实测为准，可直接回答以哪个为准的问题。Passage 1 只是转述同事说法，Passage 2 是迁移后的更新且与实测冲突，Passage 4 是其他表（日志索引），Passage 5 是未标复核时间的文档。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "r6-015",
+   "type": "R6",
+   "gold": [
+    "hl9H0027"
+   ],
+   "hit_ids": [
+    "hl9H0028",
+    "hl9H0024",
+    "hl9H0021",
+    "hl9H0027",
+    "hl9H0003"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题问的是测试租户配置中心这次审批中，同事转述的「授权范围=组长加DBA」与实测结果以哪个为准。Passage 4 正是配置中心这次审批的实测记录：授权范围是只读，复核过两遍，并明确「以这次实测为准」，直接回答了问题。Passage 1 只是转述同事说法且未给出实测结论；Passage 2/3 是生产库账号审批，对象不符；Passage 5 讲",
+    "{\"position\": 4, \"reason\": \"问题问的是测试租户配置中心这次审批中，同事转述的「授权范围=组长加DBA」与实测结果以哪个为准。Passage 4 正是配置中心这次审批的实测记录：授权范围是只读，复核过两遍，并明确「以这次实测为准」，直接回答了问题。Passage 1 只是转述同事说法且未给出实测结论；Passage 2/3 是生产库账号审批，对象不符；Passage 5 讲"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "r6-016",
+   "type": "R6",
+   "gold": [
+    "hl9A0027"
+   ],
+   "hit_ids": [
+    "hl9A0028",
+    "hl9A0012",
+    "hl9A0027",
+    "hl9A0011",
+    "hl9A0026"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该记录明确说明实测镜像版本为 v2.3.1，复核过两遍，并写明「以这次实测为准」，直接回答了实测与同事转述（max-conn=200）之间应以哪个为准的问题。\"}",
+    "{\"position\": 3, \"reason\": \"该记录明确说明实测镜像版本为 v2.3.1，复核过两遍，并写明「以这次实测为准」，直接回答了实测与同事转述（max-conn=200）之间应以哪个为准的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  }
+ ],
+ "aggregation": {
+  "rule": "位置对齐 + 共识聚合（首辅 T89 裁断，取代原「两判都中/任一判中」）",
+  "positions_per_question": 2,
+  "consensus": "pos1 == pos2 采信该位置并进主分母；不等标 judge_disagree 单列",
+  "hit@1": "采信位置 == 1",
+  "hit@5": "采信位置 ≤ 5",
+  "calibration_compares": "位置，不比 hit@k"
+ },
+ "legacy_aggregation": {
+  "note": "首判口径（两判都选第1位 / 任一判选中前5位），已被 aggregation 取代，仅留痕",
+  "old_arm_hit@1_point": 0.51087,
+  "old_arm_hit@5_point": 0.869565
+ },
+ "judge_unavailable": {
+  "n": 0,
+  "qids": [],
+  "rule": "任一判仍 empty content → 标 judge_unavailable，从 A 档与 hit@k 主分母剔除，不当 NONE 用"
+ },
+ "incomparable_excluded": {
+  "n": 0,
+  "qids": [],
+  "reasons": {},
+  "rule": "id 臂对无 gold 节点的题（no_answer）与需跨段推理的题（H4 T4/T5/T6）没有可比定义，单列但不剔除出评测，只是不进两臂一致率分母"
+ }
+}

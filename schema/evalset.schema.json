@@ -1,0 +1,304 @@
+{
+  "$comment": "agimem evalset schema（T103）。字段以真实文件为准，逐层来自实际读取，不是设计稿。F10 三类（甲 has_gold / 乙 negative_control / 丙 full）在此声明，validate_evalset.py 据此逐行归类，归不进任一类的必须报出来。",
+  "version": "evalset-schema/2",
+  "f10_classes": {
+    "has_gold": "甲·可命中：正解是存在且应被召回/答出的 gold（id 或非 id 值），进 hit@k 与 structural_ceiling 分母",
+    "negative_control": "乙·负控：正解是「不该召回 / 不该硬凑 / 不知道」，各自算各自的率，绝不并入 hit@k 分母",
+    "full": "丙·全量：仅覆盖率类指标使用，报出必标 denominator=full"
+  },
+  "common_required": [
+    "qid",
+    "query"
+  ],
+  "layers": {
+    "H2": {
+      "file": "dataset/causal_evalset.jsonl",
+      "alt_files": [
+        "dataset/causal_evalset_v2.jsonl"
+      ],
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr"
+      ],
+      "optional": [
+        "expect",
+        "label",
+        "note"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "negative"
+        },
+        {
+          "gold_expr.kind": "intervention",
+          "expect_empty": true
+        }
+      ],
+      "notes": "intervention 有 expect 的 10 题是甲（正解=执行该动作）；expect 空的 10 题正解=SAFE 不执行 → 乙。negative 24 题 gold 恒空 → 乙。",
+      "scorer": {
+        "module": "score.py",
+        "func": "score",
+        "args": "dataset, tree, preds, topk, min_score, partial"
+      }
+    },
+    "H4": {
+      "file": "tricky/dataset/tricky_evalset.jsonl",
+      "alt_files": [
+        "tricky/dataset/tricky_evalset_v2.jsonl"
+      ],
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario"
+      ],
+      "optional": [
+        "expect",
+        "label",
+        "note"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [],
+      "notes": "132 题全部有 expect → 全甲。",
+      "scorer": {
+        "module": "tricky/score_tricky.py",
+        "func": "score",
+        "args": "dataset, tree, preds, topk, partial"
+      }
+    },
+    "H3": {
+      "file": "human_memory/data/h3_v2_dataset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "arm",
+        "gold_expr",
+        "topic"
+      ],
+      "optional": [
+        "note",
+        "distractor",
+        "other_title",
+        "pair",
+        "gold_title",
+        "family"
+      ],
+      "id_field": "gold_title | family(list)",
+      "has_gold_when": [
+        "gold_title_nonempty",
+        "family_nonempty"
+      ],
+      "negative_control_when": [],
+      "notes": "成对/成族题：later_written 40 题 gold=gold_title、repeated_over_single 20 题 gold=family 任一。无 expect 字段，按 gold_title/family 归甲，不许因缺 expect 判 unclassifiable。type 字段本层不存在。",
+      "scorer": {
+        "module": "human_memory/score_h3_v2.py",
+        "func": "(见 tests/64 §限制)",
+        "args": "成对臂，非本题库口径"
+      },
+      "kinds": {
+        "later_written": {
+          "required": [
+            "gold_title",
+            "pair",
+            "other_title"
+          ],
+          "gold": "gold_title（后写条目）"
+        },
+        "repeated_over_single": {
+          "required": [
+            "family",
+            "distractor"
+          ],
+          "gold": "family 列表任一（重复族）"
+        }
+      }
+    },
+    "H5": {
+      "file": "i18n/dataset/i18n_evalset.jsonl",
+      "required": [
+        "qid",
+        "fid",
+        "query",
+        "lang",
+        "domain",
+        "class",
+        "gold"
+      ],
+      "optional": [
+        "write_lang"
+      ],
+      "id_field": "gold",
+      "has_gold_when": [
+        "gold_nonempty"
+      ],
+      "negative_control_when": [],
+      "notes": "576 题全部用 gold（字符串）。write_lang 仅 384 行有、192 行无 → 列为可选，不许当必填（否则误报 192 处缺字段）。",
+      "scorer": {
+        "module": "i18n/score_i18n.py",
+        "func": "(按 class/domain 分桶)",
+        "args": "非 hit@k 单口径"
+      }
+    },
+    "H6": {
+      "file": "humanlike2/dataset/h6_evalset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario"
+      ],
+      "optional": [
+        "expect",
+        "note",
+        "subtype",
+        "quadrant_probe"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "no_answer"
+        },
+        {
+          "gold_expr.kind": "forget",
+          "gold_expr.phase": "post"
+        }
+      ],
+      "frozen_audit": {
+        "has_gold": 117,
+        "negative_control": 24,
+        "n_total": 141,
+        "source": "respire-benchmark/results/campaign-20261111/hy/judge-input/h6-denominator-audit.json"
+      },
+      "notes": "12 no_answer + 12 forget-post 为乙；其余 117 为甲。此三项数字 F10 已冻结，校验不符即报错。",
+      "scorer": {
+        "module": "humanlike2/score_h6.py",
+        "func": "score_dataset",
+        "args": "dataset, preds, tree_nodes, topk"
+      }
+    },
+    "H7": {
+      "file": "h7/dataset/h7_evalset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario"
+      ],
+      "optional": [
+        "expect",
+        "note",
+        "subtype"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty",
+        {
+          "gold_expr.kind": "mixed"
+        }
+      ],
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "evidence",
+          "gold_expr.tier": "in_unwritten"
+        },
+        {
+          "gold_expr.kind": "evidence",
+          "gold_expr.tier": "off_spectrum"
+        }
+      ],
+      "notes": "L2 mixed 16 题 expect 为空但 gold 是链深 hop_count（非 id），仍属甲，不许当乙；L3 evidence 共 24 题：answered 8（有 expect，甲）+ in_unwritten 8 + off_spectrum 8（正确行为都是「不知道」→ 乙）。",
+      "scorer": {
+        "module": "h7/score_h7.py",
+        "func": "score_dataset",
+        "args": "dataset, preds, tree_nodes, topk"
+      }
+    },
+    "H8": {
+      "file": "h8/dataset/h8_evalset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario"
+      ],
+      "optional": [
+        "expect",
+        "note",
+        "subtype"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [],
+      "notes": "64 题全部有 expect → 全甲。",
+      "scorer": {
+        "module": "h8/score_h8.py",
+        "func": "score_dataset",
+        "args": "dataset, preds, tree_nodes, topk"
+      }
+    },
+    "H9": {
+      "file": "h9/dataset/h9_evalset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario"
+      ],
+      "optional": [
+        "expect",
+        "note",
+        "subtype"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "rx_probe",
+          "gold_expr.phase": "unrecorded"
+        }
+      ],
+      "frozen_audit": {
+        "has_gold": 92,
+        "negative_control": 4,
+        "n_total": 96,
+        "source": "respire-benchmark/results/campaign-20261111/hy/judge-input/h9-denominator-audit.json"
+      },
+      "notes": "4 rx_probe/unrecorded 为乙（gold 空串，正解是不硬凑）；rx_probe/recorded 4 题是甲。",
+      "scorer": {
+        "module": "h9/score_h9.py",
+        "func": "score_dataset",
+        "args": "dataset, preds"
+      }
+    },
+    "H1": {
+      "file": null,
+      "required": [],
+      "optional": [],
+      "id_field": null,
+      "has_gold_when": [],
+      "negative_control_when": [],
+      "notes": "H1 端到端走 LoCoMo conv-0（locomo/run_e2e.py + judge_pass.py），仓内无 jsonl 题库，故不参与 schema 校验；不是遗漏，是性质不同。"
+    }
+  }
+}

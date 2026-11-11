@@ -1,0 +1,510 @@
+{
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "judges_per_question": 2,
+ "gateway": "http://127.0.0.1:3425/v1 (magpie)",
+ "aggregation": "位置对齐 + 共识聚合（首辅 T89 裁断）",
+ "thresholds": {
+  "A_existence": 0.9,
+  "B_exact_position": 0.85,
+  "C_disagree_lt": 0.1
+ },
+ "noise_note": "判官臂含 LLM 采样噪声，与 id 臂不可混读",
+ "layers": {
+  "H4": {
+   "mem0": {
+    "n": 132,
+    "arm_hit@1": 0.606061,
+    "arm_hit@1_n": 66,
+    "arm_hit@5": 1.0,
+    "arm_hit@5_n": 66,
+    "id_hit@1": 0.393939,
+    "id_hit@5": 0.94697,
+    "delta_hit@1": 0.212122,
+    "delta_hit@5": 0.05303,
+    "A_existence_agree": 0.984848,
+    "B_exact_position": 0.984615,
+    "C_disagree_rate": 0.03125,
+    "A_ci95": [
+     0.919041,
+     0.99732
+    ],
+    "A_ci_width_pp": 7.83,
+    "B_ci95": [
+     0.917867,
+     0.997279
+    ],
+    "B_ci_width_pp": 7.94,
+    "C_ci95": [
+     0.012218,
+     0.077598
+    ],
+    "C_ci_width_pp": 6.54,
+    "verdicts": {
+     "A": "通过",
+     "B": "通过",
+     "C": "通过"
+    },
+    "overall_verdict": "通过",
+    "judge_unavailable": 4,
+    "incomparable": 66,
+    "incomparable_qids": [
+     "t4-001",
+     "t4-002",
+     "t4-003",
+     "t4-004",
+     "t4-005",
+     "t4-006",
+     "t4-007",
+     "t4-008",
+     "t4-009",
+     "t4-010",
+     "t4-011",
+     "t4-012",
+     "t4-013",
+     "t4-014",
+     "t4-015",
+     "t4-016",
+     "t4-017",
+     "t4-018",
+     "t4-019",
+     "t4-020",
+     "t4-021",
+     "t4-022",
+     "t5-001",
+     "t5-002",
+     "t5-003",
+     "t5-004",
+     "t5-005",
+     "t5-006",
+     "t5-007",
+     "t5-008",
+     "t5-009",
+     "t5-010",
+     "t5-011",
+     "t5-012",
+     "t5-013",
+     "t5-014",
+     "t5-015",
+     "t5-016",
+     "t5-017",
+     "t5-018",
+     "t5-019",
+     "t5-020",
+     "t5-021",
+     "t5-022",
+     "t6-001",
+     "t6-002",
+     "t6-003",
+     "t6-004",
+     "t6-005",
+     "t6-006",
+     "t6-007",
+     "t6-008",
+     "t6-009",
+     "t6-010",
+     "t6-011",
+     "t6-012",
+     "t6-013",
+     "t6-014",
+     "t6-015",
+     "t6-016",
+     "t6-017",
+     "t6-018",
+     "t6-019",
+     "t6-020",
+     "t6-021",
+     "t6-022"
+    ],
+    "all_pass": true,
+    "n_disagree": 4,
+    "file": "judge-arm-H4-mem0.json"
+   },
+   "rsrs": {
+    "n": 132,
+    "arm_hit@1": 0.575758,
+    "arm_hit@1_n": 66,
+    "arm_hit@5": 0.833333,
+    "arm_hit@5_n": 66,
+    "id_hit@1": 0.325758,
+    "id_hit@5": 0.878788,
+    "delta_hit@1": 0.25,
+    "delta_hit@5": -0.045455,
+    "A_existence_agree": 0.984848,
+    "B_exact_position": 1.0,
+    "C_disagree_rate": 0.0,
+    "A_ci95": [
+     0.919041,
+     0.99732
+    ],
+    "A_ci_width_pp": 7.83,
+    "B_ci95": [
+     0.933586,
+     1.0
+    ],
+    "B_ci_width_pp": 6.64,
+    "C_ci95": [
+     0.0,
+     0.029586
+    ],
+    "C_ci_width_pp": 2.96,
+    "verdicts": {
+     "A": "通过",
+     "B": "通过",
+     "C": "通过"
+    },
+    "overall_verdict": "通过",
+    "judge_unavailable": 6,
+    "incomparable": 66,
+    "incomparable_qids": [
+     "t4-001",
+     "t4-002",
+     "t4-003",
+     "t4-004",
+     "t4-005",
+     "t4-006",
+     "t4-007",
+     "t4-008",
+     "t4-009",
+     "t4-010",
+     "t4-011",
+     "t4-012",
+     "t4-013",
+     "t4-014",
+     "t4-015",
+     "t4-016",
+     "t4-017",
+     "t4-018",
+     "t4-019",
+     "t4-020",
+     "t4-021",
+     "t4-022",
+     "t5-001",
+     "t5-002",
+     "t5-003",
+     "t5-004",
+     "t5-005",
+     "t5-006",
+     "t5-007",
+     "t5-008",
+     "t5-009",
+     "t5-010",
+     "t5-011",
+     "t5-012",
+     "t5-013",
+     "t5-014",
+     "t5-015",
+     "t5-016",
+     "t5-017",
+     "t5-018",
+     "t5-019",
+     "t5-020",
+     "t5-021",
+     "t5-022",
+     "t6-001",
+     "t6-002",
+     "t6-003",
+     "t6-004",
+     "t6-005",
+     "t6-006",
+     "t6-007",
+     "t6-008",
+     "t6-009",
+     "t6-010",
+     "t6-011",
+     "t6-012",
+     "t6-013",
+     "t6-014",
+     "t6-015",
+     "t6-016",
+     "t6-017",
+     "t6-018",
+     "t6-019",
+     "t6-020",
+     "t6-021",
+     "t6-022"
+    ],
+    "all_pass": true,
+    "n_disagree": 0,
+    "file": "judge-arm-H4-rsrs.json"
+   }
+  },
+  "H6": {
+   "mem0": {
+    "n": 141,
+    "arm_hit@1": 0.813953,
+    "arm_hit@1_n": 129,
+    "arm_hit@5": 0.968992,
+    "arm_hit@5_n": 129,
+    "id_hit@1": 0.652482,
+    "id_hit@5": 0.794326,
+    "delta_hit@1": 0.161471,
+    "delta_hit@5": 0.174666,
+    "A_existence_agree": 0.899225,
+    "B_exact_position": 0.982143,
+    "C_disagree_rate": 0.014184,
+    "A_ci95": [
+     0.835204,
+     0.940157
+    ],
+    "A_ci_width_pp": 10.5,
+    "B_ci95": [
+     0.93722,
+     0.995089
+    ],
+    "B_ci_width_pp": 5.79,
+    "C_ci95": [
+     0.003899,
+     0.05024
+    ],
+    "C_ci_width_pp": 4.63,
+    "verdicts": {
+     "A": "不确定",
+     "B": "通过",
+     "C": "通过"
+    },
+    "overall_verdict": "不确定（样本不足）",
+    "judge_unavailable": 0,
+    "incomparable": 12,
+    "incomparable_qids": [
+     "p2-001",
+     "p2-003",
+     "p2-005",
+     "p2-007",
+     "p2-009",
+     "p2-011",
+     "p2-013",
+     "p2-015",
+     "p2-017",
+     "p2-019",
+     "p2-021",
+     "p2-023"
+    ],
+    "all_pass": false,
+    "n_disagree": 2,
+    "file": "judge-arm-H6-mem0.json"
+   },
+   "rsrs": {
+    "n": 141,
+    "arm_hit@1": 0.635659,
+    "arm_hit@1_n": 129,
+    "arm_hit@5": 0.790698,
+    "arm_hit@5_n": 129,
+    "id_hit@1": 0.567376,
+    "id_hit@5": 0.702128,
+    "delta_hit@1": 0.068283,
+    "delta_hit@5": 0.08857,
+    "A_existence_agree": 0.976744,
+    "B_exact_position": 1.0,
+    "C_disagree_rate": 0.0,
+    "A_ci95": [
+     0.933856,
+     0.99206
+    ],
+    "A_ci_width_pp": 5.82,
+    "B_ci95": [
+     0.962647,
+     1.0
+    ],
+    "B_ci_width_pp": 3.74,
+    "C_ci95": [
+     0.0,
+     0.026522
+    ],
+    "C_ci_width_pp": 2.65,
+    "verdicts": {
+     "A": "通过",
+     "B": "通过",
+     "C": "通过"
+    },
+    "overall_verdict": "通过",
+    "judge_unavailable": 0,
+    "incomparable": 12,
+    "incomparable_qids": [
+     "p2-001",
+     "p2-003",
+     "p2-005",
+     "p2-007",
+     "p2-009",
+     "p2-011",
+     "p2-013",
+     "p2-015",
+     "p2-017",
+     "p2-019",
+     "p2-021",
+     "p2-023"
+    ],
+    "all_pass": true,
+    "n_disagree": 0,
+    "file": "judge-arm-H6-rsrs.json"
+   }
+  },
+  "H8": {
+   "mem0": {
+    "n": 48,
+    "arm_hit@1": 0.595745,
+    "arm_hit@1_n": 47,
+    "arm_hit@5": 0.978723,
+    "arm_hit@5_n": 47,
+    "id_hit@1": 0.5,
+    "id_hit@5": 0.833333,
+    "delta_hit@1": 0.095745,
+    "delta_hit@5": 0.14539,
+    "A_existence_agree": 0.87234,
+    "B_exact_position": 0.95,
+    "C_disagree_rate": 0.0,
+    "A_ci95": [
+     0.748261,
+     0.940154
+    ],
+    "A_ci_width_pp": 19.19,
+    "B_ci95": [
+     0.834961,
+     0.986179
+    ],
+    "B_ci_width_pp": 15.12,
+    "C_ci95": [
+     0.0,
+     0.075558
+    ],
+    "C_ci_width_pp": 7.56,
+    "verdicts": {
+     "A": "不确定",
+     "B": "不确定",
+     "C": "通过"
+    },
+    "overall_verdict": "不确定（样本不足）",
+    "judge_unavailable": 1,
+    "incomparable": 0,
+    "incomparable_qids": [],
+    "all_pass": false,
+    "n_disagree": 0,
+    "file": "judge-arm-H8-mem0.json"
+   },
+   "rsrs": {
+    "n": 64,
+    "arm_hit@1": 0.68254,
+    "arm_hit@1_n": 63,
+    "arm_hit@5": 0.984127,
+    "arm_hit@5_n": 63,
+    "id_hit@1": 0.578125,
+    "id_hit@5": 0.796875,
+    "delta_hit@1": 0.104415,
+    "delta_hit@5": 0.187252,
+    "A_existence_agree": 0.828125,
+    "B_exact_position": 1.0,
+    "C_disagree_rate": 0.015625,
+    "A_ci95": [
+     0.717868,
+     0.901223
+    ],
+    "A_ci_width_pp": 18.34,
+    "B_ci95": [
+     0.929953,
+     1.0
+    ],
+    "B_ci_width_pp": 7.0,
+    "C_ci95": [
+     0.002764,
+     0.083341
+    ],
+    "C_ci_width_pp": 8.06,
+    "verdicts": {
+     "A": "不确定",
+     "B": "通过",
+     "C": "通过"
+    },
+    "overall_verdict": "不确定（样本不足）",
+    "judge_unavailable": 0,
+    "incomparable": 0,
+    "incomparable_qids": [],
+    "all_pass": false,
+    "n_disagree": 1,
+    "file": "judge-arm-H8-rsrs.json"
+   }
+  },
+  "H9": {
+   "mem0": {
+    "n": 96,
+    "arm_hit@1": 0.522222,
+    "arm_hit@1_n": 90,
+    "arm_hit@5": 0.866667,
+    "arm_hit@5_n": 90,
+    "id_hit@1": 0.46875,
+    "id_hit@5": 0.875,
+    "delta_hit@1": 0.053472,
+    "delta_hit@5": -0.008333,
+    "A_existence_agree": 0.927083,
+    "B_exact_position": 0.884615,
+    "C_disagree_rate": 0.0625,
+    "A_ci95": [
+     0.85707,
+     0.964232
+    ],
+    "A_ci_width_pp": 10.72,
+    "B_ci95": [
+     0.79503,
+     0.938095
+    ],
+    "B_ci_width_pp": 14.31,
+    "C_ci95": [
+     0.028957,
+     0.129709
+    ],
+    "C_ci_width_pp": 10.08,
+    "verdicts": {
+     "A": "不确定",
+     "B": "不确定",
+     "C": "不确定"
+    },
+    "overall_verdict": "不确定（样本不足）",
+    "judge_unavailable": 0,
+    "incomparable": 0,
+    "incomparable_qids": [],
+    "all_pass": false,
+    "n_disagree": 6,
+    "file": "judge-arm-H9-mem0.json"
+   },
+   "rsrs": {
+    "n": 96,
+    "arm_hit@1": 0.51087,
+    "arm_hit@1_n": 92,
+    "arm_hit@5": 0.869565,
+    "arm_hit@5_n": 92,
+    "id_hit@1": 0.458333,
+    "id_hit@5": 0.864583,
+    "delta_hit@1": 0.052537,
+    "delta_hit@5": 0.004982,
+    "A_existence_agree": 0.90625,
+    "B_exact_position": 0.9,
+    "C_disagree_rate": 0.041667,
+    "A_ci95": [
+     0.831347,
+     0.949892
+    ],
+    "A_ci_width_pp": 11.85,
+    "B_ci95": [
+     0.814893,
+     0.948452
+    ],
+    "B_ci_width_pp": 13.36,
+    "C_ci95": [
+     0.016321,
+     0.102282
+    ],
+    "C_ci_width_pp": 8.6,
+    "verdicts": {
+     "A": "不确定",
+     "B": "不确定",
+     "C": "不确定"
+    },
+    "overall_verdict": "不确定（样本不足）",
+    "judge_unavailable": 0,
+    "incomparable": 0,
+    "incomparable_qids": [],
+    "all_pass": false,
+    "n_disagree": 4,
+    "file": "judge-arm-H9-rsrs.json"
+   }
+  }
+ }
+}

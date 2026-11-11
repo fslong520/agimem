@@ -1,0 +1,235 @@
+{
+ "max_tokens": 512,
+ "thinking_disabled": true,
+ "n_slots": 32,
+ "n_ok": 26,
+ "n_empty": 6,
+ "ok_detail": [
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t2-017",
+   "slot": 0,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-009",
+   "slot": 0,
+   "pos": 3
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-009",
+   "slot": 1,
+   "pos": 3
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-012",
+   "slot": 0,
+   "pos": 3
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-012",
+   "slot": 1,
+   "pos": 3
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-020",
+   "slot": 0,
+   "pos": 3
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-002",
+   "slot": 0,
+   "pos": 4
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-002",
+   "slot": 1,
+   "pos": 4
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-004",
+   "slot": 0,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-004",
+   "slot": 1,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-005",
+   "slot": 0,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-005",
+   "slot": 1,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-006",
+   "slot": 0,
+   "pos": 2
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-006",
+   "slot": 1,
+   "pos": 2
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-010",
+   "slot": 0,
+   "pos": 3
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-012",
+   "slot": 0,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-012",
+   "slot": 1,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-017",
+   "slot": 1,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-018",
+   "slot": 0,
+   "pos": 2
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-018",
+   "slot": 1,
+   "pos": 2
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-019",
+   "slot": 0,
+   "pos": 1
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-021",
+   "slot": 0,
+   "pos": 2
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-021",
+   "slot": 1,
+   "pos": 4
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-022",
+   "slot": 0,
+   "pos": 4
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-002",
+   "slot": 0,
+   "pos": 2
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-019",
+   "slot": 1,
+   "pos": 3
+  }
+ ],
+ "empty_detail": [
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-020",
+   "slot": 1,
+   "err": "RuntimeError: empty content"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-010",
+   "slot": 1,
+   "err": "RuntimeError: empty content"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-011",
+   "slot": 0,
+   "err": "RuntimeError: empty content"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-011",
+   "slot": 1,
+   "err": "RuntimeError: empty content"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-019",
+   "slot": 1,
+   "err": "RuntimeError: empty content"
+  },
+  {
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t5-022",
+   "slot": 1,
+   "err": "RuntimeError: empty content"
+  }
+ ]
+}

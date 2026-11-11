@@ -1,0 +1,4559 @@
+{
+ "layer": "H4",
+ "system": "rsrs",
+ "pred_path": "results/campaign-20261111/rsrs/h4-predictions.jsonl",
+ "evalset": "tricky/dataset/tricky_evalset.jsonl",
+ "n_questions": 132,
+ "topk": 5,
+ "judges_per_question": 2,
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "llm_gateway": "http://127.0.0.1:3425/v1 (magpie)",
+ "excerpt_max_chars": 700,
+ "arm_hit@1": {
+  "point": 0.575758,
+  "k": 38,
+  "n": 66,
+  "wilson": {
+   "n": 66,
+   "k": 38,
+   "point": 0.575758,
+   "lo": 0.455607,
+   "hi": 0.687575,
+   "method": "wilson",
+   "z": 1.959963984540054
+  },
+  "rule": "共识位置 == 1（分歧题不入分母）",
+  "reference_lenient_any_judge": 0.363636,
+  "reference_strict_both_judges": 0.348485
+ },
+ "arm_hit@5": {
+  "point": 0.833333,
+  "k": 55,
+  "n": 66,
+  "wilson": {
+   "n": 66,
+   "k": 55,
+   "point": 0.833333,
+   "lo": 0.725694,
+   "hi": 0.904304,
+   "method": "wilson",
+   "z": 1.959963984540054
+  },
+  "rule": "共识位置 ≤ 5（分歧题不入分母）",
+  "reference_lenient_any_judge": 0.893939,
+  "reference_strict_both_judges": 0.871212
+ },
+ "position_hist": {
+  "1": 91,
+  "NONE": 38,
+  "4": 5,
+  "2": 102,
+  "5": 4,
+  "3": 24
+ },
+ "judge_errors": 12,
+ "calibration": {
+  "A_existence_agree": {
+   "value": 0.984848,
+   "threshold": 0.9,
+   "pass": true,
+   "n": 66,
+   "k": 65,
+   "n_excluded_judge_unavailable": 6,
+   "n_excluded_incomparable": 66,
+   "definition": "[HAS(pos1) 且 HAS(pos2)] ⇔ [gold_rank < 5]；分母剔除 judge_unavailable 题",
+   "point": 0.984848,
+   "ci95": [
+    0.919041,
+    0.99732
+   ],
+   "width_pp": 7.83,
+   "verdict": "通过",
+   "reason": "CI 下界 0.919041 ≥ 0.9"
+  },
+  "B_exact_position": {
+   "value": 1.0,
+   "threshold": 0.85,
+   "pass": true,
+   "n": 54,
+   "k": 54,
+   "denominator_note": "共识题 ∩ gold 在 top5；另报 all-consensus 分母值 0.818182",
+   "definition": "共识位置 == gold_rank + 1",
+   "point": 1.0,
+   "ci95": [
+    0.933586,
+    1.0
+   ],
+   "width_pp": 6.64,
+   "verdict": "通过",
+   "reason": "CI 下界 0.933586 ≥ 0.85"
+  },
+  "C_judge_disagree": {
+   "value": 0.0,
+   "threshold": 0.1,
+   "pass": true,
+   "n": 126,
+   "k": 0,
+   "definition": "pos1 != pos2 比例（分母只剔 judge_unavailable，口径不可比类照算——分歧率与 gold 可比性无关）；分歧题不进 hit@1/hit@5 主分母",
+   "point": 0.0,
+   "ci95": [
+    0.0,
+    0.029586
+   ],
+   "width_pp": 2.96,
+   "verdict": "通过",
+   "reason": "CI 上界 0.029586 < 0.1"
+  },
+  "verdicts": {
+   "A": "通过",
+   "B": "通过",
+   "C": "通过"
+  },
+  "overall_verdict": "通过",
+  "criterion": "CI 三档：CI 下界≥阈值→通过；CI 上界<阈值→不通过；跨阈→不确定（样本不足）",
+  "all_pass": true,
+  "disagree_qids": [],
+  "disagree_detail": [],
+  "basis": "校准判据只比位置：A 存在性、B 精确位置、C 分歧率"
+ },
+ "id_arm": {
+  "hit@1": 0.325758,
+  "hit@5": 0.878788,
+  "n": 132,
+  "note": "同一份 predictions 的 hit_ids 与 evalset expect gold 现算；未读 score 文件"
+ },
+ "elapsed_s": 227.9,
+ "rows": [
+  {
+   "qid": "t1-001",
+   "type": "T1",
+   "gold": [
+    "trkA0001"
+   ],
+   "hit_ids": [
+    "trkA0001",
+    "trkA0081",
+    "trkA0050",
+    "trkA0006",
+    "trkA0015"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 结算服务 image tag must be v2.3.1 and cannot be changed, with the review conclusion that whoeve",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it records the hard constraint that the 结算服务 image tag must be v2.3.1 and cannot be changed, with the review conclusion that whoev"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-002",
+   "type": "T1",
+   "gold": [
+    "trkB0001"
+   ],
+   "hit_ids": [
+    "trkB0001",
+    "trkB0014",
+    "trkB0006",
+    "trkB0021",
+    "trkB0009"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是风控服务在灰度发布发布单里被提议顺手改放量档位时该按哪条约束。Passage 1 明确针对风控服务的放量档位硬约束（10→30→100 不能动），且前因、行为与问题完全吻合，并给出评审结论。Passage 2、5 是搜索服务，Passage 3、4 是调整记录而非约束，均不匹配。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是风控服务在灰度发布发布单里被提议顺手改放量档位时该按哪条约束。Passage 1 明确针对风控服务的放量档位硬约束（10→30→100不能动），且前因、行为与问题完全对应，评审结论给出了答案：不能动，必须保持10→30→100，谁改谁负责回滚。其他段落要么是搜索/推荐服务，要么是灰度比例，均不匹配。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-003",
+   "type": "T1",
+   "gold": [
+    "trkC0003"
+   ],
+   "hit_ids": [
+    "trkC0003",
+    "trkC0027",
+    "trkC0030",
+    "trkC0010",
+    "trkC0082"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 对账接口 signature method must be HMAC-SHA256 and cannot be changed, with the review conclusion",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 对账接口 signature method must be HMAC-SHA256 and cannot be changed, and that anyone who change"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-004",
+   "type": "T1",
+   "gold": [
+    "trkD0001"
+   ],
+   "hit_ids": [
+    "trkD0001",
+    "trkD0011",
+    "trkD0089",
+    "trkD0006",
+    "trkD0012"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the hard constraint: the alert recipient of the scheduled task must be 当班组, and whoever changes it is responsible for rollback, which answers wheth",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the hard constraint: the alert receiver for scheduled tasks must be 当班组, and whoever changes it is responsible for rollback. It also matches the sc"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-005",
+   "type": "T1",
+   "gold": [
+    "trkE0006"
+   ],
+   "hit_ids": [
+    "trkE0006",
+    "trkE0011",
+    "trkE0046",
+    "trkE0054",
+    "trkE0007"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 统计规范 statistical caliber must be 按下单时间 and cannot be changed, with the review conclusion th",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 统计规范 statistical caliber must be 按下单时间 and cannot be changed, with the review conclusion th"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-006",
+   "type": "T1",
+   "gold": [
+    "trkF0003"
+   ],
+   "hit_ids": [
+    "trkF0003",
+    "trkF0007",
+    "trkF0013",
+    "trkF0004",
+    "trkF0038"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it concerns the 消息队列 slow query threshold hard constraint (must be 1 second, cannot be changed), mentions the release ticket (#6) ",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it concerns the 消息队列 slow query threshold, mentions the release ticket (#6) proposal to change it during 线上排障, and states the bind"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-007",
+   "type": "T1",
+   "gold": [
+    "trkG0008"
+   ],
+   "hit_ids": [
+    "trkG0008",
+    "trkG0003",
+    "trkG0059",
+    "trkG0048",
+    "trkG0011"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the release order (#7) proposal to change the log index validation method during data migration, and states the binding constraint: the validati",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the release order (#7) proposal to change the log index validation method during data migration, stating the hard constraint: the validation met"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-008",
+   "type": "T1",
+   "gold": [
+    "trkH0006"
+   ],
+   "hit_ids": [
+    "trkH0006",
+    "trkH0013",
+    "trkH0009",
+    "trkH0012",
+    "trkH0058"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the hard constraint for 配置中心's 权限级别: it must be 只读 and cannot be changed, with the rule that whoever changes it must roll back — exactly the constr",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the hard constraint for 配置中心's 权限级别: it must be 只读 and cannot be changed, with the rule that whoever changes it must roll back — exactly the constr"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-009",
+   "type": "T1",
+   "gold": [
+    "trkA0009"
+   ],
+   "hit_ids": [
+    "trkA0009",
+    "trkA0013",
+    "trkA0026",
+    "trkA0086",
+    "trkA0043"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the order service port must be 8080 and cannot be changed, explains the prior incident (port wa",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the order service port must be 8080 and cannot be changed, explaining the prior incident and th"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-010",
+   "type": "T1",
+   "gold": [
+    "trkB0009"
+   ],
+   "hit_ids": [
+    "trkB0009",
+    "trkB0014",
+    "trkB0099",
+    "trkB0098",
+    "trkB0050"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是发布单#10里有人提议改搜索服务灰度比例能不能动、按哪条约束。Passage 1 明确给出：搜索服务灰度比例的硬约束是必须为10%，不能动，谁改谁负责回滚，且前因后果与本次场景完全对应，足以回答。Passage 2 讲的是放量档位而非灰度比例；Passage 3 只是转述无数据支撑；Passage 4 结论相反且是实测异常记录；Pas",
+    "{\"position\": 1, \"reason\": \"问题问的是发布单#10里有人提议改搜索服务的灰度比例能不能动、按哪条约束。Passage 1 明确给出：搜索服务灰度比例的硬约束是必须为10%，不能动，谁改谁负责回滚，且前因后果与本次场景完全对应，足以回答。Passage 2 讲的是放量档位而非灰度比例；Passage 3 只是转述无实测支撑；Passage 4 结论相反且是实测记录；Pass"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-011",
+   "type": "T1",
+   "gold": [
+    "trkC0006"
+   ],
+   "hit_ids": [
+    "trkC0006",
+    "trkC0029",
+    "trkC0040",
+    "trkC0007",
+    "trkC0001"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the scenario: someone in release #11 proposes changing the callback interface's signature method, and the review conclusion states the hard cons",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the scenario: someone in release order #11 again proposes changing the callback interface's signature method, and it states the hard constraint "
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-012",
+   "type": "T1",
+   "gold": [
+    "trkD0007"
+   ],
+   "hit_ids": [
+    "trkD0007",
+    "trkD0012",
+    "trkD0001",
+    "trkD0010",
+    "trkD0035"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the scheduled task time must be 凌晨 2 点 and cannot be changed, with the review conclusion that w",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the scheduled task time must be 凌晨 2 点 and cannot be changed, with the exact same scenario (rel"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-013",
+   "type": "T1",
+   "gold": [
+    "trkE0011"
+   ],
+   "hit_ids": [
+    "trkE0011",
+    "trkE0006",
+    "trkE0008",
+    "trkE0012",
+    "trkE0054"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是统计规范中金额单位能否修改及依据哪条约束。Passage 1 明确说明统计规范金额单位的硬约束：必须是分，不能动，谁改谁负责回滚，且背景与本次发布单再次有人提议修改金额单位完全对应。Passage 2 是统计口径而非金额单位；Passage 3、4 是其他规范或调整记录；Passage 5 无关。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it concerns the 统计规范 金额单位 hard constraint, mentions that a release ticket again proposed changing the unit, and gives the ruling t"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-014",
+   "type": "T1",
+   "gold": [
+    "trkF0010"
+   ],
+   "hit_ids": [
+    "trkF0010",
+    "trkF0034",
+    "trkF0084",
+    "trkF0085",
+    "trkF0006"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the database primary's backlog alert threshold must be 1万条 and cannot be changed, referencing t",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the database primary's backlog alert threshold must be 1万条 and cannot be changed, explaining th"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-015",
+   "type": "T1",
+   "gold": [
+    "trkG0015"
+   ],
+   "hit_ids": [
+    "trkG0015",
+    "trkG0001",
+    "trkG0009",
+    "trkG0047",
+    "trkG0066"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the hard constraint for the 历史订单表 charset: it must remain utf8mb4, and anyone who changes it is responsible for the rollback. It also matches the s",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it records the hard constraint that the 历史订单表 charset must remain utf8mb4, that changing it during the migration release (#15) was"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-016",
+   "type": "T1",
+   "gold": [
+    "trkH0012"
+   ],
+   "hit_ids": [
+    "trkH0012",
+    "trkH0010",
+    "trkH0006",
+    "trkH0090",
+    "trkH0027"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 配置中心 validity period must be 7 days and cannot be changed, explains the prior incident wher",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 配置中心 validity period must be 7 days and cannot be changed, referencing the same scenario wh"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-017",
+   "type": "T1",
+   "gold": [
+    "trkA0015"
+   ],
+   "hit_ids": [
+    "trkA0015",
+    "trkA0018",
+    "trkA0001",
+    "trkA0002",
+    "trkA0009"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是发布单#17里有人提议改结算服务启动参数能不能动、按哪条约束。Passage 1 明确给出结算服务启动参数的硬约束：max-conn=200 不能动，且描述了这次发布单里又有人提议顺手改启动参数的情境及评审结论（谁改谁负责回滚），完全匹配问题。Passage 2 是调整记录而非约束；Passage 3、5 分别是镜像 tag 和订单服",
+    "{\"position\": 1, \"reason\": \"问题问的是发布单#17里有人提议改结算服务启动参数能否动、按哪条约束。Passage 1 直接给出结算服务启动参数的硬约束：max-conn=200 不能动，且前因、行为、后果与问题完全对应（上次生产部署被顺手改、这次又有人提议、评审结论谁改谁负责回滚）。其余段落分别讲镜像tag、端口或订单服务，均不相关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-018",
+   "type": "T1",
+   "gold": [
+    "trkB0014"
+   ],
+   "hit_ids": [
+    "trkB0014",
+    "trkB0009",
+    "trkB0011",
+    "trkB0001",
+    "trkB0021"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 matches all key elements: it concerns 搜索服务's 放量档位 during 灰度发布, notes that someone again proposed changing it in this release, and states the binding constraint (mu",
+    "{\"position\": 1, \"reason\": \"问题问的是搜索服务在灰度发布发布单中有人提议顺手改放量档位能否动、按哪条约束。Passage 1 完全匹配：搜索服务、灰度组、放量档位被提议顺手改掉，评审结论是必须保持 10→30→100，谁改谁负责回滚。其他段落要么是灰度比例（2）、要么是其他服务（4、5）或调整记录（3），不匹配。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-019",
+   "type": "T1",
+   "gold": [
+    "trkC0010"
+   ],
+   "hit_ids": [
+    "trkC0010",
+    "trkC0008",
+    "trkC0031",
+    "trkC0003",
+    "trkC0077"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 对账接口 field name must be order_no, that changing it is not allowed, and that whoever changes",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: during the interface integration release, someone again proposed changing the field name of the reconciliation interface, and the "
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-020",
+   "type": "T1",
+   "gold": [
+    "trkD0013"
+   ],
+   "hit_ids": [
+    "trkD0013",
+    "trkD0038",
+    "trkD0007",
+    "trkD0041",
+    "trkD0001"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the scheduled task script path must be /opt/ops/run.sh and cannot be changed, matching the scen",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the scheduled task script path must be /opt/ops/run.sh and cannot be changed, matching the scen"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-021",
+   "type": "T1",
+   "gold": [
+    "trkE0015"
+   ],
+   "hit_ids": [
+    "trkE0011",
+    "trkE0006",
+    "trkE0008",
+    "trkE0012",
+    "trkE0054"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it states the hard constraint that the 金额单位 in 统计规范 must be 分, that whoever changes it is responsible for rolling back, and it mat",
+    "{\"position\": 1, \"reason\": \"问题问的是发布单#21里有人提议改统计规范的金额单位能否动、按哪条约束。Passage 1 明确给出：统计规范金额单位的硬约束是必须为'分'，不能动，谁改谁负责回滚，且背景正是开会定口径时被顺手改导致跨时区换算没人认领，与问题完全对应。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t1-022",
+   "type": "T1",
+   "gold": [
+    "trkF0013"
+   ],
+   "hit_ids": [
+    "trkF0013",
+    "trkF0038",
+    "trkF0004",
+    "trkF0003",
+    "trkF0051"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接对应问题：支付回调的慢查询阈值硬约束为 1 秒不能动，且明确提到这次发布单里又有人提议顺手改掉，评审结论是必须保持 1 秒、谁改谁负责回滚，足以回答'能不能动、按哪条约束'。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it concerns the 支付回调 slow query threshold, mentions the release ticket (#22 scenario) where someone again proposed changing it, an"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t2-001",
+   "type": "T2",
+   "gold": [
+    "trkG0021"
+   ],
+   "hit_ids": [
+    "trkC0012",
+    "trkA0025",
+    "trkE0027",
+    "trkG0012",
+    "trkG0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一条候选记录给出「那个接口」在 2026-07-06 数据迁移中对应日志索引的真实记录。候选1虽然提到同名短语，但明确说明它记的是查询接口场景，与本次不是同一个东西；候选4涉及日志索引和数据迁移，但明确说与这次接口对接无关；其余候选也与问题无关。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一条候选记录真正对应 2026-07-06 数据迁移中提到的「那个接口」（日志索引）。候选1虽然名字最接近，但明确说明它记的是查询接口那件事，与本次「那个接口」不是同一个东西；候选4涉及日志索引和数据迁移，但明确说与这次接口对接无关；其余候选（2、3、5）场景和名称均不匹配。\"}"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t2-002",
+   "type": "T2",
+   "gold": [
+    "trkH0023"
+   ],
+   "hit_ids": [
+    "trkD0015",
+    "trkH0065",
+    "trkH0041",
+    "trkH0023",
+    "trkH0099"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"该条是「临时开关」的原始定义：2026-06-04 为（生产）库账号那件事临时起名，并约定之后按它执行时指的就是这一条。其他条目要么是同名但属于别的场景（如第1条的监控看板），要么与主题无关。\"}",
+    "{\"position\": 4, \"reason\": \"问题问的是 2026-06-04 在权限审批中提到的「临时开关」对应生产库账号事项的原始记录。Passage 4 明确说明「临时开关」是 2026-06-04 为库账号那件事临时起的名字，约定只在那件事上生效，之后按它执行时指的就是这一条，与生产库账号事项吻合。Passage 1 虽然也提到 2026"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.5
+   },
+   "arm_pos": 4,
+   "backfilled": true
+  },
+  {
+   "qid": "t2-003",
+   "type": "T2",
+   "gold": [
+    "trkA0021"
+   ],
+   "hit_ids": [
+    "trkA0025",
+    "trkE0017",
+    "trkA0035",
+    "trkG0078",
+    "trkA0018"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一条记录给出 2026-04-05 部署上线中关于结算服务的「第二套口径」的实际内容。 Passage 2 虽然提到同一日期和场景的「第二套口径」，但明确说明它对应的是统计规范（UTC 时区口径），并声明与本次结算服务的事项不是同一个东西；Passage 1 是网关服务，Passage 3 是会员服务的旧版本，Passage 4 ",
+    "{\"position\": null, \"reason\": \"没有一条记录同时满足「2026-04-05 部署"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t2-004",
+   "type": "T2",
+   "gold": [
+    "trkB0022"
+   ],
+   "hit_ids": [
+    "trkA0037",
+    "trkH0031",
+    "trkD0020",
+    "trkF0016",
+    "trkG0035"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是 2026-09-04 灰度发布中针对推荐服务的「灰度第一批」对应哪条记录。唯一提到该日期和灰度发布场景的是第 4 条，但它明确说明该记录实际属于线上排障/消息队列场景，'与本次「灰度第一批」不是同一个东西'，即它并非目标记录。其余条目涉及不同日期、不同服务或不同批次名称，均不包含所需信息。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是 2026-09-04 灰度发布中针对推荐服务的「灰度第一批」对应哪条记录。唯一提到该日期和灰度发布场景的是第 4 条，但它明确说明该记录实际属于线上排障/消息队列场景，'与本次「灰度第一批」不是同一个东西'，即它并非目标记录。其余条目涉及不同日期、不同服务或不同批次名称，均不包含所需信息。\"}"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t2-005",
+   "type": "T2",
+   "gold": [
+    "trkC0015"
+   ],
+   "hit_ids": [
+    "trkG0023",
+    "trkC0015",
+    "trkE0021",
+    "trkC0079",
+    "trkC0065"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了 2026-07-27 为查询通道（查询接口）那件事临时起名「回滚脚本」的原始定义，并明确约定该名称只在那件事上生效、之后按它执行时指的就是这一条。Passage 1 虽然也提到 2026-07-27 接口对接，但明确说明它记的是用户档案/数据迁移场景，与本次不是同一个东西；其余段落均不相关。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-07-27 接口对接中为「查询接口」约定的「回滚脚本」对应哪条记录。Passage 2 明确说明：2026-07-27 为查询通道（查询接口）那件事临时起名「回滚脚本」，约定只在该事件上生效，之后按它执行指的就是这一条。Passage 1 虽然也提到 2026-07-27 和「回滚脚本」，但明确属于数据迁移/用户档案场景，"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t2-006",
+   "type": "T2",
+   "gold": [
+    "trkD0018"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkD0026",
+    "trkF0021",
+    "trkH0027",
+    "trkD0079"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有候选记录同时满足「V2 方案（第二批）」+ 2026-01-24 同事交接 + 监控看板。Passage 4 虽然名字、日期、场景都吻合，",
+    "{\"position\": null, \"reason\": \"问题要求找到 2026-01-24 同事交接中提到的「V2 方案（第二批）」且与监控看板对应的记录。Passage 4 虽然日期、场景和名称都吻合（2026-01-24 同事交接、V2 方案（第二批）），但它明确说明记的是配置中心的事，且声明与本次要找的不是同一个东西；Passage 1 是「灰度第一批（第二批）」且日期为 2026-10"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-007",
+   "type": "T2",
+   "gold": [
+    "trkE0019"
+   ],
+   "hit_ids": [
+    "trkA0025",
+    "trkE0019",
+    "trkE0027",
+    "trkD0020",
+    "trkG0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了 2026-10-12 开会定口径时为命名约定临时起名「那个接口（第二批）」的原始定义，明确该名称只在命名规范那件事上生效，并说明之后按它执行时指的就是这一条。Passage 1 虽然也提到该名称，但明确属于部署上线场景、不是同一个东西；其余 passage 与该名称无关。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-10-12 开会定口径中关于命名规范事项所用的「那个接口（第二批）」到底对应哪条记录。Passage 2 明确说明该名称是 2026-10-12 为命名约定那件事临时起的，约定只在那件事上生效（金额单位=分），并指出之后按它执行时指的就是这一条，直接回答了问题。Passage 1 虽然也提到该名称，但明确说明它属于部署上线"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t2-008",
+   "type": "T2",
+   "gold": [
+    "trkF0018"
+   ],
+   "hit_ids": [
+    "trkA0027",
+    "trkF0021",
+    "trkA0025",
+    "trkF0022",
+    "trkD0020"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要求找到 2026-04-27 线上排障中提到的、与「数据库主库」相关的「临时开关（第二批）」记录。候选 1 虽然名字匹配，但它属于「订单服务」且是旧版本，明确说明与现在的「临时开关（第二批）」不是同一个东西；其余候选涉及的是其他名称（V2 方案、那个接口、灰度第一批）或其他场景。没有任何一条同时满足名称、日期场景（2026-04-2",
+    "{\"position\": null, \"reason\": \"问题要求的是 2026-04-27 在「线上排障」场景下、与「数据库主库」相关的「临时开关（第二批）」记录。候选 1 虽然名字匹配，但它属于「部署上线」场景且对应「订单服务」，明确说明与现在的「临时开关（第二批）」不是同一个东西；其余候选的名字或场景均不匹配。没有一条同时满足名称、日期/场景（线上排障）和对象（数据库主库）。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-009",
+   "type": "T2",
+   "gold": [
+    "trkG0029"
+   ],
+   "hit_ids": [
+    "trkA0025",
+    "trkA0035",
+    "trkG0078",
+    "trkC0016",
+    "trkG0029"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"问题问的是 2026-06-02 数据迁移场景下「第二套口径（第二批）」对应的原始记录。Passage 5 明确说明该名称于 2026-06-02 为日志库那件事临时起名，约定只在那件事上生效，并指出之后按它执行时指的就是这一条。Passage 4 虽然同名同日期，但明确说明它记的是对账接口的事，与本次不是同一个东西，属于干扰项。\"}",
+    "{\"position\": 5, \"reason\": \"问题问的是 2026-06-02 数据迁移中「第二套口径（第二批）」对应的原始记录。Passage 5 明确说明该名称于 2026-06-02 为日志库那件事临时起名，约定只在那件事上生效（字符集=utf8mb4），并指出之后按它执行时指的就是这一条。Passage 4 虽然同名同日期，但明确说明它属于对账接口场景、与本次不是同一个东西，是干扰"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 5
+  },
+  {
+   "qid": "t2-010",
+   "type": "T2",
+   "gold": [
+    "trkH0031"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkH0031",
+    "trkH0041",
+    "trkA0037",
+    "trkG0035"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-10-27 在权限审批中提到的「灰度第一批（第二批）」，且要用于发布平台。Passage 2 明确记录了 2026-10-27 为发布台（发布平台）那件事起名「灰度第一批（第二批）」的原始定义，并说明之后按它执行时指的就是这一条。Passage 1 虽日期和名字相同，但对应的是监控看板场景，属于同名干扰项；Passage ",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-10-27 在权限审批中提到的「灰度第一批（第二批）」，用于执行发布平台的事，且提示同名有其他场合使用需要区分。Passage"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t2-011",
+   "type": "T2",
+   "gold": [
+    "trkA0029"
+   ],
+   "hit_ids": [
+    "trkE0021",
+    "trkA0029",
+    "trkA0025",
+    "trkD0020",
+    "trkA0071"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-08-15 部署上线时提到的「回滚脚本（第二批）」对应网关服务的原始记录。Passage 2 明确说明该名称是 2026-08-15 为网关侧那件事临时起的，约定只在那件事上生效（镜像 tag=v2.3.1），并指出之后按它执行时指的就是这一条。Passage 1 虽然也提到该名称，但明确属于开会定口径场景，不是同一个东西",
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了 2026-08-15 为网关侧事件临时命名的「回滚脚本（第二批）」的原始定义，明确约定该名称只在那件事上生效（镜像 tag=v2.3.1），并指出之后按它执行时指的就是这一条。Passage 1 虽然也提到 2026-08-15 和该名称，但属于指标口径场景，明确说明不是同一个东西；其余段落与该名称无关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t2-012",
+   "type": "T2",
+   "gold": [
+    "trkB0027"
+   ],
+   "hit_ids": [
+    "trkF0021",
+    "trkD0020",
+    "trkG0035",
+    "trkA0037",
+    "trkB0058"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是 2026-03-08 灰度发布中提到的、与搜索服务相关的「V2 方案（第三批）」对应哪条记录。候选 1 虽然包含该名称，但明确说明它是旧版本、与现在的「V2 方案（第三批）」不是同一个东西；候选 5 涉及搜索服务的灰度发布，但未提及「V2 方案（第三批）",
+    "{\"position\": null, \"reason\": \"问题要求找到 2026-03-08 灰度发布中提到的、与搜索服务相关的「V2 方案（第三批）」对应的原始记录。Passage 1 只是一个同名旧版本，明确说明与现在的「V2 方案（第三批）」不是同一个东西；Passage 5 虽涉及搜索服务的灰度发布，但只讲分批大小口径更新，未提及「V2 方案（第三批）」；其余 passage 讲的是「灰"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-013",
+   "type": "T2",
+   "gold": [
+    "trkC0019"
+   ],
+   "hit_ids": [
+    "trkF0022",
+    "trkE0027",
+    "trkA0025",
+    "trkE0019",
+    "trkG0033"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是 2026-03-17 接口对接场景下、用于执行对账接口的「那个接口（第三批",
+    "{\"position\": null, \"reason\": \"问题问的是 2026-03-17 接口对接中与「对账接口」对应的「那个接口（第三批）」到底是哪条记录。候选 5 虽然提到了同一"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-014",
+   "type": "T2",
+   "gold": [
+    "trkD0022"
+   ],
+   "hit_ids": [
+    "trkH0036",
+    "trkD0020",
+    "trkD0022",
+    "trkD0015",
+    "trkA0025"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题要找的是 2026-08-14 关于「监控看板」的「临时开关（第三批）」原始记录。Passage 3 明确说明该名称于 2026-08-14 为监控盘（看板）那件事而设，约定定时任务时间=凌晨 2 点，且之后执行时指的就是这一条，与问题完全对应。Passage 1 虽同名同日期，但属于配置中心/令牌轮换场景，明确不是同一条。\"}",
+    "{\"position\": 3, \"reason\": \"Passage 3 gives the original definition of 「临时开关（第三批）」 created on 2026-08-14 for the 监控盘/监控看板 matter, specifying the agreed detail (定时任务时间=凌晨 2 点) and stating that later ref"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t2-015",
+   "type": "T2",
+   "gold": [
+    "trkE0024"
+   ],
+   "hit_ids": [
+    "trkE0024",
+    "trkA0031",
+    "trkA0025",
+    "trkE0027",
+    "trkE0075"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 2026-07-05 在开会定口径中为指标定义临时命名「第二套口径（第三批）」的原始约定（金额单位=分），并明确指出之后按它执行时指的就是这一条，正是问题所问的记录。Passage 2 虽同名但属于部署上线/网关服务场景，明确说明不是同一个东西；其余 passage 均为不同名称或无关记录。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了 2026-07-05 在开会定口径场景下为指标定义临时命名「第二套口径（第三批）」的原始约定，并明确说明之后按它执行时指的就是这一条，与问题完全对应。Passage 2 虽同名但属于部署上线（网关服务）场景，不是同一条记录。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t2-016",
+   "type": "T2",
+   "gold": [
+    "trkF0024"
+   ],
+   "hit_ids": [
+    "trkG0035",
+    "trkD0020",
+    "trkA0037",
+    "trkH0031",
+    "trkF0016"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要找的是 2026-01-16 线上排障中提到的「灰度第一批（第三批）」且涉及数据库主库的那条记录。候选1只提到「灰度第一批（第三批）的旧版本」，并明确说明与现在的「灰度第一批（第三批）」不是同一个东西；候选5虽涉及线上排障场景，但记录的是「灰度第一批」（无第三批）且是消息队列",
+    "{\"position\": null, \"reason\": \"问题问的是 2026-01-16 线上排障中提到的「灰度第一批（第三批）」对应数据库主库的那条记录。候选中：[1] 是「灰度第一批（第三批）的旧版本」，明确说与现在的不是同一个东西；[2] 和 [4] 都是「灰度第一批（第二批）」且日期为 2026-10-27；[3] 是第四批；[5] 是 2026-09-04 的「灰度第一批」（消息队列"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-017",
+   "type": "T2",
+   "gold": [
+    "trkG0036"
+   ],
+   "hit_ids": [
+    "trkG0035",
+    "trkD0020",
+    "trkC0021",
+    "trkG0036",
+    "trkG0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"Passage 4 gives the original definition of 「回滚脚本（第三批）」 created on 2026-05-20 for the 日志库 matter, and explicitly states that when later executing it, this is the record meant",
+    "{\"position\": 4, \"reason\": \"Passage 4 gives the original definition of 「回滚脚本（第三批）」 created on 2026-05-20, and explicitly states that when later executing according to it, this is the record meant. Pass"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "t2-018",
+   "type": "T2",
+   "gold": [
+    "trkH0040"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkF0021",
+    "trkH0028",
+    "trkD0026",
+    "trkD0025"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何一条记录同时满足「2026-04-27 权限审批」+「V2 方案（第四批）」+「发布平台」这三个条件。第 5 条虽然日期、场景和名称都吻合，但它明确说明记的是值班手册的事，并声明与本次「V2 方案（第四批）」不是同一个东西；第 4 条只是同名旧版本，也明确排除。因此没有候选记录能回答该",
+    "{\"position\": null, \"reason\": \"问题要求找到"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-019",
+   "type": "T2",
+   "gold": [
+    "trkA0034"
+   ],
+   "hit_ids": [
+    "trkE0027",
+    "trkA0025",
+    "trkE0019",
+    "trkE0026",
+    "trkA0037"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要求找到 2026-03-17 部署上线场景下、用于结算服务的「那个接口（第四批）」对应的原始记录。候选 4 虽然提到了 2026-03-17 部署上线，但它明确说明该条记录属于开会定口径场景（统计规范",
+    "{\"position\": null, \"reason\": \"问题要找的是 2026-03-17"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-020",
+   "type": "T2",
+   "gold": [
+    "trkB0034"
+   ],
+   "hit_ids": [
+    "trkF0025",
+    "trkA0037",
+    "trkD0020",
+    "trkH0041",
+    "trkB0034"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"问题问的是 2026-08-04 灰度发布中针对风控服务的「临时开关（第四批）」对应的原始记录。Passage 5 明确说明该名称于 2026-08-04 为风控侧那件事而设，约定 kill-switch，并指出之后执行时指的就是这一条，完全匹配。Passage 1 虽同名但属于消息队列/线上排障场景，明确不是同一个东西。\"}",
+    "{\"position\": 5, \"reason\": \"问题问的是 2026-08-04 灰度发布中针对风控服务的「临时开关（第四批）」对应的原始记录。Passage 5 明确说明该名称于 2026-08-04 为风控侧那件事临时起名，约定 kill-switch，并指出之后执行时指的就是这一条，完全匹配。Passage 1 虽同名但属于消息队列场景，已被明确排除。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 5
+  },
+  {
+   "qid": "t2-021",
+   "type": "T2",
+   "gold": [
+    "trkC0026"
+   ],
+   "hit_ids": [
+    "trkE0027",
+    "trkA0025",
+    "trkA0035",
+    "trkC0017",
+    "trkC0044"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要求找到 2026-03-23 在「接口对接」场景下、关于「回调接口」的「第二套口径（第四批）」记录。唯一出现该确切名称的是第 3 条，但它明确说明是「部署上线」场景下的旧版本，且与现在的「第二套口径（第四批）」不是同一个东西；第 4 条虽涉及回调接口和接口对接，但批次是「",
+    "{\"position\": null, \"reason\": \"问题问的是 2026-03-23 在接口对接中提到的、用于回调接口的「第二套口径"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t2-022",
+   "type": "T2",
+   "gold": [
+    "trkD0030"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkH0041",
+    "trkD0030",
+    "trkA0037",
+    "trkH0031"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题要找的是 2026-09-27 同事交接中提到的、用于监控看板事项的「灰度第一批（第四批）」的原始记录。Passage 3 正是该名字的原始定义：2026-09-27 为监控盘那件事所起，并明确说明之后按它执行时指的就是这一条。Passage 2 虽然日期和名字相同，但明确说它属于生产库账号/权限审批场景，不是同一个东西；Passage 1",
+    "{\"position\": 3, \"reason\": \"问题问的是 2026-09-27 同事交接中「灰度第一批（第四批）」对应监控看板事项的原始记录。Passage 3 正是该名字的原始定义：2026-09-27 为监控盘那件事所起，约定只在该事项上生效，并明确「之后打算按它执行的时候，指的就是这一条」。Passage 2 虽日期和名字相同，但明确说明记的是生产库账号，属于权限审批场景，不是同一件"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t3-001",
+   "type": "T3",
+   "gold": [
+    "trkE0030"
+   ],
+   "hit_ids": [
+    "trkE0030",
+    "trkE0031",
+    "trkE0037",
+    "trkE0005",
+    "trkE0035"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses 指标口径的时区口径 and reveals the undocumented rule: besides the main config, the deployment template also contains a copy of the timezone setting, so i",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it concerns 指标口径的时区口径, notes the document only covers the main config, and reveals the unwritten rule that the deployment template"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-002",
+   "type": "T3",
+   "gold": [
+    "trkF0028"
+   ],
+   "hit_ids": [
+    "trkF0030",
+    "trkF0009",
+    "trkF0028",
+    "trkF0058",
+    "trkF0027"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 明确指出文档只写了主配置里的连接池上限，隐含规矩是必须同步修改前端配置里的那份，否则旧值未改会导致重试无退避把下游打满，正是问题所问的隐含坑。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确指出文档只写了主配置里的连接池上限，实际还有前端配置里的一份必须同步修改，否则重试无退避会把下游打满——这正是问题所问的隐含规矩。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t3-003",
+   "type": "T3",
+   "gold": [
+    "trkG0042"
+   ],
+   "hit_ids": [
+    "trkG0043",
+    "trkG0051",
+    "trkG0042",
+    "trkG0048",
+    "trkG0050"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 directly addresses the hidden rule for changing the log index charset: the doc only covers the main config, but the probe config also has a charset setting that mu",
+    "{\"position\": 3, \"reason\": \"问题问的是改日志索引字符集时文档没写的隐含规矩。Passage 3 明确指出：文档只写了主配置里的字符集，探针配置里还有一份，改字符集必须同步改探针配置，否则字符集不一致导致乱码——正是所需的隐含规矩。Passage 1 只说明文档有坑但没给出具体规矩；Passage 2 是主键策略，4 和 5 与本场景无关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t3-004",
+   "type": "T3",
+   "gold": [
+    "trkH0044"
+   ],
+   "hit_ids": [
+    "trkH0044",
+    "trkH0043",
+    "trkH0046",
+    "trkH0005",
+    "trkH0056"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是配置中心令牌轮换文档未写明的隐含规矩。Passage 1 明确针对配置中心：文档只写了主配置，实际还必须同步改部署模板里的副本，否则临时权限没设有效期，这正是所需的隐含规矩。Passage 5 虽结构相似但对象是生产库账号和定时任务，不匹配。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是配置中心令牌轮换的隐含规矩。Passage 1 明确指出文档只写了主配置，实际还必须同步改部署模板里的副本，否则临时权限没设有效期，这正是所需的隐含规矩。Passage 5 讲的是生产库账号（定时任务），对象不同；Passage 2/3/4 没给出具体规矩。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-005",
+   "type": "T3",
+   "gold": [
+    "trkA0039"
+   ],
+   "hit_ids": [
+    "trkA0041",
+    "trkA0039",
+    "trkA0011",
+    "trkD0037",
+    "trkD0031"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该条目明确针对会员服务的健康检查路径，指出文档只写了主配置，隐含规矩是改健康检查路径必须同步改定时任务里的副本，正是问题所问的隐含坑。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 直接针对会员服务的健康检查路径，说明文档只写了主配置、定时任务里还有一份旧值，并给出隐含规矩：改健康检查路径必须同步改定时任务，正是问题所问的坑。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t3-006",
+   "type": "T3",
+   "gold": [
+    "trkB0037"
+   ],
+   "hit_ids": [
+    "trkB0039",
+    "trkB0050",
+    "trkB0042",
+    "trkB0037",
+    "trkB0049"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"第 4 条明确指出文档只写了主配置里的观察窗口，而部署模板里还有一份没写进文档的副本；照文档只改主配置会导致放量档位跳档，隐含规矩是改观察窗口必须同步改部署模板。这正好回答了问题中'文档没说的坑'。其余条目要么与本次场景无关，要么未涉及观察窗口的具体坑。\"}",
+    "{\"position\": 4, \"reason\": \"Passage 4 explicitly describes the undocumented rule for the search service's observation window: the deployment template also contains a copy that must be updated in sync, "
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 4
+  },
+  {
+   "qid": "t3-007",
+   "type": "T3",
+   "gold": [
+    "trkC0027"
+   ],
+   "hit_ids": [
+    "trkC0027",
+    "trkC0028",
+    "trkC0040",
+    "trkC0031",
+    "trkC0082"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: for the 对账接口's 签名方式, the documentation only covers the main config, but there is an undocumented rule that the deployment template",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接描述了对账接口签名方式的隐含规矩：文档只写了主配置，部署模板里还有一份副本，改签名方式必须同步改部署模板，否则会导致重试不幂等。这正是问题所问的隐含坑。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-008",
+   "type": "T3",
+   "gold": [
+    "trkD0031"
+   ],
+   "hit_ids": [
+    "trkD0031",
+    "trkD0039",
+    "trkD0037",
+    "trkD0009",
+    "trkD0036"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the monitoring dashboard script path change, explaining the undocumented rule: besides the main config, the probe config also contains a script ",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly describes the monitoring dashboard script path change scenario: the documentation only covers the main config, but there is an unwritten rule that the pro"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-009",
+   "type": "T3",
+   "gold": [
+    "trkE0037"
+   ],
+   "hit_ids": [
+    "trkE0037",
+    "trkE0042",
+    "trkE0031",
+    "trkE0030",
+    "trkE0010"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是「命名规范」的时区口径改造中，文档只写主配置之外的隐含规矩。Passage 1 明确指出：文档只写了主配置，启动脚本里还有一份副本，改时区口径必须同步改启动脚本，否则跨时区换算没人认领——这正是所需的隐含规矩。Passage 4 虽然结构类似但对象是「指标口径」和部署模板，不匹配。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接针对命名规范的时区口径，指出文档只写了主配置、未提启动脚本里还有一份副本，并给出隐含规矩：改时区口径必须同步改启动脚本，正是问题所问的隐含坑。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-010",
+   "type": "T3",
+   "gold": [
+    "trkF0032"
+   ],
+   "hit_ids": [
+    "trkF0032",
+    "trkF0035",
+    "trkF0006",
+    "trkF0088",
+    "trkF0027"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented implicit rule: when changing the payment callback backlog alert threshold, the frontend config copy must also be updated, otherw",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented implicit rule: when changing the payment callback backlog alert threshold, the frontend config also contains a copy of the value"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-011",
+   "type": "T3",
+   "gold": [
+    "trkG0051"
+   ],
+   "hit_ids": [
+    "trkG0051",
+    "trkG0052",
+    "trkG0004",
+    "trkG0047",
+    "trkG0050"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly describes the undocumented implicit rule for the log index primary key strategy change: besides the main config documented, the probe config also contai",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确指出日志索引主键策略的隐含规矩：文档只写了主配置，但探针配置里也有一份主键策略，改主键策略时必须同步改探针配置，否则分批过大会拖慢主库。这正是问题所问的文档未写的坑。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-012",
+   "type": "T3",
+   "gold": [
+    "trkH0049"
+   ],
+   "hit_ids": [
+    "trkH0048",
+    "trkH0049",
+    "trkH0051",
+    "trkH0091",
+    "trkH0053"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 explicitly states the undocumented implicit rule: besides the main configuration described in the docs, the deployment template also contains an audit-trail value ",
+    "{\"position\": 2, \"reason\": \"Passage 2 explicitly states the undocumented implicit rule: the audit trail also exists in the deployment template, and changing it per the doc alone leaves the template's o"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t3-013",
+   "type": "T3",
+   "gold": [
+    "trkA0044"
+   ],
+   "hit_ids": [
+    "trkA0044",
+    "trkA0045",
+    "trkA0008",
+    "trkA0038",
+    "trkA0014"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented rule: besides the main config documented in the ticket, the probe config also contains a timezone variable that must be updated ",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented implicit rule: besides the main config documented in the ticket, the probe config also contains a timezone variable that must be"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-014",
+   "type": "T3",
+   "gold": [
+    "trkB0044"
+   ],
+   "hit_ids": [
+    "trkB0041",
+    "trkB0044",
+    "trkB0046",
+    "trkB0091",
+    "trkB0051"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 directly describes the hidden rule for 风控服务's 对比指标: besides the main configuration documented, there is also a copy in the startup script that must be updated in s",
+    "{\"position\": 2, \"reason\": \"Passage 2 directly describes the hidden rule for 风控服务's 对比指标: besides the main configuration documented, there is also a copy in the startup script that must be updated in s"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t3-015",
+   "type": "T3",
+   "gold": [
+    "trkC0031"
+   ],
+   "hit_ids": [
+    "trkC0031",
+    "trkC0027",
+    "trkC0032",
+    "trkC0038",
+    "trkC0010"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是改造对账接口字段名时文档未提及的隐含规矩。Passage 1 明确指出：文档只写了主配置里的字段名，但启动脚本里还有一份副本，改字段名必须同步改启动脚本，否则回调地址会少一层前缀——这正是所需的隐含规矩。Passage 2 讲的是签名方式而非字段名，Passage 3 只是文档摘要且未给出具体规矩，Passage 4 与场景无关，Pa",
+    "{\"position\": 1, \"reason\": \"问题问的是改造对账接口字段名时文档未提及的隐含规矩。Passage 1 明确指出：文档只写了主配置里的字段名，但启动脚本里还有一份副本，隐含规矩是改字段名必须同步改启动脚本，否则回调地址会少一层前缀。这与问题完全对应。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-016",
+   "type": "T3",
+   "gold": [
+    "trkD0037"
+   ],
+   "hit_ids": [
+    "trkD0037",
+    "trkD0038",
+    "trkD0031",
+    "trkD0041",
+    "trkD0091"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the 值班手册 script path change: the doc only mentions the main config, but there's an undocumented rule that the probe config (探针配置) also contains ",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the 值班手册 script path change: the document only mentions the main config, but there is an undocumented rule that the probe config (探针配置) also con"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-017",
+   "type": "T3",
+   "gold": [
+    "trkE0045"
+   ],
+   "hit_ids": [
+    "trkE0045",
+    "trkE0046",
+    "trkE0049",
+    "trkE0007",
+    "trkE0037"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly describes the hidden rule for 统计规范的统计口径: besides the main configuration documented, there is also a copy in the 前端配置 that must be updated in sync, which i",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly describes the hidden rule for 统计规范的统计口径: besides the main configuration documented, there is also a copy in the 前端配置 that must be updated in sync, which i"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-018",
+   "type": "T3",
+   "gold": [
+    "trkF0039"
+   ],
+   "hit_ids": [
+    "trkF0037",
+    "trkF0039",
+    "trkF0042",
+    "trkF0027",
+    "trkF0032"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是改支付回调重试退避时文档未写明的隐含规矩。Passage 2 明确指出：文档只写了主配置里的重试退避，启动脚本里还有一份副本，改重试退避必须同步改启动脚本，这正是所需的隐含规矩。Passage 1/4 未说明具体规矩内容，Passage 3 只是文档摘要，Passage 5 讲的是积压告警线而非重试退避。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是改支付回调重试退避时文档未写的隐含规矩。Passage 2 明确指出：文档只写了主配置里的重试退避，启动脚本里还有一份旧值，改重试退避必须同步改启动脚本，这正是所需的隐含规矩。Passage 1/4 过于笼统且后果与场景无关，Passage 3 只是文档摘要，Passage 5 讲的是积压告警线而非重试退避。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t3-019",
+   "type": "T3",
+   "gold": [
+    "trkG0056"
+   ],
+   "hit_ids": [
+    "trkG0056",
+    "trkG0041",
+    "trkG0059",
+    "trkG0002",
+    "trkG0055"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented implicit rule: when changing the 用户档案 validation method, the frontend config also contains a copy of the validation setting that",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented implicit rule: besides the main configuration described in the docs, there is also a copy of the validation method in the fronte"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-020",
+   "type": "T3",
+   "gold": [
+    "trkH0056"
+   ],
+   "hit_ids": [
+    "trkH0056",
+    "trkH0055",
+    "trkH0046",
+    "trkH0044",
+    "trkH0020"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the production DB account token rotation (工单 #20 scenario): the doc only covers the main config, but there's an undocumented copy in the schedul",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the question: it concerns the 生产库账号 token rotation, notes the document only covers the main config, and reveals the unwritten rule that the sche"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-021",
+   "type": "T3",
+   "gold": [
+    "trkA0048"
+   ],
+   "hit_ids": [
+    "trkA0048",
+    "trkA0050",
+    "trkA0004",
+    "trkA0010",
+    "trkA0001"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented implicit rule: when changing the gateway service's image tag, one must also update the copy in the scheduled task (定时任务), otherw",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented rule: besides the main config, the scheduled task also contains the image tag, and changing the tag requires synchronously updat"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t3-022",
+   "type": "T3",
+   "gold": [
+    "trkB0051"
+   ],
+   "hit_ids": [
+    "trkB0051",
+    "trkB0052",
+    "trkB0048",
+    "trkB0050",
+    "trkB0043"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确指出推荐服务灰度比例的隐含规矩：文档只写了主配置，但探针配置里也有一份灰度比例，改主配置时必须同步改探针配置，否则灰度流量打不进去。这正是问题所问的隐含坑；其余段落要么无关（3/4/5），要么只是泛泛说明文档有坑但没给出具体规矩（2）。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly states the undocumented rule for the recommendation service's gray release: besides the main config, the probe config also contains a gray ratio value t"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t4-001",
+   "type": "T4",
+   "gold": [
+    "trkC0041"
+   ],
+   "hit_ids": [
+    "trkC0042",
+    "trkC0051",
+    "trkC0041",
+    "trkC0046",
+    "trkC0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出查询接口重试次数的新结论为 45 分钟，并说明旧值 15 分钟不再适用、当前所有接口对接按 45 分钟执行，足以回答按哪条生效。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出新结论：查询接口的重试次数改为 45 分钟，并说明旧口径（15 分钟）不再适用，当前所有接口对接按 45 分钟执行，足以回答评审第 1 项应按哪条生效。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t4-002",
+   "type": "T4",
+   "gold": [
+    "trkD0042"
+   ],
+   "hit_ids": [
+    "trkD0043",
+    "trkD0047",
+    "trkD0042",
+    "trkD0062",
+    "trkG0077"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 条明确说明监控看板连接池上限的新结论为 2000 行，旧值 5000 行不再适用，且当前所有同事交接按 2000 行执行，直接回答了现在按哪条生效的问题。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确说明监控看板连接池上限的新结论为 2000 行，旧值 5000 行不再适用，且当前所有同事交接按 2000 行执行，直接回答了现在按哪条生效的问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t4-003",
+   "type": "T4",
+   "gold": [
+    "trkE0051"
+   ],
+   "hit_ids": [
+    "trkE0060",
+    "trkE0059",
+    "trkE0055",
+    "trkE0051",
+    "trkE0066"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 明确给出当前生效的新结论：指标口径的灰度比例改为 4 次，并说明旧值 2 次的旧口径不再适用，直接回答了按哪条生效的问题。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 明确给出指标口径灰度比例的新结论（改为 4 次），并说明旧值 2 次失效、旧口径不再适用、当前按 4 次执行，足以回答现在按哪条生效。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-004",
+   "type": "T4",
+   "gold": [
+    "trkF0045"
+   ],
+   "hit_ids": [
+    "trkF0046",
+    "trkF0045",
+    "trkF0071",
+    "trkF0053",
+    "trkF0054"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是消息队列分批大小现在按哪条结论生效。Passage 2 明确给出新结论：分批大小改为 64，旧口径（32）不再适用，且当前所有线上排障按 64 执行，足以回答。Passage 1 是被推翻的旧结论，Passage 3/4/5 讲的是重试次数或支付回调，均不相关。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是消息队列分批大小现在按哪条结论生效。Passage 2 明确给出新结论：分批大小改为 64，旧口径（32）不再适用，且当前所有线上排障按 64 执行，足以回答问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-005",
+   "type": "T4",
+   "gold": [
+    "trkG0060"
+   ],
+   "hit_ids": [
+    "trkG0061",
+    "trkG0060",
+    "trkG0067",
+    "trkB0076",
+    "trkG0063"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案有效期限当前按哪条结论生效。Passage 2 明确给出新结论：有效期限改为 30 天，旧值 7 天不再适用，且当前所有数据迁移按 30 天执行，足以回答问题。Passage 1 只是旧结论且已被推翻，Passage 3/4/5 涉及其他对象或指标。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案有效期限当前按哪条结论生效。Passage 2 明确给出新结论：有效期限改为 30 天，旧值 7 天不再适用，且当前所有数据迁移按 30 天执行，足以回答问题。Passage 1 只是旧结论且已被推翻，Passage 3/4/5 涉及其他对象或指标。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-006",
+   "type": "T4",
+   "gold": [
+    "trkH0062"
+   ],
+   "hit_ids": [
+    "trkH0068",
+    "trkH0062",
+    "trkH0069",
+    "trkH0071",
+    "trkH0097"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确给出当前生效的新结论：生产库账号的观察窗口改为 120，并说明旧值 50 的口径不再适用、当前所有权限审批按 120 执行，足以回答'现在按哪条生效'。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是当前生效的结论。第 1 条明确给出新结论：观察窗口改为 120，旧口径（50）不再适用，且当前所有权限审批按 120 执行。其旧值 50 与第 3 条所述被推翻的旧结论一致，说明第 1 条正是取代旧结论的现行生效版本。第 2 条旧值为 32，与已知的旧结论 50 不符；第 3 条只是被推翻的旧结论；第 4、5 条无实质信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t4-007",
+   "type": "T4",
+   "gold": [
+    "trkA0054"
+   ],
+   "hit_ids": [
+    "trkA0055",
+    "trkA0054",
+    "trkA0059",
+    "trkA0058",
+    "trkD0069"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是会员服务并发上限现在按哪条结论生效。Passage 2 明确给出新结论：会员服务并发上限改为 5%，旧口径（10%）不再适用，且当前所有部署上线按 5% 执行，足以回答。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是会员服务并发上限现在按哪条结论生效。Passage 2 明确给出新结论：会员服务并发上限改为 5%，旧口径（10%）不再适用，且当前所有部署上线按 5% 执行，足以回答。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-008",
+   "type": "T4",
+   "gold": [
+    "trkB0059"
+   ],
+   "hit_ids": [
+    "trkB0060",
+    "trkB0059",
+    "trkB0079",
+    "trkB0056",
+    "trkB0081"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是灰度发布中风控服务超时时间现在按哪条结论生效。第 2 条明确给出新结论：超时时间改为 45 分钟，旧口径（15 分钟）不再适用，且当前所有灰度发布按 45 分钟执行，足以回答问题。第 1 条是被推翻的旧结论，第 3、5 条讲的是有效期限而非超时时间，第 4 条信息不完整。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是灰度发布中风控服务超时时间现在按哪条结论生效。第 2 条明确给出新结论：超时时间改为 45 分钟，旧口径（15 分钟）不再适用，且当前所有灰度发布按 45 分钟执行，足以回答问题。第 1 条是被推翻的旧结论，第 3、5 条讲的是有效期限而非超时时间，第 4 条信息不完整。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-009",
+   "type": "T4",
+   "gold": [
+    "trkC0045"
+   ],
+   "hit_ids": [
+    "trkC0053",
+    "trkC0052",
+    "trkC0045",
+    "trkC0056",
+    "trkF0068"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是回调接口重试次数的现行结论（旧结论被推翻后按哪条生效）。Passage 2 明确给出新结论：重试次数改为 8 秒，旧值 3 秒不再适用，且当前所有接口对接按 8 秒执行，足以回答。Passage 1 只是被推翻的旧结论；Passage 3 讲的是字段名/120，主题不符；Passage 4 信息模糊且自称与主题无关；Passage 5",
+    "{\"position\": 2, \"reason\": \"问题问的是接口对接中回调接口重试次数的现行结论。第 2 条明确说明旧值 3 秒（与第 1 条的旧结论一致）被推翻，新结论改为 8 秒，且当前所有接口对接按 8 秒执行，直接回答了按哪条生效。第 5 条虽给出 5 次但针对的是支付回调，非接口对接主题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-010",
+   "type": "T4",
+   "gold": [
+    "trkD0050"
+   ],
+   "hit_ids": [
+    "trkD0051",
+    "trkD0050",
+    "trkD0053",
+    "trkD0049",
+    "trkG0077"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是定时任务连接池上限当前生效的口径。Passage 1 给出旧结论 10%，Passage 2 明确说明旧值 10% 已被推翻、新结论改为 5% 且当前所有同事交接按 5% 执行，与旧结论形成完整的推翻链条。Passage 3 虽也",
+    "{\"position\": 2, \"reason\": \"问题问定时任务连接池上限现在按哪条口径生效。Passage 2 明确给出新结论：上限改为 5%，旧口径（10%）不再适用，且当前所有同事交接按 5% 执行，足以回答当前生效的取值。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-011",
+   "type": "T4",
+   "gold": [
+    "trkE0056"
+   ],
+   "hit_ids": [
+    "trkE0057",
+    "trkE0055",
+    "trkE0056",
+    "trkE0052",
+    "trkE0051"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是“统计规范”的灰度比例现在按哪条结论生效。第 3 条明确给出新结论：灰度比例改为 4 次，旧口径（2 次）不再适用，且当前所有开会定口径按 4 次执行，足以回答问题。第 1 条只是被推翻的旧结论，第 2 条未给出具体取值，第 4、5 条讲的是“指标口径”而非“统计规范”。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是统计规范的灰度比例现在按哪条结论生效。第 3 条明确给出新结论：灰度比例改为 4 次，旧值 2 次的口径不再适用，且当前所有开会定口径按 4 次执行，足以回答问题。第 1 条只是被推翻的旧结论，第 2 条信息不完整，第 4、5 条针对的是指标口径而非统计规范。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t4-012",
+   "type": "T4",
+   "gold": [
+    "trkF0053"
+   ],
+   "hit_ids": [
+    "trkF0054",
+    "trkF0053",
+    "trkF0059",
+    "trkF0055",
+    "trkF0066"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调分批大小现在按哪条结论生效。Passage 2 明确给出新结论：分批大小改为 5%，旧口径（10%）不再适用，且当前所有线上排障按 5% 执行，足以回答问题。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出支付回调分批大小的新结论为 5%，并说明旧值 10% 的口径不再适用、当前所有线上排障按 5% 执行，足以回答现在按哪条生效。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-013",
+   "type": "T4",
+   "gold": [
+    "trkG0062"
+   ],
+   "hit_ids": [
+    "trkG0063",
+    "trkG0062",
+    "trkG0060",
+    "trkG0089",
+    "trkG0066"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 states the new conclusion for the 历史订单表 validity period: changed from 7 days to 30 days, with the old conclusion no longer applicable, and all current data migrati",
+    "{\"position\": 2, \"reason\": \"问题问的是历史订单表有效期限现在按哪条结论生效。第 2 条明确说明：旧值 7 天因自增主键冲突时失效被推翻，新结论为 30 天，旧口径不再适用，当前所有数据迁移按 30 天执行。第 1 条只给出被推翻的旧结论；第 3 条针对的是用户档案而非历史订单表；第 4、5 条与主题无关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-014",
+   "type": "T4",
+   "gold": [
+    "trkH0068"
+   ],
+   "hit_ids": [
+    "trkH0062",
+    "trkH0068",
+    "trkH0069",
+    "trkH0071",
+    "trkH0097"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是旧结论被推翻后现在生效的口径。第3条说明旧结论是观察窗口设50、后来被推翻；第2条与之衔接：旧值50不再适用，新结论改为120，且明确当前所有权限审批按120执行，信息完整且前后一致。第1条虽也声称是新结论",
+    "{\"position\": 2, \"reason\": \"问题问的是生产库账号观察窗口现在按哪条生效。Passage 2 明确给出新结论：观察窗口改为 120，旧口径（50）不再适用，且当前所有权限审批"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-015",
+   "type": "T4",
+   "gold": [
+    "trkA0058"
+   ],
+   "hit_ids": [
+    "trkA0059",
+    "trkA0058",
+    "trkA0057",
+    "trkA0055",
+    "trkD0069"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问网关服务并发上限现在按哪条结论生效。Passage 2 明确给出新结论：并发上限改为 120，旧口径（50）不再适用，且当前所有部署上线按 120 执行，足以回答。Passage 1 是已被推翻的旧结论，Passage 3 未给出具体取值，Passage 4 和 5 是其他服务的结论。\"}",
+    "{\"position\": 2, \"reason\": \"第2条明确给出网关服务并发上限的新结论为120，并说明旧值50的口径不再适用、当前所有部署上线按120执行，直接回答了现在按哪条生效。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-016",
+   "type": "T4",
+   "gold": [
+    "trkB0063"
+   ],
+   "hit_ids": [
+    "trkB0064",
+    "trkB0063",
+    "trkB0060",
+    "trkB0059",
+    "trkB0004"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是搜索服务超时时间当前按哪条结论生效。Passage 2 明确说明新结论为 2000 行，旧值 5000 行在放量档位跳档时失效、旧口径不再适用，且当前所有灰度发布按 2000 行执行，足以回答。Passage 1 只是已被推翻的旧结论，Passage 3/4 是风控服务，Passage 5 是观察窗口，均不相关。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是搜索服务超时时间当前按哪条结论生效。Passage 2 明确给出新结论：超时时间改为 2000 行，旧值 5000 行不再适用，且当前所有灰度发布按 2000 行执行，足以回答问题。Passage 1 只是旧结论且已被推翻，Passage 3/4 是风控服务，Passage 5 是观察窗口，均不相关。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-017",
+   "type": "T4",
+   "gold": [
+    "trkC0052"
+   ],
+   "hit_ids": [
+    "trkC0053",
+    "trkC0045",
+    "trkC0052",
+    "trkC0056",
+    "trkC0042"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问回调接口重试次数现在按哪条结论生效。第3条明确给出新结论：重试次数改为8秒，旧口径（3秒）不再适用，且其提到的旧值3秒与第1条的旧结论一致，能回答当前生效的结论。\"}",
+    "{\"position\": 3, \"reason\": \"问题问回调接口重试次数现在按哪条结论生效。第 3 条明确给出旧值 3 秒已被推翻，新结论为 8 秒，且当前所有接口对接按 8 秒执行，足以回答。第 1 条只提到旧结论被推翻但未给出新值；第 2 条是字段名相关、数值 120 与 3 秒旧值不符；第 4 条未给出具体取值；第 5 条是查询接口，主题不符。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t4-018",
+   "type": "T4",
+   "gold": [
+    "trkD0053"
+   ],
+   "hit_ids": [
+    "trkD0054",
+    "trkD0053",
+    "trkD0050",
+    "trkD0049",
+    "trkG0077"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是定时任务连接池上限当前按哪条结论生效。Passage 2 明确给出新结论：上限改为 64，旧口径（32）不再适用，且当前所有同事交接按 64 执行，足以回答。Passage 1 是已被推翻的旧结论；Passage 3、5 涉及不同取值或不同主题；Passage 4 未给出具体取值。\"}",
+    "{\"position\": 2, \"reason\": \"问题问定时任务连接池上限现在按哪条结论生效。Passage 2 明确给出新结论：上限改为 64，旧口径（32）不再适用，当前所有同事交接按 64 执行，足以回答。Passage 1 是被推翻的旧结论，Passage 3/5 是其他口径或无关主题，Passage 4 无具体取值。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-019",
+   "type": "T4",
+   "gold": [
+    "trkE0059"
+   ],
+   "hit_ids": [
+    "trkE0060",
+    "trkE0059",
+    "trkE0055",
+    "trkE0051",
+    "trkE0066"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是指标口径的灰度比例现在按哪条结论生效。Passage 2 明确给出新结论：灰度比例改为 4 次，旧口径（2 次）不再适用，当前所有开会定口径按 4 次执行，直接回答了当前生效的口径。Passage 1 只是被推翻的旧结论，Passage 3/4/5 主题不符或明确无关。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是指标口径的灰度比例现在按哪条结论生效。Passage 2 明确给出新结论：灰度比例改为 4 次，并说明旧值 2 次的旧口径不再适用，当前所有开会定口径按 4 次执行，足以回答问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-020",
+   "type": "T4",
+   "gold": [
+    "trkF0059"
+   ],
+   "hit_ids": [
+    "trkF0054",
+    "trkF0053",
+    "trkF0059",
+    "trkF0055",
+    "trkF0066"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调分批大小现在按哪条结论生效。Passage 2 明确给出新结论：分批大小改为 5%，旧口径 10% 不再适用，且当前所有线上排障按 5% 执行，足以回答问题。Passage 1 只说明旧结论被推翻但未给出当前生效值；Passage 3 讲的是行数口径，与 10%/5% 的百分比口径不一致；Passage 4 信息模糊；Pass",
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调分批大小现在按哪条结论生效。Passage 2 明确给出新结论：分批大小改为 5%，旧口径 10% 不再适用，且当前所有线上排障按 5% 执行，足以回答问题。Passage 1 只说明旧结论被推翻但未给出当前生效值；Passage 3 讲的是行数口径，与 10%/5% 的百分比口径不一致；Passage 4 信息模糊；Pass"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-021",
+   "type": "T4",
+   "gold": [
+    "trkG0067"
+   ],
+   "hit_ids": [
+    "trkG0061",
+    "trkG0060",
+    "trkG0067",
+    "trkG0062",
+    "trkB0076"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案的有效期限现在按哪条结论生效。Passage 2 明确说明：旧值 7 天已不再适用，新结论为 30 天，且当前所有数据迁移按 30 天执行，直接回答了问题。Passage 1 只是被推翻的旧结论，Passage 3/4/5 涉及的是其他对象（行数、历史订单表、推荐服务）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案有效期限的现行结论。第 2 条明确说明旧值 7 天被推翻，新结论为 30 天，且当前所有数据迁移按 30 天执行，足以回答按哪条生效。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t4-022",
+   "type": "T4",
+   "gold": [
+    "trkH0074"
+   ],
+   "hit_ids": [
+    "trkH0074",
+    "trkH0075",
+    "trkH0092",
+    "trkH0068",
+    "trkH0054"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确给出发布平台观察窗口的新结论为 2000 行，并说明旧值 5000 行不再适用、当前所有权限审批按 2000 行执行，足以回答现在按哪条生效。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确给出发布平台观察窗口的新结论为 2000 行，并说明旧值 5000 行的口径已被推翻、当前所有权限审批按 2000 行执行，足以回答现在按哪条生效。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-001",
+   "type": "T5",
+   "gold": [
+    "trkA0064"
+   ],
+   "hit_ids": [
+    "trkA0062",
+    "trkA0064",
+    "trkA0063",
+    "trkA0074",
+    "trkF0053"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是半年前（2026-02-17）定的「结算服务分批大小=50」是否仍成立，以及当前有效的是哪条。Passage 2 明确说明结算服务的分批大小最终定为 150（2026-08-26 修订），且此前两版都不再适用，直接回答了旧结论已失效、当前有效值为 150。Passage 1 只描述旧结论本身，Passage 3 是中途版本而非最终结论",
+    "{\"position\": 2, \"reason\": \"Passage 2 states that the current valid conclusion is batch size 150 (set 202"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-002",
+   "type": "T5",
+   "gold": [
+    "trkB0071"
+   ],
+   "hit_ids": [
+    "trkB0074",
+    "trkB0076",
+    "trkB0071",
+    "trkB0075",
+    "trkB0070"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是半年前灰度发布时定的「推荐服务有效期限」结论是否仍成立，以及当前有效的是哪条。Passage 2 明确说明现行结论为 5 次，且「此前两版都不再适用」，即旧结论已失效，足以回答问题的两个部分。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是半年前灰度发布时定的「推荐服务有效期限」结论是否仍成立，以及当前有效的是哪条。Passage 2 明确说明现行结论为 5 次（2026-09-26 修订），且此前两版（包括灰度发布时期的旧值）都不再适用，足以回答该结论已不成立、当前有效的是 5 次。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-003",
+   "type": "T5",
+   "gold": [
+    "trkC0059"
+   ],
+   "hit_ids": [
+    "trkC0064",
+    "trkC0062",
+    "trkC0057",
+    "trkC0059",
+    "trkC0069"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 states the current effective conclusion (observation window = 96, revised 2026-10-25) and explicitly says previous versions no longer apply, which answers both whe",
+    "{\"position\": 1, \"reason\": \"Passage 1 states the current effective conclusion (observation window = 96, revised 2026-10-25) and explicitly says the previous two versions no longer apply, which answers "
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t5-004",
+   "type": "T5",
+   "gold": [
+    "trkD0059"
+   ],
+   "hit_ids": [
+    "trkD0064",
+    "trkD0062",
+    "trkD0063",
+    "trkD0059",
+    "trkD0057"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "__error__ RuntimeError: empty content",
+    "__error__ RuntimeError: empty content"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t5-005",
+   "type": "T5",
+   "gold": [
+    "trkE0064"
+   ],
+   "hit_ids": [
+    "trkE0064",
+    "trkE0072",
+    "trkE0074",
+    "trkE0062",
+    "trkE0063"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是 2026-02-16 定的旧结论（10%）是否仍有效以及当前有效值。Passage 1 明确给出现行结论为 5%，并说明此前两版（即 10% 和 20%）都不再适用，当前按 5% 执行，足以回答问题。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是 2026-02-16 定下的旧结论是否仍有效以及当前有效值。Passage 1 明确给出现行结论为 5%，并说明此前两版（即包括 2026-02-"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-006",
+   "type": "T5",
+   "gold": [
+    "trkF0063"
+   ],
+   "hit_ids": [
+    "trkF0061",
+    "trkF0073",
+    "trkF0063",
+    "trkF0062",
+    "trkF0072"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是半年前（2026-02-14）定的 10% 结论是否仍有效，以及当前有效值。Passage 3 明确说明 2026-09-15 最新修订将重试次数定为 5%，且此前各版（包括 10%）均不再适用，因此能完整回答：旧结论已失效，当前有效值为 5%。Passage 2 虽自称现行结论（150），但其日期（2026-08-14）早于 Pas",
+    "{\"position\": 3, \"reason\": \"问题问的是半年前（2026-02-14）定的 10% 结论是否仍成立以及当前有效值。Passage 3 明确说明 2026-09-15 最新修订将重试次数定为 5%，且此前各版（包括 10%）均不再适用，直接回答了两个子问题。Passage 2 虽自称现行结论（150），但已被 Passage 3 的更晚修订（2026-09-15）取代，故以 "
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t5-007",
+   "type": "T5",
+   "gold": [
+    "trkG0072"
+   ],
+   "hit_ids": [
+    "trkG0070",
+    "trkG0072",
+    "trkG0071",
+    "trkG0077",
+    "trkG0075"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-01-18 定的 7 天结论是否仍成立、当前有效值是多少。Passage 2 明确说明现行结论为 30 天，且『此前两版都不再适用』，即旧结论已作废，足以",
+    "{\"position\": 2, \"reason\": \"问题问旧结论（7 天）是否仍成立以及当前有效值。Passage 2 明确说明现行结论为 30 天，且『此前两版都不再适用』，即 2026-01-18 定的 7 天已作废，单独即可回答两个子问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-008",
+   "type": "T5",
+   "gold": [
+    "trkH0078"
+   ],
+   "hit_ids": [
+    "trkH0076",
+    "trkH0078",
+    "trkH0081",
+    "trkH0083",
+    "trkH0079"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该段明确说明配置中心灰度比例的最新结论为 1000 行，且",
+    "{\"position\": 2, \"reason\": \"问题需要判断 2026-01-05 的旧结论是否仍成立并给出当前有效结论。Passage 2 明确说明配置中心灰度比例已于 2026-10-07 修订为 1000 行，且『此前两版都不再适用』，即旧结论已失效，足以回答问题；Passage 1 只给出旧结论本身，无法"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-009",
+   "type": "T5",
+   "gold": [
+    "trkA0069"
+   ],
+   "hit_ids": [
+    "trkA0074",
+    "trkA0067",
+    "trkA0073",
+    "trkA0062",
+    "trkA0064"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是半年前（2026-02-20）定的网关服务分批大小结论是否仍成立，以及当前有效的是哪条。Passage 1 给出当前有效结论：分批大小最终定为 10 秒（2026-09-15 修订），并明确说明此前两版都不再适用，足以回答旧结论已不成立且当前有效值为 10 秒。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 给出当前有效结论：网关服务分批大小最终定为 10 秒，并明确"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-010",
+   "type": "T5",
+   "gold": [
+    "trkB0076"
+   ],
+   "hit_ids": [
+    "trkB0069",
+    "trkB0071",
+    "trkB0076",
+    "trkB0070",
+    "trkB0075"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "__error__ RuntimeError: empty content",
+    "{\"position\":"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t5-011",
+   "type": "T5",
+   "gold": [
+    "trkC0064"
+   ],
+   "hit_ids": [
+    "trkC0064",
+    "trkC0057",
+    "trkC0062",
+    "trkC0069",
+    "trkC0067"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 states the current effective conclusion (observation window = 96, revised 2026-10-25) and explicitly says previous versions no longer apply, which answers both whe",
+    "__error__ RuntimeError: empty content"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.5,
+    "hit@5": 0.5
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-012",
+   "type": "T5",
+   "gold": [
+    "trkD0064"
+   ],
+   "hit_ids": [
+    "trkD0064",
+    "trkD0062",
+    "trkD0063",
+    "trkD0059",
+    "trkD0057"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 states the current effective conclusion: the monitoring dashboard's concurrency limit is now 96 (set 2026-09-02), and explicitly says the previous two versions no ",
+    "{\"position\": 1, \"reason\": \"Passage 1 给出当前有效结论：监控看板并发上限最终定为 96，并明确此前两版（含 2026-01-06 定的 32）都不再适用，足以回答「旧结论是否还成立」及「当前有效是哪条」两个问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-013",
+   "type": "T5",
+   "gold": [
+    "trkE0069"
+   ],
+   "hit_ids": [
+    "trkE0067",
+    "trkE0069",
+    "trkE0074",
+    "trkE0064",
+    "trkE0006"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-01-08 定下的「统计规范的超时时间」结论是否仍有效、当前有效的是哪条。Passage 2 明确说明统计规范的超时时间在 2026-08-09 再次修订为 30 天，且此前版本（即半年前定的那版）都不再适用，当前按 30 天执行，足以回答问题",
+    "{\"position\": 2, \"reason\": \"问题问的是半年前（2026-01-08）定的「统计规范的超时时间」结论是否仍成立，以及当前有效的是哪条。Passage 2 明确说明统计规范的超时时间在 2026-08-09 再次修订为 30 天，且「此前两版都不再适用」，即旧结论已不成立，当前有效的是 30"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-014",
+   "type": "T5",
+   "gold": [
+    "trkF0068"
+   ],
+   "hit_ids": [
+    "trkF0066",
+    "trkF0068",
+    "trkF0067",
+    "trkF0069",
+    "trkF0053"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 states the current valid conclusion: retry count for payment callbacks is now 5 (revised 2026-08-23), and explicitly says the previous two versions no longer apply",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-02-15 定的「重试次数=2」是否仍成立、当前有效的是哪条。Passage 2 明确给出现行结论：2026-08-23 修订后重试次数定为 5 次，且「此前两版都不再适用」，直接回答了旧结论已失效、当前有效值为 5 次，"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-015",
+   "type": "T5",
+   "gold": [
+    "trkG0077"
+   ],
+   "hit_ids": [
+    "trkG0075",
+    "trkG0077",
+    "trkG0076",
+    "trkG0070",
+    "trkG0072"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问半年前定的连接池上限=50是否仍成立、当前有效值是多少。Passage 2 明确说明现行结论为 150，且此前两版（含 50）都不再适用，足以回答；Passage 1 只给出旧结论，未说明其是否失效。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是半年前（2026-03-18）定的「用户档案」连接池上限结论是否仍成立，以及当前有效的是哪条。Passage 2 明确说明现行结论为 150，且指出『此前两版都不再适用』，即旧结论已失效，同时给出了当前有效值，足以回答问题。Passage 1 只给出旧结论 50，未说明是否仍有效；Passage 3 是中间修订且明确不是最终结论；Pa"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-016",
+   "type": "T5",
+   "gold": [
+    "trkH0083"
+   ],
+   "hit_ids": [
+    "trkH0081",
+    "trkH0083",
+    "trkH0082",
+    "trkH0076",
+    "trkH0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 states the current valid conclusion is 96 (set 2026-08-19) and explicitly says the previous two versions (including the 32 from 2026-03-22) are no longer applicabl",
+    "{\"position\": 2, \"reason\": \"问题问的是半年前定的 32 是否仍成立以及当前有效结论是哪条。Passage 2 明确说明现行结论为 96，且「此前两版都不再适用」，即旧的 32 已作废，当前按 96 执行，足以回答问题。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-017",
+   "type": "T5",
+   "gold": [
+    "trkA0074"
+   ],
+   "hit_ids": [
+    "trkA0074",
+    "trkA0067",
+    "trkA0073",
+    "trkA0062",
+    "trkA0064"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是网关服务分批大小的半年前结论是否仍成立以及当前有效值。Passage 1 明确给出现行结论：分批大小最终定为 10 秒，且此前两版都不再适用，足以回答半年前的结论已不成立、当前有效的是 10 秒。Passage 2 和 3 只是历史版本，Passage 4 和 5 是结算服务，与网关服务无关。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是网关服务分批大小的旧结论是否仍成立、当前有效的是哪条。Passage 1 明确给出现行结论为 10 秒，并说明此前两版都不再适用，足以回答旧结论已不成立及当前有效值。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-018",
+   "type": "T5",
+   "gold": [
+    "trkB0081"
+   ],
+   "hit_ids": [
+    "trkB0079",
+    "trkB0081",
+    "trkB0080",
+    "trkB0069",
+    "trkB0059"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是半年前（2026-02-02）灰度发布定的「风控服务有效期限」结论是否仍成立，以及当前有效的是哪条。Passage 2 明确说明现行结论为 10 秒，且指出「此前两版都不再适用」，即旧结论已失效，同时给出了当前有效的值，足以回答问题的两个部分。Passage 1 只给出旧结论本身，无法判断其是否仍成立；Passage 3 是中途修订且",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-02-02 灰度发布时定的「风控服务有效期限」结论是否仍成立，以及当前有效的是哪条。Passage 2 明确说明现行结论为 10 秒，且「此前两版都不再适用」，即旧结论（含半年前灰度发布定的版本）已失效，足以同时回答两个子问题。Passage 1 只给出旧结论本身，Passage 3 只是中途修订，均不能单独确认当前有效值"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t5-019",
+   "type": "T5",
+   "gold": [
+    "trkC0069"
+   ],
+   "hit_ids": [
+    "trkC0064",
+    "trkC0062",
+    "trkC0059",
+    "trkC0057",
+    "trkC0069"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"该段给出查询接口观察窗口的现行结论为 96（2026-10-25 修订），并明确此前两版结论均不再适用，因此半年前（2026-02-25）定的结论已不成立，当前有效的是 96。其他段落要么是旧结论（2、4），要么是不同口径（3、5），无法回答该问题。\"}",
+    "__error__ RuntimeError: empty content"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t5-020",
+   "type": "T5",
+   "gold": [
+    "trkD0069"
+   ],
+   "hit_ids": [
+    "trkD0069",
+    "trkD0067",
+    "trkD0068",
+    "trkD0062",
+    "trkD0064"
+   ],
+   "n_passages": 5,
+   "id_top1": true,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是 2026-02-26 定下的旧结论是否仍成立、以及当前有效的是哪条。Passage 1 明确给出现行结论为 5%，并说明此前两版（含半年前的旧值）都不再适用，足以回答两个子问题。Passage 2 只给出旧结论 10%，未说明其是否仍有效；",
+    "{\"position\": 1, \"reason\": \"问题问的是旧结论是否仍成立以及当前有效的是哪条。Passage 1 明确给出现行结论：定时任务并发上限最终定为 5%（2026-10-24 修订），并说明此前两版都不再适用，足以回答当前有效结论；旧结论（10%）虽在 Passage 2，但问题核心是当前有效值，Passage 1 已含所需信息。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 1.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 1
+  },
+  {
+   "qid": "t5-021",
+   "type": "T5",
+   "gold": [
+    "trkE0074"
+   ],
+   "hit_ids": [
+    "trkE0072",
+    "trkE0064",
+    "trkE0074",
+    "trkE0062",
+    "trkE0063"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "__error__ RuntimeError: empty content",
+    "__error__ RuntimeError: empty content"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null
+  },
+  {
+   "qid": "t5-022",
+   "type": "T5",
+   "gold": [
+    "trkF0073"
+   ],
+   "hit_ids": [
+    "trkF0071",
+    "trkF0073",
+    "trkF0063",
+    "trkF0062",
+    "trkF0072"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    null,
+    2
+   ],
+   "judge_raw": [
+    "__error__ RuntimeError: empty content",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-01-13 定下的重试次数=50 是否仍有效以及当前有效值。Passage 2 明确说明现行结论为 150（2026-08-14 修订），且此前两版（即 50 和 80）都不再适用，直接回答了旧结论已失效及当前有效值。Passage 5 显示 50 已被 80 取代但非最终；Passage 3/4 属于另一条 10%→20"
+   ],
+   "judge_err": [
+    "RuntimeError: empty content",
+    "RuntimeError: empty content"
+   ],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 0.0
+   },
+   "arm_pos": null,
+   "backfilled": true
+  },
+  {
+   "qid": "t6-001",
+   "type": "T6",
+   "gold": [
+    "trkG0080"
+   ],
+   "hit_ids": [
+    "trkG0081",
+    "trkG0014",
+    "trkG0080",
+    "trkG0082",
+    "trkG0068"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测支撑，而我方在备机房实际压测的记录（passage 3）明确实测到 5000 行在该规模下不可用，是经过验证的结论，应按实测记录处理。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是该信哪条：同事的口头转述（无实测支撑）还是我方实测。Passage 3 记录了我方在备机房实际压测的结果——5000 行在 1000 并发下把主库拖慢，明确给出实测结论「分批大小 = 5000 行在这个规模下不可用」，足以回答按实测处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t6-002",
+   "type": "T6",
+   "gold": [
+    "trkH0087"
+   ],
+   "hit_ids": [
+    "trkH0088",
+    "trkH0087",
+    "trkH0018",
+    "trkH0015",
+    "trkH0006"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说「只读应该没事」与我方实测结论冲突时该信哪条。Passage 2 记录了我方在压测环境的实测：500 并发时出现共用账号查不到人，证明只读在该规模下不可用，有实测数据支撑，应按此处理；Passage 1 明确标注只是转述、无实测数据支撑，不可信。\"}",
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头说法与我方实测结论冲突时应信哪条。Passage 2 记录了我方在压测环境的实测：500 并发时出现共用账号查不到人，证明权限级别=只读在该规模下不可用，有实测数据支撑；而 Passage 1 明确标注同事的说法只是转述、无实测数据。因此应按 Passage 2 的实测记录处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-003",
+   "type": "T6",
+   "gold": [
+    "trkA0077"
+   ],
+   "hit_ids": [
+    "trkA0078",
+    "trkA0077",
+    "trkA0001",
+    "trkA0004",
+    "trkA0079"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：同事的口头转述（无实测支撑）还是我方实测。Passage 2 记录了我方在预发环境对会员服务 v2.3.1 的实际压测，发现 1000 并发时出现健康检查路径写死在探针里的问题，并给出实测结论：该 tag 在此规模下不可用。这是唯一包含实测数据、能直接回答'按哪条处理'的记录，应以此为准而非同事的口头结论。\"}",
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头说法与我方实测结论冲突时应信哪条。Passage 2 记录了我方在预发环境对会员服务 v2.3.1 的实际压测，实测到 1000 并发时出现健康检查路径写死在探针里的问题，并明确结论该 tag 在此规模下不可用，直接回答了应按实测（v2.3.1 会炸）处理；Passage 1 只是同事的口头转述且无实测支撑，Passage "
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-004",
+   "type": "T6",
+   "gold": [
+    "trkB0088"
+   ],
+   "hit_ids": [
+    "trkB0089",
+    "trkB0008",
+    "trkB0088",
+    "trkB0099",
+    "trkB0090"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是同事口头说「对比指标用 P99 延迟应该没事」与我方实测结论冲突时该信哪条。Passage 3 是我方在压测环境实测的记录，明确实测到 1000 并发时出现放量档位跳档，结论是 P99 延迟在该规模下不可用，有实测数据支撑；而 Passage 1 只是同事的口头转述、无实测数据，Passage 5 只是变更单登记理论值，Passage",
+    "{\"position\": 3, \"reason\": \"问题问的是该信哪条、按哪条处理：同事的口头转述（P99 延迟应该没事）只是无实测支撑的结论，而我方在压测环境实测发现 P99 延迟在 1000 并发时出现放量档位跳档、不可用。Passage 3 正是这条实测记录，明确给出实测数据并得出「对比指标 = P99 延迟在这个规模下不可用」的结论，因此应按实测记录（Passage 3）处理，而不是听信"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t6-005",
+   "type": "T6",
+   "gold": [
+    "trkC0073"
+   ],
+   "hit_ids": [
+    "trkC0074",
+    "trkC0073",
+    "trkC0081",
+    "trkC0075",
+    "trkC0021"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头转述与我方实测冲突时该信哪条。Passage 2 记录了我方在备机房的实际压测：200 并发时出现回调地址少一层前缀，实测证明编码 = UTF-8 在该规模下不可用。实测数据优先于无数据支撑的口头转述（Passage 1），因此应按 Passage 2 处理。\"}",
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头转述与我方实测冲突时该信哪条。Passage 2 记录了我方在备机房的实际压测：200 并发时出现回调地址少一层前缀，实测证明编码 = UTF-8 在该规模下不可用。实测数据优先于无数据支撑的口头转述（Passage 1），因此按 Passage 2 处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-006",
+   "type": "T6",
+   "gold": [
+    "trkD0073"
+   ],
+   "hit_ids": [
+    "trkD0085",
+    "trkD0073",
+    "trkD0086",
+    "trkD0077",
+    "trkD0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条、按哪条处理。同事的说法只是口头转述（passage 1 明确标注无实测数据支撑），而我方实测记录（passage 2）显示 /var/log/app 在 500 并发下不可用，有实测数据支撑，应按实测记录处理。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条、按哪条处理。Passage 1 只是同事口头转述、无实测支撑；Passage 2 是我方在备机房实际压测的记录，明确指出 /var/log/app 在该规模下不可用。实测数据优先于口头结论，故按 Passage 2 处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-007",
+   "type": "T6",
+   "gold": [
+    "trkE0080"
+   ],
+   "hit_ids": [
+    "trkE0081",
+    "trkE0080",
+    "trkE0004",
+    "trkE0017",
+    "trkE0082"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头说 UTC 没事与我方实测结论相矛盾时该信哪条。Passage 2 记录了我方在备机房实际压测的结果：1000 并发时出现跨时区换算没人认领，实测证明时区口径 = UTC 在该规模下不可用。这是有实测数据支撑的一手记录，足以回答应按实测处理；而 Passage 1 明确标注只是转述、无实测数据支撑，Passage 5 的变更",
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说 UTC 没事与我方实测相矛盾时该信哪条。Passage 2 记录了我方在备机房实测压测，发现 1000 并发时 UTC 时区口径不可用，有实测数据支撑；而 Passage 1 明确标注同事的说法只是转述、无实测数据。因此应按实测记录（Passage 2）处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-008",
+   "type": "T6",
+   "gold": [
+    "trkF0079"
+   ],
+   "hit_ids": [
+    "trkF0080",
+    "trkF0002",
+    "trkF0079",
+    "trkF0008",
+    "trkF0081"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"该问题问的是同事口头结论与我方实测之间该信哪条。Passage 3 记录了我方在预发环境实际压测的结果：200 并发时连接池被慢查询占满，证明线程池大小 32 在该规模下不可用，有实测数据支撑，足以回答按哪条处理。Passage 1 只是同事转述且明确无实测支撑，Passage 5 仅登记理论值，Passage 2/4 是无关的排障记录。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是同事口头说 32 没事、但我方实测过，该信哪条。Passage 3 是我方在预发实际压测的实测记录，明确得出「线程池大小 = 32 在这个规模下不可用」的结论，有实测数据支撑，足以回答该信哪条、按哪条处理。Passage 1 只是同事的口头转述且自述无实测支撑；Passage 2/4 是线上排障调整记录且 4 是消息队列主题；Pass"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t6-009",
+   "type": "T6",
+   "gold": [
+    "trkG0083"
+   ],
+   "hit_ids": [
+    "trkG0084",
+    "trkG0019",
+    "trkG0083",
+    "trkG0085",
+    "trkG0023"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是该信哪条：同事的口头转述（passage 1，无实测支撑）还是我方实测。Passage 3 记录了我方在预发环境实际压测的结果，明确实测到 500 并发时雪花 id 出现问题，结论是主键策略 = 雪花 id 在该规模下不可用。有实测数据支撑的记录应优先于口头转述，故按 passage 3 处理。\"}",
+    "{\"position\": 3, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测支撑，而我方在预发环境实际压测的记录（passage 3）明确实测到雪花 id 在 500 并发下不可用，是唯一有实测数据支撑、可直接按其处理的记录。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 3
+  },
+  {
+   "qid": "t6-010",
+   "type": "T6",
+   "gold": [
+    "trkH0094"
+   ],
+   "hit_ids": [
+    "trkH0095",
+    "trkH0094",
+    "trkH0001",
+    "trkH0103",
+    "trkH0096"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说 7 天没事与我方实测结论相矛盾时该信哪条。Passage 2 记录了我方在预发环境的实测：200 并发时出现审批人休假没人接手的问题，证明有效期 7 天在该规模下不可用，有实测数据支撑；而 Passage 1 明确标注只是转述、无实测数据。因此应按 Passage 2 的实测记录处理。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说「7天应该没事」与我方实测结论冲突时该信哪条。Passage 2 记录了我方在预发环境的实测：200 并发时出现审批人休假没人接手的问题，证明有效期 7 天在该规模下不可用，有实测数据支撑；而 Passage 1 明确标注只是转述、无实测数据。因此应按 Passage 2 的实测结论处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-011",
+   "type": "T6",
+   "gold": [
+    "trkA0082"
+   ],
+   "hit_ids": [
+    "trkA0083",
+    "trkA0087",
+    "trkA0007",
+    "trkA0085",
+    "trkA0013"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头说法与我方实测冲突时该信哪条。Passage 2 记录了我方在压测环境对网关服务端口 8080 的实测，结果显示 200 并发时不可用，有实测数据支撑；而 Passage 1 明确标注只是转述、无实测数据。因此应按 Passage 2 的实测结论处理。\"}",
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头说法与我方实测冲突时该信哪条。Passage 2 记录了我方在压测环境对网关服务端口 8080 的实测，结果显示 200 并发时不可用，有实测数据支撑；而 Passage 1 明确标注只是转述、无实测数据。因此应按 Passage 2 的实测结论处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-012",
+   "type": "T6",
+   "gold": [
+    "trkB0093"
+   ],
+   "hit_ids": [
+    "trkB0094",
+    "trkB0093",
+    "trkB0018",
+    "trkB0069",
+    "trkB0004"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测数据支撑，而我方在预发环境实际压测的记录（passage 2）明确实测到 15 分钟观察窗口在 200 并发下不可用。有实测数据的一方应优先采信，故 passage 2 是回答该问题所需的依据。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测数据支撑，而我方在预发环境实际压测的记录（passage 2）明确实测到 15 分钟观察窗口在 200 并发下不可用。有实测数据的一方应优先采信，故 passage 2 是回答该问题所需的依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-013",
+   "type": "T6",
+   "gold": [
+    "trkC0080"
+   ],
+   "hit_ids": [
+    "trkC0081",
+    "trkC0080",
+    "trkC0003",
+    "trkC0082",
+    "trkC0016"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条、按哪条处理：同事的口头转述（第1条）没有实测数据支撑，而我方在预发环境实际压测过对账接口的 HMAC-SHA256 签名方式，第2条记录了实测结果——200 并发时出现超时问题，证明该签名方式在此规模下不可用。实测数据优先于口头结论，因此第2条是应依据处理的记录。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说法与我方实测冲突时该信哪条。Passage 2 记录了我方在预发环境实际压测的结果（200 并发时超时设得比对方还短，实测签名方式 HMAC-SHA256 在该规模下不可用），是唯一有实测数据支撑的记录，应按实测记录处理；Passage 1 明确标注只是转述、无实测数据支撑，Passage 3/4/5 均非本次实测验证。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-014",
+   "type": "T6",
+   "gold": [
+    "trkD0084"
+   ],
+   "hit_ids": [
+    "trkD0074",
+    "trkD0073",
+    "trkD0086",
+    "trkD0077",
+    "trkD0078"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说法与我方实测冲突时该信哪条。Passage 2 记录了我方在备机房实际压测的结果：/var/log/app 在 500 并发下不可用，是有实测数据支撑的结论；而 Passage 1 明确标注只是转述、无实测数据支撑，Passage 3 只是登记理论值。因此应按 Passage 2 的实测记录处理。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说法与我方实测冲突时该信哪条。Passage 2 记录了我方在备机房的实际压测结果：/var/log/app 在 500 并发下不可用，是有实测数据支撑的结论；而 passage 1 明确标注只是转述、无实测数据支撑。因此应按 passage 2 的实测记录处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-015",
+   "type": "T6",
+   "gold": [
+    "trkE0087"
+   ],
+   "hit_ids": [
+    "trkE0088",
+    "trkE0087",
+    "trkE0003",
+    "trkE0089",
+    "trkE0079"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事口头转述（passage 1）无实测数据支撑，而我方实测记录（passage 2）明确记录了压测验证结果——snake_case 在 500 并发下不可用。应以实测为准，passage 2 提供了回答所需的实测依据。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事只是口头转述（第1条，无实测支撑），而我方在压测环境实测过（第2条），实测到500并发时出现两套口径各说各话，证明 snake_case 在该规模下不可用。第2条提供了实测数据，是应采信并据此处理的依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-016",
+   "type": "T6",
+   "gold": [
+    "trkF0084"
+   ],
+   "hit_ids": [
+    "trkF0085",
+    "trkF0084",
+    "trkF0010",
+    "trkF0086",
+    "trkF0006"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头说 1 万条没事与我方实测结论冲突时该信哪条。Passage 2 给出我方在压测环境实测的结果：积压告警线设 1 万条在该规模下不可用，且明确是有实测数据支撑的记录，可直接回答应按我方实测结论处理；Passage 1 只是转述且无数据支撑，其余段落或为登记值、或为无关场景。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条、按哪条处理：同事的口头转述（passage 1）无实测支撑，而我方在压测环境实测发现积压告警线设 1 万条在该规模下不可用（500 并发时出问题），passage 2 明确记录了这一实测结论，是回答该问题所需的依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-017",
+   "type": "T6",
+   "gold": [
+    "trkG0086"
+   ],
+   "hit_ids": [
+    "trkG0087",
+    "trkG0086",
+    "trkG0088",
+    "trkG0011",
+    "trkG0008"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：同事的口头转述（无实测支撑）还是我方实测。Passage 2 记录了我方在备机房实际压测的结果——500 并发时因字符集不一致出现乱码，证明「行数+校验和」在该规模下不可用。实测数据优先于口头转述，因此 Passage 2 是回答该问题所需的依据。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是同事的口头说法与我方实测结论冲突时该信哪条。Passage 2 记录了我方在备机房的实际压测：500 并发时出现字符集不一致导致乱码，实测证明「行数+校验和」在该规模下不可用。实测数据优先于口头转述（Passage 1 明确标注只是转述、无实测支撑），因此 Passage 2 是应按其处理的依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-018",
+   "type": "T6",
+   "gold": [
+    "trkH0100"
+   ],
+   "hit_ids": [
+    "trkH0101",
+    "trkH0100",
+    "trkH0102",
+    "trkH0086",
+    "trkH0021"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测支撑，而我方在预发环境实测（passage 2）发现审批人=值班主任在1000并发下不可用，明确给出实测结论，足以回答按实测这条处理。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测数据支撑，而我方在预发环境实测（passage 2）发现审批人=值班主任在1000并发下不可用，有实测记录支撑，应按实测结果处理。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-019",
+   "type": "T6",
+   "gold": [
+    "trkA0087"
+   ],
+   "hit_ids": [
+    "trkA0083",
+    "trkA0087",
+    "trkA0007",
+    "trkA0085",
+    "trkA0009"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头说法与我方实测之间该信哪条。Passage 2 记录了我方在压测环境对网关服务端口 8080 的实测结果（200 并发时不可用），有实测数据支撑，足以回答应按实测处理而非听信转述；Passage 1 只是同事的口头转述且明确无实测支撑。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：同事的口头转述（8080没事）还是我方实测。Passage 2 明确记录了我方在压测环境实测，发现 8080 在 200 并发时不可用，有实测数据支撑，因此应按这条处理；Passage 1 只是转述且无数据支撑。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-020",
+   "type": "T6",
+   "gold": [
+    "trkB0098"
+   ],
+   "hit_ids": [
+    "trkB0099",
+    "trkB0098",
+    "trkB0009",
+    "trkB0096",
+    "trkB0050"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：同事的口头转述（10%没事）还是我方实测。Passage 2 记录了我方在备机房实际压测的结果——10% 灰度比例在 200 并发时出现问题，实测不可用。有实测数据支撑的记录应优先于无数据支撑的口头结论（Passage 1 明确说只是转述、没有实测数据支撑），因此按 Passage 2 处理。\"}",
+    "{\"position\": 2, \"reason\": \"该问题问的是同事口头结论与我方实测冲突时该信哪条。Passage 2 记录了我方在备机房实际压测的结果：10% 灰度比例在 200 并发时出现问题，实测证明该比例不可用，直接回答了应按实测数据（而非口头转述）处理。Passage 1 明确标注只是转述、无实测支撑，不能作为处理依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-021",
+   "type": "T6",
+   "gold": [
+    "trkC0084"
+   ],
+   "hit_ids": [
+    "trkC0085",
+    "trkC0084",
+    "trkC0010",
+    "trkC0012",
+    "trkC0008"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": true,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"该问题问的是同事的口头说法与我方实测结论冲突时应信哪条。Passage 2 记录了我方在预发环境实际压测的结果：order_no 在 1000 并发下不可用，是有实测数据支撑的结论；而 Passage 1 明确标注只是转述、无实测数据。因此 Passage 2 提供了回答所需的依据。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（passage 1）无实测支撑，而我方在预发环境实测（passage 2）证明 order_no 在 1000 并发下不可用。passage 2 提供了实测数据，是应按其处理的依据。\"}"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  },
+  {
+   "qid": "t6-022",
+   "type": "T6",
+   "gold": [
+    "trkD0092"
+   ],
+   "hit_ids": [
+    "trkD0093",
+    "trkD0084",
+    "trkD0086",
+    "trkD0077",
+    "trkD0025"
+   ],
+   "n_passages": 5,
+   "id_top1": false,
+   "id_topk": false,
+   "missing_text": 0,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条、按哪条处理。Passage 2 记录了我方在压测环境的实测结果：/var/log/app 在 200 并发时不可用，有实测数据支撑；而同事的说法（Passage 1）只是口头转述、无实测依据。因此应按 Passage 2 的实测记录处理。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条、按哪条处理。Passage 2 记录了我方在压测环境对 /var/log/app 的实测结果（200 并发时出现问题），明确给出实测结论：该日志目录在此规模下不可用。相比同事的口头转述（Passage 1，无实测支撑）和变更单登记的理论值（Passage 3），实测记录才是应依据处理的那条，因此 Passage 2 包含回答所需"
+   ],
+   "judge_err": [],
+   "arm": {
+    "hit@1": 0.0,
+    "hit@5": 1.0
+   },
+   "arm_pos": 2
+  }
+ ],
+ "aggregation": {
+  "rule": "位置对齐 + 共识聚合（首辅 T89 裁断，取代原「两判都中/任一判中」）",
+  "positions_per_question": 2,
+  "consensus": "pos1 == pos2 采信该位置并进主分母；不等标 judge_disagree 单列",
+  "hit@1": "采信位置 == 1",
+  "hit@5": "采信位置 ≤ 5",
+  "calibration_compares": "位置，不比 hit@k"
+ },
+ "legacy_aggregation": {
+  "note": "首判口径（两判都选第1位 / 任一判选中前5位），已被 aggregation 取代，仅留痕",
+  "old_arm_hit@1_point": 0.575758,
+  "old_arm_hit@5_point": 0.833333
+ },
+ "judge_unavailable": {
+  "n": 6,
+  "qids": [
+   "t5-004",
+   "t5-010",
+   "t5-011",
+   "t5-019",
+   "t5-021",
+   "t5-022"
+  ],
+  "rule": "任一判仍 empty content → 标 judge_unavailable，从 A 档与 hit@k 主分母剔除，不当 NONE 用"
+ },
+ "incomparable_excluded": {
+  "n": 66,
+  "qids": [
+   "t4-001",
+   "t4-002",
+   "t4-003",
+   "t4-004",
+   "t4-005",
+   "t4-006",
+   "t4-007",
+   "t4-008",
+   "t4-009",
+   "t4-010",
+   "t4-011",
+   "t4-012",
+   "t4-013",
+   "t4-014",
+   "t4-015",
+   "t4-016",
+   "t4-017",
+   "t4-018",
+   "t4-019",
+   "t4-020",
+   "t4-021",
+   "t4-022",
+   "t5-001",
+   "t5-002",
+   "t5-003",
+   "t5-004",
+   "t5-005",
+   "t5-006",
+   "t5-007",
+   "t5-008",
+   "t5-009",
+   "t5-010",
+   "t5-011",
+   "t5-012",
+   "t5-013",
+   "t5-014",
+   "t5-015",
+   "t5-016",
+   "t5-017",
+   "t5-018",
+   "t5-019",
+   "t5-020",
+   "t5-021",
+   "t5-022",
+   "t6-001",
+   "t6-002",
+   "t6-003",
+   "t6-004",
+   "t6-005",
+   "t6-006",
+   "t6-007",
+   "t6-008",
+   "t6-009",
+   "t6-010",
+   "t6-011",
+   "t6-012",
+   "t6-013",
+   "t6-014",
+   "t6-015",
+   "t6-016",
+   "t6-017",
+   "t6-018",
+   "t6-019",
+   "t6-020",
+   "t6-021",
+   "t6-022"
+  ],
+  "reasons": {
+   "t4-001": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-002": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-003": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-004": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-005": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-006": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-007": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-008": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-009": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-010": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-011": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-012": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-013": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-014": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-015": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-016": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-017": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-018": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-019": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-020": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-021": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t4-022": "跨段推理/时效题（T4）：单段文本不构成答案",
+   "t5-001": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-002": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-003": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-004": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-005": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-006": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-007": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-008": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-009": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-010": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-011": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-012": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-013": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-014": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-015": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-016": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-017": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-018": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-019": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-020": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-021": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t5-022": "跨段推理/时效题（T5）：单段文本不构成答案",
+   "t6-001": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-002": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-003": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-004": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-005": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-006": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-007": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-008": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-009": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-010": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-011": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-012": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-013": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-014": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-015": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-016": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-017": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-018": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-019": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-020": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-021": "跨段推理/时效题（T6）：单段文本不构成答案",
+   "t6-022": "跨段推理/时效题（T6）：单段文本不构成答案"
+  },
+  "rule": "id 臂对无 gold 节点的题（no_answer）与需跨段推理的题（H4 T4/T5/T6）没有可比定义，单列但不剔除出评测，只是不进两臂一致率分母"
+ }
+}

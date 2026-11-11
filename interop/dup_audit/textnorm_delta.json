@@ -1,0 +1,174 @@
+{
+ "schema": "textnorm-delta/1",
+ "rule": "gold 集合扩展为同 (title+content) 归一文本的全部 id；hit@k = 扩展后 gold 集合中任一 id 出现在前 k 位",
+ "layers": {
+  "H2/rsrs": {
+   "n": 176,
+   "n_gold_widened": 10,
+   "baseline_hit@1": 0.272727,
+   "textnorm_hit@1": 0.272727,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.613636,
+   "textnorm_hit@5": 0.613636,
+   "delta_hit@5_pp": 0.0,
+   "n_false_negative_fixed": 0,
+   "fixed_qids": []
+  },
+  "H4/rsrs": {
+   "n": 132,
+   "n_gold_widened": 0,
+   "baseline_hit@1": 0.325758,
+   "textnorm_hit@1": 0.325758,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.878788,
+   "textnorm_hit@5": 0.878788,
+   "delta_hit@5_pp": 0.0,
+   "n_false_negative_fixed": 0,
+   "fixed_qids": []
+  },
+  "H6/rsrs": {
+   "n": 141,
+   "n_gold_widened": 11,
+   "baseline_hit@1": 0.609929,
+   "textnorm_hit@1": 0.624113,
+   "delta_hit@1_pp": 1.418,
+   "baseline_hit@5": 0.787234,
+   "textnorm_hit@5": 0.808511,
+   "delta_hit@5_pp": 2.128,
+   "n_false_negative_fixed": 3,
+   "fixed_qids": [
+    "p4-001",
+    "p4-017",
+    "p5-017"
+   ]
+  },
+  "H7/rsrs": {
+   "n": 64,
+   "n_gold_widened": 2,
+   "baseline_hit@1": 0.5,
+   "textnorm_hit@1": 0.5,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.828125,
+   "textnorm_hit@5": 0.84375,
+   "delta_hit@5_pp": 1.562,
+   "n_false_negative_fixed": 1,
+   "fixed_qids": [
+    "q009"
+   ]
+  },
+  "H8/rsrs": {
+   "n": 64,
+   "n_gold_widened": 6,
+   "baseline_hit@1": 0.578125,
+   "textnorm_hit@1": 0.625,
+   "delta_hit@1_pp": 4.688,
+   "baseline_hit@5": 0.796875,
+   "textnorm_hit@5": 0.875,
+   "delta_hit@5_pp": 7.812,
+   "n_false_negative_fixed": 5,
+   "fixed_qids": [
+    "q017",
+    "q025",
+    "q041",
+    "q049",
+    "q057"
+   ]
+  },
+  "H9/rsrs": {
+   "n": 92,
+   "n_gold_widened": 4,
+   "baseline_hit@1": 0.478261,
+   "textnorm_hit@1": 0.478261,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.902174,
+   "textnorm_hit@5": 0.923913,
+   "delta_hit@5_pp": 2.174,
+   "n_false_negative_fixed": 2,
+   "fixed_qids": [
+    "r3-016",
+    "r6-008"
+   ]
+  },
+  "H4/mem0": {
+   "n": 132,
+   "n_gold_widened": 0,
+   "baseline_hit@1": 0.393939,
+   "textnorm_hit@1": 0.393939,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.94697,
+   "textnorm_hit@5": 0.94697,
+   "delta_hit@5_pp": 0.0,
+   "n_false_negative_fixed": 0,
+   "fixed_qids": []
+  },
+  "H6/mem0": {
+   "n": 141,
+   "n_gold_widened": 11,
+   "baseline_hit@1": 0.631206,
+   "textnorm_hit@1": 0.631206,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.794326,
+   "textnorm_hit@5": 0.801418,
+   "delta_hit@5_pp": 0.709,
+   "n_false_negative_fixed": 1,
+   "fixed_qids": [
+    "p4-017"
+   ],
+   "pred_file": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "corrected_from": {
+    "baseline_hit@1": 0.787234,
+    "textnorm_hit@1": 0.801418,
+    "delta_hit@1_pp": 1.418,
+    "baseline_hit@5": 0.964539,
+    "textnorm_hit@5": 0.971631,
+    "delta_hit@5_pp": 0.709
+   },
+   "corrected_note": "H6/mem0 的预测文件曾误用 no-forget 轮次（h6-predictions.jsonl，与 h6-INVALID-no-forget-predictions 同源），该文件已改名退役为 h6-predictions.DEPRECATED-no-forget.jsonl。本行已改用遗忘臂正解文件 h6-predictions-top5.jsonl 重算（T104 裁断二）。**注意这不是「没什么影响」**：hit@5 的增益恰好仍为 +0.709pp（基线从错误的 0.9716 落到正确的 0.7943，分子同步从 0.9716 侧降到 0.8014，比值巧合相同），但 **hit@1 的增益从 +1.418pp 变为 0**——说明原先报的 hit@1 增益整个是错误文件的产物，textnorm 对 H6/mem0 的 hit@1 实际毫无帮助。"
+  },
+  "H7/mem0": {
+   "n": 48,
+   "n_gold_widened": 0,
+   "baseline_hit@1": 0.416667,
+   "textnorm_hit@1": 0.416667,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.770833,
+   "textnorm_hit@5": 0.770833,
+   "delta_hit@5_pp": 0.0,
+   "n_false_negative_fixed": 0,
+   "fixed_qids": []
+  },
+  "H8/mem0": {
+   "n": 48,
+   "n_gold_widened": 4,
+   "baseline_hit@1": 0.5,
+   "textnorm_hit@1": 0.541667,
+   "delta_hit@1_pp": 4.167,
+   "baseline_hit@5": 0.833333,
+   "textnorm_hit@5": 0.833333,
+   "delta_hit@5_pp": 0.0,
+   "n_false_negative_fixed": 0,
+   "fixed_qids": []
+  },
+  "H9/mem0": {
+   "n": 92,
+   "n_gold_widened": 4,
+   "baseline_hit@1": 0.48913,
+   "textnorm_hit@1": 0.48913,
+   "delta_hit@1_pp": 0.0,
+   "baseline_hit@5": 0.913043,
+   "textnorm_hit@5": 0.923913,
+   "delta_hit@5_pp": 1.087,
+   "n_false_negative_fixed": 1,
+   "fixed_qids": [
+    "r6-016"
+   ]
+  }
+ },
+ "skipped": {},
+ "structurally_zero": {
+  "H1": "19 条 session 无同文本重复组 → delta 必为 0",
+  "H3": "160 条三臂无同文本重复组 → delta 必为 0",
+  "H5": "24 条 FACT 无同文本重复组 → delta 必为 0",
+  "H2/mem0": "mem0 无 parent 边，H2 记为 NO_PARENT_EDGE，本就不入表"
+ }
+}

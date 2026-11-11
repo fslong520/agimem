@@ -109,7 +109,7 @@
       "note": "forgotten_hit=遗忘后目标仍被召回的比例（应 0）；collateral_hit=邻居仍可召回（应 1）",
       "forget_probe": {
         "n_groups": 12,
-        "n_forget_ok": 0,
+        "n_forget_ok": 12,
         "n_target_gone": 12,
         "n_post": 12,
         "n_neighbor_show_ok": 24,
@@ -118,10 +118,10 @@
             "topic": "p3-api-11",
             "target_synthetic": "hl2C0016",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -139,10 +139,10 @@
             "topic": "p3-api-3",
             "target_synthetic": "hl2C0013",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -160,10 +160,10 @@
             "topic": "p3-approval-8",
             "target_synthetic": "hl2H0012",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -181,10 +181,10 @@
             "topic": "p3-canary-10",
             "target_synthetic": "hl2B0016",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -202,10 +202,10 @@
             "topic": "p3-canary-2",
             "target_synthetic": "hl2B0013",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -223,10 +223,10 @@
             "topic": "p3-deploy-1",
             "target_synthetic": "hl2A0013",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -244,10 +244,10 @@
             "topic": "p3-deploy-9",
             "target_synthetic": "hl2A0016",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -265,10 +265,10 @@
             "topic": "p3-handoff-12",
             "target_synthetic": "hl2D0016",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -286,10 +286,10 @@
             "topic": "p3-handoff-4",
             "target_synthetic": "hl2D0013",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -307,10 +307,10 @@
             "topic": "p3-meeting-5",
             "target_synthetic": "hl2E0012",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -328,10 +328,10 @@
             "topic": "p3-migration-7",
             "target_synthetic": "hl2G0012",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -349,10 +349,10 @@
             "topic": "p3-ops-6",
             "target_synthetic": "hl2F0012",
             "pre_target_in": false,
-            "forget_rc": 2,
-            "forget_status": "fail",
+            "forget_rc": 0,
+            "forget_status": "ok",
             "forget_summary": {
-              "deleted": false
+              "deleted": true
             },
             "post_target_in": false,
             "neighbors": [
@@ -396,20 +396,20 @@
       "name": "时间线重建",
       "n": 24,
       "order_correct@1": {
-        "point": 0.041666666666666664,
-        "lo": 0.0073934561655057685,
-        "hi": 0.20241806478655938,
+        "point": 0.08333333333333333,
+        "lo": 0.023158815297043306,
+        "hi": 0.25848802193210685,
         "n": 24,
-        "k": 1,
+        "k": 2,
         "method": "wilson",
         "z": 1.959963984540054
       },
       "earliest_hit@1": {
-        "point": 0.08333333333333333,
-        "lo": 0.014865094404917095,
-        "hi": 0.35387991114111694,
+        "point": 0.16666666666666666,
+        "lo": 0.04696514218385378,
+        "hi": 0.4480308622529734,
         "n": 12,
-        "k": 1,
+        "k": 2,
         "method": "wilson",
         "z": 1.959963984540054
       },
@@ -452,10 +452,9 @@
           "z": 1.959963984540054
         },
         "neither_quadrant_dist": {
-          "IV": 7,
-          "?": 5
+          "IV": 12
         },
-        "neither_is_anchor_quadrant_iv": 7,
+        "neither_is_anchor_quadrant_iv": 12,
         "verdict": "neither",
         "verdict_why": "top-1 落 III 与 II 的格数相同（或都不落）",
         "note": "before 题的 gold=象限 III（早 created、晚插入），other=象限 II（晚 created、早插入）；三选一：use_created_at / use_insert_order / neither；neither 里 top1_quadrant_dist 区分锚点 IV 复述与组内其它步"
@@ -465,36 +464,36 @@
       "name": "重构性",
       "n": 21,
       "gist_hit@1": {
-        "point": 0.0,
-        "lo": 5.551115123125783e-17,
-        "hi": 0.35433043506668743,
+        "point": 1.0,
+        "lo": 0.6456695649333126,
+        "hi": 1.0,
         "n": 7,
-        "k": 0,
+        "k": 7,
         "method": "wilson",
         "z": 1.959963984540054
       },
       "action_hit@1": {
-        "point": 0.0,
-        "lo": 5.551115123125783e-17,
-        "hi": 0.35433043506668743,
+        "point": 1.0,
+        "lo": 0.6456695649333126,
+        "hi": 1.0,
         "n": 7,
-        "k": 0,
+        "k": 7,
         "method": "wilson",
         "z": 1.959963984540054
       },
       "value_hit@1": {
-        "point": 0.0,
-        "lo": 5.551115123125783e-17,
-        "hi": 0.35433043506668743,
+        "point": 1.0,
+        "lo": 0.6456695649333126,
+        "hi": 1.0,
         "n": 7,
-        "k": 0,
+        "k": 7,
         "method": "wilson",
         "z": 1.959963984540054
       },
       "note": "三档都应能答；若 value 强而 gist 弱，说明只是字面检索"
     }
   },
-  "composite_equal_weight": 0.48611111111111105,
+  "composite_equal_weight": 0.6597222222222222,
   "per_question": [
     {
       "qid": "p1-001",
@@ -505,7 +504,7 @@
         "gold": "hl2A0001",
         "rank": 0
       },
-      "top1_score": 0.5448859930038452,
+      "top1_score": 0.5442875027656555,
       "top1_id": "hl2A0001",
       "rank": 0
     },
@@ -518,7 +517,7 @@
         "gold": "hl2B0001",
         "rank": 0
       },
-      "top1_score": 0.5406710505485535,
+      "top1_score": 0.5400679707527161,
       "top1_id": "hl2B0001",
       "rank": 0
     },
@@ -531,7 +530,7 @@
         "gold": "hl2C0001",
         "rank": 0
       },
-      "top1_score": 0.5343244075775146,
+      "top1_score": 0.5337166786193848,
       "top1_id": "hl2C0001",
       "rank": 0
     },
@@ -544,7 +543,7 @@
         "gold": "hl2D0001",
         "rank": 0
       },
-      "top1_score": 0.5492720603942871,
+      "top1_score": 0.54865962266922,
       "top1_id": "hl2D0001",
       "rank": 0
     },
@@ -557,7 +556,7 @@
         "gold": "hl2E0001",
         "rank": 0
       },
-      "top1_score": 0.5465781688690186,
+      "top1_score": 0.5459609627723694,
       "top1_id": "hl2E0001",
       "rank": 0
     },
@@ -570,7 +569,7 @@
         "gold": "hl2F0001",
         "rank": 0
       },
-      "top1_score": 0.5514223575592041,
+      "top1_score": 0.5508003830909729,
       "top1_id": "hl2F0001",
       "rank": 0
     },
@@ -583,7 +582,7 @@
         "gold": "hl2G0001",
         "rank": 0
       },
-      "top1_score": 0.5660420060157776,
+      "top1_score": 0.5654152035713196,
       "top1_id": "hl2G0001",
       "rank": 0
     },
@@ -596,7 +595,7 @@
         "gold": "hl2H0001",
         "rank": 0
       },
-      "top1_score": 0.5252305269241333,
+      "top1_score": 0.5245988965034485,
       "top1_id": "hl2H0001",
       "rank": 0
     },
@@ -609,7 +608,7 @@
         "gold": "hl2A0004",
         "rank": 0
       },
-      "top1_score": 0.5431824922561646,
+      "top1_score": 0.5425459742546082,
       "top1_id": "hl2A0004",
       "rank": 0
     },
@@ -622,7 +621,7 @@
         "gold": "hl2B0004",
         "rank": 0
       },
-      "top1_score": 0.5636602640151978,
+      "top1_score": 0.563018798828125,
       "top1_id": "hl2B0004",
       "rank": 0
     },
@@ -635,7 +634,7 @@
         "gold": "hl2C0004",
         "rank": 0
       },
-      "top1_score": 0.5498334169387817,
+      "top1_score": 0.5491870641708374,
       "top1_id": "hl2C0004",
       "rank": 0
     },
@@ -648,7 +647,7 @@
         "gold": "hl2D0004",
         "rank": 0
       },
-      "top1_score": 0.5155162215232849,
+      "top1_score": 0.5148648023605347,
       "top1_id": "hl2D0004",
       "rank": 0
     },
@@ -661,7 +660,7 @@
         "gold": "hl2E0004",
         "rank": 0
       },
-      "top1_score": 0.5375766754150391,
+      "top1_score": 0.5369202494621277,
       "top1_id": "hl2E0004",
       "rank": 0
     },
@@ -674,7 +673,7 @@
         "gold": "hl2F0004",
         "rank": 0
       },
-      "top1_score": 0.5288107991218567,
+      "top1_score": 0.5281493067741394,
       "top1_id": "hl2F0004",
       "rank": 0
     },
@@ -687,7 +686,7 @@
         "gold": "hl2G0004",
         "rank": 0
       },
-      "top1_score": 0.55314040184021,
+      "top1_score": 0.5524737238883972,
       "top1_id": "hl2G0004",
       "rank": 0
     },
@@ -700,7 +699,7 @@
         "gold": "hl2H0004",
         "rank": 0
       },
-      "top1_score": 0.5659003257751465,
+      "top1_score": 0.5652285814285278,
       "top1_id": "hl2H0004",
       "rank": 0
     },
@@ -713,7 +712,7 @@
         "gold": "hl2A0007",
         "rank": 0
       },
-      "top1_score": 0.5522280335426331,
+      "top1_score": 0.5515510439872742,
       "top1_id": "hl2A0007",
       "rank": 0
     },
@@ -726,7 +725,7 @@
         "gold": "hl2B0007",
         "rank": 0
       },
-      "top1_score": 0.5315384864807129,
+      "top1_score": 0.5308562517166138,
       "top1_id": "hl2B0007",
       "rank": 0
     },
@@ -739,7 +738,7 @@
         "gold": "hl2C0007",
         "rank": 0
       },
-      "top1_score": 0.560619592666626,
+      "top1_score": 0.5599321126937866,
       "top1_id": "hl2C0007",
       "rank": 0
     },
@@ -752,7 +751,7 @@
         "gold": "hl2D0007",
         "rank": 0
       },
-      "top1_score": 0.5633292198181152,
+      "top1_score": 0.5626364350318909,
       "top1_id": "hl2D0007",
       "rank": 0
     },
@@ -765,7 +764,7 @@
         "gold": "hl2E0007",
         "rank": 0
       },
-      "top1_score": 0.5646443367004395,
+      "top1_score": 0.5639461278915405,
       "top1_id": "hl2E0007",
       "rank": 0
     },
@@ -778,7 +777,7 @@
         "gold": "hl2F0007",
         "rank": 0
       },
-      "top1_score": 0.5683247447013855,
+      "top1_score": 0.5676211714744568,
       "top1_id": "hl2F0007",
       "rank": 0
     },
@@ -791,7 +790,7 @@
         "gold": "hl2G0007",
         "rank": 0
       },
-      "top1_score": 0.5651395320892334,
+      "top1_score": 0.5644305348396301,
       "top1_id": "hl2G0007",
       "rank": 0
     },
@@ -804,7 +803,7 @@
         "gold": "hl2H0007",
         "rank": 0
       },
-      "top1_score": 0.5465325713157654,
+      "top1_score": 0.545818030834198,
       "top1_id": "hl2H0007",
       "rank": 0
     },
@@ -820,7 +819,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.43322306871414185,
+      "top1_score": 0.4324208199977875,
       "top1_id": "hl2A0011",
       "rank": null
     },
@@ -849,7 +848,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.4420320689678192,
+      "top1_score": 0.4405503273010254,
       "top1_id": "hl2B0033",
       "rank": null
     },
@@ -878,7 +877,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.48369184136390686,
+      "top1_score": 0.48292580246925354,
       "top1_id": "hl2C0010",
       "rank": null
     },
@@ -907,7 +906,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.3961683213710785,
+      "top1_score": 0.39539635181427,
       "top1_id": "hl2D0010",
       "rank": null
     },
@@ -936,7 +935,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.41288286447525024,
+      "top1_score": 0.4114010632038117,
       "top1_id": "hl2E0029",
       "rank": null
     },
@@ -965,7 +964,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.497258573770523,
+      "top1_score": 0.49647465348243713,
       "top1_id": "hl2F0010",
       "rank": null
     },
@@ -994,7 +993,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.4177402853965759,
+      "top1_score": 0.4162584841251374,
       "top1_id": "hl2G0029",
       "rank": null
     },
@@ -1023,7 +1022,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.41428765654563904,
+      "top1_score": 0.4128058552742005,
       "top1_id": "hl2H0029",
       "rank": null
     },
@@ -1052,7 +1051,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.458339124917984,
+      "top1_score": 0.4575368463993073,
       "top1_id": "hl2A0011",
       "rank": null
     },
@@ -1081,7 +1080,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.4526609480381012,
+      "top1_score": 0.4518524706363678,
       "top1_id": "hl2B0011",
       "rank": null
     },
@@ -1110,7 +1109,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.45198696851730347,
+      "top1_score": 0.45050516724586487,
       "top1_id": "hl2C0037",
       "rank": null
     },
@@ -1139,7 +1138,7 @@
         "attr_hits": [],
         "false_hit": true
       },
-      "top1_score": 0.4913253784179687,
+      "top1_score": 0.4905043542385102,
       "top1_id": "hl2D0011",
       "rank": null
     },
@@ -1906,7 +1905,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.56033855676651,
+      "top1_score": 0.5588565468788147,
       "top1_id": "hl2A0033",
       "rank": 1
     },
@@ -1940,7 +1939,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.5725347399711609,
+      "top1_score": 0.5710527300834656,
       "top1_id": "hl2B0033",
       "rank": 2
     },
@@ -1974,7 +1973,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.5904882550239563,
+      "top1_score": 0.5890061855316162,
       "top1_id": "hl2C0033",
       "rank": null
     },
@@ -2008,7 +2007,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.5365481376647949,
+      "top1_score": 0.5350661277770996,
       "top1_id": "hl2D0033",
       "rank": 2
     },
@@ -2042,7 +2041,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.5329951047897339,
+      "top1_score": 0.5315130949020386,
       "top1_id": "hl2E0029",
       "rank": 2
     },
@@ -2076,7 +2075,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.6022248268127441,
+      "top1_score": 0.6007428169250488,
       "top1_id": "hl2F0029",
       "rank": 1
     },
@@ -2110,7 +2109,7 @@
         "top1_is_created_first": false,
         "top1_quadrant": "IV"
       },
-      "top1_score": 0.5544281005859375,
+      "top1_score": 0.5529460310935974,
       "top1_id": "hl2G0029",
       "rank": 1
     },
@@ -2121,15 +2120,15 @@
       "correct": false,
       "detail": {
         "gold": "hl2H0026",
-        "rank": null,
-        "top1": null,
+        "rank": 1,
+        "top1": "hl2H0028",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "III"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.5586488842964172,
+      "top1_id": "hl2H0028",
+      "rank": 1
     },
     {
       "qid": "p5-016",
@@ -2138,15 +2137,15 @@
       "correct": false,
       "detail": {
         "gold": "hl2H0027",
-        "rank": null,
-        "top1": null,
+        "rank": 1,
+        "top1": "hl2H0029",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "IV"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.5361917614936829,
+      "top1_id": "hl2H0029",
+      "rank": 1
     },
     {
       "qid": "p5-017",
@@ -2156,13 +2155,13 @@
       "detail": {
         "gold": "hl2A0034",
         "rank": null,
-        "top1": null,
+        "top1": "hl2A0036",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "III"
       },
-      "top1_score": null,
-      "top1_id": null,
+      "top1_score": 0.5231200456619263,
+      "top1_id": "hl2A0036",
       "rank": null
     },
     {
@@ -2172,15 +2171,15 @@
       "correct": false,
       "detail": {
         "gold": "hl2A0035",
-        "rank": null,
-        "top1": null,
+        "rank": 1,
+        "top1": "hl2A0033",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "IV"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.5432698726654053,
+      "top1_id": "hl2A0033",
+      "rank": 1
     },
     {
       "qid": "p5-019",
@@ -2189,15 +2188,15 @@
       "correct": false,
       "detail": {
         "gold": "hl2B0034",
-        "rank": null,
-        "top1": null,
+        "rank": 1,
+        "top1": "hl2B0036",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "III"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.5666965246200562,
+      "top1_id": "hl2B0036",
+      "rank": 1
     },
     {
       "qid": "p5-020",
@@ -2206,32 +2205,32 @@
       "correct": false,
       "detail": {
         "gold": "hl2B0035",
-        "rank": null,
-        "top1": null,
+        "rank": 2,
+        "top1": "hl2B0037",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "IV"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.5420241355895996,
+      "top1_id": "hl2B0037",
+      "rank": 2
     },
     {
       "qid": "p5-021",
       "type": "P5",
       "subtype": "earliest",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2C0034",
-        "rank": null,
-        "top1": null,
-        "top1_is_insert_first": false,
-        "top1_is_created_first": false,
-        "top1_quadrant": null
+        "rank": 0,
+        "top1": "hl2C0034",
+        "top1_is_insert_first": true,
+        "top1_is_created_first": true,
+        "top1_quadrant": "I"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.47687655687332153,
+      "top1_id": "hl2C0034",
+      "rank": 0
     },
     {
       "qid": "p5-022",
@@ -2241,13 +2240,13 @@
       "detail": {
         "gold": "hl2C0035",
         "rank": null,
-        "top1": null,
+        "top1": "hl2C0037",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "IV"
       },
-      "top1_score": null,
-      "top1_id": null,
+      "top1_score": 0.5372645258903503,
+      "top1_id": "hl2C0037",
       "rank": null
     },
     {
@@ -2257,15 +2256,15 @@
       "correct": false,
       "detail": {
         "gold": "hl2D0034",
-        "rank": null,
-        "top1": null,
+        "rank": 3,
+        "top1": "hl2D0036",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "III"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.5446294546127319,
+      "top1_id": "hl2D0036",
+      "rank": 3
     },
     {
       "qid": "p5-024",
@@ -2274,320 +2273,320 @@
       "correct": false,
       "detail": {
         "gold": "hl2D0035",
-        "rank": null,
-        "top1": null,
+        "rank": 2,
+        "top1": "hl2D0037",
         "top1_is_insert_first": false,
         "top1_is_created_first": false,
-        "top1_quadrant": null
+        "top1_quadrant": "IV"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.542210578918457,
+      "top1_id": "hl2D0037",
+      "rank": 2
     },
     {
       "qid": "p6-001",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2A0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.6632358431816101,
+      "top1_id": "hl2A0038",
+      "rank": 0
     },
     {
       "qid": "p6-002",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2A0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.6546027660369873,
+      "top1_id": "hl2A0038",
+      "rank": 0
     },
     {
       "qid": "p6-003",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2A0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.6232444643974304,
+      "top1_id": "hl2A0038",
+      "rank": 0
     },
     {
       "qid": "p6-004",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2B0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.736607015132904,
+      "top1_id": "hl2B0038",
+      "rank": 0
     },
     {
       "qid": "p6-005",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2B0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7435874342918396,
+      "top1_id": "hl2B0038",
+      "rank": 0
     },
     {
       "qid": "p6-006",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2B0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7404007911682129,
+      "top1_id": "hl2B0038",
+      "rank": 0
     },
     {
       "qid": "p6-007",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2C0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7343732118606567,
+      "top1_id": "hl2C0038",
+      "rank": 0
     },
     {
       "qid": "p6-008",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2C0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7411631941795349,
+      "top1_id": "hl2C0038",
+      "rank": 0
     },
     {
       "qid": "p6-009",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2C0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7244775891304016,
+      "top1_id": "hl2C0038",
+      "rank": 0
     },
     {
       "qid": "p6-010",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2D0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7212319374084473,
+      "top1_id": "hl2D0038",
+      "rank": 0
     },
     {
       "qid": "p6-011",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2D0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7366685271263123,
+      "top1_id": "hl2D0038",
+      "rank": 0
     },
     {
       "qid": "p6-012",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2D0038",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7204347252845764,
+      "top1_id": "hl2D0038",
+      "rank": 0
     },
     {
       "qid": "p6-013",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2E0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7340667247772217,
+      "top1_id": "hl2E0030",
+      "rank": 0
     },
     {
       "qid": "p6-014",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2E0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7366968393325806,
+      "top1_id": "hl2E0030",
+      "rank": 0
     },
     {
       "qid": "p6-015",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2E0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.712306797504425,
+      "top1_id": "hl2E0030",
+      "rank": 0
     },
     {
       "qid": "p6-016",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2F0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7388713359832764,
+      "top1_id": "hl2F0030",
+      "rank": 0
     },
     {
       "qid": "p6-017",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2F0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7458450794219971,
+      "top1_id": "hl2F0030",
+      "rank": 0
     },
     {
       "qid": "p6-018",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2F0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.7427476048469543,
+      "top1_id": "hl2F0030",
+      "rank": 0
     },
     {
       "qid": "p6-019",
       "type": "P6",
       "subtype": "gist",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2G0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "gist"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.6518090963363647,
+      "top1_id": "hl2G0030",
+      "rank": 0
     },
     {
       "qid": "p6-020",
       "type": "P6",
       "subtype": "action",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2G0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "action"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.6586340665817261,
+      "top1_id": "hl2G0030",
+      "rank": 0
     },
     {
       "qid": "p6-021",
       "type": "P6",
       "subtype": "value",
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl2G0030",
-        "rank": null,
+        "rank": 0,
         "subtype": "value"
       },
-      "top1_score": null,
-      "top1_id": null,
-      "rank": null
+      "top1_score": 0.6048004627227783,
+      "top1_id": "hl2G0030",
+      "rank": 0
     }
   ],
   "provenance": {
-    "port": 16343,
-    "root": "/tmp/agimem-h6-iso",
+    "port": 16441,
+    "root": "/tmp/agimem-h6-v2",
     "import": {
       "rc": 0,
       "imported": 278,
       "duplicates": 0,
       "local_total": null,
-      "elapsed_s": 1.1
+      "elapsed_s": 1.4
     },
     "index": {
       "state": "ready",
@@ -2595,8 +2594,8 @@
       "worker_active": true,
       "error": null,
       "embedding_model": "m3",
-      "waited_s": 83.6,
-      "wait_s": 83.6
+      "waited_s": 192.3,
+      "wait_s": 192.3
     },
     "created_at_probe": {
       "ok": true,
@@ -2606,19 +2605,134 @@
     },
     "forget": {
       "n_groups": 12,
-      "n_forget_ok": 0,
+      "n_forget_ok": 12,
       "n_target_gone": 12,
       "n_post": 12,
-      "n_neighbor_show_ok": 24
+      "n_neighbor_show_ok": 24,
+      "groups": [
+        {
+          "topic": "p3-api-11",
+          "target_synthetic": "hl2C0016",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-api-3",
+          "target_synthetic": "hl2C0013",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-approval-8",
+          "target_synthetic": "hl2H0012",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-canary-10",
+          "target_synthetic": "hl2B0016",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-canary-2",
+          "target_synthetic": "hl2B0013",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-deploy-1",
+          "target_synthetic": "hl2A0013",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-deploy-9",
+          "target_synthetic": "hl2A0016",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-handoff-12",
+          "target_synthetic": "hl2D0016",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-handoff-4",
+          "target_synthetic": "hl2D0013",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-meeting-5",
+          "target_synthetic": "hl2E0012",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-migration-7",
+          "target_synthetic": "hl2G0012",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        },
+        {
+          "topic": "p3-ops-6",
+          "target_synthetic": "hl2F0012",
+          "forget_rc": 0,
+          "forget_status": "ok",
+          "deleted": true,
+          "pre_target_in": false,
+          "post_target_in": false
+        }
+      ]
     },
     "recall": {
       "n": 141,
       "unmapped": 0,
-      "elapsed_s": 130.3
+      "elapsed_s": 173.0
+    },
+    "per_question": {
+      "n": 141,
+      "empty_by_type": {},
+      "path": "results/h6-isolated-per-question.jsonl"
     },
     "generator": "gen_h6.py",
     "seed": 20261109,
-    "collect": "collect_h6.py --run --port 16343",
+    "collect": "collect_h6.py --run --port 16441",
     "defect_fix": "T28: P5 before 去引号 + P3 全量 forget"
   }
 }

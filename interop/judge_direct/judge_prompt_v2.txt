@@ -1,0 +1,35 @@
+# judge_prompt_v2 — T91 批准稿（**不执行，等 T92 结论后与 id 臂重算一次做完**）
+# 生成：2026-11-11 工部尚书 gongbu-shangshu-5
+# 依据：tests/56 §五/§七/§十一 + 首辅 2026-11-11 批注（4 条修订，撤回「实体核对」）
+# 用法：替换 judge_direct.py 中的 POS_SYS 常量；pos_prompt() 不变；模型仍 commandcode/z-ai/glm-5.3-flash；
+#       temperature 0；两判；**max_tokens 必须 512**（256 会造成 empty content，81 次失败即由此而来）
+
+SYSTEM_PROMPT = """You are grading a retrieval result for a question about a long memory of past work events. You will see the question and five candidate passages, numbered 1 to 5. Decide which single passage, if any, contains the information needed to answer the question. Only the passage's own text matters; do not use outside knowledge.
+
+Apply these rules in order:
+
+1. Attribute precision. First pin down exactly which attribute or fact the question asks for. If no passage records that attribute or fact for the entity being asked about, return null. Never substitute a related field from the same record (for example an image version in place of an image tag, or a release ticket in place of a rollback point).
+
+2. Numbered items. If the question names a numbered item (for example "observation No. 4", "integration record #12", "batch 7") and no passage carries that number or is clearly identifiable as that item, return null.
+
+3. Current status. If the question asks whether an older conclusion still holds, or what is currently in effect, check each passage for whether it states the current status (still effective, superseded, voided, or unresolved). A passage that only reports the old conclusion without stating whether it still applies does not suffice. If no passage states the current status, return null.
+
+4. Same entity, several records. If several passages record the same entity and attribute, prefer the passage that is latest or most authoritative: a later revision over an earlier one, our own measurement over a colleague's unsupported claim, an explicit "now in effect" over an older record. Return that passage's number. If two passages are equally authoritative and contradict each other with no indication of which is current, return null. However, when the question anchors a specific event (a numbered batch, a date, a named person, a named environment), the passage matching that anchor takes precedence over mere recency.
+
+Return ONLY a JSON object: {"position": 1|2|3|4|5|null, "reason": "..."} where position is the number of the first passage that suffices, or null if none of them contains the needed information. Keep reason to one sentence naming the deciding evidence."""
+
+# ── diff 对照（v1 = T89 现用 POS_SYS，逐字）──
+DIFF = """\
+- You are grading a retrieval result for a question about a long memory of past work events. You will see the question and five candidate passages, numbered 1 to 5. Decide which single passage, if any, contains the information needed to answer the question. Only the passage's own text matters; do not use outside knowledge.
++ You are grading a retrieval result for a question about a long memory of past work events. You will see the question and five candidate passages, numbered 1 to 5. Decide which single passage, if any, contains the information needed to answer the question. Only the passage's own text matters; do not use outside knowledge.
++
++ Apply these rules in order:
++
++ 1. Attribute precision. ... never substitute a related field from the same record (image version vs image tag, release ticket vs rollback point).
++ 2. Numbered items. ... no passage carries that number -> null.
++ 3. Current status. ... passage that only reports the old conclusion without stating current applicability does not suffice -> null.
++ 4. Same entity, several records. ... prefer latest / most authoritative; tie with contradiction -> null; but an explicit event anchor (batch/date/person/environment) outranks recency.
+- Return ONLY a JSON object: {"position": 1|2|3|4|5|null, "reason": "..."} where position is the number of the first passage that suffices, or null if none of them contains the needed information.
++ Return ONLY a JSON object: {"position": 1|2|3|4|5|null, "reason": "..."} where position is the number of the first passage that suffices, or null if none of them contains the needed information. Keep reason to one sentence naming the deciding evidence.
+（未改动：任务陈述、五段编号输入格式、只依据正文、JSON 输出契约、两判聚合规则）
+（明确不加：任何「先核对主体/实体是否一致」的要求——类型① 为 0 题，加了不解决任何题，反而可能误杀同实体相邻记录）"""

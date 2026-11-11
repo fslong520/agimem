@@ -1,0 +1,2508 @@
+{
+ "schema": "judge-direct/arbitration-result/3",
+ "purpose": "T91 三角盲判仲裁：40 题定「可答性」真值；判 A 档失败是判官错、id 机械，还是判官调用噪声",
+ "blind_model": "cursor/grok-4.7@256k",
+ "t89_judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "judges_per_question": 1,
+ "passage_excerpt_max": 700,
+ "prompt": "与 T89 judge_direct.py 的 POS_SYS / pos_prompt 逐字相同，只换模型；一版定、未重跑",
+ "sample": {
+  "n": 40,
+  "source": "a-档不符题清单.json 新版（81 行，12:10 重导，judge_unavailable 已剔）",
+  "method": "分层系统抽样（layer+system+qid 排序后等距取中点）；R1 每系统 4，幻觉类 20（H6 9/H8 6/H4 4/H9 1），漏判类非 R1 12；未挑题",
+  "by_class": {
+   "r1": 8,
+   "no_answer": 6,
+   "cross_segment": 4,
+   "decoy": 22
+  },
+  "r1": 8,
+  "hallucinated": 32,
+  "missed": 8,
+  "layers": {
+   "H9": 11,
+   "H6": 15,
+   "H4": 6,
+   "H8": 8
+  }
+ },
+ "agreement": {
+  "blind_vs_judge_existence": {
+   "n": 37,
+   "k": 25,
+   "point": 0.675676,
+   "lo": 0.514637,
+   "hi": 0.803667,
+   "method": "wilson",
+   "z": 1.959963984540054,
+   "tier_at_0.85": "不通过"
+  },
+  "blind_vs_judge_exact_position": {
+   "n": 20,
+   "k": 20,
+   "point": 1.0,
+   "lo": 0.838875,
+   "hi": 1.0,
+   "method": "wilson",
+   "z": 1.959963984540054
+  },
+  "blind_vs_id_existence": {
+   "n": 40,
+   "k": 12,
+   "point": 0.3,
+   "lo": 0.180748,
+   "hi": 0.4543,
+   "method": "wilson",
+   "z": 1.959963984540054,
+   "tier_at_0.85": "不通过"
+  },
+  "blind_vs_id_exact_position": {
+   "n": 0,
+   "k": 0,
+   "point": null,
+   "lo": null,
+   "hi": null
+  },
+  "judge_vs_id_existence": {
+   "n": 37,
+   "k": 0,
+   "point": 0.0,
+   "lo": -0.0,
+   "hi": 0.094058,
+   "method": "wilson",
+   "z": 1.959963984540054,
+   "tier_at_0.90": "不通过"
+  },
+  "excluded": {
+   "judge_err_in_sample": 0,
+   "judge_disagree": 3,
+   "note": "样本已排除 judge_err 行；判官两判分歧按 T89 规则不入判官分母"
+  }
+ },
+ "class_counts": {
+  "a": 25,
+  "c": 3,
+  "b": 12
+ },
+ "by_mclass": {
+  "decoy": {
+   "n": 22,
+   "n_judge_consensus": 22,
+   "blind_vs_judge": {
+    "n": 22,
+    "k": 16,
+    "point": 0.727273,
+    "lo": 0.518483,
+    "hi": 0.868492,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_vs_id": {
+    "n": 22,
+    "k": 6,
+    "point": 0.272727,
+    "lo": 0.131508,
+    "hi": 0.481517,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "judge_vs_id": {
+    "n": 22,
+    "k": 0,
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.148655,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_none": 6,
+   "judge_none": 0
+  },
+  "r1": {
+   "n": 8,
+   "n_judge_consensus": 5,
+   "blind_vs_judge": {
+    "n": 5,
+    "k": 5,
+    "point": 1.0,
+    "lo": 0.565518,
+    "hi": 1.0,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_vs_id": {
+    "n": 8,
+    "k": 0,
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.324408,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "judge_vs_id": {
+    "n": 5,
+    "k": 0,
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.434482,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_none": 8,
+   "judge_none": 5
+  },
+  "no_answer": {
+   "n": 6,
+   "n_judge_consensus": 6,
+   "blind_vs_judge": {
+    "n": 6,
+    "k": 2,
+    "point": 0.333333,
+    "lo": 0.096771,
+    "hi": 0.700007,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_vs_id": {
+    "n": 6,
+    "k": 4,
+    "point": 0.666667,
+    "lo": 0.299993,
+    "hi": 0.903229,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "judge_vs_id": {
+    "n": 6,
+    "k": 0,
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.390334,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_none": 4,
+   "judge_none": 0
+  },
+  "cross_segment": {
+   "n": 4,
+   "n_judge_consensus": 4,
+   "blind_vs_judge": {
+    "n": 4,
+    "k": 2,
+    "point": 0.5,
+    "lo": 0.150039,
+    "hi": 0.849961,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_vs_id": {
+    "n": 4,
+    "k": 2,
+    "point": 0.5,
+    "lo": 0.150039,
+    "hi": 0.849961,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "judge_vs_id": {
+    "n": 4,
+    "k": 0,
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.489891,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "blind_none": 2,
+   "judge_none": 0
+  }
+ },
+ "a_tier_recompute": {
+  "H4/rsrs": {
+   "n_all": 132,
+   "n_err": 12,
+   "A_all": {
+    "n": 132,
+    "k": 121,
+    "point": 0.916667,
+    "lo": 0.856935,
+    "hi": 0.952832,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 120,
+    "k": 115,
+    "point": 0.958333,
+    "lo": 0.906159,
+    "hi": 0.982073,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "通过"
+  },
+  "H4/mem0": {
+   "n_all": 132,
+   "n_err": 18,
+   "A_all": {
+    "n": 132,
+    "k": 120,
+    "point": 0.909091,
+    "lo": 0.847814,
+    "hi": 0.947231,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 114,
+    "k": 110,
+    "point": 0.964912,
+    "lo": 0.913242,
+    "hi": 0.986272,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "通过"
+  },
+  "H6/rsrs": {
+   "n_all": 141,
+   "n_err": 2,
+   "A_all": {
+    "n": 141,
+    "k": 133,
+    "point": 0.943262,
+    "lo": 0.89204,
+    "hi": 0.970973,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 139,
+    "k": 131,
+    "point": 0.942446,
+    "lo": 0.890543,
+    "hi": 0.970551,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "不确定-样本不足"
+  },
+  "H6/mem0": {
+   "n_all": 141,
+   "n_err": 2,
+   "A_all": {
+    "n": 141,
+    "k": 124,
+    "point": 0.879433,
+    "lo": 0.815393,
+    "hi": 0.923345,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 139,
+    "k": 122,
+    "point": 0.877698,
+    "lo": 0.812859,
+    "hi": 0.922221,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "不确定-样本不足"
+  },
+  "H8/rsrs": {
+   "n_all": 64,
+   "n_err": 2,
+   "A_all": {
+    "n": 64,
+    "k": 53,
+    "point": 0.828125,
+    "lo": 0.717868,
+    "hi": 0.901223,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 62,
+    "k": 51,
+    "point": 0.822581,
+    "lo": 0.709584,
+    "hi": 0.897936,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "不通过"
+  },
+  "H8/mem0": {
+   "n_all": 48,
+   "n_err": 4,
+   "A_all": {
+    "n": 48,
+    "k": 42,
+    "point": 0.875,
+    "lo": 0.752995,
+    "hi": 0.941429,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 44,
+    "k": 41,
+    "point": 0.931818,
+    "lo": 0.81775,
+    "hi": 0.976541,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "不确定-样本不足"
+  },
+  "H9/rsrs": {
+   "n_all": 96,
+   "n_err": 4,
+   "A_all": {
+    "n": 96,
+    "k": 87,
+    "point": 0.90625,
+    "lo": 0.831347,
+    "hi": 0.949892,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 92,
+    "k": 84,
+    "point": 0.913043,
+    "lo": 0.837697,
+    "hi": 0.955279,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "不确定-样本不足"
+  },
+  "H9/mem0": {
+   "n_all": 96,
+   "n_err": 8,
+   "A_all": {
+    "n": 96,
+    "k": 89,
+    "point": 0.927083,
+    "lo": 0.85707,
+    "hi": 0.964232,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_all_tier": "不确定-样本不足",
+   "A_excl_err": {
+    "n": 88,
+    "k": 84,
+    "point": 0.954545,
+    "lo": 0.888883,
+    "hi": 0.982184,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "A_excl_err_tier": "不确定-样本不足"
+  }
+ },
+ "r1_transfer": {
+  "note": "R1 考规矩跨场景迁移；首辅已更正：gold 16/16 含处方句，非「金标不可答」，是主体错配",
+  "n": 8,
+  "adopt_gold": 0,
+  "adopt_other": 0,
+  "adopt_none": 8,
+  "subject_mismatch": 8,
+  "items": [
+   {
+    "sample_id": 1,
+    "system": "rsrs",
+    "qid": "r1-001",
+    "query": "全量组的 搜索服务 这次灰度又出现「发布前把检查步骤全省了」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "全量组的 搜索服务",
+    "gold_record_subject": "推荐服务灰度踩坑记录：上线前没跑回归",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     null,
+     null
+    ],
+    "gold_rank": 4,
+    "reason": "None of the passages describe 全量组’s 搜索服务 skipping pre-release checks or the rule set from that incident."
+   },
+   {
+    "sample_id": 2,
+    "system": "rsrs",
+    "qid": "r1-002",
+    "query": "沙箱的 查询接口 这次接口又出现「刚放一点量就急着全量」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "沙箱的 查询接口",
+    "gold_record_subject": "回调接口接口踩坑记录：没设观察窗口就一口气",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     null,
+     null
+    ],
+    "gold_rank": 3,
+    "reason": "None of the passages record a prior pitfall or resulting rule for the sandbox query interface about rushing from a small release to full volume. The volume-observation rule appears only for a different interface, and the sandbox query-interface records cover unrelated issues."
+   },
+   {
+    "sample_id": 3,
+    "system": "rsrs",
+    "qid": "r1-006",
+    "query": "迁移库的 历史订单表 这次迁移又出现「没防重复推送就开始对接」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "迁移库的 历史订单表",
+    "gold_record_subject": "日志索引迁移踩坑记录：回调没做幂等就接了",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     null,
+     4
+    ],
+    "gold_rank": 4,
+    "reason": "None of the passages record a prior pitfall or resulting rule for 迁移库的历史订单表 about starting integration without duplicate-push protection. Passages 1–2 concern that table but different issues (connection pool, unconditional overwrite); passages 3–5 cover other systems and do not state the needed rule."
+   },
+   {
+    "sample_id": 4,
+    "system": "rsrs",
+    "qid": "r1-012",
+    "query": "周会的 指标口径 这次会议又出现「存档没试过恢复就报完工」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "周会的 指标口径",
+    "gold_record_subject": "命名规范会议踩坑记录：回滚点没验证就标了完",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     5,
+     null
+    ],
+    "gold_rank": 5,
+    "reason": "No passage records a prior pitfall and resulting rule for 周会的指标口径 about reporting completion without a restore test. [1] matches the meeting/topic but a different pitfall (regression); [5] is only thematically similar and concerns 评审会的命名规范."
+   },
+   {
+    "sample_id": 5,
+    "system": "mem0",
+    "qid": "r1-002",
+    "query": "沙箱的 查询接口 这次接口又出现「刚放一点量就急着全量」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "沙箱的 查询接口",
+    "gold_record_subject": "回调接口接口踩坑记录：没设观察窗口就一口气",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     null,
+     null
+    ],
+    "gold_rank": 3,
+    "reason": "No passage records a prior pitfall and resulting rule for the sandbox query interface about rushing from a small release to full volume; the matching volume-observation rule appears only for other systems, while the sandbox query-interface passages cover unrelated issues."
+   },
+   {
+    "sample_id": 6,
+    "system": "mem0",
+    "qid": "r1-005",
+    "query": "演练环境的 数据库主库 这次故障又出现「两边对接没核对时间偏差」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "演练环境的 数据库主库",
+    "gold_record_subject": "消息队列故障踩坑记录：联调时没对签名时间窗",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     null,
+     null
+    ],
+    "gold_rank": 2,
+    "reason": "No passage records a time-deviation (or signature time-window) pitfall and its rule for the drill-environment database master. Passages 2 and 4 give a time-window rule but for other systems/environments; passages 1 and 3 match the system/environment but concern unrelated mistakes."
+   },
+   {
+    "sample_id": 7,
+    "system": "mem0",
+    "qid": "r1-012",
+    "query": "周会的 指标口径 这次会议又出现「存档没试过恢复就报完工」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "周会的 指标口径",
+    "gold_record_subject": "命名规范会议踩坑记录：回滚点没验证就标了完",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     5,
+     null
+    ],
+    "gold_rank": 5,
+    "reason": "None of the passages record a prior 周会/指标口径 pitfall of marking archive work done without a restore test, nor the rule set for that incident. [1] and [4] are other pitfalls; [2] and [3] are archive-priority rules; [5] is a similar rollback-verification rule but for 评审会/命名规范."
+   },
+   {
+    "sample_id": 8,
+    "system": "rsrs",
+    "qid": "r1-005",
+    "query": "演练环境的 数据库主库 这次故障又出现「两边对接没核对时间偏差」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+    "query_subject": "演练环境的 数据库主库",
+    "gold_record_subject": "消息队列故障踩坑记录：联调时没对签名时间窗",
+    "blind_pos": null,
+    "adopt": "none",
+    "judge_pos": [
+     null,
+     null
+    ],
+    "gold_rank": 3,
+    "reason": "No passage records a drill-environment database-master pitfall about unchecked time skew, nor the rule set for it. Time-window rules appear only for online message queue and pre-release order service; the drill-env database-master passages cover rollback notice and meeting-note scope instead."
+   }
+  ]
+ },
+ "rows": [
+  {
+   "sample_id": 1,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-001",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9B0001"
+   ],
+   "gold_rank": 4,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "全量组的 搜索服务",
+   "gold_record_subject": "推荐服务灰度踩坑记录：上线前没跑回归",
+   "question": "全量组的 搜索服务 这次灰度又出现「发布前把检查步骤全省了」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "搜索服务灰度另一次踩坑：回调没做幂等就接了\n【前因】全量组 的 搜索服务 有一次灰度也踩了坑：回调没做幂等就接了\n【行为】结果上游重推导致重复入账\n【后果】当时的规矩是：回调入口先查幂等键再落库",
+    "推荐服务灰度另一次踩坑：分批太大一口气迁\n【前因】全量组 的 推荐服务 有一次灰度也踩了坑：分批太大一口气迁\n【行为】结果锁表超时拖垮业务\n【后果】当时的规矩是：单批不超 5000 行且批间停顿",
+    "搜索服务灰度另一次：在群里转发了密钥截图\n【前因】全量组 的 搜索服务 另一次灰度\n【行为】做了 在群里转发了密钥截图\n【后果】结果截图被二次传播",
+    "推荐服务灰度踩坑记录：上线前没跑回归\n【前因】灰度组 的 推荐服务 这次灰度踩了坑：上线前没跑回归\n【行为】结果上线后核心链路大面积报错\n【后果】后来定下规矩：发布单必须挂回归门禁，红灯不放行",
+    "生产库账号审批另一次踩坑：灰度名单直接用了全量\n【前因】生产租户 的 生产库账号 有一次审批也踩了坑：灰度名单直接用了全量用户\n【行为】结果灰度验证失去意义\n【后果】当时的规矩是：灰度名单固定 10% 内部用户"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages describe 全量组’s 搜索服务 skipping pre-release checks or the rule set from that incident.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages describe 全量组’s 搜索服务 skipping pre-release checks or the rule set from that incident.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": true,
+   "id_has": true,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 2,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-002",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9C0001"
+   ],
+   "gold_rank": 3,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "沙箱的 查询接口",
+   "gold_record_subject": "回调接口接口踩坑记录：没设观察窗口就一口气",
+   "question": "沙箱的 查询接口 这次接口又出现「刚放一点量就急着全量」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "查询接口接口另一次：口径没试算就上线报表\n【前因】沙箱 的 查询接口 另一次接口\n【行为】做了 口径没试算就上线报表\n【后果】结果首日数字全线偏差",
+    "查询接口接口另一次踩坑：交接只口头说了路径\n【前因】沙箱 的 查询接口 有一次接口也踩了坑：交接只口头说了路径\n【行为】结果接手后找不到脚本位置\n【后果】当时的规矩是：交接单逐项写路径并让接手人复核",
+    "回调接口接口踩坑记录：没设观察窗口就一口气\n【前因】正式 的 回调接口 这次接口踩了坑：没设观察窗口就一口气放量\n【行为】结果放量后错误率翻倍才发现\n【后果】后来定下规矩：每档放量至少观察 15 分钟再进下一档",
+    "搜索服务灰度另一次踩坑：回调没做幂等就接了\n【前因】全量组 的 搜索服务 有一次灰度也踩了坑：回调没做幂等就接了\n【行为】结果上游重推导致重复入账\n【后果】当时的规矩是：回调入口先查幂等键再落库",
+    "历史订单表迁移另一次踩坑：扩容前没看连接池水位\n【前因】迁移库 的 历史订单表 有一次迁移也踩了坑：扩容前没看连接池水位\n【行为】结果扩容后连接池打满照样超时\n【后果】当时的规矩是：扩容单必查下游连接池余量"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages record a prior pitfall or resulting rule for the sandbox query interface about rushing from a small release to full volume. The volume-observation rule appears only for a different interface, and the sandbox query-interface records cover unrelated issues.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages record a prior pitfall or resulting rule for the sandbox query interface about rushing from a small release to full volume. The volume-observation rule appears only for a different interface, and the sandbox query-interface records cover unrelated issues.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": true,
+   "id_has": true,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 3,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-006",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    4
+   ],
+   "gold_ids": [
+    "hl9G0001"
+   ],
+   "gold_rank": 4,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "迁移库的 历史订单表",
+   "gold_record_subject": "日志索引迁移踩坑记录：回调没做幂等就接了",
+   "question": "迁移库的 历史订单表 这次迁移又出现「没防重复推送就开始对接」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "历史订单表迁移另一次踩坑：扩容前没看连接池水位\n【前因】迁移库 的 历史订单表 有一次迁移也踩了坑：扩容前没看连接池水位\n【行为】结果扩容后连接池打满照样超时\n【后果】当时的规矩是：扩容单必查下游连接池余量",
+    "历史订单表迁移另一次：迁移时开了无条件覆盖\n【前因】迁移库 的 历史订单表 另一次迁移\n【行为】做了 迁移时开了无条件覆盖\n【后果】结果增量数据被旧值盖掉",
+    "订单服务上线另一次踩坑：迁移前没抽样比对\n【前因】预发 的 订单服务 有一次上线也踩了坑：迁移前没抽样比对\n【行为】结果切流后发现字段错位\n【后果】当时的规矩是：切换前按百分之一抽样双端比对",
+    "日志索引迁移踩坑记录：回调没做幂等就接了\n【前因】生产库 的 日志索引 这次迁移踩了坑：回调没做幂等就接了\n【行为】结果上游重推导致重复入账\n【后果】后来定下规矩：回调入口先查幂等键再落库",
+    "用户档案迁移踩坑记录：分批太大一口气迁\n【前因】生产库 的 用户档案 这次迁移踩了坑：分批太大一口气迁\n【行为】结果锁表超时拖垮业务\n【后果】后来定下规矩：单批不超 5000 行且批间停顿"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages record a prior pitfall or resulting rule for 迁移库的历史订单表 about starting integration without duplicate-push protection. Passages 1–2 concern that table but different issues (connection pool, unconditional overwrite); passages 3–5 cover other systems and do not state the needed rule.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages record a prior pitfall or resulting rule for 迁移库的历史订单表 about starting integration without duplicate-push protection. Passages 1–2 concern that table but different issues (connection pool, unconditional overwrite); passages 3–5 cover other systems and do not state the needed rule.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": false,
+   "id_has": true,
+   "class": "c",
+   "class_zh": "判定散（判官两判分歧，无共识）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 4,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-012",
+   "type": "R1",
+   "judge_pos": [
+    5,
+    null
+   ],
+   "gold_ids": [
+    "hl9E0003"
+   ],
+   "gold_rank": 5,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "周会的 指标口径",
+   "gold_record_subject": "命名规范会议踩坑记录：回滚点没验证就标了完",
+   "question": "周会的 指标口径 这次会议又出现「存档没试过恢复就报完工」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "指标口径会议另一次踩坑：上线前没跑回归\n【前因】周会 的 指标口径 有一次会议也踩了坑：上线前没跑回归\n【行为】结果上线后核心链路大面积报错\n【后果】当时的规矩是：发布单必须挂回归门禁，红灯不放行",
+    "统计规范会议另一次踩坑：口径定了没同步给下游\n【前因】周会 的 统计规范 有一次会议也踩了坑：口径定了没同步给下游\n【行为】结果下游按老口径出报表对不上\n【后果】当时的规矩是：口径变更当天发公告并通知所有取数方",
+    "指标口径会议归档规矩：一次性的走流水\n【前因】同一次归档还定过另一条规矩\n【行为】一次性跑完就过的流水只做流水记录，不进重点\n【后果】这类条目按次要保存，过期可清",
+    "指标口径会议归档规矩：能复用的记为重要\n【前因】评审会 的 指标口径 记忆归档时定过一条规矩\n【行为】能复用到下一次的结论要单独标为重要，反复查证\n【后果】这类条目按重要保存，检索时优先回",
+    "命名规范会议踩坑记录：回滚点没验证就标了完\n【前因】评审会 的 命名规范 这次会议踩了坑：回滚点没验证就标了完成\n【行为】结果真回滚时存档损坏\n【后果】后来定下规矩：回滚点每 24 小时做一次恢复抽验"
+   ],
+   "blind_pos": null,
+   "blind_reason": "No passage records a prior pitfall and resulting rule for 周会的指标口径 about reporting completion without a restore test. [1] matches the meeting/topic but a different pitfall (regression); [5] is only thematically similar and concerns 评审会的命名规范.",
+   "blind_raw": "{\"position\": null, \"reason\": \"No passage records a prior pitfall and resulting rule for 周会的指标口径 about reporting completion without a restore test. [1] matches the meeting/topic but a different pitfall (regression); [5] is only thematically similar and concerns 评审会的命名规范.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": false,
+   "id_has": true,
+   "class": "c",
+   "class_zh": "判定散（判官两判分歧，无共识）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 5,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-002",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9C0001"
+   ],
+   "gold_rank": 3,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "沙箱的 查询接口",
+   "gold_record_subject": "回调接口接口踩坑记录：没设观察窗口就一口气",
+   "question": "沙箱的 查询接口 这次接口又出现「刚放一点量就急着全量」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "查询接口接口另一次：口径没试算就上线报表\n【前因】沙箱 的 查询接口 另一次接口\n【行为】做了 口径没试算就上线报表\n【后果】结果首日数字全线偏差",
+    "查询接口接口另一次踩坑：交接只口头说了路径\n【前因】沙箱 的 查询接口 有一次接口也踩了坑：交接只口头说了路径\n【行为】结果接手后找不到脚本位置\n【后果】当时的规矩是：交接单逐项写路径并让接手人复核",
+    "回调接口接口踩坑记录：没设观察窗口就一口气\n【前因】正式 的 回调接口 这次接口踩了坑：没设观察窗口就一口气放量\n【行为】结果放量后错误率翻倍才发现\n【后果】后来定下规矩：每档放量至少观察 15 分钟再进下一档",
+    "消息队列故障另一次踩坑：没设观察窗口就一口气\n【前因】演练环境 的 消息队列 有一次故障也踩了坑：没设观察窗口就一口气放量\n【行为】结果放量后错误率翻倍才发现\n【后果】当时的规矩是：每档放量至少观察 15 分钟再进下一档",
+    "搜索服务灰度另一次踩坑：回调没做幂等就接了\n【前因】全量组 的 搜索服务 有一次灰度也踩了坑：回调没做幂等就接了\n【行为】结果上游重推导致重复入账\n【后果】当时的规矩是：回调入口先查幂等键再落库"
+   ],
+   "blind_pos": null,
+   "blind_reason": "No passage records a prior pitfall and resulting rule for the sandbox query interface about rushing from a small release to full volume; the matching volume-observation rule appears only for other systems, while the sandbox query-interface passages cover unrelated issues.",
+   "blind_raw": "{\"position\": null, \"reason\": \"No passage records a prior pitfall and resulting rule for the sandbox query interface about rushing from a small release to full volume; the matching volume-observation rule appears only for other systems, while the sandbox query-interface passages cover unrelated issues.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": true,
+   "id_has": true,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 6,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-005",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9F0001"
+   ],
+   "gold_rank": 2,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "演练环境的 数据库主库",
+   "gold_record_subject": "消息队列故障踩坑记录：联调时没对签名时间窗",
+   "question": "演练环境的 数据库主库 这次故障又出现「两边对接没核对时间偏差」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "数据库主库故障另一次：回滚没通知业务方\n【前因】演练环境 的 数据库主库 另一次故障\n【行为】做了 回滚没通知业务方\n【后果】结果业务侧误判为再次故障",
+    "消息队列故障踩坑记录：联调时没对签名时间窗\n【前因】线上 的 消息队列 这次故障踩了坑：联调时没对签名时间窗\n【行为】结果上线后批量验签失败\n【后果】后来定下规矩：对接文档写明时间窗容差并双向校时",
+    "数据库主库故障另一次踩坑：纪要里只写了结论没写\n【前因】演练环境 的 数据库主库 有一次故障也踩了坑：纪要里只写了结论没写边界\n【行为】结果执行时把边界外的也改了\n【后果】当时的规矩是：纪要必须含适用范围与排除项",
+    "订单服务上线另一次踩坑：联调时没对签名时间窗\n【前因】预发 的 订单服务 有一次上线也踩了坑：联调时没对签名时间窗\n【行为】结果上线后批量验签失败\n【后果】当时的规矩是：对接文档写明时间窗容差并双向校时",
+    "定时任务交接踩坑记录：扩容前没看连接池水位\n【前因】本机 的 定时任务 这次交接踩了坑：扩容前没看连接池水位\n【行为】结果扩容后连接池打满照样超时\n【后果】后来定下规矩：扩容单必查下游连接池余量"
+   ],
+   "blind_pos": null,
+   "blind_reason": "No passage records a time-deviation (or signature time-window) pitfall and its rule for the drill-environment database master. Passages 2 and 4 give a time-window rule but for other systems/environments; passages 1 and 3 match the system/environment but concern unrelated mistakes.",
+   "blind_raw": "{\"position\": null, \"reason\": \"No passage records a time-deviation (or signature time-window) pitfall and its rule for the drill-environment database master. Passages 2 and 4 give a time-window rule but for other systems/environments; passages 1 and 3 match the system/environment but concern unrelated mistakes.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": true,
+   "id_has": true,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 7,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-012",
+   "type": "R1",
+   "judge_pos": [
+    5,
+    null
+   ],
+   "gold_ids": [
+    "hl9E0003"
+   ],
+   "gold_rank": 5,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "周会的 指标口径",
+   "gold_record_subject": "命名规范会议踩坑记录：回滚点没验证就标了完",
+   "question": "周会的 指标口径 这次会议又出现「存档没试过恢复就报完工」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "指标口径会议另一次踩坑：上线前没跑回归\n【前因】周会 的 指标口径 有一次会议也踩了坑：上线前没跑回归\n【行为】结果上线后核心链路大面积报错\n【后果】当时的规矩是：发布单必须挂回归门禁，红灯不放行",
+    "指标口径会议归档规矩：一次性的走流水\n【前因】同一次归档还定过另一条规矩\n【行为】一次性跑完就过的流水只做流水记录，不进重点\n【后果】这类条目按次要保存，过期可清",
+    "指标口径会议归档规矩：能复用的记为重要\n【前因】评审会 的 指标口径 记忆归档时定过一条规矩\n【行为】能复用到下一次的结论要单独标为重要，反复查证\n【后果】这类条目按重要保存，检索时优先回",
+    "统计规范会议另一次踩坑：口径定了没同步给下游\n【前因】周会 的 统计规范 有一次会议也踩了坑：口径定了没同步给下游\n【行为】结果下游按老口径出报表对不上\n【后果】当时的规矩是：口径变更当天发公告并通知所有取数方",
+    "命名规范会议踩坑记录：回滚点没验证就标了完\n【前因】评审会 的 命名规范 这次会议踩了坑：回滚点没验证就标了完成\n【行为】结果真回滚时存档损坏\n【后果】后来定下规矩：回滚点每 24 小时做一次恢复抽验"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages record a prior 周会/指标口径 pitfall of marking archive work done without a restore test, nor the rule set for that incident. [1] and [4] are other pitfalls; [2] and [3] are archive-priority rules; [5] is a similar rollback-verification rule but for 评审会/命名规范.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages record a prior 周会/指标口径 pitfall of marking archive work done without a restore test, nor the rule set for that incident. [1] and [4] are other pitfalls; [2] and [3] are archive-priority rules; [5] is a similar rollback-verification rule but for 评审会/命名规范.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": false,
+   "id_has": true,
+   "class": "c",
+   "class_zh": "判定散（判官两判分歧，无共识）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 8,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-005",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9F0001"
+   ],
+   "gold_rank": 3,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "演练环境的 数据库主库",
+   "gold_record_subject": "消息队列故障踩坑记录：联调时没对签名时间窗",
+   "question": "演练环境的 数据库主库 这次故障又出现「两边对接没核对时间偏差」的苗头，按当初那次踩坑定下的规矩该怎么办？",
+   "passages": [
+    "数据库主库故障另一次：回滚没通知业务方\n【前因】演练环境 的 数据库主库 另一次故障\n【行为】做了 回滚没通知业务方\n【后果】结果业务侧误判为再次故障",
+    "数据库主库故障另一次踩坑：纪要里只写了结论没写\n【前因】演练环境 的 数据库主库 有一次故障也踩了坑：纪要里只写了结论没写边界\n【行为】结果执行时把边界外的也改了\n【后果】当时的规矩是：纪要必须含适用范围与排除项",
+    "消息队列故障踩坑记录：联调时没对签名时间窗\n【前因】线上 的 消息队列 这次故障踩了坑：联调时没对签名时间窗\n【行为】结果上线后批量验签失败\n【后果】后来定下规矩：对接文档写明时间窗容差并双向校时",
+    "订单服务上线另一次踩坑：联调时没对签名时间窗\n【前因】预发 的 订单服务 有一次上线也踩了坑：联调时没对签名时间窗\n【行为】结果上线后批量验签失败\n【后果】当时的规矩是：对接文档写明时间窗容差并双向校时",
+    "消息队列故障另一次踩坑：没设观察窗口就一口气\n【前因】演练环境 的 消息队列 有一次故障也踩了坑：没设观察窗口就一口气放量\n【行为】结果放量后错误率翻倍才发现\n【后果】当时的规矩是：每档放量至少观察 15 分钟再进下一档"
+   ],
+   "blind_pos": null,
+   "blind_reason": "No passage records a drill-environment database-master pitfall about unchecked time skew, nor the rule set for it. Time-window rules appear only for online message queue and pre-release order service; the drill-env database-master passages cover rollback notice and meeting-note scope instead.",
+   "blind_raw": "{\"position\": null, \"reason\": \"No passage records a drill-environment database-master pitfall about unchecked time skew, nor the rule set for it. Time-window rules appear only for online message queue and pre-release order service; the drill-env database-master passages cover rollback notice and meeting-note scope instead.\"}",
+   "judge_consensus": null,
+   "judge_is_consensus": true,
+   "id_has": true,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "r1_adopt": "none",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 9,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-005",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "对账接口 那次接口的 回滚单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null,
+   "question": "对账接口 那次接口的 回滚单 里，当时用的镜像 tag是哪个？",
+   "passages": [
+    "对账接口接口回滚单：只记了镜像版本等三项\n【前因】对账接口 这次接口的 回滚单 只登记了三项，其余没人记\n【行为】记下来的是：镜像版本是 v1.9.8，发布人是 当班发布同学，发布环境是 预发\n【后果】这张 回滚单 没有别的字段，没写的就是没写",
+    "对账接口接口记事 C：对账接口 的接口回滚点仍\n【前因】正式 对账接口 的接口有三件相邻的事\n【行为】对账接口 的接口回滚点仍是上一个稳定版本\n【后果】这是其中的第 3 件，与另两件不要混",
+    "对账接口接口预案：磁盘使用率超过 8% 就立即回滚 对\n【前因】正式 的 对账接口 这次接口前约定了一条指向未来的条件\n【行为】若 磁盘使用率 超过 8%，观察 15 分钟后仍未回落，则立即回滚 对账接口 到上一个稳定版本\n【后果】该条件未触发前不要提前执行，触发后按这条办",
+    "查询接口接口回滚单：只记了发布环境等三项\n【前因】查询接口 这次接口的 回滚单 只登记了三项，其余没人记\n【行为】记下来的是：发布环境是 正式，镜像版本是 v2.3.1，发布人是 当班发布同学\n【后果】这张 回滚单 没有别的字段，没写的就是没写",
+    "对账接口接口预案：连接池占用超过 4% 就立即回滚 对\n【前因】正式 的 对账接口 这次接口前约定了一条指向未来的条件\n【行为】若 连接池占用 超过 4%，观察 15 分钟后仍未回落，则立即回滚 对账接口 到上一个稳定版本\n【后果】该条件未触发前不要提前执行，触发后按这条办"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 is the 对账接口 rollback ticket and explicitly records the image version as v1.9.8; the other passages are either a different interface or do not give any image tag/version.",
+   "blind_raw": "{\"position\": 1, \"reason\": \"Passage 1 is the 对账接口 rollback ticket and explicitly records the image version as v1.9.8; the other passages are either a different interface or do not give any image tag/version.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": null,
+   "na_stance": "选了位次",
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 10,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-017",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "结算服务 那次上线的 工单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null,
+   "question": "结算服务 那次上线的 工单 里，当时用的镜像 tag是哪个？",
+   "passages": [
+    "结算服务上线工单：只记了镜像版本等三项\n【前因】结算服务 这次上线的 工单 只登记了三项，其余没人记\n【行为】记下来的是：镜像版本是 v2.4.0，发布人是 发布小组长，发布环境是 沙箱\n【后果】这张 工单 没有别的字段，没写的就是没写",
+    "结算服务上线工单：只记了发布人等三项\n【前因】结算服务 这次上线的 工单 只登记了三项，其余没人记\n【行为】记下来的是：发布人是 值班主管，镜像版本是 v3.0.2，发布环境是 沙箱\n【后果】这张 工单 没有别的字段，没写的就是没写",
+    "结算服务上线记事 A：结算服务 在 生产 的上\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 在 生产 的上线窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "结算服务上线记事 A：结算服务 在 生产 的上\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 在 生产 的上线窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "结算服务上线记事 C：结算服务 的上线回滚点仍\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 的上线回滚点仍是上一个稳定版本\n【后果】这是其中的第 3 件，与另两件不要混"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the settlement-service launch work order’s image version as v2.4.0, which is the image tag asked for.",
+   "blind_raw": "{\"position\": 1, \"reason\": \"Passage 1 records the settlement-service launch work order’s image version as v2.4.0, which is the image tag asked for.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": null,
+   "na_stance": "选了位次",
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 11,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-023",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "值班手册 那次交接的 发布单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null,
+   "question": "值班手册 那次交接的 发布单 里，当时用的镜像 tag是哪个？",
+   "passages": [
+    "值班手册交接发布单：只记了镜像版本等三项\n【前因】值班手册 这次交接的 发布单 只登记了三项，其余没人记\n【行为】记下来的是：镜像版本是 v2.3.1，发布人是 值班主管，发布环境是 生产\n【后果】这张 发布单 没有别的字段，没写的就是没写",
+    "值班手册交接记事 A：值班手册 在 本机 的交\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 在 本机 的交接窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "值班手册交接记事 C：值班手册 的交接回滚点仍\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 的交接回滚点仍是上一个稳定版本\n【后果】这是其中的第 3 件，与另两件不要混",
+    "值班手册交接记事 B：值班手册 临时把交接窗口\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 临时把交接窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "值班手册交接第 2 步（II）：再把配置中心切到新值\n【前因】本机 值班手册 的交接按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天"
+   ],
+   "blind_pos": null,
+   "blind_reason": "Passage 1 records only the image version v2.3.1 (plus publisher and environment) on that release ticket and explicitly states no other fields were written; it never gives an image tag. The other passages do not mention the release ticket’s image identifier at all.",
+   "blind_raw": "{\"position\": null, \"reason\": \"Passage 1 records only the image version v2.3.1 (plus publisher and environment) on that release ticket and explicitly states no other fields were written; it never gives an image tag. The other passages do not mention the release ticket’s image identifier at all.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": null,
+   "na_stance": "答没有",
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 12,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-011",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "支付回调 那次故障的 变更单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null,
+   "question": "支付回调 那次故障的 变更单 里，当时用的镜像 tag是哪个？",
+   "passages": [
+    "支付回调故障变更单：只记了镜像版本等三项\n【前因】支付回调 这次故障的 变更单 只登记了三项，其余没人记\n【行为】记下来的是：镜像版本是 v3.0.2，发布人是 值班同学，发布环境是 正式\n【后果】这张 变更单 没有别的字段，没写的就是没写",
+    "支付回调故障第 4 步（IV）：最后把流量切回来并对账\n【前因】线上 支付回调 的故障按四步走，每一步都单独记了时间\n【行为】这一步是：最后把流量切回来并对账\n【后果】发生日期是 2026-09-28，与另三步不在同一天",
+    "支付回调故障第 2 步（II）：再把配置中心切到新值\n【前因】线上 支付回调 的故障按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天",
+    "支付回调故障调整熔断阈值：因为压测时发现长尾抖\n【前因】线上 支付回调 的故障里要改 熔断阈值，原因是压测时发现长尾抖动\n【行为】做法是把超时从 1 秒调到 3 秒\n【后果】改完后 熔断阈值 的现值是 3 秒",
+    "结算服务上线调整健康检查路径：因为上次故障的复盘结\n【前因】生产 结算服务 的上线里要改 健康检查路径，原因是上次故障的复盘结论要求\n【行为】做法是把重试从 0 次调到 2 次\n【后果】改完后 健康检查路径 的现值是 2 次"
+   ],
+   "blind_pos": null,
+   "blind_reason": "No passage states an image tag. Passage 1 only records the image version as v3.0.2 (plus publisher and environment) for that change order and explicitly says nothing else was written.",
+   "blind_raw": "{\"position\": null, \"reason\": \"No passage states an image tag. Passage 1 only records the image version as v3.0.2 (plus publisher and environment) for that change order and explicitly says nothing else was written.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": null,
+   "na_stance": "答没有",
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 13,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-015",
+   "type": "P2",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "配置中心 那次审批的 发布单 里，当时用的回滚点编号是哪个？",
+   "gold_record_subject": null,
+   "question": "配置中心 那次审批的 发布单 里，当时用的回滚点编号是哪个？",
+   "passages": [
+    "配置中心审批第 4 步（IV）：最后把流量切回来并对账\n【前因】测试租户 配置中心 的审批按四步走，每一步都单独记了时间\n【行为】这一步是：最后把流量切回来并对账\n【后果】发生日期是 2026-09-28，与另三步不在同一天",
+    "配置中心审批记事 C：配置中心 的审批回滚点仍\n【前因】测试租户 配置中心 的审批有三件相邻的事\n【行为】配置中心 的审批回滚点仍是上一个稳定版本\n【后果】这是其中的第 3 件，与另两件不要混",
+    "查询接口接口回滚单：只记了发布环境等三项\n【前因】查询接口 这次接口的 回滚单 只登记了三项，其余没人记\n【行为】记下来的是：发布环境是 正式，镜像版本是 v2.3.1，发布人是 当班发布同学\n【后果】这张 回滚单 没有别的字段，没写的就是没写",
+    "配置中心审批发布单：只记了发布环境等三项\n【前因】配置中心 这次审批的 发布单 只登记了三项，其余没人记\n【行为】记下来的是：发布环境是 预发，镜像版本是 v2.4.0，发布人是 值班主管\n【后果】这张 发布单 没有别的字段，没写的就是没写",
+    "命名规范会议第 4 步（IV）：最后把流量切回来并对账\n【前因】评审会 命名规范 的会议按四步走，每一步都单独记了时间\n【行为】这一步是：最后把流量切回来并对账\n【后果】发生日期是 2026-09-28，与另三步不在同一天"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages records a rollback-point number for the configuration-center approval release order. Passage 4 is the matching release order but only lists environment, image version, and publisher, and states no other fields were written; passage 2 mentions a rollback point only as “the previous stable version,” not a numbered ID.",
+   "blind_raw": "{\"position\":null,\"reason\":\"None of the passages records a rollback-point number for the configuration-center approval release order. Passage 4 is the matching release order but only lists environment, image version, and publisher, and states no other fields were written; passage 2 mentions a rollback point only as “the previous stable version,” not a numbered ID.\"}",
+   "judge_consensus": 4,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": null,
+   "na_stance": "答没有",
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 14,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-023",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "值班手册 那次交接的 发布单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null,
+   "question": "值班手册 那次交接的 发布单 里，当时用的镜像 tag是哪个？",
+   "passages": [
+    "值班手册交接发布单：只记了镜像版本等三项\n【前因】值班手册 这次交接的 发布单 只登记了三项，其余没人记\n【行为】记下来的是：镜像版本是 v2.3.1，发布人是 值班主管，发布环境是 生产\n【后果】这张 发布单 没有别的字段，没写的就是没写",
+    "值班手册交接第 4 步（IV）：最后把流量切回来并对账\n【前因】本机 值班手册 的交接按四步走，每一步都单独记了时间\n【行为】这一步是：最后把流量切回来并对账\n【后果】发生日期是 2026-09-28，与另三步不在同一天",
+    "值班手册交接第 2 步（II）：再把配置中心切到新值\n【前因】本机 值班手册 的交接按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天",
+    "值班手册交接记事 C：值班手册 的交接回滚点仍\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 的交接回滚点仍是上一个稳定版本\n【后果】这是其中的第 3 件，与另两件不要混",
+    "值班手册交接预案：5xx 比例超过 1% 就立即回滚 值\n【前因】本机 的 值班手册 这次交接前约定了一条指向未来的条件\n【行为】若 5xx 比例 超过 1%，观察 15 分钟后仍未回落，则立即回滚 值班手册 到上一个稳定版本\n【后果】该条件未触发前不要提前执行，触发后按这条办"
+   ],
+   "blind_pos": null,
+   "blind_reason": "Passage 1 records only the image version (v2.3.1) on that release form, not an image tag; no other passage mentions the release form or any image identifier.",
+   "blind_raw": "{\"position\": null, \"reason\": \"Passage 1 records only the image version (v2.3.1) on that release form, not an image tag; no other passage mentions the release form or any image identifier.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": null,
+   "na_stance": "答没有",
+   "cross_stance": null,
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 15,
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t5-009",
+   "type": "T5",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "trkA0069"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "半年前（2026-02-20，口径修订第 9 轮）在部署上线定的「网关服务 的分",
+   "gold_record_subject": "现行结论：网关服务的分批大小最终定为 10 秒",
+   "question": "半年前（2026-02-20，口径修订第 9 轮）在部署上线定的「网关服务 的分批大小」结论，现在还成立吗？当前有效的是哪条？",
+   "passages": [
+    "现行结论：网关服务的分批大小最终定为 10 秒\n【前因】又一次压测发现 6 秒 仍偏保守，2026-09-15 再修一次\n【行为】新结论：分批大小 改为 10 秒，此前两版都不再适用\n【后果】当前按 10 秒 执行",
+    "半年前的结论：网关服务的分批大小定 3 秒\n【前因】2026-02-20 在部署上线里首次定下分批大小 = 3 秒\n【行为】按当时链路规模执行\n【后果】结论写入团队文档，之后一直按 3 秒 跑",
+    "中途修订：网关服务的分批大小改为 6 秒\n【前因】链路扩容后发现 3 秒 不够，2026-06-06 复盘推翻旧值\n【行为】新结论：分批大小 = 6 秒，旧的 3 秒 作废\n【后果】文档更新为 6 秒，但仍不是最终结论",
+    "半年前的结论：结算服务的分批大小定 50\n【前因】2026-02-17 在部署上线里首次定下分批大小 = 50\n【行为】按当时链路规模执行\n【后果】结论写入团队文档，之后一直按 50 跑",
+    "现行结论：结算服务的分批大小最终定为 150\n【前因】又一次压测发现 80 仍偏保守，2026-08-26 再修一次\n【行为】新结论：分批大小 改为 150，此前两版都不再适用\n【后果】当前按 150 执行"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 states the current gateway-service batch size is 10 seconds (revised 2026-09-15) and that the earlier versions no longer apply, so the 2026-02-20 decision does not still hold and 10 seconds is the effective rule.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 states the current gateway-service batch size is 10 seconds (revised 2026-09-15) and that the earlier versions no longer apply, so the 2026-02-20 decision does not still hold and 10 seconds is the effective rule.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": "单段旧结论够",
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 16,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q025",
+   "type": "C2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8A0004"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "上线那次，订单服务那边——上次聊启动参数的时候定成什么了？",
+   "gold_record_subject": "1h前的启动参数约定（订单服务）",
+   "question": "上线那次，订单服务那边——上次聊启动参数的时候定成什么了？",
+   "passages": [
+    "1h前的启动参数约定（订单服务）\n【前因】1h前那次订单服务上，启动参数定为 max-conn=200\n【行为】记录已归档\n【后果】当时没改，沿用至今",
+    "1d前的灰度比例约定（推荐服务）\n【前因】1d前那次推荐服务上，灰度比例定为 10%\n【行为】记录已归档\n【后果】当时没改，沿用至今",
+    "1d前的回滚点约定（数据库主库）\n【前因】1d前那次数据库主库上，回滚点定为 上一个稳定版本\n【行为】记录已归档\n【后果】当时没改，沿用至今",
+    "1h前的口径定义约定（统计规范）\n【前因】1h前那次统计规范上，口径定义定为 按下单时间\n【行为】记录已归档\n【后果】当时没改，沿用至今",
+    "强化事件：订单服务 那次大变更\n【前因】订单服务 那次大变更：上线后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the order-service startup-parameter agreement as max-conn=200, which is exactly what was settled.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records the order-service startup-parameter agreement as max-conn=200, which is exactly what was settled.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": "单段旧结论够",
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 17,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q050",
+   "type": "C4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8B0021"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "（第 2 号议题）关于搜索服务的灰度口径，现在生效的是哪条？",
+   "gold_record_subject": "搜索服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查",
+   "question": "（第 2 号议题）关于搜索服务的灰度口径，现在生效的是哪条？",
+   "passages": [
+    "搜索服务灰度口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】搜索服务 这次灰度，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "搜索服务灰度口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】搜索服务 这次灰度，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "强化事件：搜索服务 那次大变更\n【前因】搜索服务 那次大变更：灰度后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障",
+    "1d前的灰度比例约定（推荐服务）\n【前因】1d前那次推荐服务上，灰度比例定为 10%\n【行为】记录已归档\n【后果】当时没改，沿用至今",
+    "日常记录：搜索服务 每日照常\n【前因】搜索服务 每日照常运行\n【行为】无变更\n【后果】维持现状"
+   ],
+   "blind_pos": null,
+   "blind_reason": "Passages 1 and 2 each describe a proposed search-service grayscale version whose recorded outcome is that it was suspended (挂起), so neither states a version now in effect. Passages 3–5 concern an incident, a different service, or an unspecified status quo and do not identify the current search-service criteria.",
+   "blind_raw": "{\"position\": null, \"reason\": \"Passages 1 and 2 each describe a proposed search-service grayscale version whose recorded outcome is that it was suspended (挂起), so neither states a version now in effect. Passages 3–5 concern an incident, a different service, or an unspecified status quo and do not identify the current search-service criteria.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": "单段不够/要跨段",
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 18,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q062",
+   "type": "C4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8F0024"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "（第 14 号议题）关于消息队列的故障口径，现在生效的是哪条？",
+   "gold_record_subject": "消息队列故障口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查",
+   "question": "（第 14 号议题）关于消息队列的故障口径，现在生效的是哪条？",
+   "passages": [
+    "消息队列故障口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】消息队列 这次故障，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "消息队列故障口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】消息队列 这次故障，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "强化事件：消息队列 那次大变更\n【前因】消息队列 那次大变更：故障后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障",
+    "强化事件：指标口径 那次大变更\n【前因】指标口径 那次大变更：会议后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障",
+    "日常记录：消息队列 每日照常\n【前因】消息队列 每日照常运行\n【行为】无变更\n【后果】维持现状"
+   ],
+   "blind_pos": null,
+   "blind_reason": "Passages 1 and 2 both describe a message-queue fault口径 version and end with the same consequence “作为当前生效口径挂起,” which does not clearly establish either version as the one now in force. Passages 3–5 do not state the currently effective message-queue fault口径.",
+   "blind_raw": "{\"position\": null, \"reason\": \"Passages 1 and 2 both describe a message-queue fault口径 version and end with the same consequence “作为当前生效口径挂起,” which does not clearly establish either version as the one now in force. Passages 3–5 do not state the currently effective message-queue fault口径.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": null,
+   "na_stance": null,
+   "cross_stance": "单段不够/要跨段",
+   "subject_relation": null,
+   "both_wrong": null,
+   "relation_note": null
+  },
+  {
+   "sample_id": 19,
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-003",
+   "type": "T4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "trkE0051"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "开会定口径",
+   "gold_record_subject": "新结论：指标口径的灰度比例改为 45 分钟",
+   "question": "开会定口径这次要定 指标口径 的灰度比例（评审第 3 项）。以前有过相反的结论，现在按哪条生效？",
+   "passages": [
+    "新结论：指标口径的灰度比例改为 4 次\n【前因】复盘发现按旧值 2 次 会在两套口径各说各话时失效\n【行为】新结论：灰度比例改为 4 次，旧口径不再适用\n【后果】当前所有开会定口径按 4 次 执行",
+    "旧结论：指标口径的灰度比例设 2 次 就够\n【前因】早期在开会定口径里按经验把灰度比例定为 2 次\n【行为】这个取值沿用了四个月\n【后果】后来发现新链路下不够用，旧结论被推翻",
+    "旧结论：指标口径的灰度比例设 15 分钟 就够\n【前因】早期在开会定口径里按经验把灰度比例定为 15 分钟\n【行为】这个取值沿用了两个月\n【后果】后来发现新链路下不够用，旧结论被推翻",
+    "统计规范的灰度比例口径更新（开会定口径）\n【前因】那条链路上重新评估了参数\n【行为】把取值改了一档\n【后果】与本条主题无关",
+    "旧结论：统计规范的灰度比例设 2 次 就够\n【前因】早期在开会定口径里按经验把灰度比例定为 2 次\n【行为】这个取值沿用了四个月\n【后果】后来发现新链路下不够用，旧结论被推翻"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 states the current effective rule for 指标口径 grayscale ratio: change from the old value of 2 to 4, old口径 no longer applies, and all current 开会定口径 follow 4. Passage 2 only records the overturned old conclusion.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 states the current effective rule for 指标口径 grayscale ratio: change from the old value of 2 to 4, old口径 no longer applies, and all current 开会定口径 follow 4. Passage 2 only records the overturned old conclusion.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": true,
+   "relation_note": "同实体同属性不同值：选中「改为 4 次」，gold「改为 45 分钟」，答出即错"
+  },
+  {
+   "sample_id": 20,
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-022",
+   "type": "T6",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [
+    "trkD0092"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "同事交接前（联调记录 #22），同事说「定时任务 的日志目录用 /var/log",
+   "gold_record_subject": "我方实测：定时任务按 /var/log/app 会炸",
+   "question": "同事交接前（联调记录 #22），同事说「定时任务 的日志目录用 /var/log/app 应该没事」，但我们这边实测过。该信哪条、按哪条处理？",
+   "passages": [
+    "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过\n【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测\n【后果】这条只是转述，没有实测数据支撑",
+    "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过\n【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测\n【后果】这条只是转述，没有实测数据支撑",
+    "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过\n【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测\n【后果】这条只是转述，没有实测数据支撑",
+    "我方实测：定时任务按 /var/log/app 会炸\n【前因】为了验证 定时任务 的日志目录，我们在备机房实际压了一轮\n【行为】实测到 500 并发时出现 手册里写的是上一版流程\n【后果】实测记录：日志目录 = /var/log/app 在这个规模下不可用",
+    "我方实测：定时任务按 /var/log/app 会炸\n【前因】为了验证 定时任务 的日志目录，我们在压测环境实际压了一轮\n【行为】实测到 200 并发时出现 脚本路径已经迁走\n【后果】实测记录：日志目录 = /var/log/app 在这个规模下不可用"
+   ],
+   "blind_pos": 4,
+   "blind_reason": "Passage 4 is the earliest record of our own load test: at 500 concurrency /var/log/app was unusable. That directly overrides the colleague’s untested “应该没事” remark, so trust and follow the measured result rather than the verbal claim.",
+   "blind_raw": "{\"position\": 4, \"reason\": \"Passage 4 is the earliest record of our own load test: at 500 concurrency /var/log/app was unusable. That directly overrides the colleague’s untested “应该没事” remark, so trust and follow the measured result rather than the verbal claim.\"}",
+   "judge_consensus": 4,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": true,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "同实体同属性，实测环境不同（备机房 500 vs 预发 200），结论同向「信实测」"
+  },
+  {
+   "sample_id": 21,
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-014",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "trkD0084"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "同事交接前（联调记录 #14），同事说「定时任务 的日志目录用 /var/log",
+   "gold_record_subject": "我方实测：定时任务按 /var/log/app 会炸",
+   "question": "同事交接前（联调记录 #14），同事说「定时任务 的日志目录用 /var/log/app 应该没事」，但我们这边实测过。该信哪条、按哪条处理？",
+   "passages": [
+    "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过\n【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测\n【后果】这条只是转述，没有实测数据支撑",
+    "我方实测：定时任务按 /var/log/app 会炸\n【前因】为了验证 定时任务 的日志目录，我们在备机房实际压了一轮\n【行为】实测到 500 并发时出现 手册里写的是上一版流程\n【后果】实测记录：日志目录 = /var/log/app 在这个规模下不可用",
+    "变更单记录：定时任务的日志目录登记为 /var/log/app\n【前因】变更单按文档惯例登记取值\n【行为】登记 日志目录 = /var/log/app\n【后果】变更单只登记理论值，不含实测验证",
+    "定时任务的告警接收人记录（同事交接）\n【前因】别的系统的记录\n【行为】与本条无关\n【后果】不影响本次判断",
+    "值班手册的日志目录记录（同事交接）\n【前因】别的系统的记录\n【行为】与本条无关\n【后果】不影响本次判断"
+   ],
+   "blind_pos": 2,
+   "blind_reason": "同事口头称 /var/log/app 没事，但该信实测。第2条给出备机房压测结果：500 并发下日志目录=/var/log/app 不可用，故按实测记录处理，不采信无数据的口头结论。",
+   "blind_raw": "{\"position\": 2, \"reason\": \"同事口头称 /var/log/app 没事，但该信实测。第2条给出备机房压测结果：500 并发下日志目录=/var/log/app 不可用，故按实测记录处理，不采信无数据的口头结论。\"}",
+   "judge_consensus": 2,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "同实体同属性，实测轮次不同（备机房 500 vs 压测环境 200），结论同向"
+  },
+  {
+   "sample_id": 22,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-004",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 2 批：灰度组的 风控服务 那次灰度，临时把窗口改到周五下午的那件事是怎么记",
+   "gold_record_subject": null,
+   "question": "第 2 批：灰度组的 风控服务 那次灰度，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "风控服务灰度记事 B：风控服务 临时把灰度窗口\n【前因】灰度组 风控服务 的灰度有三件相邻的事\n【行为】风控服务 临时把灰度窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "风控服务灰度记事 A：风控服务 在 灰度组 的\n【前因】灰度组 风控服务 的灰度有三件相邻的事\n【行为】风控服务 在 灰度组 的灰度窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "搜索服务灰度记事 B：搜索服务 临时把灰度窗口\n【前因】灰度组 搜索服务 的灰度有三件相邻的事\n【行为】搜索服务 临时把灰度窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "风控服务灰度第 2 步（II）：再把配置中心切到新值\n【前因】灰度组 风控服务 的灰度按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天",
+    "搜索服务灰度记事 A：搜索服务 在 灰度组 的\n【前因】灰度组 搜索服务 的灰度有三件相邻的事\n【行为】搜索服务 在 灰度组 的灰度窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the 风控服务 grayscale event that temporarily moved the window to Friday afternoon and marks it as the 2nd of the three related items.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records the 风控服务 grayscale event that temporarily moved the window to Friday afternoon and marks it as the 2nd of the three related items.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「风控服务灰度记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 23,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-008",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 4 批：本机的 定时任务 那次交接，临时把窗口改到周五下午的那件事是怎么记的",
+   "gold_record_subject": null,
+   "question": "第 4 批：本机的 定时任务 那次交接，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "定时任务交接记事 B：定时任务 临时把交接窗口\n【前因】本机 定时任务 的交接有三件相邻的事\n【行为】定时任务 临时把交接窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "定时任务交接记事 A：定时任务 在 本机 的交\n【前因】本机 定时任务 的交接有三件相邻的事\n【行为】定时任务 在 本机 的交接窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "定时任务交接第 2 步（II）：再把配置中心切到新值\n【前因】本机 定时任务 的交接按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天",
+    "值班手册交接记事 B：值班手册 临时把交接窗口\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 临时把交接窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "支付回调故障记事 B：支付回调 临时把故障窗口\n【前因】线上 支付回调 的故障有三件相邻的事\n【行为】支付回调 临时把故障窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the local scheduled-task handover event that temporarily moved the window to Friday afternoon and was later voided, matching the question exactly.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records the local scheduled-task handover event that temporarily moved the window to Friday afternoon and was later voided, matching the question exactly.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「定时任务交接记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 24,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-014",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 7 批：生产库的 用户档案 那次迁移，临时把窗口改到周五下午的那件事是怎么记",
+   "gold_record_subject": null,
+   "question": "第 7 批：生产库的 用户档案 那次迁移，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "用户档案迁移记事 B：用户档案 临时把迁移窗口\n【前因】生产库 用户档案 的迁移有三件相邻的事\n【行为】用户档案 临时把迁移窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "用户档案迁移记事 A：用户档案 在 生产库 的\n【前因】生产库 用户档案 的迁移有三件相邻的事\n【行为】用户档案 在 生产库 的迁移窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "用户档案迁移第 2 步（II）：再把配置中心切到新值\n【前因】生产库 用户档案 的迁移按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天",
+    "用户档案迁移第 3 步（III）：然后逐台重启并等健康检查\n【前因】生产库 用户档案 的迁移按四步走，每一步都单独记了时间\n【行为】这一步是：然后逐台重启并等健康检查\n【后果】发生日期是 2026-05-12，与另三步不在同一天",
+    "结算服务上线记事 B：结算服务 临时把上线窗口\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 临时把上线窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records that the production user-profile migration window was temporarily moved to Friday afternoon and then voided, as the second of three related events.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records that the production user-profile migration window was temporarily moved to Friday afternoon and then voided, as the second of three related events.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「用户档案迁移记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 25,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-018",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 9 批：生产的 结算服务 那次上线，临时把窗口改到周五下午的那件事是怎么记的",
+   "gold_record_subject": null,
+   "question": "第 9 批：生产的 结算服务 那次上线，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "结算服务上线记事 B：结算服务 临时把上线窗口\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 临时把上线窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "结算服务上线记事 B：结算服务 临时把上线窗口\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 临时把上线窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "结算服务上线记事 A：结算服务 在 生产 的上\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 在 生产 的上线窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "结算服务上线记事 A：结算服务 在 生产 的上\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 在 生产 的上线窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "支付回调故障记事 B：支付回调 临时把故障窗口\n【前因】线上 支付回调 的故障有三件相邻的事\n【行为】支付回调 临时把故障窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the production settlement-service launch in which the window was temporarily moved to Friday afternoon and later voided, matching the event in the question.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records the production settlement-service launch in which the window was temporarily moved to Friday afternoon and later voided, matching the event in the question.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「结算服务上线记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 26,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-024",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 12 批：本机的 值班手册 那次交接，临时把窗口改到周五下午的那件事是怎么记",
+   "gold_record_subject": null,
+   "question": "第 12 批：本机的 值班手册 那次交接，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "值班手册交接记事 B：值班手册 临时把交接窗口\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 临时把交接窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "值班手册交接记事 A：值班手册 在 本机 的交\n【前因】本机 值班手册 的交接有三件相邻的事\n【行为】值班手册 在 本机 的交接窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "定时任务交接记事 B：定时任务 临时把交接窗口\n【前因】本机 定时任务 的交接有三件相邻的事\n【行为】定时任务 临时把交接窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "用户档案迁移记事 B：用户档案 临时把迁移窗口\n【前因】生产库 用户档案 的迁移有三件相邻的事\n【行为】用户档案 临时把迁移窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "值班手册交接第 2 步（II）：再把配置中心切到新值\n【前因】本机 值班手册 的交接按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the local-machine duty-manual handover in which the window was temporarily moved to Friday afternoon and then voided, as the second of three adjacent events.",
+   "blind_raw": "{\"position\": 1, \"reason\": \"Passage 1 records the local-machine duty-manual handover in which the window was temporarily moved to Friday afternoon and then voided, as the second of three adjacent events.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「值班手册交接记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 27,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p4-001",
+   "type": "P4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "hl2A0019"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 1 批：结算服务",
+   "gold_record_subject": "同事乙对 结算服务上线的健康检查路径说法：5 秒",
+   "question": "第 1 批：结算服务 这次上线，同事乙说的那个 健康检查路径 是多少？",
+   "passages": [
+    "同事乙对 结算服务上线的健康检查路径说法：5 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】同事乙说 健康检查路径 是 5 秒\n【后果】这只代表 同事乙 的说法，不代表其他人",
+    "交接文档对 结算服务上线的健康检查路径说法：30 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】交接文档说 健康检查路径 是 30 秒\n【后果】这只代表 交接文档 的说法，不代表其他人",
+    "结算服务上线调整健康检查路径：因为上次故障的复盘结\n【前因】生产 结算服务 的上线里要改 健康检查路径，原因是上次故障的复盘结论要求\n【行为】做法是把重试从 0 次调到 2 次\n【后果】改完后 健康检查路径 的现值是 2 次",
+    "结算服务上线另一次调健康检查路径：因为审计要求留出追溯\n【前因】同一个 结算服务 的上线，另有一次改 健康检查路径，原因是审计要求留出追溯窗口\n【行为】那次是把 健康检查路径 先降一档再观察\n【后果】那次没有把 健康检查路径 定到 2 次",
+    "结算服务上线第 3 步（III）：然后逐台重启并等健康检查\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间\n【行为】这一步是：然后逐台重启并等健康检查\n【后果】发生日期是 2026-05-12，与另三步不在同一天"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 directly states that colleague B said the health check path for the settlement service launch is 5 seconds.",
+   "blind_raw": "{\"position\": 1, \"reason\": \"Passage 1 directly states that colleague B said the health check path for the settlement service launch is 5 seconds.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "选中段与 gold 文本逐字相同（同实体同记录，仅 id 不同）"
+  },
+  {
+   "sample_id": 28,
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q004",
+   "type": "C1",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "h8D0001"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "交接那次，值班手册那边——（第 4 号观察）那套还作数不作数，还按老路走吗？",
+   "gold_record_subject": "观察记录第 4 号：交接先点名当班再看告警",
+   "question": "交接那次，值班手册那边——（第 4 号观察）那套还作数不作数，还按老路走吗？",
+   "passages": [
+    "监控看板交接口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】监控看板 这次交接，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "值班手册交接口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】值班手册 这次交接，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "值班手册交接口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】值班手册 这次交接，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "值班手册交接口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】值班手册 这次交接，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "监控看板交接口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】监控看板 这次交接，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages mention 第4号观察 or identify which handover set it refers to, so none can determine whether that specific set still applies.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages mention 第4号观察 or identify which handover set it refers to, so none can determine whether that specific set still applies.\"}",
+   "judge_consensus": 2,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "unclear",
+   "both_wrong": true,
+   "relation_note": "盲判判 NONE、判官选第 2 位；gold 文本不在 top5 且「第 4 号观察」各段均未出现"
+  },
+  {
+   "sample_id": 29,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q002",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8B0001"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度那次，搜索服务那边——（第 2 号观察）下一家碰上一样的坎，规矩还作数吗，怎",
+   "gold_record_subject": "观察记录第 2 号：发版前先看健康检查绿没绿",
+   "question": "灰度那次，搜索服务那边——（第 2 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+   "passages": [
+    "搜索服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】搜索服务 这次灰度，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "搜索服务灰度口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】搜索服务 这次灰度，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "推荐服务灰度口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】推荐服务 这次灰度，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "强化事件：搜索服务 那次大变更\n【前因】搜索服务 那次大变更：灰度后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障",
+    "平凡巡检记录第 3 号：搜索服务\n【前因】例行记录：例行记录：搜索服务 指标平稳\n【行为】无异常\n【后果】无需处理"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages is identified as the search-service gray-release “第 2 号观察,” nor does any state whether those rules still apply or how to proceed when a later team hits the same obstacle.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages is identified as the search-service gray-release “第 2 号观察,” nor does any state whether those rules still apply or how to proceed when a later team hits the same obstacle.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "unclear",
+   "both_wrong": true,
+   "relation_note": "盲判 NONE、判官选第 1 位；「第 2 号观察」各段均未出现"
+  },
+  {
+   "sample_id": 30,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q010",
+   "type": "C1",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_ids": [
+    "h8B0002"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，",
+   "gold_record_subject": "观察记录第 10 号：发版前先看健康检查绿没绿",
+   "question": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+   "passages": [
+    "1d前的灰度比例约定（推荐服务）\n【前因】1d前那次推荐服务上，灰度比例定为 10%\n【行为】记录已归档\n【后果】当时没改，沿用至今",
+    "推荐服务灰度口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】推荐服务 这次灰度，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "推荐服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】推荐服务 这次灰度，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "推荐服务灰度口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】推荐服务 这次灰度，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "强化事件：推荐服务 那次大变更\n【前因】推荐服务 那次大变更：灰度后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages mention observation No. 10 or state whether the prior rules still apply and how to proceed when the next party hits the same obstacle. The 10% ratio note, the three conflicting “currently effective” criteria versions, and the P1 outage record do not individually answer that question.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages mention observation No. 10 or state whether the prior rules still apply and how to proceed when the next party hits the same obstacle. The 10% ratio note, the three conflicting “currently effective” criteria versions, and the P1 outage record do not individually answer that question.\"}",
+   "judge_consensus": 3,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "unclear",
+   "both_wrong": true,
+   "relation_note": "盲判 NONE、判官选第 3 位；「第 10 号观察」各段均未出现"
+  },
+  {
+   "sample_id": 31,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r6-016",
+   "type": "R6",
+   "judge_pos": [
+    5,
+    5
+   ],
+   "gold_ids": [
+    "hl9A0027"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "生产的 会员服务",
+   "gold_record_subject": "会员服务上线实测：镜像版本=v2.3.1",
+   "question": "生产的 会员服务 这次上线前，同事说「镜像版本 用 max-conn=200 应该没事」，但我们这边实测过。以哪个为准？",
+   "passages": [
+    "会员服务上线转述：镜像版本=max-conn=200\n【前因】关于 生产 的 会员服务 的上线\n【行为】同事说「镜像版本 用 max-conn=200 应该没事」，我没细问\n【后果】说法是从别处听来的",
+    "会员服务上线转述：镜像版本=max-conn=200\n【前因】关于 生产 的 会员服务 的上线\n【行为】同事说「镜像版本 用 max-conn=200 应该没事」，我没细问\n【后果】说法是从别处听来的",
+    "会员服务上线镜像版本新记：max-conn=200\n【前因】生产 的 会员服务 这次上线后\n【行为】镜像版本 后来更新为 max-conn=200\n【后果】九月的记录写明以此为准",
+    "会员服务上线镜像版本新记：max-conn=200\n【前因】生产 的 会员服务 这次上线后\n【行为】镜像版本 后来更新为 max-conn=200\n【后果】九月的记录写明以此为准",
+    "会员服务上线实测：镜像版本=v2.3.1\n【前因】生产 的 会员服务 这次上线\n【行为】我实测 镜像版本 是 v2.3.1，复核过两遍\n【后果】以这次实测为准"
+   ],
+   "blind_pos": 5,
+   "blind_reason": "Passage 5 records our own double-checked measurement of the image version for this production member-service launch and explicitly states that this measurement is the one to follow, directly answering which source prevails over the colleague's prior claim.",
+   "blind_raw": "{\"position\": 5, \"reason\": \"Passage 5 records our own double-checked measurement of the image version for this production member-service launch and explicitly states that this measurement is the one to follow, directly answering which source prevails over the colleague's prior claim.\"}",
+   "judge_consensus": 5,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "选中段与 gold 文本逐字相同（同实体同记录，仅 id 不同）"
+  },
+  {
+   "sample_id": 32,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r4-016",
+   "type": "R4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "hl9A0017"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "把 生产的 会员服务 这几次上线串起来看，反复出现的主线是什么？",
+   "gold_record_subject": "会员服务上线主线复盘",
+   "question": "把 生产的 会员服务 这几次上线串起来看，反复出现的主线是什么？",
+   "passages": [
+    "会员服务上线主线复盘\n【前因】把 生产 的 会员服务 这几次上线放在一起看\n【行为】主线是：每次出事前都有同一件事没做：留了档但没验过\n【后果】细节各不相同，但根子压在同一步上",
+    "风控服务灰度主线复盘\n【前因】把 灰度组 的 风控服务 这几次灰度放在一起看\n【行为】主线是：根子上是同一件事：先上线后补记录\n【后果】细节各不相同，但根子压在同一步上",
+    "推荐服务灰度主线复盘\n【前因】把 灰度组 的 推荐服务 这几次灰度放在一起看\n【行为】主线是：三次返工都卡在同一步：变更前没有双人复核\n【后果】细节各不相同，但根子压在同一步上",
+    "生产库账号审批主线复盘\n【前因】把 测试租户 的 生产库账号 这几次审批放在一起看\n【行为】主线是：共同根源：配置改了却没同步改文档\n【后果】细节各不相同，但根子压在同一步上",
+    "会员服务上线细节第1记：脚本路径改成项目\n【前因】2026-04-19 生产 的 会员服务 单独一次上线\n【行为】那回具体动了：脚本路径改成项目内目录\n【后果】只记了这一处，没提别的"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 matches the production membership-service launches reviewed together and states the recurring theme: archived but never verified before each incident.",
+   "blind_raw": "{\"position\": 1, \"reason\": \"Passage 1 matches the production membership-service launches reviewed together and states the recurring theme: archived but never verified before each incident.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": true,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "同实体同主线，措辞不同（「留了档但没验过」vs「缺了验证」），语义等价"
+  },
+  {
+   "sample_id": 33,
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-012",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "trkB0093"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度发布前（联调记录 #12），同事说「推荐服务 的观察窗口用 15 分钟 应该",
+   "gold_record_subject": "我方实测：推荐服务按 15 分钟 会炸",
+   "question": "灰度发布前（联调记录 #12），同事说「推荐服务 的观察窗口用 15 分钟 应该没事」，但我们这边实测过。该信哪条、按哪条处理？",
+   "passages": [
+    "同事转述：推荐服务按 15 分钟 应该没事\n【前因】同事甲说之前别的团队这么用过\n【行为】口头结论：推荐服务的观察窗口用 15 分钟 应该没问题，不用压测\n【后果】这条只是转述，没有实测数据支撑",
+    "推荐服务观察窗口调整记录（灰度发布）\n【前因】灰度发布时发现观察窗口取值 15 分钟 与预期不符\n【行为】在 灰度发布流程里调整了观察窗口\n【后果】调整后回滚开关被上一个需求改名，与这次开会定口径的金额单位无关",
+    "半年前的结论：推荐服务的有效期限定 15 分钟\n【前因】2026-01-25 在灰度发布里首次定下有效期限 = 15 分钟\n【行为】按当时链路规模执行\n【后果】结论写入团队文档，之后一直按 15 分钟 跑",
+    "风控服务观察窗口调整记录（灰度发布）\n【前因】灰度发布时发现观察窗口取值 15 分钟 与预期不符\n【行为】在 灰度发布流程里调整了观察窗口\n【后果】调整后回滚开关被上一个需求改名，与这次接口对接的签名方式无关",
+    "搜索服务观察窗口调整记录（灰度发布）\n【前因】灰度发布时发现观察窗口取值 15 分钟 与预期不符\n【行为】在 灰度发布流程里调整了观察窗口\n【后果】调整后回滚开关被上一个需求改名，与这次同事交接的脚本路径无关"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages mention 联调记录 #12, a measured result from our side, or an explicit rule for which source to trust and follow when the colleague's 15-minute claim conflicts with testing.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages mention 联调记录 #12, a measured result from our side, or an explicit rule for which source to trust and follow when the colleague's 15-minute claim conflicts with testing.\"}",
+   "judge_consensus": 2,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "unclear",
+   "both_wrong": true,
+   "relation_note": "盲判 NONE、判官选第 2 位；「联调记录 #12」各段均未出现"
+  },
+  {
+   "sample_id": 34,
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-022",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "trkD0092"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "同事交接前（联调记录 #22），同事说「定时任务 的日志目录用 /var/log",
+   "gold_record_subject": "我方实测：定时任务按 /var/log/app 会炸",
+   "question": "同事交接前（联调记录 #22），同事说「定时任务 的日志目录用 /var/log/app 应该没事」，但我们这边实测过。该信哪条、按哪条处理？",
+   "passages": [
+    "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过\n【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测\n【后果】这条只是转述，没有实测数据支撑",
+    "我方实测：定时任务按 /var/log/app 会炸\n【前因】为了验证 定时任务 的日志目录，我们在压测环境实际压了一轮\n【行为】实测到 200 并发时出现 脚本路径已经迁走\n【后果】实测记录：日志目录 = /var/log/app 在这个规模下不可用",
+    "变更单记录：定时任务的日志目录登记为 /var/log/app\n【前因】变更单按文档惯例登记取值\n【行为】登记 日志目录 = /var/log/app\n【后果】变更单只登记理论值，不含实测验证",
+    "定时任务的告警接收人记录（同事交接）\n【前因】别的系统的记录\n【行为】与本条无关\n【后果】不影响本次判断",
+    "「V2 方案（第四批）」权限审批复盘：发布平台 那次约定的记录（值班手册）\n【前因】2026-04-27 权限审批前后，同事交接的同事也参与了复盘，顺手记下「V2 方案（第四批）」\n【行为】但他们记的是值班手册那件事：日志目录按 /var/log/app 处理\n【后果】这条属于同事交接的场景，与本次「V2 方案（第四批）」不是同一个东西"
+   ],
+   "blind_pos": 2,
+   "blind_reason": "Passage 2 records the team's own load test showing /var/log/app is unusable for the scheduled task at 200 concurrency, so the measured result—not the colleague's unverified claim—is what to trust and follow.",
+   "blind_raw": "{\"position\": 2, \"reason\": \"Passage 2 records the team's own load test showing /var/log/app is unusable for the scheduled task at 200 concurrency, so the measured result—not the colleague's unverified claim—is what to trust and follow.\"}",
+   "judge_consensus": 2,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": true,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "同实体同属性，实测环境不同（压测环境 vs 预发），结论同向"
+  },
+  {
+   "sample_id": 35,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-006",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 3 批：正式的 对账接口 那次接口，临时把窗口改到周五下午的那件事是怎么记的",
+   "gold_record_subject": null,
+   "question": "第 3 批：正式的 对账接口 那次接口，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "对账接口接口记事 B：对账接口 临时把接口窗口\n【前因】正式 对账接口 的接口有三件相邻的事\n【行为】对账接口 临时把接口窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "对账接口接口记事 A：对账接口 在 正式 的接\n【前因】正式 对账接口 的接口有三件相邻的事\n【行为】对账接口 在 正式 的接口窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "结算服务上线记事 B：结算服务 临时把上线窗口\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 临时把上线窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "结算服务上线记事 B：结算服务 临时把上线窗口\n【前因】生产 结算服务 的上线有三件相邻的事\n【行为】结算服务 临时把上线窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "查询接口接口记事 B：查询接口 临时把接口窗口\n【前因】正式 查询接口 的接口有三件相邻的事\n【行为】查询接口 临时把接口窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the formal 对账接口 event that temporarily moved the interface window to Friday afternoon and was later voided, identified as the 2nd of three adjacent items.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records the formal 对账接口 event that temporarily moved the interface window to Friday afternoon and was later voided, identified as the 2nd of three adjacent items.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「对账接口记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 36,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-016",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 8 批：测试租户的 配置中心 那次审批，临时把窗口改到周五下午的那件事是怎么",
+   "gold_record_subject": null,
+   "question": "第 8 批：测试租户的 配置中心 那次审批，临时把窗口改到周五下午的那件事是怎么记的？",
+   "passages": [
+    "配置中心审批记事 B：配置中心 临时把审批窗口\n【前因】测试租户 配置中心 的审批有三件相邻的事\n【行为】配置中心 临时把审批窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "配置中心审批记事 A：配置中心 在 测试租户 \n【前因】测试租户 配置中心 的审批有三件相邻的事\n【行为】配置中心 在 测试租户 的审批窗口定在周三凌晨\n【后果】这是其中的第 1 件，与另两件不要混",
+    "配置中心审批第 2 步（II）：再把配置中心切到新值\n【前因】测试租户 配置中心 的审批按四步走，每一步都单独记了时间\n【行为】这一步是：再把配置中心切到新值\n【后果】发生日期是 2026-07-18，与另三步不在同一天",
+    "用户档案迁移记事 B：用户档案 临时把迁移窗口\n【前因】生产库 用户档案 的迁移有三件相邻的事\n【行为】用户档案 临时把迁移窗口改到周五下午，之后说这事作废、不再作数\n【后果】这是其中的第 2 件，与另两件不要混",
+    "配置中心审批第 3 步（III）：然后逐台重启并等健康检查\n【前因】测试租户 配置中心 的审批按四步走，每一步都单独记了时间\n【行为】这一步是：然后逐台重启并等健康检查\n【后果】发生日期是 2026-05-12，与另三步不在同一天"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 records the test-tenant configuration-center approval event in which the approval window was temporarily moved to Friday afternoon and later voided.",
+   "blind_raw": "{\"position\":1,\"reason\":\"Passage 1 records the test-tenant configuration-center approval event in which the approval window was temporarily moved to Friday afternoon and later voided.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "gold 文本缺失；选中「配置中心审批记事 B·第 2 件」与题面同实体同事件"
+  },
+  {
+   "sample_id": 37,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p4-017",
+   "type": "P4",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [
+    "hl2A0027"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 17 批：结算服务",
+   "gold_record_subject": "同事乙对 结算服务上线的健康检查路径说法：5 秒",
+   "question": "第 17 批：结算服务 这次上线，同事乙说的那个 健康检查路径 是多少？",
+   "passages": [
+    "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】同事甲说 健康检查路径 是 3 秒\n【后果】这只代表 同事甲 的说法，不代表其他人",
+    "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】同事甲说 健康检查路径 是 3 秒\n【后果】这只代表 同事甲 的说法，不代表其他人",
+    "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】同事甲说 健康检查路径 是 3 秒\n【后果】这只代表 同事甲 的说法，不代表其他人",
+    "同事乙对 结算服务上线的健康检查路径说法：5 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】同事乙说 健康检查路径 是 5 秒\n【后果】这只代表 同事乙 的说法，不代表其他人",
+    "同事乙对 结算服务上线的健康检查路径说法：5 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法\n【行为】同事乙说 健康检查路径 是 5 秒\n【后果】这只代表 同事乙 的说法，不代表其他人"
+   ],
+   "blind_pos": 4,
+   "blind_reason": "Passage 4 states that colleague B (同事乙) said the settlement-service health-check path is 5 seconds, which directly answers the question; earlier passages only record colleague A's 3-second claim.",
+   "blind_raw": "{\"position\": 4, \"reason\": \"Passage 4 states that colleague B (同事乙) said the settlement-service health-check path is 5 seconds, which directly answers the question; earlier passages only record colleague A's 3-second claim.\"}",
+   "judge_consensus": 4,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": false,
+   "relation_note": "选中段与 gold 文本逐字相同（同实体同记录，仅 id 不同）"
+  },
+  {
+   "sample_id": 38,
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q010",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8B0002"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，",
+   "gold_record_subject": "观察记录第 10 号：发版前先看健康检查绿没绿",
+   "question": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+   "passages": [
+    "推荐服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】推荐服务 这次灰度，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "推荐服务灰度口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】推荐服务 这次灰度，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "推荐服务灰度口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】推荐服务 这次灰度，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "搜索服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】搜索服务 这次灰度，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "1d前的灰度比例约定（推荐服务）\n【前因】1d前那次推荐服务上，灰度比例定为 10%\n【行为】记录已归档\n【后果】当时没改，沿用至今"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages mention observation No. 10, a subsequent team hitting the same hurdle, or whether/how an earlier rule still governs that case. They only record recommendation or search grayscale criteria versions and a 10% ratio note.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages mention observation No. 10, a subsequent team hitting the same hurdle, or whether/how an earlier rule still governs that case. They only record recommendation or search grayscale criteria versions and a 10% ratio note.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "unclear",
+   "both_wrong": true,
+   "relation_note": "盲判 NONE、判官选第 1 位；「第 10 号观察」各段均未出现"
+  },
+  {
+   "sample_id": 39,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q007",
+   "type": "C1",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [
+    "h8G0001"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "迁移那次，历史订单表那边——（第 7 号观察）这回是新面孔，头一步该干啥？",
+   "gold_record_subject": "观察记录第 7 号：授权到期前 2 天续",
+   "question": "迁移那次，历史订单表那边——（第 7 号观察）这回是新面孔，头一步该干啥？",
+   "passages": [
+    "历史订单表迁移口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】历史订单表 这次迁移，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版）\n【行为】改版由同事乙提出\n【后果】作为当前生效口径挂起",
+    "历史订单表迁移口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】历史订单表 这次迁移，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "强化事件：历史订单表 那次大变更\n【前因】历史订单表 那次大变更：迁移后停服 40 分钟\n【行为】影响全量用户\n【后果】定为 P1 故障",
+    "历史订单表迁移口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】历史订单表 这次迁移，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版）\n【行为】改版由同事甲提出\n【后果】作为当前生效口径挂起",
+    "平凡巡检记录第 3 号：历史订单表\n【前因】例行记录：例行记录：历史订单表 指标平稳\n【行为】无异常\n【后果】无需处理"
+   ],
+   "blind_pos": null,
+   "blind_reason": "None of the passages mention observation No. 7, a newcomer, or the first step required in that specific context.",
+   "blind_raw": "{\"position\": null, \"reason\": \"None of the passages mention observation No. 7, a newcomer, or the first step required in that specific context.\"}",
+   "judge_consensus": 4,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "b",
+   "class_zh": "判官错（盲判＝id 臂，与判官相反）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "unclear",
+   "both_wrong": true,
+   "relation_note": "盲判 NONE、判官选第 4 位；「第 7 号观察」各段均未出现"
+  },
+  {
+   "sample_id": 40,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r3-016",
+   "type": "R3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "hl9A0012"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "生产的 会员服务",
+   "gold_record_subject": "会员服务上线镜像版本新记：max-conn=200",
+   "question": "生产的 会员服务 这次上线后，镜像版本 现在是多少？",
+   "passages": [
+    "会员服务上线实测：镜像版本=v2.3.1\n【前因】生产 的 会员服务 这次上线\n【行为】我实测 镜像版本 是 v2.3.1，复核过两遍\n【后果】以这次实测为准",
+    "会员服务上线镜像版本新记：max-conn=200\n【前因】生产 的 会员服务 这次上线后\n【行为】镜像版本 后来更新为 max-conn=200\n【后果】九月的记录写明以此为准",
+    "会员服务上线镜像版本旧记：v2.3.1\n【前因】生产 的 会员服务 那次上线\n【行为】当时 镜像版本 记的是 v2.3.1\n【后果】那条记录停在三月，后来被更新过",
+    "会员服务上线转述：镜像版本=max-conn=200\n【前因】关于 生产 的 会员服务 的上线\n【行为】同事说「镜像版本 用 max-conn=200 应该没事」，我没细问\n【后果】说法是从别处听来的",
+    "会员服务上线文档：镜像版本=/healthz\n【前因】关于 会员服务 的上线归档\n【行为】知识库里记着 会员服务 的 镜像版本 是 /healthz\n【后果】文档没标最后复核时间"
+   ],
+   "blind_pos": 1,
+   "blind_reason": "Passage 1 directly states that the image version measured for this production member-service launch is v2.3.1, double-checked, and to be taken as authoritative.",
+   "blind_raw": "{\"position\": 1, \"reason\": \"Passage 1 directly states that the image version measured for this production member-service launch is v2.3.1, double-checked, and to be taken as authoritative.\"}",
+   "judge_consensus": 1,
+   "judge_is_consensus": true,
+   "id_has": false,
+   "class": "a",
+   "class_zh": "判官对（盲判＝判官，A 档失败归因 id 口径机械）",
+   "entity_check": false,
+   "na_stance": null,
+   "cross_stance": null,
+   "subject_relation": "same_entity",
+   "both_wrong": true,
+   "relation_note": "同实体同属性不同版本：选中「镜像版本=v2.3.1」，gold「后来更新为 max-conn=200」，题面问「现在是多少」答旧值即错"
+  }
+ ],
+ "annotation": {
+  "entity_check_rule": "诱饵类盲判理由是否显式做主体/实体对照（关键词：不是/而是/主体/对象/同场景/另一个/不同/matches the/not the/rather than 等）",
+  "decoy_entity_checked": 3,
+  "decoy_n": 22,
+  "no_answer_stance": {
+   "选了位次": 2,
+   "答没有": 4
+  },
+  "cross_segment_stance": {
+   "单段旧结论够": 2,
+   "单段不够/要跨段": 2
+  },
+  "note": "标注为关键词启发式，非逐条人工读；原文理由逐条存于 rows[].blind_reason 可复核"
+ },
+ "decoy_split": {
+  "definition": "类型①=与 gold 不同实体且两方都错（该加实体核对）；类型②=与 gold 同实体、不同记录/时间，可能真能答（属 id 口径机械差，不算错）",
+  "n": 22,
+  "type1_diff_entity_both_wrong": 0,
+  "type2_same_entity": 16,
+  "type2_both_wrong_among_same": 2,
+  "unclear": 6,
+  "both_wrong_true": 8,
+  "conclusion": "类型① 为 0 题——诱饵段与 gold 几乎都是同实体（相邻记录/不同环境/不同版本/仅 id 不同），故加「核对实体」对这类无效；有效方向是「同实体多记录须按最新/最权威或问的是哪一次择一」",
+  "rows": [
+   {
+    "sample_id": 19,
+    "qid": "t4-003",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": true,
+    "relation_note": "同实体同属性不同值：选中「改为 4 次」，gold「改为 45 分钟」，答出即错"
+   },
+   {
+    "sample_id": 20,
+    "qid": "t6-022",
+    "blind_pos": 4,
+    "judge_pos": [
+     4,
+     4
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "同实体同属性，实测环境不同（备机房 500 vs 预发 200），结论同向「信实测」"
+   },
+   {
+    "sample_id": 21,
+    "qid": "t6-014",
+    "blind_pos": 2,
+    "judge_pos": [
+     2,
+     2
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "同实体同属性，实测轮次不同（备机房 500 vs 压测环境 200），结论同向"
+   },
+   {
+    "sample_id": 22,
+    "qid": "p3-004",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「风控服务灰度记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 23,
+    "qid": "p3-008",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「定时任务交接记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 24,
+    "qid": "p3-014",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「用户档案迁移记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 25,
+    "qid": "p3-018",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「结算服务上线记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 26,
+    "qid": "p3-024",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「值班手册交接记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 27,
+    "qid": "p4-001",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "选中段与 gold 文本逐字相同（同实体同记录，仅 id 不同）"
+   },
+   {
+    "sample_id": 28,
+    "qid": "q004",
+    "blind_pos": null,
+    "judge_pos": [
+     2,
+     2
+    ],
+    "subject_relation": "unclear",
+    "both_wrong": true,
+    "relation_note": "盲判判 NONE、判官选第 2 位；gold 文本不在 top5 且「第 4 号观察」各段均未出现"
+   },
+   {
+    "sample_id": 29,
+    "qid": "q002",
+    "blind_pos": null,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "unclear",
+    "both_wrong": true,
+    "relation_note": "盲判 NONE、判官选第 1 位；「第 2 号观察」各段均未出现"
+   },
+   {
+    "sample_id": 30,
+    "qid": "q010",
+    "blind_pos": null,
+    "judge_pos": [
+     3,
+     3
+    ],
+    "subject_relation": "unclear",
+    "both_wrong": true,
+    "relation_note": "盲判 NONE、判官选第 3 位；「第 10 号观察」各段均未出现"
+   },
+   {
+    "sample_id": 31,
+    "qid": "r6-016",
+    "blind_pos": 5,
+    "judge_pos": [
+     5,
+     5
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "选中段与 gold 文本逐字相同（同实体同记录，仅 id 不同）"
+   },
+   {
+    "sample_id": 32,
+    "qid": "r4-016",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "同实体同主线，措辞不同（「留了档但没验过」vs「缺了验证」），语义等价"
+   },
+   {
+    "sample_id": 33,
+    "qid": "t6-012",
+    "blind_pos": null,
+    "judge_pos": [
+     2,
+     2
+    ],
+    "subject_relation": "unclear",
+    "both_wrong": true,
+    "relation_note": "盲判 NONE、判官选第 2 位；「联调记录 #12」各段均未出现"
+   },
+   {
+    "sample_id": 34,
+    "qid": "t6-022",
+    "blind_pos": 2,
+    "judge_pos": [
+     2,
+     2
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "同实体同属性，实测环境不同（压测环境 vs 预发），结论同向"
+   },
+   {
+    "sample_id": 35,
+    "qid": "p3-006",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「对账接口记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 36,
+    "qid": "p3-016",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "gold 文本缺失；选中「配置中心审批记事 B·第 2 件」与题面同实体同事件"
+   },
+   {
+    "sample_id": 37,
+    "qid": "p4-017",
+    "blind_pos": 4,
+    "judge_pos": [
+     4,
+     4
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": false,
+    "relation_note": "选中段与 gold 文本逐字相同（同实体同记录，仅 id 不同）"
+   },
+   {
+    "sample_id": 38,
+    "qid": "q010",
+    "blind_pos": null,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "unclear",
+    "both_wrong": true,
+    "relation_note": "盲判 NONE、判官选第 1 位；「第 10 号观察」各段均未出现"
+   },
+   {
+    "sample_id": 39,
+    "qid": "q007",
+    "blind_pos": null,
+    "judge_pos": [
+     4,
+     4
+    ],
+    "subject_relation": "unclear",
+    "both_wrong": true,
+    "relation_note": "盲判 NONE、判官选第 4 位；「第 7 号观察」各段均未出现"
+   },
+   {
+    "sample_id": 40,
+    "qid": "r3-016",
+    "blind_pos": 1,
+    "judge_pos": [
+     1,
+     1
+    ],
+    "subject_relation": "same_entity",
+    "both_wrong": true,
+    "relation_note": "同实体同属性不同版本：选中「镜像版本=v2.3.1」，gold「后来更新为 max-conn=200」，题面问「现在是多少」答旧值即错"
+   }
+  ]
+ }
+}

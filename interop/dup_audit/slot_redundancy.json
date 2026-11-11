@@ -1,0 +1,527 @@
+{
+ "schema": "slot-redundancy/1",
+ "rule": "k_eff = top-5 命中 id 按 (title+content) 归一文本去重后的条数；同文本多副本共占槽位即 k_eff < k；gold 判定用 T93 的 textnorm 扩展口径",
+ "k": 5,
+ "layers": {
+  "H2/rsrs": {
+   "n": 176,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 5.0,
+   "mean_slots_wasted": 0.0,
+   "pct_k_eff_lt_k": 0.0,
+   "n_k_eff_lt_k": 0,
+   "k_eff_dist": {
+    "5": 176
+   },
+   "textnorm_hit@5": 0.613636,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {},
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H4/rsrs": {
+   "n": 132,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 5.0,
+   "mean_slots_wasted": 0.0,
+   "pct_k_eff_lt_k": 0.0,
+   "n_k_eff_lt_k": 0,
+   "k_eff_dist": {
+    "5": 132
+   },
+   "textnorm_hit@5": 0.878788,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {},
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H6/rsrs": {
+   "n": 141,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 5.0,
+   "mean_slots_wasted": 0.0,
+   "pct_k_eff_lt_k": 0.0,
+   "n_k_eff_lt_k": 0,
+   "k_eff_dist": {
+    "5": 141
+   },
+   "textnorm_hit@5": 0.808511,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {},
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H7/rsrs": {
+   "n": 64,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 5.0,
+   "mean_slots_wasted": 0.0,
+   "pct_k_eff_lt_k": 0.0,
+   "n_k_eff_lt_k": 0,
+   "k_eff_dist": {
+    "5": 64
+   },
+   "textnorm_hit@5": 0.84375,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {},
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H8/rsrs": {
+   "n": 64,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 5.0,
+   "mean_slots_wasted": 0.0,
+   "pct_k_eff_lt_k": 0.0,
+   "n_k_eff_lt_k": 0,
+   "k_eff_dist": {
+    "5": 64
+   },
+   "textnorm_hit@5": 0.875,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {},
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H9/rsrs": {
+   "n": 92,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 5.0,
+   "mean_slots_wasted": 0.0,
+   "pct_k_eff_lt_k": 0.0,
+   "n_k_eff_lt_k": 0,
+   "k_eff_dist": {
+    "5": 92
+   },
+   "textnorm_hit@5": 0.923913,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {},
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H4/mem0": {
+   "n": 132,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 4.8636,
+   "mean_slots_wasted": 0.1364,
+   "pct_k_eff_lt_k": 0.098485,
+   "n_k_eff_lt_k": 13,
+   "k_eff_dist": {
+    "3": 5,
+    "4": 8,
+    "5": 119
+   },
+   "textnorm_hit@5": 0.94697,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {
+    "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过 【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测 【后果】这条只是转述，没有实测数据支撑": 3,
+    "配置中心的超时时间口径更新（权限审批）\n【前因】那条链路上重新评估了参数 【行为】把取值改了一档 【后果】与本条主题无关": 2,
+    "文档摘要：同事交接的脚本路径可按需调整（第 1 版）\n【前因】文档维护者按主配置写了说明 【行为】写明脚本路径可在同事交接时按需调整 【后果】但文档没覆盖非主配置里的副本，照此执行会踩坑": 2,
+    "文档摘要：开会定口径的时区口径可按需调整（第 2 版）\n【前因】文档维护者按主配置写了说明 【行为】写明时区口径可在开会定口径时按需调整 【后果】但文档没覆盖非主配置里的副本，照此执行会踩坑": 2,
+    "文档摘要：开会定口径的时区口径可按需调整（第 1 版）\n【前因】文档维护者按主配置写了说明 【行为】写明时区口径可在开会定口径时按需调整 【后果】但文档没覆盖非主配置里的副本，照此执行会踩坑": 2,
+    "同事转述：网关服务按 8080 应该没事\n【前因】同事甲说之前别的团队这么用过 【行为】口头结论：网关服务的端口用 8080 应该没问题，不用压测 【后果】这条只是转述，没有实测数据支撑": 2,
+    "文档摘要：权限审批的令牌轮换可按需调整（第 2 版）\n【前因】文档维护者按主配置写了说明 【行为】写明令牌轮换可在权限审批时按需调整 【后果】但文档没覆盖非主配置里的副本，照此执行会踩坑": 1,
+    "监控看板的连接池上限口径更新（同事交接）\n【前因】那条链路上重新评估了参数 【行为】把取值改了一档 【后果】与本条主题无关": 1
+   },
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 1,
+    "pct_gold_miss_and_k_eff_lt_k": 0.007576,
+    "n_gold_miss_and_redundant_edge_rank5_9": 1,
+    "miss_qids": [
+     {
+      "qid": "t6-022",
+      "k": 5,
+      "k_eff": 3,
+      "hit_keys": [
+       "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过 【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测 【后果】这条只是转述，没有实测数据支撑",
+       "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过 【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测 【后果】这条只是转述，没有实测数据支撑",
+       "同事转述：定时任务按 /var/log/app 应该没事\n【前因】同事甲说之前别的团队这么用过 【行为】口头结论：定时任务的日志目录用 /var/log/app 应该没问题，不用压测 【后果】这条只是转述，没有实测数据支撑",
+       "我方实测：定时任务按 /var/log/app 会炸\n【前因】为了验证 定时任务 的日志目录，我们在备机房实际压了一轮 【行为】实测到 500 并发时出现 手册里写的是上一版流程 【后果】实测记录：日志目录 = /var/log/app 在这个规模下不可用",
+       "我方实测：定时任务按 /var/log/app 会炸\n【前因】为了验证 定时任务 的日志目录，我们在压测环境实际压了一轮 【行为】实测到 200 并发时出现 脚本路径已经迁走 【后果】实测记录：日志目录 = /var/log/app 在这个规模下不可用"
+      ]
+     }
+    ],
+    "edge_qids": [
+     {
+      "qid": "t6-022",
+      "k_eff": 3,
+      "gold_rank": 5
+     }
+    ]
+   }
+  },
+  "H6/mem0": {
+   "n": 141,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 4.766,
+   "mean_slots_wasted": 0.234,
+   "pct_k_eff_lt_k": 0.134751,
+   "n_k_eff_lt_k": 19,
+   "k_eff_dist": {
+    "2": 3,
+    "3": 8,
+    "4": 8,
+    "5": 122
+   },
+   "textnorm_hit@5": 0.801418,
+   "n_q_repeat_key_in_gold": 7,
+   "repeat_key_occurrences": {
+    "结算服务上线记事 B：结算服务 临时把上线窗口\n【前因】生产 结算服务 的上线有三件相邻的事 【行为】结算服务 临时把上线窗口改到周五下午，之后说这事作废、不再作数 【后果】这是其中的第 2 件，与另两件不要混": 10,
+    "结算服务上线记事 A：结算服务 在 生产 的上\n【前因】生产 结算服务 的上线有三件相邻的事 【行为】结算服务 在 生产 的上线窗口定在周三凌晨 【后果】这是其中的第 1 件，与另两件不要混": 8,
+    "结算服务上线第 3 步（III）：然后逐台重启并等健康检查\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：然后逐台重启并等健康检查 【后果】发生日期是 2026-05-12，与另三步不在同一天": 5,
+    "结算服务上线第 1 步（I）：先把旧实例摘掉流量\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：先把旧实例摘掉流量 【后果】发生日期是 2026-03-04，与另三步不在同一天": 4,
+    "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人": 3,
+    "我实测对 结算服务上线的健康检查路径说法：8 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】我实测说 健康检查路径 是 8 秒 【后果】这只代表 我实测 的说法，不代表其他人": 2,
+    "结算服务上线第 4 步（IV）：最后把流量切回来并对账\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：最后把流量切回来并对账 【后果】发生日期是 2026-09-28，与另三步不在同一天": 2,
+    "结算服务上线记事 C：结算服务 的上线回滚点仍\n【前因】生产 结算服务 的上线有三件相邻的事 【行为】结算服务 的上线回滚点仍是上一个稳定版本 【后果】这是其中的第 3 件，与另两件不要混": 1,
+    "同事乙对 结算服务上线的健康检查路径说法：5 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事乙说 健康检查路径 是 5 秒 【后果】这只代表 同事乙 的说法，不代表其他人": 1
+   },
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 4,
+    "pct_gold_miss_and_k_eff_lt_k": 0.028369,
+    "n_gold_miss_and_redundant_edge_rank5_9": 4,
+    "miss_qids": [
+     {
+      "qid": "p4-001",
+      "k": 5,
+      "k_eff": 2,
+      "hit_keys": [
+       "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人",
+       "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人",
+       "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人",
+       "我实测对 结算服务上线的健康检查路径说法：8 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】我实测说 健康检查路径 是 8 秒 【后果】这只代表 我实测 的说法，不代表其他人",
+       "我实测对 结算服务上线的健康检查路径说法：8 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】我实测说 健康检查路径 是 8 秒 【后果】这只代表 我实测 的说法，不代表其他人"
+      ]
+     },
+     {
+      "qid": "p4-009",
+      "k": 5,
+      "k_eff": 2,
+      "hit_keys": [
+       "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人",
+       "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人",
+       "同事甲对 结算服务上线的健康检查路径说法：3 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】同事甲说 健康检查路径 是 3 秒 【后果】这只代表 同事甲 的说法，不代表其他人",
+       "我实测对 结算服务上线的健康检查路径说法：8 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】我实测说 健康检查路径 是 8 秒 【后果】这只代表 我实测 的说法，不代表其他人",
+       "我实测对 结算服务上线的健康检查路径说法：8 秒\n【前因】结算服务 的上线里，健康检查路径有四种不同来源的说法 【行为】我实测说 健康检查路径 是 8 秒 【后果】这只代表 我实测 的说法，不代表其他人"
+      ]
+     },
+     {
+      "qid": "p5-002",
+      "k": 5,
+      "k_eff": 3,
+      "hit_keys": [
+       "结算服务上线第 1 步（I）：先把旧实例摘掉流量\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：先把旧实例摘掉流量 【后果】发生日期是 2026-03-04，与另三步不在同一天",
+       "结算服务上线第 1 步（I）：先把旧实例摘掉流量\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：先把旧实例摘掉流量 【后果】发生日期是 2026-03-04，与另三步不在同一天",
+       "结算服务上线第 4 步（IV）：最后把流量切回来并对账\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：最后把流量切回来并对账 【后果】发生日期是 2026-09-28，与另三步不在同一天",
+       "结算服务上线第 4 步（IV）：最后把流量切回来并对账\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：最后把流量切回来并对账 【后果】发生日期是 2026-09-28，与另三步不在同一天",
+       "结算服务上线第 3 步（III）：然后逐台重启并等健康检查\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：然后逐台重启并等健康检查 【后果】发生日期是 2026-05-12，与另三步不在同一天"
+      ]
+     },
+     {
+      "qid": "p5-018",
+      "k": 5,
+      "k_eff": 3,
+      "hit_keys": [
+       "结算服务上线第 4 步（IV）：最后把流量切回来并对账\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：最后把流量切回来并对账 【后果】发生日期是 2026-09-28，与另三步不在同一天",
+       "结算服务上线第 4 步（IV）：最后把流量切回来并对账\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：最后把流量切回来并对账 【后果】发生日期是 2026-09-28，与另三步不在同一天",
+       "结算服务上线第 1 步（I）：先把旧实例摘掉流量\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：先把旧实例摘掉流量 【后果】发生日期是 2026-03-04，与另三步不在同一天",
+       "结算服务上线第 1 步（I）：先把旧实例摘掉流量\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：先把旧实例摘掉流量 【后果】发生日期是 2026-03-04，与另三步不在同一天",
+       "结算服务上线第 3 步（III）：然后逐台重启并等健康检查\n【前因】生产 结算服务 的上线按四步走，每一步都单独记了时间 【行为】这一步是：然后逐台重启并等健康检查 【后果】发生日期是 2026-05-12，与另三步不在同一天"
+      ]
+     }
+    ],
+    "edge_qids": [
+     {
+      "qid": "p4-001",
+      "k_eff": 2,
+      "gold_rank": 6
+     },
+     {
+      "qid": "p4-009",
+      "k_eff": 2,
+      "gold_rank": 6
+     },
+     {
+      "qid": "p5-002",
+      "k_eff": 3,
+      "gold_rank": 6
+     },
+     {
+      "qid": "p5-018",
+      "k_eff": 3,
+      "gold_rank": 6
+     }
+    ]
+   },
+   "pred_file": "campaign-20261111/mem0/h6/h6-predictions-top5.jsonl",
+   "corrected_from": {
+    "mean_k_eff": 4.7234,
+    "mean_slots_wasted": 0.2766,
+    "pct_k_eff_lt_k": 0.177305,
+    "n_k_eff_lt_k": 25,
+    "k_eff_dist": {
+     "2": 3,
+     "3": 8,
+     "4": 14,
+     "5": 116
+    },
+    "textnorm_hit@5": 0.971631
+   },
+   "corrected_note": "H6/mem0 的预测文件曾误用 no-forget 轮次（h6-predictions.jsonl，与 h6-INVALID-no-forget-predictions 同源），该文件已改名退役为 h6-predictions.DEPRECATED-no-forget.jsonl。本行已改用遗忘臂正解文件 h6-predictions-top5.jsonl 重算（T104 裁断二）。"
+  },
+  "H7/mem0": {
+   "n": 48,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 4.9583,
+   "mean_slots_wasted": 0.0417,
+   "pct_k_eff_lt_k": 0.020833,
+   "n_k_eff_lt_k": 1,
+   "k_eff_dist": {
+    "3": 1,
+    "5": 47
+   },
+   "textnorm_hit@5": 0.770833,
+   "n_q_repeat_key_in_gold": 0,
+   "repeat_key_occurrences": {
+    "订单服务上线混跳第3环：故障单要求回滚点核对\n【前因】订单服务 这次上线时，超时触发值班告警并挂故障单 【行为】随后 故障单要求回滚点核对（第 3 环） 【后果】这一环挂进 订单服务 的混跳记录": 1,
+    "订单服务上线混跳第1环：预发健康检查首现抖动\n【前因】订单服务 这次上线时，发布单先在预发跑健康检查 【行为】随后 预发健康检查首现抖动（第 1 环） 【后果】这一环挂进 订单服务 的混跳记录": 1
+   },
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H8/mem0": {
+   "n": 48,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 4.7708,
+   "mean_slots_wasted": 0.2292,
+   "pct_k_eff_lt_k": 0.125,
+   "n_k_eff_lt_k": 6,
+   "k_eff_dist": {
+    "3": 5,
+    "4": 1,
+    "5": 42
+   },
+   "textnorm_hit@5": 0.833333,
+   "n_q_repeat_key_in_gold": 3,
+   "repeat_key_occurrences": {
+    "订单服务上线口径第 1 版：['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']\n【前因】订单服务 这次上线，['回滚点先看发布单', '健康检查绿了才发', '联调先对签名']（第 1 版） 【行为】改版由同事乙提出 【后果】作为当前生效口径挂起": 5,
+    "订单服务上线口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']\n【前因】订单服务 这次上线，['回滚点只认当周值班手册第 3 条', '健康检查绿且错误率稳', '联调先对字段再对签名']（第 3 版） 【行为】改版由同事甲提出 【后果】作为当前生效口径挂起": 3,
+    "强化事件：订单服务 那次大变更\n【前因】订单服务 那次大变更：上线后停服 40 分钟 【行为】影响全量用户 【后果】定为 P1 故障": 2,
+    "订单服务上线口径第 2 版：['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']\n【前因】订单服务 这次上线，['回滚点改看当周值班手册', '健康检查加看错误率', '联调先对字段']（第 2 版） 【行为】改版由同事甲提出 【后果】作为当前生效口径挂起": 1
+   },
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  },
+  "H9/mem0": {
+   "n": 92,
+   "mean_k_echo": 5.0,
+   "mean_k_eff": 4.913,
+   "mean_slots_wasted": 0.087,
+   "pct_k_eff_lt_k": 0.043478,
+   "n_k_eff_lt_k": 4,
+   "k_eff_dist": {
+    "3": 4,
+    "5": 88
+   },
+   "textnorm_hit@5": 0.923913,
+   "n_q_repeat_key_in_gold": 2,
+   "repeat_key_occurrences": {
+    "会员服务上线镜像版本新记：max-conn=200\n【前因】生产 的 会员服务 这次上线后 【行为】镜像版本 后来更新为 max-conn=200 【后果】九月的记录写明以此为准": 4,
+    "会员服务上线实测：镜像版本=v2.3.1\n【前因】生产 的 会员服务 这次上线 【行为】我实测 镜像版本 是 v2.3.1，复核过两遍 【后果】以这次实测为准": 2,
+    "会员服务上线转述：镜像版本=max-conn=200\n【前因】关于 生产 的 会员服务 的上线 【行为】同事说「镜像版本 用 max-conn=200 应该没事」，我没细问 【后果】说法是从别处听来的": 2
+   },
+   "impact": {
+    "n_gold_miss_and_k_eff_lt_k": 0,
+    "pct_gold_miss_and_k_eff_lt_k": 0.0,
+    "n_gold_miss_and_redundant_edge_rank5_9": 0,
+    "miss_qids": [],
+    "edge_qids": []
+   }
+  }
+ },
+ "skipped": {},
+ "dedup_cost": {
+  "H2": {
+   "n_nodes": 332,
+   "n_unique_texts": 323,
+   "n_dup_groups": 1,
+   "n_nodes_in_dup_groups": 10,
+   "nodes_to_delete": 9,
+   "dup_rate_nodes": 0.0301
+  },
+  "H3": {
+   "n_nodes": 160,
+   "n_unique_texts": 160,
+   "n_dup_groups": 0,
+   "n_nodes_in_dup_groups": 0,
+   "nodes_to_delete": 0,
+   "dup_rate_nodes": 0.0
+  },
+  "H4": {
+   "n_nodes": 748,
+   "n_unique_texts": 699,
+   "n_dup_groups": 43,
+   "n_nodes_in_dup_groups": 92,
+   "nodes_to_delete": 49,
+   "dup_rate_nodes": 0.123
+  },
+  "H6": {
+   "n_nodes": 278,
+   "n_unique_texts": 263,
+   "n_dup_groups": 11,
+   "n_nodes_in_dup_groups": 26,
+   "nodes_to_delete": 15,
+   "dup_rate_nodes": 0.0935
+  },
+  "H7": {
+   "n_nodes": 144,
+   "n_unique_texts": 139,
+   "n_dup_groups": 5,
+   "n_nodes_in_dup_groups": 10,
+   "nodes_to_delete": 5,
+   "dup_rate_nodes": 0.0694
+  },
+  "H8": {
+   "n_nodes": 192,
+   "n_unique_texts": 181,
+   "n_dup_groups": 11,
+   "n_nodes_in_dup_groups": 22,
+   "nodes_to_delete": 11,
+   "dup_rate_nodes": 0.1146
+  },
+  "H9": {
+   "n_nodes": 232,
+   "n_unique_texts": 228,
+   "n_dup_groups": 4,
+   "n_nodes_in_dup_groups": 8,
+   "nodes_to_delete": 4,
+   "dup_rate_nodes": 0.0345
+  },
+  "H5": {
+   "n_nodes": 24,
+   "n_unique_texts": 24,
+   "n_dup_groups": 0,
+   "n_nodes_in_dup_groups": 0,
+   "nodes_to_delete": 0,
+   "dup_rate_nodes": 0.0
+  },
+  "H1": {
+   "n_nodes": 19,
+   "n_unique_texts": 19,
+   "n_dup_groups": 0,
+   "n_nodes_in_dup_groups": 0,
+   "nodes_to_delete": 0,
+   "dup_rate_nodes": 0.0
+  }
+ },
+ "h3_note": {
+  "why_not_in_layers": "H3 的 predictions hits 只有 title 字段（无 id），且 dup 组为 0，用 title 作键单独核过",
+  "measured": {
+   "H3/rsrs/recency": {
+    "n": 20,
+    "k_eff_lt5": 0,
+    "k_eff_dist": {
+     "4": 1,
+     "5": 19
+    },
+    "depth_dist": {
+     "4": 1,
+     "5": 19
+    }
+   },
+   "H3/rsrs/correction": {
+    "n": 20,
+    "k_eff_lt5": 0,
+    "k_eff_dist": {
+     "4": 1,
+     "5": 19
+    },
+    "depth_dist": {
+     "4": 1,
+     "5": 19
+    }
+   },
+   "H3/rsrs/repeat": {
+    "n": 20,
+    "k_eff_lt5": 0,
+    "k_eff_dist": {
+     "5": 20
+    },
+    "depth_dist": {
+     "5": 20
+    }
+   },
+   "H3/mem0/recency": {
+    "n": 20,
+    "k_eff_lt5": 0,
+    "k_eff_dist": {
+     "5": 20
+    },
+    "depth_dist": {
+     "20": 20
+    }
+   },
+   "H3/mem0/correction": {
+    "n": 20,
+    "k_eff_lt5": 0,
+    "k_eff_dist": {
+     "5": 20
+    },
+    "depth_dist": {
+     "20": 20
+    }
+   },
+   "H3/mem0/repeat": {
+    "n": 20,
+    "k_eff_lt5": 0,
+    "k_eff_dist": {
+     "5": 20
+    },
+    "depth_dist": {
+     "20": 20
+    }
+   }
+  },
+  "note": "H3 六臂 k_eff<5 均为 0；rsrs recency/correction 各有 1 题只返回 4 条（召回不足，非冗余）"
+ }
+}

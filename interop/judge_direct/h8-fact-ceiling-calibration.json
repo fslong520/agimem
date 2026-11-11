@@ -1,0 +1,552 @@
+{
+ "schema": "judge-direct/fact-ceiling/1",
+ "layer": "H8",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 结构上界为一次快照，不具重跑可复现性",
+ "method": "要素化 + LLM 逐要素判定（present/absent/unclear），禁按字面重叠",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "memories_in_store": 50,
+ "old_ceiling": {
+  "structural_ceiling": 0.6094,
+  "method": "字符 3-gram 覆盖率 ≥0.3",
+  "status": "T96 已证明对改写式系统失效"
+ },
+ "parse_err_qids": [],
+ "parse_err_note": "解析失败记 parse_err，不计入有效判定（纪律：判官类结构化输出 max_tokens ≥1200）",
+ "elapsed_s": 70.7,
+ "rows": [
+  {
+   "qid": "q006",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8F0001",
+   "elements": [
+    "编号锚：这是「观察记录第 6 号」那一条（问的（第 6 号观察）就是它）",
+    "主体：同批的 数据库主库 按此规矩处理",
+    "规矩内容：回灌前先抽样比对"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2727,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 6 号」那一条（问的（第 6 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第6号中同批的数据库主库按此规矩处理"
+    },
+    {
+     "fact": "主体：同批的 数据库主库 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第6号中同批的数据库主库按此规矩处理"
+    },
+    {
+     "fact": "规矩内容：回灌前先抽样比对",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "用户在值班期间沉淀运维规矩：回灌前先抽样比对"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q014",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8F0002",
+   "elements": [
+    "编号锚：这是「观察记录第 14 号」那一条（问的（第 14 号观察）就是它）",
+    "主体：同批的 消息队列 按此规矩处理",
+    "规矩内容：回灌前先抽样比对"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2727,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 14 号」那一条（问的（第 14 号观察）就是它）",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第14号中同批的消息队列也按此规矩处理"
+    },
+    {
+     "fact": "主体：同批的 消息队列 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "观察记录第14号中同批的消息队列也按此规矩处理"
+    },
+    {
+     "fact": "规矩内容：回灌前先抽样比对",
+     "verdict": "present",
+     "matched_memory_idx": 27,
+     "evidence_quote": "用户在值班期间沉淀运维规矩：回灌前先抽样比对"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 3,
+   "n_elements": 3,
+   "fully_retained": true
+  },
+  {
+   "qid": "q029",
+   "type": "C2",
+   "subtype": "age-1h",
+   "gold_id": "h8E0004",
+   "elements": [
+    "时间锚：1h 前那一次的记录（2026-11-10）",
+    "主体：指标口径",
+    "属性值：统计周期 = 自然周",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.1333,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：1h 前那一次的记录（2026-11-10）",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "该约定于2026-11-11前1小时记录并归档，当时未修改，沿用至今"
+    },
+    {
+     "fact": "主体：指标口径",
+     "verdict": "present",
+     "matched_memory_idx": 29,
+     "evidence_quote": "用户所在团队在指标口径会议上确定了第3版口径"
+    },
+    {
+     "fact": "属性值：统计周期 = 自然周",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "统计口径以自然周为准"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 28,
+     "evidence_quote": "当时未修改，沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q032",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8H0004",
+   "elements": [
+    "时间锚：30d 前那一次的记录（2026-10-11）",
+    "主体：生产库账号",
+    "属性值：审批人 = 组长加 DBA",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.2154,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：30d 前那一次的记录（2026-10-11）",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "该约定约在 2026-10-12（30 天前，相对 2026-11-11）确定"
+    },
+    {
+     "fact": "主体：生产库账号",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "用户团队在生产库账号上的审批人约定为「组长加 DBA」"
+    },
+    {
+     "fact": "属性值：审批人 = 组长加 DBA",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "审批人约定为「组长加 DBA」"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 21,
+     "evidence_quote": "当时未改动，一直沿用至今"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 1.0,
+   "n_present": 4,
+   "n_elements": 4,
+   "fully_retained": true
+  },
+  {
+   "qid": "q024",
+   "type": "C2",
+   "subtype": "age-30d",
+   "gold_id": "h8H0003",
+   "elements": [
+    "时间锚：30d 前那一次的记录（2026-10-11）",
+    "主体：发布平台",
+    "属性值：有效期 = 7 天",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "answered",
+   "old_ceiling_cov": 0.1186,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：30d 前那一次的记录（2026-10-11）",
+     "verdict": "unclear",
+     "matched_memory_idx": 44,
+     "evidence_quote": "该约定自2026-10-12（30天前）起一直沿用至今"
+    },
+    {
+     "fact": "主体：发布平台",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "项目发布平台的有效期设置为7天"
+    },
+    {
+     "fact": "属性值：有效期 = 7 天",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "项目发布平台的有效期设置为7天"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "present",
+     "matched_memory_idx": 44,
+     "evidence_quote": "该约定自2026-10-12（30天前）起一直沿用至今，未做更改"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.75,
+   "n_present": 3,
+   "n_elements": 4,
+   "fully_retained": false
+  },
+  {
+   "qid": "q001",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8A0001",
+   "elements": [
+    "编号锚：这是「观察记录第 1 号」那一条（问的（第 1 号观察）就是它）",
+    "主体：同批的 订单服务 按此规矩处理",
+    "规矩内容：收口一律按发布单上的回滚点走"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2208,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 1 号」那一条（问的（第 1 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 订单服务 按此规矩处理",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "规矩内容：收口一律按发布单上的回滚点走",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q003",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8C0001",
+   "elements": [
+    "编号锚：这是「观察记录第 3 号」那一条（问的（第 3 号观察）就是它）",
+    "主体：同批的 查询接口 按此规矩处理",
+    "规矩内容：联调先对签名再对字段"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2899,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 3 号」那一条（问的（第 3 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 查询接口 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "同批的查询接口和回调接口均按这条处理"
+    },
+    {
+     "fact": "规矩内容：联调先对签名再对字段",
+     "verdict": "present",
+     "matched_memory_idx": 36,
+     "evidence_quote": "联调时应先对签名再对字段"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q008",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8H0001",
+   "elements": [
+    "编号锚：这是「观察记录第 8 号」那一条（问的（第 8 号观察）就是它）",
+    "主体：同批的 发布平台 按此规矩处理",
+    "规矩内容：回滚到上一个稳定版本"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2754,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 8 号」那一条（问的（第 8 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 发布平台 按此规矩处理",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "发布平台回滚时按这条规矩处理（同批发布平台均适用）"
+    },
+    {
+     "fact": "规矩内容：回滚到上一个稳定版本",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "用户在值班时观察到并沉淀出一条可复用的工作规矩：回滚到上一个稳定版本"
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.666667,
+   "n_present": 2,
+   "n_elements": 3,
+   "fully_retained": false
+  },
+  {
+   "qid": "q022",
+   "type": "C2",
+   "subtype": "age-1d",
+   "gold_id": "h8F0003",
+   "elements": [
+    "时间锚：1d 前那一次的记录（2026-11-09）",
+    "主体：数据库主库",
+    "属性值：回滚点 = 上一个稳定版本",
+    "时效：当时没改，沿用至今"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.1094,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "时间锚：1d 前那一次的记录（2026-11-09）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：数据库主库",
+     "verdict": "present",
+     "matched_memory_idx": 8,
+     "evidence_quote": "数据库主库的一次大变更中发生故障，停服 40 分钟，影响全量用户，该事件被定为 P1 故障。"
+    },
+    {
+     "fact": "属性值：回滚点 = 上一个稳定版本",
+     "verdict": "present",
+     "matched_memory_idx": 26,
+     "evidence_quote": "用户在值班时观察到并沉淀出一条可复用的工作规矩：回滚到上一个稳定版本。"
+    },
+    {
+     "fact": "时效：当时没改，沿用至今",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.5,
+   "n_present": 2,
+   "n_elements": 4,
+   "fully_retained": false
+  },
+  {
+   "qid": "q002",
+   "type": "C1",
+   "subtype": "generalize",
+   "gold_id": "h8B0001",
+   "elements": [
+    "编号锚：这是「观察记录第 2 号」那一条（问的（第 2 号观察）就是它）",
+    "主体：同批的 搜索服务 按此规矩处理",
+    "规矩内容：发版前先看健康检查绿没绿"
+   ],
+   "system": "hy",
+   "caliber": "snapshot",
+   "anchor": "lenient",
+   "old_ceiling_cov": 0.2192,
+   "old_answerable": false,
+   "verdicts": [
+    {
+     "fact": "编号锚：这是「观察记录第 2 号」那一条（问的（第 2 号观察）就是它）",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "主体：同批的 搜索服务 按此规矩处理",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    },
+    {
+     "fact": "规矩内容：发版前先看健康检查绿没绿",
+     "verdict": "absent",
+     "matched_memory_idx": null,
+     "evidence_quote": ""
+    }
+   ],
+   "parse_err": "",
+   "fact_retention": 0.0,
+   "n_present": 0,
+   "n_elements": 3,
+   "fully_retained": false
+  }
+ ],
+ "calibration": {
+  "n": 10,
+  "correct": 9,
+  "accuracy": 0.9,
+  "detail": [
+   {
+    "qid": "q006",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q014",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q029",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q032",
+    "expect": "retained",
+    "got": true,
+    "fact_retention": 1.0,
+    "ok": true
+   },
+   {
+    "qid": "q024",
+    "expect": "retained",
+    "got": false,
+    "fact_retention": 0.75,
+    "ok": false
+   },
+   {
+    "qid": "q001",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.0,
+    "ok": true
+   },
+   {
+    "qid": "q003",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.666667,
+    "ok": true
+   },
+   {
+    "qid": "q008",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.666667,
+    "ok": true
+   },
+   {
+    "qid": "q022",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.5,
+    "ok": true
+   },
+   {
+    "qid": "q002",
+    "expect": "not_retained",
+    "got": false,
+    "fact_retention": 0.0,
+    "ok": true
+   }
+  ],
+  "q029_key_test": {
+   "fact_retention": 1.0,
+   "fully_retained": true,
+   "old_cov": 0.1333,
+   "verdicts": [
+    "present",
+    "present",
+    "present",
+    "present"
+   ]
+  },
+  "redline": {
+   "lt_8_of_10_unusable": false,
+   "ge_9_of_10_replace": true
+  }
+ }
+}

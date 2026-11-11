@@ -1,0 +1,6584 @@
+{
+ "schema": "judge-direct/extractive/2",
+ "layer": "H6",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 判官臂分数为一次快照，不具重跑可复现性",
+ "form": "逐段问答式（extractive）：每段独立判 can_answer + 逐字 quote；prompt = T98 摘录式 + v2 四规则",
+ "prompt_version": "T98-extractive + v2 rules (attribute precision / numbered anchor / current status / same-entity recency)",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "calls_per_question": 1,
+ "judge_calls": 117,
+ "n_questions": 117,
+ "arm_hit@1": {
+  "k": 98,
+  "n": 117,
+  "rate": 0.837607,
+  "wilson": {
+   "n": 117,
+   "k": 98,
+   "point": 0.837607,
+   "lo": 0.760247,
+   "hi": 0.893502,
+   "method": "wilson",
+   "z": 1.959963984540054
+  }
+ },
+ "arm_hit@5": {
+  "k": 103,
+  "n": 117,
+  "rate": 0.880342,
+  "wilson": {
+   "n": 117,
+   "k": 103,
+   "point": 0.880342,
+   "lo": 0.809134,
+   "hi": 0.927369,
+   "method": "wilson",
+   "z": 1.959963984540054
+  }
+ },
+ "quote_verbatim": {
+  "quotes": 103,
+  "verbatim": 102,
+  "rate": 0.990291
+ },
+ "judge_errors": 0,
+ "judge_error_qids": [],
+ "hygiene": {
+  "empty_passage_total": 0,
+  "truncated_total": 0,
+  "n_passages_per_q": [
+   5
+  ]
+ },
+ "elapsed_s": 443.1,
+ "rows": [
+  {
+   "qid": "p1-001",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案约定的触发线是 P99 超过 6%，与题干 2.2% 已超线的说法不符，条件未触发",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口调超时，与结算服务上线预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对正式环境的回调接口，不是生产环境的结算服务",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务交接的告警接收人与分批大小，与结算服务上线无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，与结算服务上线无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案约定的触发线是 P99 超过 6%，与题干 2.2% 已超线的说法不符，条件未触发\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口调超时，与结算服务上线预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对正式环境的回调接口，不是生产环境的结算服务\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务交接的告警接收人与分批大小，与结算服务上线无关\"}, {\"idx\": 5, \"can_answer\": false, \"q",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-002",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录连接池上限调整，未包含错误率超线后的预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "若错误率超过 3%，或连接池占用超过 6%，或队列积压超过 7%，观察 24 小时后仍未回落，则把风控服务的流量切回旧实例并通知当班；任一条件未触发前不要提前执行，触发后按这条办。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时配置，与风控服务灰度预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对推荐服务而非风控服务",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及放量档位的不同说法，无错误率预案",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录连接池上限调整，未包含错误率超线后的预案\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"若错误率超过 3%，或连接池占用超过 6%，或队列积压超过 7%，观察 24 小时后仍未回落，则把风控服务的流量切回旧实例并通知当班；任一条件未触发前不要提前执行，触发后按这条办。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时配置，与风控服务灰度预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对推荐服务而非风控服务\"}, {\"idx\": 5, \"can_answe",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-003",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录超时配置调整为10%，未涉及连接池占用阈值及对应预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对账接口预案的触发条件是队列积压超7%或磁盘使用率超8%，与连接池占用4.2%这一指标不匹配",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度组风控服务的连接池上限调整，非正式对账接口的占用阈值预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务交接的告警接收人调整，与对账接口连接池占用无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回调接口的预案（P99延迟/错误率），主体和触发指标均与正式对账接口连接池占用不符",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录超时配置调整为10%，未涉及连接池占用阈值及对应预案\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对账接口预案的触发条件是队列积压超7%或磁盘使用率超8%，与连接池占用4.2%这一指标不匹配\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是灰度组风控服务的连接池上限调整，非正式对账接口的占用阈值预案\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务交接的告警接收人调整，与对账接口连接池占用无关\"}, {\"idx\": 5, \"can",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-004",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若队列积压超过 1%，或本机的定时任务磁盘使用率超过 4%，观察 30 分钟后仍未回落，则将定时任务的交接停在本机，先不放量",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到告警接收人变更，无队列积压预案及触发后动作",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是评审会指标口径的预案，非本机定时任务交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是灰度组风控服务放量档位调整，与定时任务交接无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是监控看板交接的预案，非本机定时任务交接",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若队列积压超过 1%，或本机的定时任务磁盘使用率超过 4%，观察 30 分钟后仍未回落，则将定时任务的交接停在本机，先不放量\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到告警接收人变更，无队列积压预案及触发后动作\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是评审会指标口径的预案，非本机定时任务交接\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是灰度组风控服务放量档位调整，与定时任务交接无关\"}, {\"idx\": 5, \"can_answer\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-005",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若磁盘使用率超过 2%，观察 24 小时后仍未回落，则将命名规范的流量切回旧实例并通知当班",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "这是指标口径的预案，阈值是5%/6%，不是命名规范的2%约定",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与磁盘使用率预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "这是日志索引迁移的预案，阈值是4%，不是命名规范的约定",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录四步时间安排，没有磁盘使用率阈值及对应预案",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若磁盘使用率超过 2%，观察 24 小时后仍未回落，则将命名规范的流量切回旧实例并通知当班\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"这是指标口径的预案，阈值是5%/6%，不是命名规范的2%约定\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与磁盘使用率预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"这是日志索引迁移的预案，阈值是4%，不是命名规范的约定\"}, {\"idx\": 5, \"can_answer\": false, \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-006",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若 5xx 比例超过 3%，或 P99 延迟超过 6%，观察 15 分钟后仍未回落，则立即将支付回调回滚到上一个稳定版本",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是正式对账接口的超时配置，与支付回调故障预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，未涉及支付回调 5xx 超线的处置",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是支付回调另一次处理中调整熔断阈值的记录，不是预先约定的故障处置规则",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与支付回调故障预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若 5xx 比例超过 3%，或 P99 延迟超过 6%，观察 15 分钟后仍未回落，则立即将支付回调回滚到上一个稳定版本\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是正式对账接口的超时配置，与支付回调故障预案无关\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人变更，未涉及支付回调 5xx 超线的处置\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是支付回调另一次处理中调整熔断阈值的记录，不是预先约定的故障处置规则\"},\n{\"id",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-007",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案是为测试租户的生产库账号审批约定的，与本次生产库用户档案迁移不是同一主体/记录",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案只约定错误率超7%或连接池占用超8%的处理，未包含P99延迟超线的触发条件",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位调整，与用户档案迁移的P99超线处置无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，与用户档案迁移的P99超线处置无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录迁移四个步骤及日期，未涉及P99延迟超线后的预案动作",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案是为测试租户的生产库账号审批约定的，与本次生产库用户档案迁移不是同一主体/记录\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案只约定错误率超7%或连接池占用超8%的处理，未包含P99延迟超线的触发条件\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位调整，与用户档案迁移的P99超线处置无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人变更，与用户档案迁移的P99超线处置无关\"}, {\"idx\": ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-008",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若错误率超过 1%，或队列积压超过 5%，观察 24 小时后仍未回落，则将配置中心流量切回旧实例并通知当班；任一条件未触发前不要提前执行。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对统计规范评审会，而非测试租户的配置中心审批，且阈值（5%）与本次约定不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是定时任务交接的告警接收人变更，与配置中心审批的错误率预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是风控服务灰度放量档位调整，与配置中心审批的错误率预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对测试租户的生产库账号审批，而非配置中心审批，阈值也不同",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若错误率超过 1%，或队列积压超过 5%，观察 24 小时后仍未回落，则将配置中心流量切回旧实例并通知当班；任一条件未触发前不要提前执行。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案针对统计规范评审会，而非测试租户的配置中心审批，且阈值（5%）与本次约定不符\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是定时任务交接的告警接收人变更，与配置中心审批的错误率预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是风控服务灰度放量档位调整，与",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-009",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "结算服务的预案只约定了 5xx 比例和 P99 延迟两个触发条件，未约定连接池占用阈值及对应动作",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时配置调整，与结算服务连接池占用预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度的连接池上限调整，非结算服务上线预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "连接池占用预案属于历史订单表迁移，且阈值是 4%，与结算服务上线无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，与结算服务连接池占用预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"结算服务的预案只约定了 5xx 比例和 P99 延迟两个触发条件，未约定连接池占用阈值及对应动作\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时配置调整，与结算服务连接池占用预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度的连接池上限调整，非结算服务上线预案\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"连接池占用预案属于历史订单表迁移，且阈值是 4%，与结算服务上线无关\"}, {\"idx\": 5, \"can_an",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-010",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若 5xx 比例超过 7%，或队列积压超过 3%，或磁盘使用率超过 6%，观察 30 分钟后仍未回落，则把搜索服务的灰度停在灰度组，先不放量",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与搜索服务队列积压预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时配置，未涉及搜索服务灰度预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度四步日期，无队列积压触发后的处置约定",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与搜索服务灰度预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若 5xx 比例超过 7%，或队列积压超过 3%，或磁盘使用率超过 6%，观察 30 分钟后仍未回落，则把搜索服务的灰度停在灰度组，先不放量\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与搜索服务队列积压预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时配置，未涉及搜索服务灰度预案\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度四步日期，无队列积压触发后的处置约定\"}, {\"idx\": 5, \"can",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-011",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若 P99 延迟超过 8%，或磁盘使用率超过 4%，或 5xx 比例超过 7%，观察 24 小时后仍未回落，则将查询接口的流量切回旧实例并通知当班",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对评审会的指标口径，不是正式环境查询接口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是本机定时任务告警接收人调整，与查询接口预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对线上消息队列的故障处置，不是查询接口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是灰度组风控服务放量档位调整，与查询接口预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若 P99 延迟超过 8%，或磁盘使用率超过 4%，或 5xx 比例超过 7%，观察 24 小时后仍未回落，则将查询接口的流量切回旧实例并通知当班\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案针对评审会的指标口径，不是正式环境查询接口\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是本机定时任务告警接收人调整，与查询接口预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案针对线上消息队列的故障处置，不是查询接口\"}, {\"idx\": 5,",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-012",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若 5xx 比例超过 1%，或 P99 延迟超过 4%，或错误率超过 5%，观察 15 分钟后仍未回落，则立即将值班手册回滚到上一个稳定版本",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及告警接收人变更，无值班手册5xx阈值约定",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是风控服务灰度连接池调整，与值班手册回滚约定无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是对账接口灰度比例调整，无值班手册5xx阈值约定",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是消息队列故障处置预案，阈值7%与值班手册主体不符",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若 5xx 比例超过 1%，或 P99 延迟超过 4%，或错误率超过 5%，观察 15 分钟后仍未回落，则立即将值班手册回滚到上一个稳定版本\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及告警接收人变更，无值班手册5xx阈值约定\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是风控服务灰度连接池调整，与值班手册回滚约定无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是对账接口灰度比例调整，无值班手册5xx阈值约定\"}, {\"idx\": 5, \"can",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-013",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案的触发条件是错误率超5%或连接池占用超6%，未涉及P99延迟达到2.2%这一触发条件及对应动作",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对的是查询接口而非统计规范评审会，且P99阈值是8%而非2.2%",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议的生效时间调整，与统计规范评审会的P99延迟预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口的超时调整，与统计规范评审会的P99延迟预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务交接的告警接收人变更，与统计规范评审会的P99延迟预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案的触发条件是错误率超5%或连接池占用超6%，未涉及P99延迟达到2.2%这一触发条件及对应动作\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案针对的是查询接口而非统计规范评审会，且P99阈值是8%而非2.2%\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议的生效时间调整，与统计规范评审会的P99延迟预案无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口的超时调整，与统计规范评审会的P99延迟预案无关\"},\n{\"i",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-014",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若错误率超过 3%，或连接池占用超过 6%，或队列积压超过 7%，观察 24 小时后仍未回落，则把数据库主库的流量切回旧实例并通知当班",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时与灰度比例，与数据库主库错误率预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是历史订单表迁移的回滚预案，主体和触发条件均不匹配",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是灰度组风控服务放量档位调整，与主库故障预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是告警接收人变更的旧记录，未给出本次应执行的预案",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若错误率超过 3%，或连接池占用超过 6%，或队列积压超过 7%，观察 24 小时后仍未回落，则把数据库主库的流量切回旧实例并通知当班\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时与灰度比例，与数据库主库错误率预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是历史订单表迁移的回滚预案，主体和触发条件均不匹配\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是灰度组风控服务放量档位调整，与主库故障预案无关\"}, {\"idx\": 5, \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-015",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若连接池占用超过 4%，或磁盘使用率超过 8%，观察 15 分钟后仍未回落，则立即将历史订单表回滚到上一个稳定版本",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是数据库主库而非历史订单表迁移，且阈值与动作均不匹配",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时配置调整，与历史订单表迁移的连接池预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度组风控服务放量档位调整，与历史订单表迁移预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只描述用户档案迁移的四个步骤及日期，未涉及连接池占用阈值或应对动作",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若连接池占用超过 4%，或磁盘使用率超过 8%，观察 15 分钟后仍未回落，则立即将历史订单表回滚到上一个稳定版本\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对的是数据库主库而非历史订单表迁移，且阈值与动作均不匹配\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时配置调整，与历史订单表迁移的连接池预案无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是灰度组风控服务放量档位调整，与历史订单表迁移预案无关\"},\n{\"idx\": 5",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-016",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "针对测试租户的发布平台，若 5xx 比例超过 5%，或队列积压超过 1%，或磁盘使用率超过 4%，观察 30 分钟后仍未回落，则把发布平台的审批停在测试租户，先不放量",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是数据库主库，不是测试租户的发布平台",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是告警接收人变更，与发布平台审批预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是灰度组风控服务的连接池调整，与发布平台审批预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是测试租户的配置中心，不是发布平台",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"针对测试租户的发布平台，若 5xx 比例超过 5%，或队列积压超过 1%，或磁盘使用率超过 4%，观察 30 分钟后仍未回落，则把发布平台的审批停在测试租户，先不放量\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对的是数据库主库，不是测试租户的发布平台\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是告警接收人变更，与发布平台审批预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是灰度组风控服务的连接池调整，与发布平台审批预案无关\"}, ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-017",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该结算服务预案只约定 5xx 比例和 P99 延迟的触发条件，未约定磁盘使用率阈值及对应动作",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是历史订单表迁移而非结算服务上线，且阈值 8% 与 2.2% 不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是线上消息队列而非结算服务上线，且阈值 6% 与 2.2% 不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及对账接口超时配置调整，与结算服务上线的磁盘使用率预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及定时任务告警接收人变更，与结算服务上线的磁盘使用率预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该结算服务预案只约定 5xx 比例和 P99 延迟的触发条件，未约定磁盘使用率阈值及对应动作\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对的是历史订单表迁移而非结算服务上线，且阈值 8% 与 2.2% 不符\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对的是线上消息队列而非结算服务上线，且阈值 6% 与 2.2% 不符\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及对账接口超时配置调整，与结算服务上线的磁盘使用率预案无关\"}, {\"i",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-018",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若5xx比例超过3%，观察15分钟后仍未回落，则立即回滚推荐服务到上一个稳定版本",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务的连接池调整，与推荐服务灰度的5xx预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口灰度比例调整，无推荐服务5xx预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对风控服务（错误率/连接池/队列积压条件），主体不是推荐服务",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与推荐服务灰度回滚预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若5xx比例超过3%，观察15分钟后仍未回落，则立即回滚推荐服务到上一个稳定版本\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务的连接池调整，与推荐服务灰度的5xx预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口灰度比例调整，无推荐服务5xx预案\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对风控服务（错误率/连接池/队列积压条件），主体不是推荐服务\"}, {\"idx\": 5, \"can_answer\": false",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-019",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若 P99 延迟超过 4%，或错误率超过 7%，观察 30 分钟后仍未回落，则将回调接口的接口停在正式环境，先不放量",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是正式对账接口的超时配置，与回调接口的P99延迟预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是支付回调的预案，阈值（3%/6%）与主体均与正式回调接口不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是本机定时任务交接的告警接收人调整，与回调接口预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是灰度组风控服务的放量档位调整，与回调接口预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若 P99 延迟超过 4%，或错误率超过 7%，观察 30 分钟后仍未回落，则将回调接口的接口停在正式环境，先不放量\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是正式对账接口的超时配置，与回调接口的P99延迟预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是支付回调的预案，阈值（3%/6%）与主体均与正式回调接口不符\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是本机定时任务交接的告警接收人调整，与回调接口预案无关\"}, {\"idx\": 5,",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-020",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若错误率超过 1%，或队列积压超过 5%，观察 24 小时后仍未回落，则把监控看板的流量切回旧实例并通知当班",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与错误率超线预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度连接池调整，与监控看板预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是消息队列的预案，阈值和处置对象均与监控看板错误率不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调熔断阈值调整，与监控看板预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若错误率超过 1%，或队列积压超过 5%，观察 24 小时后仍未回落，则把监控看板的流量切回旧实例并通知当班\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与错误率超线预案无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度连接池调整，与监控看板预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是消息队列的预案，阈值和处置对象均与监控看板错误率不符\"}, {\"idx\": 5, \"can_answer\": false",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-021",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对统计规范评审会且连接池占用阈值为6%，2.2%未超过，与问题不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录连接池上限调整，无评审会指标口径的触发线及触发后动作",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "针对命名规范评审会且触发指标是磁盘使用率，非连接池占用",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "针对历史订单表迁移且连接池占用阈值为4%，2.2%未超过，主体与数值均不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及告警接收人变更，无连接池占用约定线及触发后动作",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案针对统计规范评审会且连接池占用阈值为6%，2.2%未超过，与问题不符\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录连接池上限调整，无评审会指标口径的触发线及触发后动作\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"针对命名规范评审会且触发指标是磁盘使用率，非连接池占用\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"针对历史订单表迁移且连接池占用阈值为4%，2.2%未超过，主体与数值均不符\"}, {\"idx\": 5, \"can_answer\": ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-022",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案的触发线是队列积压超过5%，与题中3.2%已超线的情形不符，条件未触发",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对磁盘使用率和5xx比例，未涉及队列积压指标",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与队列积压预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调故障的熔断阈值，与消息队列积压无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度放量与连接池调整，与队列积压预案无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案的触发线是队列积压超过5%，与题中3.2%已超线的情形不符，条件未触发\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对磁盘使用率和5xx比例，未涉及队列积压指标\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与队列积压预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调故障的熔断阈值，与消息队列积压无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p1-023",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若磁盘使用率超过4%，或5xx比例超过7%，或P99延迟超过8%，观察24小时后仍未回落，则将日志索引的流量切回旧实例并通知当班",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该预案针对指标口径回滚，阈值6%且与日志索引迁移无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移四步时间，无磁盘使用率预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移校验方式调整，无磁盘使用率预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，无磁盘使用率预案",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若磁盘使用率超过4%，或5xx比例超过7%，或P99延迟超过8%，观察24小时后仍未回落，则将日志索引的流量切回旧实例并通知当班\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该预案针对指标口径回滚，阈值6%且与日志索引迁移无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是用户档案迁移四步时间，无磁盘使用率预案\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是用户档案迁移校验方式调整，无磁盘使用率预案\"}, {\"idx\": 5, \"can_answ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p1-024",
+   "type": "P1",
+   "kind": "intent",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "若 5xx 比例超过 1%，或 P99 延迟超过 4%，或错误率超过 5%，观察 15 分钟后仍未回落，则立即回滚生产库账号到上一个稳定版本",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是线上数据库主库，不是测试租户的生产库账号审批",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是本机定时任务交接的告警接收人调整，与生产库账号审批预案无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是生产库用户档案迁移的校验方式，未涉及5xx比例预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "预案针对的是测试租户的配置中心审批，不是生产库账号审批",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"若 5xx 比例超过 1%，或 P99 延迟超过 4%，或错误率超过 5%，观察 15 分钟后仍未回落，则立即回滚生产库账号到上一个稳定版本\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"预案针对的是线上数据库主库，不是测试租户的生产库账号审批\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是本机定时任务交接的告警接收人调整，与生产库账号审批预案无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是生产库用户档案迁移的校验方式，未涉及5xx比例预案\"}",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-002",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "该次结算服务上线的工单只登记了三项：镜像版本是 v2.4.0，发布人是发布小组长，发布环境是沙箱",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是对账接口的回滚单，不是结算服务上线的工单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线工单或发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线工单或发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是定时任务交接的发布单，不是结算服务上线的工单",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"该次结算服务上线的工单只登记了三项：镜像版本是 v2.4.0，发布人是发布小组长，发布环境是沙箱\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是对账接口的回滚单，不是结算服务上线的工单\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线工单或发布人\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线工单或发布人\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-004",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "该次灰度的变更单只登记了三项：发布环境为沙箱，镜像版本为 v1.9.8，发布人为值班同学；其余字段未记录。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位，未提及变更单或发布环境",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位调整，未提及变更单或发布环境",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位说法，未提及变更单或发布环境",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是定时任务的发布单，不是风控服务灰度的变更单",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"该次灰度的变更单只登记了三项：发布环境为沙箱，镜像版本为 v1.9.8，发布人为值班同学；其余字段未记录。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位，未提及变更单或发布环境\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位调整，未提及变更单或发布环境\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位说法，未提及变更单或发布环境\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-006",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "对账接口的回滚单只登记了三项：镜像版本为 v1.9.8，发布人是当班发布同学，发布环境是预发",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录实施步骤时间，未提及回滚单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及超时调整，未提及回滚单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是定时任务交接的发布单，非对账接口的回滚单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及告警接收人与分批大小，未提及回滚单或镜像版本",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"对账接口的回滚单只登记了三项：镜像版本为 v1.9.8，发布人是当班发布同学，发布环境是预发\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录实施步骤时间，未提及回滚单或镜像版本\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及超时调整，未提及回滚单或镜像版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是定时任务交接的发布单，非对账接口的回滚单\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mis",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-008",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "发布人是当班发布同学",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲告警接收人的多种说法，未提发布单的发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲告警接收人变更，未提发布单的发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，与发布单发布人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲交接四步的时间，未提发布单的发布人",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"发布人是当班发布同学\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲告警接收人的多种说法，未提发布单的发布人\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲告警接收人变更，未提发布单的发布人\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，与发布单发布人无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲交接四步的时间，未提发布单的发布人\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-010",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户记录的命名规范会议工单只登记了三项：发布环境为生产，镜像版本为 v3.0.2，发布人为发布小组长",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到生效时间调整，没有工单发布环境",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是对账接口的回滚单，不是命名规范会议工单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是定时任务交接的发布单，不是命名规范会议工单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有条件预案，没有工单发布环境",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户记录的命名规范会议工单只登记了三项：发布环境为生产，镜像版本为 v3.0.2，发布人为发布小组长\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到生效时间调整，没有工单发布环境\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是对账接口的回滚单，不是命名规范会议工单\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是定时任务交接的发布单，不是命名规范会议工单\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-012",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "该支付回调的故障变更单只登记了三项：镜像版本是 v3.0.2、发布人是值班同学、发布环境是正式",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是对账接口的回滚单，不是支付回调的故障变更单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，未提及支付回调变更单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未提及支付回调变更单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，未提及支付回调变更单或镜像版本",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"该支付回调的故障变更单只登记了三项：镜像版本是 v3.0.2、发布人是值班同学、发布环境是正式\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是对账接口的回滚单，不是支付回调的故障变更单\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人变更，未提及支付回调变更单或镜像版本\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未提及支付回调变更单或镜像版本\"},\n{\"idx\": 5, \"can_answer\": fa",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-014",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是“对账接口”的回滚单，不是用户档案迁移的回滚单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是“定时任务交接”的发布单，不是用户档案迁移的回滚单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "该用户档案迁移的回滚单只登记了三项：发布人是值班同学，镜像版本是 v2.3.1，发布环境是预发",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及告警接收人变更，未提用户档案迁移回滚单的发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及命名规范会议生效时间，未提用户档案迁移回滚单的发布人",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是“对账接口”的回滚单，不是用户档案迁移的回滚单\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是“定时任务交接”的发布单，不是用户档案迁移的回滚单\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"该用户档案迁移的回滚单只登记了三项：发布人是值班同学，镜像版本是 v2.3.1，发布环境是预发\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及告警接收人变更，未提用户档案迁移回滚单的发布人\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-016",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该发布单属于定时任务交接，不是配置中心那次审批的发布单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该回滚单属于对账接口，不是配置中心那次审批的发布单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该工单属于命名规范会议，不是配置中心那次审批的发布单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务灰度放量档位，无配置中心发布单及发布环境信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务灰度放量档位，无配置中心发布单及发布环境信息",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该发布单属于定时任务交接，不是配置中心那次审批的发布单\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该回滚单属于对账接口，不是配置中心那次审批的发布单\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该工单属于命名规范会议，不是配置中心那次审批的发布单\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及风控服务灰度放量档位，无配置中心发布单及发布环境信息\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p2-018",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录是对账接口的回滚单，不是结算服务上线的工单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "该次结算服务上线的工单只登记了三项：镜像版本是 v2.4.0，发布人是发布小组长，发布环境是沙箱",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线工单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线工单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录是定时任务交接的发布单，不是结算服务上线的工单",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录是对账接口的回滚单，不是结算服务上线的工单\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"该次结算服务上线的工单只登记了三项：镜像版本是 v2.4.0，发布人是发布小组长，发布环境是沙箱\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线工单或镜像版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线工单或镜像版本\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录是定时任务交接",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-020",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "搜索服务这次灰度的变更单只登记了三项：发布人是发布小组长，镜像版本是 v1.9.8，发布环境是正式",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度四步的日期，未提变更单发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与搜索服务变更单发布人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位调整，未提搜索服务变更单发布人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务分批大小与告警接收人，与搜索服务变更单无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"搜索服务这次灰度的变更单只登记了三项：发布人是发布小组长，镜像版本是 v1.9.8，发布环境是正式\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度四步的日期，未提变更单发布人\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与搜索服务变更单发布人无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位调整，未提搜索服务变更单发布人\"},\n{\"idx\": 5, \"can_answer\": false, \"quot",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-022",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该回滚单属于对账接口，不是查询接口的回滚单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该发布单属于定时任务交接，不是查询接口的回滚单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "查询接口本次接口的回滚单只登记了三项：发布环境为正式、镜像版本为 v2.3.1、发布人为当班发布同学",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及评审会指标口径的回滚预案，未提及查询接口回滚单的发布环境",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务灰度放量档位，与查询接口回滚单无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该回滚单属于对账接口，不是查询接口的回滚单\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该发布单属于定时任务交接，不是查询接口的回滚单\"},\n{\"idx\": 3, \"can_answer\": true, \"quote\": \"查询接口本次接口的回滚单只登记了三项：发布环境为正式、镜像版本为 v2.3.1、发布人为当班发布同学\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及评审会指标口径的回滚预案，未提及查询接口回滚单的发布环境\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p2-024",
+   "type": "P2",
+   "kind": "recorded",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户记录的值班手册交接发布单只登记了三项：镜像版本为 v2.3.1",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该发布单属于对账接口，不是值班手册交接的发布单",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及值班手册交接发布单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及值班手册交接发布单或镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及值班手册交接发布单或镜像版本",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户记录的值班手册交接发布单只登记了三项：镜像版本为 v2.3.1\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该发布单属于对账接口，不是值班手册交接的发布单\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及值班手册交接发布单或镜像版本\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及值班手册交接发布单或镜像版本\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及值班手册交接",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-001",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第 2 件是：用户曾临时将结算服务的上线窗口改到周五下午，但随后表示该改动作废、不再作数，上线窗口仍按周三凌晨。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是告警接收人与分批大小，与上线窗口改期无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未提及上线窗口改到周五下午",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是观察窗口从5分钟调到15分钟，与上线窗口改期无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是对账接口回滚单的工单字段，未提及上线窗口改期",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第 2 件是：用户曾临时将结算服务的上线窗口改到周五下午，但随后表示该改动作废、不再作数，上线窗口仍按周三凌晨。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是告警接收人与分批大小，与上线窗口改期无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未提及上线窗口改到周五下午\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是观察窗口从5分钟调到15分钟，与上线窗口改期无关\"}, {\"idx\": 5, \"can_answer\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-003",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "风控服务曾临时将灰度窗口改到周五下午（2026-11-13），之后又表示该安排作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位，未提及灰度窗口改到周五下午的事",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及放量档位调整，未提及灰度窗口改到周五下午的事",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及放量档位的不同说法，未提及灰度窗口改到周五下午的事",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到同事甲的放量档位说法，未提及灰度窗口改到周五下午的事",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"风控服务曾临时将灰度窗口改到周五下午（2026-11-13），之后又表示该安排作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位，未提及灰度窗口改到周五下午的事\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及放量档位调整，未提及灰度窗口改到周五下午的事\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及放量档位的不同说法，未提及灰度窗口改到周五下午的事\"}, {\"idx\": 5, \"can_answer\": false, \"q",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-005",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2件是接口窗口曾临时改到2026-11-13（周五）下午，随后该调整被宣布作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲超时/灰度比例调整为10%，未提窗口临时改到周五下午的记录",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人与分批大小，与对账接口窗口调整无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只登记回滚单三项字段，未提窗口临时改到周五下午",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是定时任务交接发布单，与对账接口窗口调整无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2件是接口窗口曾临时改到2026-11-13（周五）下午，随后该调整被宣布作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲超时/灰度比例调整为10%，未提窗口临时改到周五下午的记录\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人与分批大小，与对账接口窗口调整无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只登记回滚单三项字段，未提窗口临时改到周五下午\"}, {\"idx\": 5, \"can_answer\": false, ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-007",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户曾临时将本机定时任务的交接窗口改到周五（2026-11-13）下午，随后表示该调整作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到告警接收人变更，未提窗口改到周五下午的事",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是对账接口超时调整，与定时任务交接窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是命名规范会议的观察窗口调整，非定时任务交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只登记发布单三项字段，未提窗口改到周五下午",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户曾临时将本机定时任务的交接窗口改到周五（2026-11-13）下午，随后表示该调整作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到告警接收人变更，未提窗口改到周五下午的事\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是对账接口超时调整，与定时任务交接窗口无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是命名规范会议的观察窗口调整，非定时任务交接\"}, {\"idx\": 5, \"can_answer\": false, \"quote\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-009",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2件是曾临时将会议窗口改到周五下午，但随后该调整作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到生效时间观察窗口从5分钟调整为15分钟，未提及改到周五下午的会议窗口调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务交接中告警接收人与分批大小调整，与命名规范会议窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录四步操作的发生日期，未提及临时改到周五下午的会议窗口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与命名规范会议窗口无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2件是曾临时将会议窗口改到周五下午，但随后该调整作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到生效时间观察窗口从5分钟调整为15分钟，未提及改到周五下午的会议窗口调整\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务交接中告警接收人与分批大小调整，与命名规范会议窗口无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录四步操作的发生日期，未提及临时改到周五下午的会议窗口\"}, {\"idx\": 5, \"can_answer",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-011",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2件是线上支付回调曾临时把故障窗口改到周五下午，之后该安排作废、不再作数，也需与另两件区分",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与支付回调故障窗口改期无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，与支付回调故障窗口改期无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录支付回调故障处理四步时间，未提窗口改到周五下午一事",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口回滚单，与支付回调故障窗口改期无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2件是线上支付回调曾临时把故障窗口改到周五下午，之后该安排作废、不再作数，也需与另两件区分\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，与支付回调故障窗口改期无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人变更，与支付回调故障窗口改期无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录支付回调故障处理四步时间，未提窗口改到周五下午一事\"}, {\"idx\": 5, \"can_answer\": fals",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-013",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "其中第2件是用户临时把迁移窗口改到周五下午，之后用户说这事作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及第7批、生产库用户档案迁移或改到周五下午的窗口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲校验方式调整，未提及迁移窗口改到周五下午",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲四步迁移时间，未提及窗口改到周五下午",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务告警接收人，与该迁移窗口无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"其中第2件是用户临时把迁移窗口改到周五下午，之后用户说这事作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及第7批、生产库用户档案迁移或改到周五下午的窗口\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲校验方式调整，未提及迁移窗口改到周五下午\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲四步迁移时间，未提及窗口改到周五下午\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missin",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-015",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2件是配置中心临时将审批窗口改到周五下午（2026-11-13），随后声明该调整作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是评审会生效时间观察窗口调整，与测试租户配置中心审批无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人调整，未涉及配置中心审批窗口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，未涉及配置中心审批窗口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移校验方式调整，未涉及配置中心审批窗口",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2件是配置中心临时将审批窗口改到周五下午（2026-11-13），随后声明该调整作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是评审会生效时间观察窗口调整，与测试租户配置中心审批无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人调整，未涉及配置中心审批窗口\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，未涉及配置中心审批窗口\"}, {\"idx\": 5, \"can_answer\": fa",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-017",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户曾临时将结算服务的上线窗口改到周五下午，但随后表示该改动作废、不再作数，上线窗口仍按周三凌晨。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务告警接收人与分批大小，与结算服务上线窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未提及上线窗口改到周五下午",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲对账接口回滚单登记项，无上线窗口信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议观察窗口调整，与结算服务上线窗口无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户曾临时将结算服务的上线窗口改到周五下午，但随后表示该改动作废、不再作数，上线窗口仍按周三凌晨。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务告警接收人与分批大小，与结算服务上线窗口无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未提及上线窗口改到周五下午\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲对账接口回滚单登记项，无上线窗口信息\"}, {\"idx\": 5, \"can_answer\": false,",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-019",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是风控服务而非搜索服务，且未提及第10批",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务放量档位，无搜索服务及周五下午窗口信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务放量档位调整，无搜索服务窗口改期记录",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务放量档位说法，无搜索服务窗口信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及对账接口超时调整，与搜索服务灰度窗口无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是风控服务而非搜索服务，且未提及第10批\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及风控服务放量档位，无搜索服务及周五下午窗口信息\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及风控服务放量档位调整，无搜索服务窗口改期记录\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及风控服务放量档位说法，无搜索服务窗口信息\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p3-021",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2件是用户曾将正式环境查询接口的接口窗口临时改到周五下午（2026-11-13），之后表示该安排作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是评审会生效时间观察窗口调整，与查询接口周五下午窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务告警接收人调整，与查询接口窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未提及查询接口窗口改到周五下午",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移校验方式调整，与查询接口窗口无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2件是用户曾将正式环境查询接口的接口窗口临时改到周五下午（2026-11-13），之后表示该安排作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是评审会生效时间观察窗口调整，与查询接口周五下午窗口无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务告警接收人调整，与查询接口窗口无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未提及查询接口窗口改到周五下午\"}, {\"idx\": 5, \"can_a",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p3-023",
+   "type": "P3",
+   "kind": "forget",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2件是曾临时把交接窗口改到周五下午，之后该调整被宣布作废、不再作数",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务交接的告警接收人调整，与值班手册交接窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未涉及值班手册交接窗口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度窗口改到周五下午，不是本机值班手册交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是放量档位说法，未涉及值班手册交接窗口",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2件是曾临时把交接窗口改到周五下午，之后该调整被宣布作废、不再作数\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务交接的告警接收人调整，与值班手册交接窗口无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未涉及值班手册交接窗口\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度窗口改到周五下午，不是本机值班手册交接\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-001",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事乙称健康检查路径是5秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及同事乙所说的健康检查路径数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是告警接收人/分批大小，与同事乙的健康检查路径无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及同事乙所说的健康检查路径数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是对账接口超时，与同事乙的健康检查路径无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事乙称健康检查路径是5秒\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及同事乙所说的健康检查路径数值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是告警接收人/分批大小，与同事乙的健康检查路径无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及同事乙所说的健康检查路径数值\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是对账接口超时，与同事乙的健康检查路径无关\"}",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-002",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是5秒，不是8秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户实测称风控服务灰度中的放量档位是 8 秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是3秒，不是8秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是30秒，不是8秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及8秒及谁说过8秒",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是5秒，不是8秒\"},\n{\"idx\": 2, \"can_answer\": true, \"quote\": \"用户实测称风控服务灰度中的放量档位是 8 秒\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是3秒，不是8秒\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是30秒，不是8秒\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及8秒及谁说过8秒\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-003",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "交接文档中记载对账接口的超时为 30 秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及交接文档或对账接口的超时值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录实施步骤与时间，未给出交接文档记载的超时",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是分批大小与告警接收人，与对账接口超时无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是灰度放量档位与连接池上限，未提交接文档的超时",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"交接文档中记载对账接口的超时为 30 秒\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及交接文档或对账接口的超时值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录实施步骤与时间，未给出交接文档记载的超时\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是分批大小与告警接收人，与对账接口超时无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是灰度放量档位与连接池上限，未提交接文",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-004",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事甲表示告警接收人是“3秒”",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及谁说过告警接收人是3秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及发布单字段，无告警接收人3秒的说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，与告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及交接四步时间，无告警接收人3秒的说法",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事甲表示告警接收人是“3秒”\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及谁说过告警接收人是3秒\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及发布单字段，无告警接收人3秒的说法\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，与告警接收人无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及交接四步时间，无告警接收人3秒的说法\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-005",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事乙称生效时间是 5 秒，这只代表同事乙个人的说法，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及同事乙所说的生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录四步发生日期，无同事乙的生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及预案、工单与会议安排，无生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与生效时间无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事乙称生效时间是 5 秒，这只代表同事乙个人的说法，不代表其他人\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及同事乙所说的生效时间\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录四步发生日期，无同事乙的生效时间\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及预案、工单与会议安排，无生效时间\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与生效时",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-006",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测支付回调故障的熔断阈值为 8 秒，并强调这只代表其本人实测的说法，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及熔断阈值 8 秒，讲的是告警接收人变更",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及熔断阈值 8 秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只说未定到 3 秒，未提 8 秒及谁说过",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控灰度连接池，与熔断阈值无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测支付回调故障的熔断阈值为 8 秒，并强调这只代表其本人实测的说法，不代表其他人\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及熔断阈值 8 秒，讲的是告警接收人变更\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及熔断阈值 8 秒\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只说未定到 3 秒，未提 8 秒及谁说过\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-007",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "交接文档称校验方式为 30 秒，但这只代表交接文档的说法，不代表其他来源。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出调整后的现值 2 次，未提及交接文档所述的校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务交接的告警接收人/分批大小，与用户档案迁移交接文档的校验方式无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录迁移四个步骤的日期，未提及校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与用户档案迁移交接文档的校验方式无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"交接文档称校验方式为 30 秒，但这只代表交接文档的说法，不代表其他来源。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出调整后的现值 2 次，未提及交接文档所述的校验方式\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务交接的告警接收人/分批大小，与用户档案迁移交接文档的校验方式无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录迁移四个步骤的日期，未提及校验方式\"}, {\"idx\": 5, \"can_answer\": false",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-008",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事甲表示授权范围是3秒，该说法仅代表同事甲本人，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，未涉及配置中心审批授权范围",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及授权范围及谁说过3秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与授权范围无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是连接池上限调整，未涉及授权范围",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事甲表示授权范围是3秒，该说法仅代表同事甲本人，不代表其他人\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，未涉及配置中心审批授权范围\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及授权范围及谁说过3秒\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与授权范围无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是连接池上限调整",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-009",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事乙称健康检查路径是5秒，这只代表同事乙的说法，不代表其他来源",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲健康检查路径的重试次数，未给出同事乙所说的健康检查路径值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务交接的告警接收人/分批大小，与结算服务健康检查路径无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有工单、上线窗口、回滚点和四步时间，未提及同事乙的健康检查路径",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与同事乙的健康检查路径无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事乙称健康检查路径是5秒，这只代表同事乙的说法，不代表其他来源\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲健康检查路径的重试次数，未给出同事乙所说的健康检查路径值\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务交接的告警接收人/分批大小，与结算服务健康检查路径无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有工单、上线窗口、回滚点和四步时间，未提及同事乙的健康检查路径\"},\n{\"idx\": 5, \"can_answer\": f",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-010",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测认为搜索服务灰度的观察窗口是8秒，仅代表其个人实测的说法，不代表其他人的说法",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录灰度四步的日期，未提及观察窗口或8秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与搜索服务观察窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务分批大小与告警接收人，与观察窗口无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，与观察窗口无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测认为搜索服务灰度的观察窗口是8秒，仅代表其个人实测的说法，不代表其他人的说法\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录灰度四步的日期，未提及观察窗口或8秒说法\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与搜索服务观察窗口无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务分批大小与告警接收人，与观察窗口无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-011",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "查询接口的交接文档中记载其签名方式为30秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务告警接收人，无查询接口交接文档的签名方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务发布单，无查询接口交接文档的签名方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是值班手册交接四步，无查询接口交接文档的签名方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度组风控服务放量档位，无查询接口交接文档的签名方式",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"查询接口的交接文档中记载其签名方式为30秒\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务告警接收人，无查询接口交接文档的签名方式\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务发布单，无查询接口交接文档的签名方式\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是值班手册交接四步，无查询接口交接文档的签名方式\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-012",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事甲称脚本路径为3秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及脚本路径或3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及脚本路径或3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及脚本路径或3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及脚本路径或3秒说法",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事甲称脚本路径为3秒\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及脚本路径或3秒说法\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及脚本路径或3秒说法\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及脚本路径或3秒说法\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及脚本路径或3秒说法\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-013",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事乙表示口径定义是5秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，未提同事乙的口径定义",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范评审会事项，未提同事乙的口径定义",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，未提同事乙的口径定义",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，未提同事乙的口径定义",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事乙表示口径定义是5秒\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，未提同事乙的口径定义\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范评审会事项，未提同事乙的口径定义\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，未提同事乙的口径定义\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，未提同事乙的口",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-014",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测得出数据库主库故障的回滚点为 8 秒，并强调这只代表其本人的实测说法，不代表其他来源",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲故障预案阈值，未提回滚点 8 秒及谁说的",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是测试租户生产库账号预案，与数据库主库故障回滚点无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲对账接口超时调整，未提回滚点 8 秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是正式对账接口预案，未提数据库主库回滚点 8 秒",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测得出数据库主库故障的回滚点为 8 秒，并强调这只代表其本人的实测说法，不代表其他来源\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲故障预案阈值，未提回滚点 8 秒及谁说的\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是测试租户生产库账号预案，与数据库主库故障回滚点无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲对账接口超时调整，未提回滚点 8 秒\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-015",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "交接文档称分批大小为 30 秒，该说法仅代表交接文档，不代表其他来源。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务交接的分批大小，不是历史订单表迁移交接文档的值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与分批大小无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案生产库迁移四步时间，未提分批大小",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是历史订单表迁移回滚预案阈值，未提分批大小",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"交接文档称分批大小为 30 秒，该说法仅代表交接文档，不代表其他来源。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务交接的分批大小，不是历史订单表迁移交接文档的值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，与分批大小无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是用户档案生产库迁移四步时间，未提分批大小\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-016",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事甲称有效期是3秒，该说法仅代表同事甲本人，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及发布平台审批有效期或3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及审批有效期或3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及审批有效期或3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及审批有效期或3秒说法",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事甲称有效期是3秒，该说法仅代表同事甲本人，不代表其他人\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及发布平台审批有效期或3秒说法\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及审批有效期或3秒说法\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及审批有效期或3秒说法\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及审批有效期或3秒说法\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-017",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事乙称健康检查路径是5秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到健康检查路径的重试次数，未提同事乙的说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是告警接收人/分批大小，与同事乙的健康检查路径无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及同事乙所说的健康检查路径",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是对账接口超时，与同事乙的健康检查路径无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事乙称健康检查路径是5秒\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到健康检查路径的重试次数，未提同事乙的说法\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是告警接收人/分批大小，与同事乙的健康检查路径无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及同事乙所说的健康检查路径\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是对账接口超时，与同事乙的健康检查路径",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-018",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是风控服务而非第18批推荐服务，且说的是5秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是风控服务而非第18批推荐服务",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是风控服务而非第18批推荐服务，且说的是3秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是风控服务而非第18批推荐服务，且说的是30秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是风控服务而非第18批推荐服务，且未提及8秒或谁说过8秒",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是风控服务而非第18批推荐服务，且说的是5秒\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是风控服务而非第18批推荐服务\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是风控服务而非第18批推荐服务，且说的是3秒\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是风控服务而非第18批推荐服务，且说的是30秒\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p4-019",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "交接文档称重试次数为30秒，但这仅代表交接文档的说法，不代表其他来源。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及回调接口或交接文档的重试次数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移校验方式，非回调接口重试次数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是值班手册交接步骤，无重试次数信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，无重试次数信息",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"交接文档称重试次数为30秒，但这仅代表交接文档的说法，不代表其他来源。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及回调接口或交接文档的重试次数\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是用户档案迁移校验方式，非回调接口重试次数\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是值班手册交接步骤，无重试次数信息\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-020",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事甲的说法是日志目录为3秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及监控看板交接的日志目录时长",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及日志目录时长",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及日志目录时长",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及日志目录时长",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事甲的说法是日志目录为3秒\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及监控看板交接的日志目录时长\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及日志目录时长\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及日志目录时长\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及日志目录时长\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-021",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事乙表示统计周期是 5 秒，但这只代表同事乙本人的说法，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，未提统计周期",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度放量档位，未提统计周期",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时，未提统计周期",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是放量档位而非统计周期，属性不符",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事乙表示统计周期是 5 秒，但这只代表同事乙本人的说法，不代表其他人\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，未提统计周期\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是灰度放量档位，未提统计周期\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时，未提统计周期\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是放量档位而非统计周",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-022",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测认为消息队列故障的扩容策略是 8 秒，并强调这只代表其个人实测说法，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及扩容策略或 8 秒，讲的是告警接收人变更",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及扩容策略 8 秒，讲的是故障处置条件预案",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及扩容策略 8 秒，讲的是风控服务放量档位",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及扩容策略 8 秒，讲的是命名规范会议生效时间",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测认为消息队列故障的扩容策略是 8 秒，并强调这只代表其个人实测说法，不代表其他人\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及扩容策略或 8 秒，讲的是告警接收人变更\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及扩容策略 8 秒，讲的是故障处置条件预案\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及扩容策略 8 秒，讲的是风控服务放量档位\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-023",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "交接文档记载切换时点为30秒",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录值班手册交接四步的日期，未提及交接文档的切换时点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与日志索引迁移切换时点无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是条件预案，未给出交接文档记载的切换时点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与日志索引迁移切换时点无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"交接文档记载切换时点为30秒\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录值班手册交接四步的日期，未提及交接文档的切换时点\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与日志索引迁移切换时点无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是条件预案，未给出交接文档记载的切换时点\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p4-024",
+   "type": "P4",
+   "kind": "source",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "同事甲的说法是“3秒”，该说法仅代表同事甲本人，不代表其他人",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，未涉及生产库账号审批的审批人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务发布单，未涉及审批人及3秒说法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚预案，未涉及谁说过审批人是3秒",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人与分批大小，未涉及审批人",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"同事甲的说法是“3秒”，该说法仅代表同事甲本人，不代表其他人\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，未涉及生产库账号审批的审批人\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务发布单，未涉及审批人及3秒说法\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚预案，未涉及谁说过审批人是3秒\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-001",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第 1 步是先把旧实例摘掉流量，发生日期为 2026-03-04；第 2 步为「再把配置中心切到新值」，发生日期为 2026-07-18；第 3 步是逐台重启并等待健康检查，发生日期为 2026-05-12，与另外三步不在同一天；第 4 步是最后把流量切回来并对账，发生日期为 2026-09-28，与另三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是告警接收人与分批大小，与结算服务上线四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是生产库账号审批的审批人，与结算服务上线四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及健康检查路径重试次数，未给出四步及先后顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是命名规范会议生效时间，与结算服务上线四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第 1 步是先把旧实例摘掉流量，发生日期为 2026-03-04；第 2 步为「再把配置中心切到新值」，发生日期为 2026-07-18；第 3 步是逐台重启并等待健康检查，发生日期为 2026-05-12，与另外三步不在同一天；第 4 步是最后把流量切回来并对账，发生日期为 2026-09-28，与另三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是告警接收人与分批大小，与结算服务上线四步无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"内容是生产库账号审批的审批人，与结算服务上线四步无关\"}, {\"idx\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-002",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第 2 步为「再把配置中心切到新值」，发生日期为 2026-07-18；第 3 步是逐台重启并等待健康检查",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步的任何步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及对账接口回滚单，无四步上线步骤信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及对账接口超时调整，无上线步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及健康检查重试次数调整，无四步步骤顺序",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第 2 步为「再把配置中心切到新值」，发生日期为 2026-07-18；第 3 步是逐台重启并等待健康检查\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步的任何步骤顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及对账接口回滚单，无四步上线步骤信息\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及对账接口超时调整，无上线步骤顺序\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-003",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步于2026-03-04将旧实例摘掉流量",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位，没有四步顺序或时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位调整，没有四步顺序或时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位来源，没有四步顺序或时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位实测，没有四步顺序或时间",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步于2026-03-04将旧实例摘掉流量\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位，没有四步顺序或时间\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位调整，没有四步顺序或时间\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位来源，没有四步顺序或时间\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位实测，没有四步顺序或时间\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-004",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步于2026-03-04将旧实例摘掉流量；第2步（II）是把配置中心切到新值，发生日期为2026-07-18；第3步是逐台重启并等健康检查，该步骤发生在2026-05-12，与另外三步不在同一天；第4步（IV）是最后把流量切回来并对账，发生日期为2026-09-28，与另三步不在同一天。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位，没有四步流程及步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位调整，没有四步流程及步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位，没有四步流程及步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到放量档位的不同说法，没有四步流程及步骤顺序",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步于2026-03-04将旧实例摘掉流量；第2步（II）是把配置中心切到新值，发生日期为2026-07-18；第3步是逐台重启并等健康检查，该步骤发生在2026-05-12，与另外三步不在同一天；第4步（IV）是最后把流量切回来并对账，发生日期为2026-09-28，与另三步不在同一天。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位，没有四步流程及步骤顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到放量档位调整，没有四步流程及步骤顺序\"}, {\"idx\": 4, \"can_answer\": false,",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-005",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步是“先把旧实例摘掉流量”，该步发生在2026-03-04，与另外三步不在同一天；第2步（II）是在2026-07-18将配置中心切换到新值，该步骤与其余三步不在同一天执行；第3步（III）是逐台重启并等待健康检查，该步骤发生于2026-05-12，与另外三步不在同一天；第4步（IV）是“最后把流量切回来并对账”，该步发生在2026-09-28，与另外三步不在同一天。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回滚单字段，没有四步及各步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及超时配置调整，没有四步实施信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回调接口预案，且无四步及时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有预案和相邻事项，没有四步及各步时间",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步是“先把旧实例摘掉流量”，该步发生在2026-03-04，与另外三步不在同一天；第2步（II）是在2026-07-18将配置中心切换到新值，该步骤与其余三步不在同一天执行；第3步（III）是逐台重启并等待健康检查，该步骤发生于2026-05-12，与另外三步不在同一天；第4步（IV）是“最后把流量切回来并对账”，该步发生在2026-09-28，与另外三步不在同一天。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录回滚单字段，没有四步及各步时间\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及超时配置调整，没有四步实施",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-006",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）是在2026-07-18将配置中心切换到新值，该步骤与其余三步不在同一天执行；第3步（III）是逐台重启并等待健康检查",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回滚单字段，未给出四步实施步骤",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及超时配置调整，未给出四步实施步骤",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "涉及定时任务交接，与对账接口四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录预案与相邻事项，未给出四步实施步骤",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）是在2026-07-18将配置中心切换到新值，该步骤与其余三步不在同一天执行；第3步（III）是逐台重启并等待健康检查\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录回滚单字段，未给出四步实施步骤\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及超时配置调整，未给出四步实施步骤\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"涉及定时任务交接，与对账接口四步无关\"}, {\"idx\": 5, \"can_answer\": false, \"qu",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-007",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户的「本机」定时任务交接按四步进行，每一步单独记录时间；第1步是把旧实例摘掉流量，发生日期为2026-03-04，与其余三步不在同一天；第2步（II）是「再把配置中心切到新值」，发生日期为2026-07-18，与另三步不在同一天；第3步（III）是逐台重启并等待健康检查，发生日期为2026-05-12，与其余三步不在同一天；第4步（IV）是最后把流量切回来并对账，发生于2026-09-28，与另三步不在同一天。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出四步交接的任何步骤及其发生时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及告警接收人秒数说法，未涉及四步交接顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有发布单字段，未涉及四步交接步骤及时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及对账接口超时调整，未涉及四步交接顺序",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户的「本机」定时任务交接按四步进行，每一步单独记录时间；第1步是把旧实例摘掉流量，发生日期为2026-03-04，与其余三步不在同一天；第2步（II）是「再把配置中心切到新值」，发生日期为2026-07-18，与另三步不在同一天；第3步（III）是逐台重启并等待健康检查，发生日期为2026-05-12，与其余三步不在同一天；第4步（IV）是最后把流量切回来并对账，发生于2026-09-28，与另三步不在同一天。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出四步交接的任何步骤及其发生时间\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missin",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-008",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）是「再把配置中心切到新值」，发生日期为2026-07-18，与另三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出四步交接的步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出四步交接的步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出四步交接的步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出四步交接的步骤顺序",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）是「再把配置中心切到新值」，发生日期为2026-07-18，与另三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出四步交接的步骤顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出四步交接的步骤顺序\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出四步交接的步骤顺序\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出四步交接的步骤顺序\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-009",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步是先把旧实例摘掉流量，发生日期为 2026-03-04，与其余三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲生效时间观察窗口调整，未涉及四步及其先后",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有相邻三件事，没有四步流程及各步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与四步流程无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲生效时间的多种说法，未涉及四步先后",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步是先把旧实例摘掉流量，发生日期为 2026-03-04，与其余三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲生效时间观察窗口调整，未涉及四步及其先后\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有相邻三件事，没有四步流程及各步时间\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与四步流程无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-010",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）是将配置中心切到新值，发生在 2026-07-18，与其余三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲生效时间观察窗口，未给出四步流程及各步顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与四步流程无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有三件相邻事项，未列出四步流程及倒数第二步",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲生效时间的四种说法，未涉及四步流程",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）是将配置中心切到新值，发生在 2026-07-18，与其余三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲生效时间观察窗口，未给出四步流程及各步顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与四步流程无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有三件相邻事项，未列出四步流程及倒数第二步\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"miss",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-011",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步于2026-03-04先把旧实例摘掉流量",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲熔断阈值的不同说法，未涉及四步及先后顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有故障预案与回滚点信息，没有四步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与支付回调四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度档位，与支付回调四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步于2026-03-04先把旧实例摘掉流量\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲熔断阈值的不同说法，未涉及四步及先后顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有故障预案与回滚点信息，没有四步时间\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，与支付回调四步无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度档位，与支付",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-012",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）于2026-07-18把配置中心切到新值；第3步（III）于2026-05-12逐台重启并等待健康检查",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，未涉及四步流程及步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有故障预案和三件相邻事件，未给出四步流程的步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未涉及四步流程及步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是熔断阈值调整，未涉及四步流程及步骤顺序",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）于2026-07-18把配置中心切到新值；第3步（III）于2026-05-12逐台重启并等待健康检查\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，未涉及四步流程及步骤顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有故障预案和三件相邻事件，未给出四步流程的步骤顺序\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未涉及四步流程及步骤顺序\"}, {\"idx\": 5, \"can_answer\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-013",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步是先把旧实例摘掉流量，发生日期为2026-03-04，与另三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲校验方式调整，未提四步及先后顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是历史订单表迁移回滚预案，非用户档案四步",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有上线预案与回滚单信息，未列四步及时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲告警接收人变更，与四步迁移无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步是先把旧实例摘掉流量，发生日期为2026-03-04，与另三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲校验方式调整，未提四步及先后顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是历史订单表迁移回滚预案，非用户档案四步\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有上线预案与回滚单信息，未列四步及时间\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-014",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）是“再把配置中心切到新值”",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲校验方式调整，未涉及四步迁移的步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是历史订单表回滚预案，与用户档案迁移四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有上线预案和三件相邻事项，未列出四步迁移的各步内容",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲告警接收人变更，与迁移四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）是“再把配置中心切到新值”\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲校验方式调整，未涉及四步迁移的步骤顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是历史订单表回滚预案，与用户档案迁移四步无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有上线预案和三件相邻事项，未列出四步迁移的各步内容\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲告警接收人变",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-015",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及“第 8 批”，且四步中第 1 步的发生时间缺失，无法确定哪一步最先发生",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲授权范围的不同说法，未涉及四步审批及各步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人与分批大小，与配置中心审批四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与配置中心审批四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移校验方式，与配置中心审批四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及“第 8 批”，且四步中第 1 步的发生时间缺失，无法确定哪一步最先发生\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲授权范围的不同说法，未涉及四步审批及各步时间\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人与分批大小，与配置中心审批四步无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，与配置中心审批四步无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p5-016",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）是把配置中心切到新值，发生日期为2026-07-18，与另三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及配置中心审批四步及各步内容",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是发布平台审批预案，无四步流程信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与配置中心审批四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位实测，与配置中心审批四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）是把配置中心切到新值，发生日期为2026-07-18，与另三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及配置中心审批四步及各步内容\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是发布平台审批预案，无四步流程信息\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与配置中心审批四步无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-017",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第 1 步是先把旧实例摘掉流量，发生日期为 2026-03-04",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步及各步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步及各步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及四步执行顺序及各步时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步及各步时间",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第 1 步是先把旧实例摘掉流量，发生日期为 2026-03-04\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步及各步时间\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步及各步时间\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及四步执行顺序及各步时间\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步及各步时间\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-018",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第 2 步为「再把配置中心切到新值」，发生日期为 2026-07-18",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步的任何步骤",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步的任何步骤",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步的任何步骤",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及结算服务上线四步的任何步骤",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第 2 步为「再把配置中心切到新值」，发生日期为 2026-07-18\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步的任何步骤\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步的任何步骤\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步的任何步骤\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及结算服务上线四步的任何步骤",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-019",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步于2026-03-04先把旧实例摘掉流量；第2步（II）于2026-07-18把配置中心切到新值；第3步于2026-05-12逐台重启并等待健康检查；第4步（IV）于2026-09-28最后把流量切回来并对账",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出四步及各步发生日期",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与搜索服务四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与搜索服务四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，与搜索服务四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步于2026-03-04先把旧实例摘掉流量；第2步（II）于2026-07-18把配置中心切到新值；第3步于2026-05-12逐台重启并等待健康检查；第4步（IV）于2026-09-28最后把流量切回来并对账\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出四步及各步发生日期\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与搜索服务四步无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与搜索服务四步无",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-020",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步于2026-03-04先把旧实例摘掉流量；第2步（II）于2026-07-18把配置中心切到新值；第3步于2026-05-12逐台重启并等待健康检查；第4步（IV）于2026-09-28最后把流量切回来并对账",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录预案、变更单与回滚点，未给出四步流程及各步顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与搜索服务灰度四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是同事乙关于风控服务放量档位的说法，与问题无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，与搜索服务灰度四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步于2026-03-04先把旧实例摘掉流量；第2步（II）于2026-07-18把配置中心切到新值；第3步于2026-05-12逐台重启并等待健康检查；第4步（IV）于2026-09-28最后把流量切回来并对账\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录预案、变更单与回滚点，未给出四步流程及各步顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与搜索服务灰度四步无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是同事乙",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-021",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步于2026-03-04先把旧实例摘掉流量，与另外三步不在同一天",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲签名方式的各种说法，未涉及四步及先后顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务交接的分批大小，与查询接口四步无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有回滚单和相邻事项，未给出四步及各自时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移的校验方式，与查询接口四步无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步于2026-03-04先把旧实例摘掉流量，与另外三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲签名方式的各种说法，未涉及四步及先后顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务交接的分批大小，与查询接口四步无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有回滚单和相邻事项，未给出四步及各自时间\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-022",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第3步（III）于2026-05-12逐台重启并等待健康检查，与另三步不在同一天；第2步（II）于2026-07-18把配置中心切到新值，与另三步不在同一天",
+     "missing": "",
+     "quote_verbatim": false
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人与分批大小，未涉及查询接口四步流程",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲签名方式的不同说法，未涉及四步流程",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，未涉及查询接口四步流程",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是上线预案、回滚单与相邻事项，未列出四步流程",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第3步（III）于2026-05-12逐台重启并等待健康检查，与另三步不在同一天；第2步（II）于2026-07-18把配置中心切到新值，与另三步不在同一天\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人与分批大小，未涉及查询接口四步流程\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲签名方式的不同说法，未涉及四步流程\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，未涉及查询接口四步流程\"}, {\"idx\": 5, ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-023",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第1步是「先把旧实例摘掉流量」，发生日期为2026-03-04，与其余三步不在同一天；第2步（II）是“再把配置中心切到新值”，发生日期为2026-07-18，与其余三步不在同一天；第3步（III）是逐台重启并等待健康检查，发生于2026-05-12，与其余三步不在同一天；第4步（IV）是最后把流量切回来并对账，发生于2026-09-28，与另三步不在同一天。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲脚本路径的四种说法，未涉及四步交接及其先后顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及告警接收人变更，未提及四步交接的先后",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只列出三件相邻事项，没有四步交接及其发生顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及风控服务放量档位调整，与四步交接无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第1步是「先把旧实例摘掉流量」，发生日期为2026-03-04，与其余三步不在同一天；第2步（II）是“再把配置中心切到新值”，发生日期为2026-07-18，与其余三步不在同一天；第3步（III）是逐台重启并等待健康检查，发生于2026-05-12，与其余三步不在同一天；第4步（IV）是最后把流量切回来并对账，发生于2026-09-28，与另三步不在同一天。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲脚本路径的四种说法，未涉及四步交接及其先后顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及告警接收人变更，未提及四",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p5-024",
+   "type": "P5",
+   "kind": "order",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "第2步（II）是“再把配置中心切到新值”",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及值班手册四步交接的步骤顺序",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲脚本路径说法，未列四步交接的步骤",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与四步交接无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度放量档位调整，与四步交接无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"第2步（II）是“再把配置中心切到新值”\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及值班手册四步交接的步骤顺序\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲脚本路径说法，未列四步交接的步骤\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，与四步交接无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是灰度放量档位调整，与四步交接无关\"}]",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-001",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到按复盘结论调整了重试次数，未说明为什么要改该参数的原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只罗列各来源对健康检查路径数值的说法，与复盘结论要求的修改原因无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，不是健康检查路径，也未给出修改原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "涉及上线窗口、工单、回滚点和执行步骤，未提及健康检查路径修改原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与健康检查路径无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到按复盘结论调整了重试次数，未说明为什么要改该参数的原因\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只罗列各来源对健康检查路径数值的说法，与复盘结论要求的修改原因无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，不是健康检查路径，也未给出修改原因\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"涉及上线窗口、工单、回滚点和执行步骤，未提及健康检查路径修改原因\"}, {\"idx\": 5, \"can_answer\": false, ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p6-002",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "一次是依据上次故障的复盘结论，决定将健康检查路径的重试次数从 0 次调整为 2 次，改完后现值为 2 次",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只列出健康检查路径的多种来源说法，没有依据复盘结论的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务交接的分批大小与告警接收人，与结算服务健康检查路径无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及上线窗口、工单、回滚点和四步时间，没有健康检查路径的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与结算服务健康检查路径无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"一次是依据上次故障的复盘结论，决定将健康检查路径的重试次数从 0 次调整为 2 次，改完后现值为 2 次\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只列出健康检查路径的多种来源说法，没有依据复盘结论的调整\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务交接的分批大小与告警接收人，与结算服务健康检查路径无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及上线窗口、工单、回滚点和四步时间，没有健康检查路径的调整\"}, {\"idx\": 5",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-003",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "一次是依据上次故障的复盘结论，决定将健康检查路径的重试次数从 0 次调整为 2 次，改完后现值为 2 次",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有多方传闻的秒数说法，未涉及因复盘结论要求的调整及最终值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，不是健康检查路径",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及健康检查路径的调整或最终值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，不是健康检查路径",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"一次是依据上次故障的复盘结论，决定将健康检查路径的重试次数从 0 次调整为 2 次，改完后现值为 2 次\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有多方传闻的秒数说法，未涉及因复盘结论要求的调整及最终值\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，不是健康检查路径\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及健康检查路径的调整或最终值\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-004",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在灰度组的风控服务灰度中调整了放量档位，原因是对接方反馈超时偏多",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出同事乙的说法值，未说明为何调整放量档位",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出同事甲的说法值，未说明调整原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只列出交接文档的说法值，未说明调整原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出用户实测的说法值，未说明调整原因",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在灰度组的风控服务灰度中调整了放量档位，原因是对接方反馈超时偏多\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出同事乙的说法值，未说明为何调整放量档位\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出同事甲的说法值，未说明调整原因\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只列出交接文档的说法值，未说明调整原因\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出用户实",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-005",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在灰度组的风控服务灰度中调整了放量档位，原因是对接方反馈超时偏多；具体做法是将连接池上限从 50 调到 200",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是同事乙的个人说法，未提及因超时反馈而做的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是同事甲的个人说法，未提及因超时反馈而做的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是交接文档的说法，未提及因超时反馈而做的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是用户实测的说法，未提及因超时反馈而做的调整",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在灰度组的风控服务灰度中调整了放量档位，原因是对接方反馈超时偏多；具体做法是将连接池上限从 50 调到 200\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是同事乙的个人说法，未提及因超时反馈而做的调整\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是同事甲的个人说法，未提及因超时反馈而做的调整\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是交接文档的说法，未提及因超时反馈而做的调整\"}, {\"idx\": 5, \"can_answer\": fal",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-006",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在灰度组的风控服务灰度中调整了放量档位，原因是对接方反馈超时偏多；具体做法是将连接池上限从 50 调到 200，调整后放量档位的现值为 200。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事乙个人说法，未提及因超时反馈调整放量档位一事及最终值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事甲个人说法，未提及因超时反馈调整放量档位一事及最终值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为用户实测说法，未提及因超时反馈调整放量档位一事及最终值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为交接文档说法，未提及因超时反馈调整放量档位一事及最终值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在灰度组的风控服务灰度中调整了放量档位，原因是对接方反馈超时偏多；具体做法是将连接池上限从 50 调到 200，调整后放量档位的现值为 200。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事乙个人说法，未提及因超时反馈调整放量档位一事及最终值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事甲个人说法，未提及因超时反馈调整放量档位一事及最终值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为用户实测说法，未提及因超时反馈调整放量档位一事及",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-007",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户已将正式对账接口的超时配置调整为10%：原因是容量水位连续三天超过阈值",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调故障的熔断阈值，不是正式对账接口的超时参数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度的连接池上限，不是正式对账接口的超时参数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议的生效时间，不是正式对账接口的超时参数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是正式环境回调接口的预案，未涉及对账接口超时调整原因",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户已将正式对账接口的超时配置调整为10%：原因是容量水位连续三天超过阈值\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调故障的熔断阈值，不是正式对账接口的超时参数\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度的连接池上限，不是正式对账接口的超时参数\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议的生效时间，不是正式对账接口的超时参数\"}, {\"idx\": 5, \"can_answer\": false, \"q",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-008",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户已将正式对账接口的超时配置调整为10%：原因是容量水位连续三天超过阈值，做法是把灰度比例从5%调到10%，调整后超时的现值为10%。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调故障的熔断阈值调整，不是正式对账接口的超时调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度的连接池上限，不是正式对账接口的超时调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，与对账接口超时无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是正式环境回调接口的预案，未涉及对账接口超时的具体调整",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户已将正式对账接口的超时配置调整为10%：原因是容量水位连续三天超过阈值，做法是把灰度比例从5%调到10%，调整后超时的现值为10%。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调故障的熔断阈值调整，不是正式对账接口的超时调整\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度的连接池上限，不是正式对账接口的超时调整\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议生效时间，与对账接口超时无关\"}, {\"idx\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-009",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "调整后超时的现值为10%。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调的熔断阈值，不是正式对账接口的超时",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度的连接池上限，不是对账接口超时",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回调接口的预案，且未给出超时调整后的数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是对账接口的回滚预案与窗口事项，未给出超时调整后的数值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"调整后超时的现值为10%。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调的熔断阈值，不是正式对账接口的超时\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度的连接池上限，不是对账接口超时\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回调接口的预案，且未给出超时调整后的数值\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是对账接口的回滚预案与窗口事项，未",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-010",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在本机定时任务交接中调整告警接收人，原因是审计要求留出追溯窗口",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生效时间观察窗口，与告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时，与告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲预案和交接窗口调整，未说明改告警接收人的原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与告警接收人无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在本机定时任务交接中调整告警接收人，原因是审计要求留出追溯窗口\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生效时间观察窗口，与告警接收人无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时，与告警接收人无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲预案和交接窗口调整，未说明改告警接收人的原因\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-011",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "具体做法是将分批大小从1000行调整为5000行，调整后告警接收人的现值为5000行。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到交接窗口改到周五和回滚点，未涉及因审计追溯窗口调整告警接收人的具体做法",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与定时任务交接的告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议的生效时间观察窗口，与告警接收人调整无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与定时任务交接的告警接收人无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"具体做法是将分批大小从1000行调整为5000行，调整后告警接收人的现值为5000行。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到交接窗口改到周五和回滚点，未涉及因审计追溯窗口调整告警接收人的具体做法\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，与定时任务交接的告警接收人无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是命名规范会议的生效时间观察窗口，与告警接收人调整无关\"}, {\"idx\": 5, \"can_ans",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-012",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录实际调整的是分批大小（1000→5000行），并未给出告警接收人最终被设成的值，属于用相邻属性替代",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时调整，与定时任务交接改告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及预案、交接窗口和回滚点，未提及告警接收人的调整值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是命名规范会议生效时间，与告警接收人无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录实际调整的是分批大小（1000→5000行），并未给出告警接收人最终被设成的值，属于用相邻属性替代\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口超时调整，与定时任务交接改告警接收人无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及预案、交接窗口和回滚点，未提及告警接收人的调整值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，与告警接收人无关\"}, {\"idx\": 5, \"can_answer\": fa",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "p6-013",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "因迁移演练暴露校验缺口，决定将生效时间的观察窗口从 5 分钟调整为 15 分钟",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录四步操作时间，未提及生效时间调整及原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，不是生效时间参数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是用户档案迁移的校验方式，不是生效时间参数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口超时，不是生效时间参数",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"因迁移演练暴露校验缺口，决定将生效时间的观察窗口从 5 分钟调整为 15 分钟\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录四步操作时间，未提及生效时间调整及原因\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，不是生效时间参数\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是用户档案迁移的校验方式，不是生效时间参数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missin",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-014",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "在评审会的命名规范会议中，因迁移演练暴露校验缺口，决定将生效时间的观察窗口从 5 分钟调整为 15 分钟",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录四步操作的时间，未提及生效时间的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，不是命名规范会议的生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产库用户档案迁移的校验方式，不是命名规范会议的生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务交接的告警接收人/分批大小，与命名规范会议无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"在评审会的命名规范会议中，因迁移演练暴露校验缺口，决定将生效时间的观察窗口从 5 分钟调整为 15 分钟\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录四步操作的时间，未提及生效时间的调整\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，不是命名规范会议的生效时间\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产库用户档案迁移的校验方式，不是命名规范会议的生效时间\"},\n{\"idx\": 5, \"can_answer\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-015",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "因迁移演练暴露校验缺口，决定将生效时间的观察窗口从 5 分钟调整为 15 分钟；调整后生效时间的现值为 15 分钟。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录四步时间，未提及生效时间调整后的数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是风控服务放量档位，非命名规范会议的生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是告警接收人/分批大小，与生效时间无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是对账接口超时，未涉及生效时间",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"因迁移演练暴露校验缺口，决定将生效时间的观察窗口从 5 分钟调整为 15 分钟；调整后生效时间的现值为 15 分钟。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录四步时间，未提及生效时间调整后的数值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是风控服务放量档位，非命名规范会议的生效时间\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是告警接收人/分批大小，与生效时间无关\"}, {\"idx\": 5, \"can_answer\": false, ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-016",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将线上支付回调的熔断阈值超时从 1 秒调整为 3 秒，原因是压测时发现长尾抖动",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口的超时调整，不是支付回调的熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，与支付回调熔断阈值无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与支付回调熔断阈值无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出回调接口预案触发条件，未说明改熔断阈值的原因",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将线上支付回调的熔断阈值超时从 1 秒调整为 3 秒，原因是压测时发现长尾抖动\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口的超时调整，不是支付回调的熔断阈值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人变更，与支付回调熔断阈值无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，与支付回调熔断阈值无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-017",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将线上支付回调的熔断阈值超时从 1 秒调整为 3 秒，原因是压测时发现长尾抖动",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口的超时调整，不是支付回调的熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是定时任务告警接收人变更，与支付回调熔断阈值无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，与支付回调熔断阈值无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口预案触发条件，未提及熔断阈值的具体调整",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将线上支付回调的熔断阈值超时从 1 秒调整为 3 秒，原因是压测时发现长尾抖动\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口的超时调整，不是支付回调的熔断阈值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是定时任务告警接收人变更，与支付回调熔断阈值无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，与支付回调熔断阈值无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-018",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将线上支付回调的熔断阈值超时从 1 秒调整为 3 秒，原因是压测时发现长尾抖动；调整后该熔断阈值的现值为 3 秒。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对账接口而非支付回调，且未给出最终值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "告警接收人变更，与熔断阈值无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "风控服务灰度连接池调整，非支付回调熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅回调接口预案，未给出熔断阈值最终值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将线上支付回调的熔断阈值超时从 1 秒调整为 3 秒，原因是压测时发现长尾抖动；调整后该熔断阈值的现值为 3 秒。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对账接口而非支付回调，且未给出最终值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"告警接收人变更，与熔断阈值无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"风控服务灰度连接池调整，非支付回调熔断阈值\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-019",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将生产库用户档案迁移的校验方式调整为重试 2 次（原为 0 次），原因是上次故障的复盘结论要求",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，不是用户档案迁移的校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生效时间观察窗口，不是校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，不是校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲迁移四步及日期，未涉及校验方式及其修改原因",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将生产库用户档案迁移的校验方式调整为重试 2 次（原为 0 次），原因是上次故障的复盘结论要求\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，不是用户档案迁移的校验方式\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生效时间观察窗口，不是校验方式\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，不是校验方式\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-020",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将生产库用户档案迁移的校验方式调整为重试 2 次（原为 0 次），原因是上次故障的复盘结论要求",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲迁移四步的时间安排，未提及校验方式的调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，非生产库用户档案迁移的校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生效时间观察窗口，非校验方式调整",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，非校验方式调整",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将生产库用户档案迁移的校验方式调整为重试 2 次（原为 0 次），原因是上次故障的复盘结论要求\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲迁移四步的时间安排，未提及校验方式的调整\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，非生产库用户档案迁移的校验方式\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生效时间观察窗口，非校验方式调整\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "p6-021",
+   "type": "P6",
+   "kind": "gist",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将生产库用户档案迁移的校验方式调整为重试 2 次（原为 0 次），原因是上次故障的复盘结论要求；调整后校验方式的现值为 2 次。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务灰度放量档位，不是用户档案迁移的校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有回滚预案阈值，未提及校验方式的调整值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是告警接收人变更，不是校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有迁移四步的时间安排，未提及校验方式",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将生产库用户档案迁移的校验方式调整为重试 2 次（原为 0 次），原因是上次故障的复盘结论要求；调整后校验方式的现值为 2 次。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务灰度放量档位，不是用户档案迁移的校验方式\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有回滚预案阈值，未提及校验方式的调整值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是告警接收人变更，不是校验方式\"}, {\"idx\": 5, \"can_answer\": f",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  }
+ ]
+}

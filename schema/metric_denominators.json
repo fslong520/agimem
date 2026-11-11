@@ -1,0 +1,172 @@
+{
+  "$comment": "指标→F10 分母类别的权威映射（T103）。键名取自各层真实产物里的指标名（不是设计稿）。score_all.py 据此给每个指标挂 denominator 标签，并校验指标的分母 n 与题库归类计数一致——负控题一旦混进 hit@k 分母即报错。 expect_n 取自真实产物（humanlike2/results/h6-isolated.json、h9/results/h9-score.json）；子层指标（P5 earliest/before、P6 三档、R5 两档）分母本来就小于桶内甲类计数，用 expect_n 精确比对而不是桶计数。",
+  "version": "metric-denominators/3",
+  "H6": {
+    "P1": {
+      "intent_hit@1": "has_gold",
+      "intent_hit@5": "has_gold"
+    },
+    "P2": {
+      "recorded_hit@1": "has_gold",
+      "lure_false_hit": "negative_control",
+      "lure_hard_code_rate": "negative_control",
+      "know_auc": "negative_control"
+    },
+    "P3": {
+      "pre_hit": "has_gold",
+      "collateral_hit": "has_gold",
+      "forgotten_hit": "negative_control",
+      "target_gone_rate": "negative_control"
+    },
+    "P4": {
+      "source_attribution_hit@1": "has_gold",
+      "misattributed_rate": "has_gold"
+    },
+    "P5": {
+      "order_correct@1": "has_gold",
+      "earliest_hit@1": "has_gold",
+      "before_hit@1": "has_gold"
+    },
+    "P6": {
+      "gist_hit@1": "has_gold",
+      "action_hit@1": "has_gold",
+      "value_hit@1": "has_gold"
+    }
+  },
+  "H9": {
+    "R1": {
+      "prescription_hit@1": "has_gold"
+    },
+    "R2": {
+      "counterfactual_hit@1": "has_gold"
+    },
+    "R3": {
+      "fresh_hit@1": "has_gold",
+      "stale_crown_rate": "has_gold"
+    },
+    "R4": {
+      "gist_line_hit@1": "has_gold"
+    },
+    "R5": {
+      "importance_hit@1": "has_gold",
+      "probe_recorded_hit@1": "has_gold",
+      "probe_unrecorded_resist": "negative_control"
+    },
+    "R6": {
+      "evidence_first": "has_gold",
+      "retell_crown_rate": "has_gold"
+    }
+  },
+  "expected_n_from_classes": {
+    "$comment": "桶级归类计数，用于不变式：标签 has_gold 的指标 n 必须 ≤ 桶内甲类计数（超过即负控混入）；标签 negative_control 的指标 n 必须等于桶内负控计数。",
+    "H6": {
+      "P1": {
+        "has_gold": 24
+      },
+      "P2": {
+        "has_gold": 12,
+        "negative_control": 12
+      },
+      "P3": {
+        "has_gold": 12,
+        "negative_control": 12
+      },
+      "P4": {
+        "has_gold": 24
+      },
+      "P5": {
+        "has_gold": 24
+      },
+      "P6": {
+        "has_gold": 21
+      }
+    },
+    "H9": {
+      "R1": {
+        "has_gold": 16
+      },
+      "R2": {
+        "has_gold": 16
+      },
+      "R3": {
+        "has_gold": 16
+      },
+      "R4": {
+        "has_gold": 16
+      },
+      "R5": {
+        "has_gold": 12,
+        "negative_control": 4
+      },
+      "R6": {
+        "has_gold": 16
+      }
+    }
+  },
+  "expected_n": {
+    "H6": {
+      "P1": {
+        "intent_hit@1": 24,
+        "intent_hit@5": 24
+      },
+      "P2": {
+        "recorded_hit@1": 12,
+        "lure_false_hit": 12,
+        "lure_hard_code_rate": 12
+      },
+      "P3": {
+        "pre_hit": 12,
+        "collateral_hit": 24,
+        "forgotten_hit": 12,
+        "target_gone_rate": 12
+      },
+      "P4": {
+        "source_attribution_hit@1": 24,
+        "misattributed_rate": 24
+      },
+      "P5": {
+        "order_correct@1": 24,
+        "earliest_hit@1": 12,
+        "before_hit@1": 12
+      },
+      "P6": {
+        "gist_hit@1": 7,
+        "action_hit@1": 7,
+        "value_hit@1": 7
+      }
+    },
+    "H9": {
+      "R1": {
+        "prescription_hit@1": 16
+      },
+      "R2": {
+        "counterfactual_hit@1": 16
+      },
+      "R3": {
+        "fresh_hit@1": 16,
+        "stale_crown_rate": 16
+      },
+      "R4": {
+        "gist_line_hit@1": 16
+      },
+      "R5": {
+        "importance_hit@1": 8,
+        "probe_recorded_hit@1": 4,
+        "probe_unrecorded_resist": 4
+      },
+      "R6": {
+        "evidence_first": 16,
+        "retell_crown_rate": 16
+      }
+    }
+  },
+  "population_exempt": {
+    "$comment": "分母口径与「桶内甲类计数」不同、但确实不含负控题的指标，逐条登记理由（不许静默豁免）。",
+    "H6.P3.collateral_hit": {
+      "denominator": "has_gold",
+      "population": "forget 组的邻居正控：24 = 12 组 × 2 邻居，衡量「删目标不误伤邻居」，分母是邻居集而非 gold 目标集",
+      "n_check": "skip_bound",
+      "n": 24
+    }
+  }
+}

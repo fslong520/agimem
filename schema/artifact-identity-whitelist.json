@@ -1,0 +1,140 @@
+{
+ "$comment": "产物身份白名单（T103 产物自证身份）。列在这里的产物是「加身份校验之前生成」的存量产物：判分器遇到它们只提示「可回填」而不阻断。**只登记，不改任何既有产物。**重新生成：python3 score_all.py --gen-identity-whitelist",
+ "version": "artifact-identity-whitelist/1",
+ "date": "2026-11-11",
+ "legacy_paths": [
+  "/home/fslong/Documents/agimem/humanlike2/results/h6-isolated-v4-polluted.json",
+  "/home/fslong/Documents/agimem/humanlike2/results/h6-isolated.json",
+  "/home/fslong/Documents/agimem/h9/results/h9-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/mem0/h9-score-top20.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/mem0/h6-score-top20.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/mem0/h9-score-top5.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/mem0/h6-score-top5.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261111/mem0/h9-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261111/mem0/h6-INVALID-no-forget.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261111/mem0/h6-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261111/rsrs/h6-isolated.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h9-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h6-INVALID-no-forget.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h6-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/rsrs/h9-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/rsrs/h6-isolated.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0-obsolete-id-in-text/h9-score.json",
+  "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0-obsolete-id-in-text/h6-score.json"
+ ],
+ "legacy_detail": [
+  {
+   "repo": "agimem",
+   "path": "humanlike2/results/h6-isolated-v4-polluted.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "agimem",
+   "path": "humanlike2/results/h6-isolated.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "agimem",
+   "path": "h9/results/h9-score.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/mem0/h9-score-top20.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/mem0/h6-score-top20.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/mem0/h9-score-top5.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/mem0/h6-score-top5.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261111/mem0/h9-score.json",
+   "layer": "h9",
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261111/mem0/h6-INVALID-no-forget.json",
+   "layer": "h6",
+   "note": "未自证身份（存量产物，只登记不改）；INVALID 产物（no-forget 旧跑法），仅供追溯"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261111/mem0/h6-score.json",
+   "layer": "h6",
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261111/rsrs/h6-isolated.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/mem0/h9-score.json",
+   "layer": "h9",
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/mem0/h6-INVALID-no-forget.json",
+   "layer": "h6",
+   "note": "未自证身份（存量产物，只登记不改）；INVALID 产物（no-forget 旧跑法），仅供追溯"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/mem0/h6-score.json",
+   "layer": "h6",
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/rsrs/h9-score.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/rsrs/h6-isolated.json",
+   "layer": null,
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/mem0-obsolete-id-in-text/h9-score.json",
+   "layer": "h9",
+   "note": "未自证身份（存量产物，只登记不改）"
+  },
+  {
+   "repo": "respire-benchmark",
+   "path": "results/campaign-20261110/mem0-obsolete-id-in-text/h6-score.json",
+   "layer": "h6",
+   "note": "未自证身份（存量产物，只登记不改）"
+  }
+ ],
+ "already_stamped": [],
+ "counts": {
+  "legacy": 18,
+  "already_stamped": 0
+ }
+}

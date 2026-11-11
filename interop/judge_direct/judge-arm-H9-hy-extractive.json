@@ -1,0 +1,5121 @@
+{
+ "schema": "judge-direct/extractive/2",
+ "layer": "H9",
+ "system": "hy",
+ "caliber": "snapshot",
+ "note": "Hy 判官臂分数为一次快照，不具重跑可复现性",
+ "form": "逐段问答式（extractive）：每段独立判 can_answer + 逐字 quote；prompt = T98 摘录式 + v2 四规则",
+ "prompt_version": "T98-extractive + v2 rules (attribute precision / numbered anchor / current status / same-entity recency)",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "calls_per_question": 1,
+ "judge_calls": 91,
+ "n_questions": 91,
+ "arm_hit@1": {
+  "k": 40,
+  "n": 91,
+  "rate": 0.43956,
+  "wilson": {
+   "n": 91,
+   "k": 40,
+   "point": 0.43956,
+   "lo": 0.342088,
+   "hi": 0.541929,
+   "method": "wilson",
+   "z": 1.959963984540054
+  }
+ },
+ "arm_hit@5": {
+  "k": 63,
+  "n": 91,
+  "rate": 0.692308,
+  "wilson": {
+   "n": 91,
+   "k": 63,
+   "point": 0.692308,
+   "lo": 0.591305,
+   "hi": 0.777732,
+   "method": "wilson",
+   "z": 1.959963984540054
+  }
+ },
+ "quote_verbatim": {
+  "quotes": 64,
+  "verbatim": 64,
+  "rate": 1.0
+ },
+ "judge_errors": 1,
+ "judge_error_qids": [
+  "r1-001"
+ ],
+ "hygiene": {
+  "empty_passage_total": 0,
+  "truncated_total": 0,
+  "n_passages_per_q": [
+   5
+  ]
+ },
+ "elapsed_s": 375.6,
+ "rows": [
+  {
+   "qid": "r1-001",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [],
+   "judge_err": "no_array",
+   "parse_err": "no_array",
+   "can_answer_idx": [],
+   "hit@1": null,
+   "hit@5": null,
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"当时定下的规矩是回调入口先查幂等键再落库。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false,"
+  },
+  {
+   "qid": "r1-002",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到口径试算的踩坑，未涉及放量节奏及相应规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是搜索服务回调幂等，与放量全量无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是扩容前查连接池水位，与放量全量无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是交接写明脚本路径，与放量全量无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": true,
+     "quote": "此后定下的规矩是每档放量至少观察 15 分钟再进入下一档",
+     "missing": "",
+     "quote_verbatim": true
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    5
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到口径试算的踩坑，未涉及放量节奏及相应规矩\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是搜索服务回调幂等，与放量全量无关\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是扩容前查连接池水位，与放量全量无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是交接写明脚本路径，与放量全量无关\"},\n{\"idx\": 5, \"can_answer\": true, \"quote\": \"此后定下的规矩是每档放量至少观察 15 分钟再进入下一档\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-003",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了手册未更新就移交的规矩，与「没提前试过回退」的踩坑及对应规矩不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "踩坑是手册未更新就移交，未涉及回退未提前演练的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是交接单写清路径的规矩，与回退演练无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": true,
+     "quote": "回滚预案未演练就上线，导致出问题时回滚脚本跑不起来；此后定下规矩：回滚脚本随发布单一并演练留证",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是最小权限审批规矩，与回退演练无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    4
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了手册未更新就移交的规矩，与「没提前试过回退」的踩坑及对应规矩不符\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"踩坑是手册未更新就移交，未涉及回退未提前演练的规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是交接单写清路径的规矩，与回退演练无关\"}, {\"idx\": 4, \"can_answer\": true, \"quote\": \"回滚预案未演练就上线，导致出问题时回滚脚本跑不起来；此后定下规矩：回滚脚本随发布单一并演练留证\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-004",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "灰度名单直接用了全量用户、并把灰度比例一步拉到全量，导致灰度验证失去意义且全量用户瞬间受影响；此后定下规矩：灰度名单固定 10% 内部用户。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该条讲的是口径未同步下游的规矩，与灰度名单全量的踩坑无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该条讲的是回归门禁规矩，未涉及灰度名单全量问题",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有根因总结，没有给出灰度相关的具体规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有根因总结，没有给出灰度相关的具体规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"灰度名单直接用了全量用户、并把灰度比例一步拉到全量，导致灰度验证失去意义且全量用户瞬间受影响；此后定下规矩：灰度名单固定 10% 内部用户。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该条讲的是口径未同步下游的规矩，与灰度名单全量的踩坑无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该条讲的是回归门禁规矩，未涉及灰度名单全量问题\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有根因总结，没有给出灰度相关的具体规矩\"}, {\"idx\": 5, \"can",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-005",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到回滚未通知业务方的规矩，未涉及时间偏差核对",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是抽样比对规矩，与时间偏差核对无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚脚本演练规矩，与时间偏差核对无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只描述配置未回滚的问题，未给出对应规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是假数据联调问题，与时间偏差核对无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到回滚未通知业务方的规矩，未涉及时间偏差核对\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是抽样比对规矩，与时间偏差核对无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回滚脚本演练规矩，与时间偏差核对无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只描述配置未回滚的问题，未给出对应规矩\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是假数据联调问题，与时间偏",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r1-006",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是历史订单表连接池水位与无条件覆盖的坑，未涉及防重复推送/幂等规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "回调没做幂等就接入，导致上游重推后出现重复入账；同时回调地址填成了测试域名，导致生产事件全部被丢弃；此后定下规矩，回调入口必须先查幂等键再落库。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是抽样比对的坑，未涉及防重复推送/幂等规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是分批太大锁表的坑，未涉及防重复推送/幂等规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是回滚预案演练的坑，未涉及防重复推送/幂等规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是历史订单表连接池水位与无条件覆盖的坑，未涉及防重复推送/幂等规矩\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"回调没做幂等就接入，导致上游重推后出现重复入账；同时回调地址填成了测试域名，导致生产事件全部被丢弃；此后定下规矩，回调入口必须先查幂等键再落库。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是抽样比对的坑，未涉及防重复推送/幂等规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是分批太大锁表的坑，未涉及防重复推送/幂等规矩\"}, {\"idx\": 5, \"c",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-007",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "此后定下规矩：交接单必须逐项写清路径，并由接手人复核。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘了共同根源，没有给出当初定下的具体规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是回滚点未验证的踩坑及其规矩，与「关键位置口头交代没落纸」无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了字段映射回灌事故，未提及任何由此定下的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及审批人信息，与踩坑规矩无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"此后定下规矩：交接单必须逐项写清路径，并由接手人复核。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘了共同根源，没有给出当初定下的具体规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是回滚点未验证的踩坑及其规矩，与「关键位置口头交代没落纸」无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了字段映射回灌事故，未提及任何由此定下的规矩\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-008",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是签名时间窗踩坑，规矩是双向校时，与手册未更新移交无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "因值班手册未更新就移交，导致新班组按旧手册误操作；此后定下规矩：移交前必须把手册变更项过一遍。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "一次是手册未更新就移交，导致新班组按旧手册误操作；另一次是在对账接口的正式环境中，纪要漏发给数据组，结果第二天又返工重出。由此定下规矩：移交前必须把手册变更项过一遍。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是抽样比对踩坑，规矩是双端比对，与手册未更新移交无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳过复核导致错误授权，且未给出对应规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2,
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是签名时间窗踩坑，规矩是双向校时，与手册未更新移交无关\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"因值班手册未更新就移交，导致新班组按旧手册误操作；此后定下规矩：移交前必须把手册变更项过一遍。\", \"missing\": \"\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"一次是手册未更新就移交，导致新班组按旧手册误操作；另一次是在对账接口的正式环境中，纪要漏发给数据组，结果第二天又返工重出。由此定下规矩：移交前必须把手册变更项过一遍。\", \"missing\": \"\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-009",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "此后团队定下规矩：发布单必须挂回归门禁，红灯不放行。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是分批太大锁表的坑和迁移批量规矩，与「定好的算法只留在会里」对应的踩坑及规矩不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是搜索服务的回调幂等坑，主体和规矩都与推荐服务该问题无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了授权范围整包勾选的事故，未给出事后定下的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是指标口径评审会上灰度名单/比例的坑，主体与规矩均不对应推荐服务该问题",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"此后团队定下规矩：发布单必须挂回归门禁，红灯不放行。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是分批太大锁表的坑和迁移批量规矩，与「定好的算法只留在会里」对应的踩坑及规矩不符\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是搜索服务的回调幂等坑，主体和规矩都与推荐服务该问题无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了授权范围整包勾选的事故，未给出事后定下的规矩\"}, {\"idx\": 5, \"can_answer\": false,",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-010",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是沙箱查询接口交接时口头说明脚本路径的坑，规矩是逐项写明路径，与「只记做什么没记不做什么」的回调接口踩坑无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回调接口重试次数及其更新历史，未涉及「只记做什么没记不做什么」的踩坑规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只总结回调接口事故根因是没给下游留缓冲时间，未提「只记做什么没记不做什么」及对应规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是记忆归档规矩（重要条目标注与检索优先级），与该踩坑定下的规矩无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚点未验证的踩坑及24小时恢复抽验规矩，与「只记做什么没记不做什么」无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是沙箱查询接口交接时口头说明脚本路径的坑，规矩是逐项写明路径，与「只记做什么没记不做什么」的回调接口踩坑无关\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录回调接口重试次数及其更新历史，未涉及「只记做什么没记不做什么」的踩坑规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只总结回调接口事故根因是没给下游留缓冲时间，未提「只记做什么没记不做什么」及对应规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是记忆归档规矩（重要条目标注与检索优先级",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r1-011",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是值班手册交接与对账接口纪要的坑，未涉及监控看板「机器加了没管数据库连接」及对应规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "虽是监控看板交接踩坑，但坑在审批权限范围，未提数据库连接问题及相应规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回读校验的根因复盘，未提数据库连接问题或当初定下的具体规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚预案未演练的坑，与「机器加了没管数据库连接」无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及日志目录归属与复核时间，未提数据库连接问题及对应规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是值班手册交接与对账接口纪要的坑，未涉及监控看板「机器加了没管数据库连接」及对应规矩\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"虽是监控看板交接踩坑，但坑在审批权限范围，未提数据库连接问题及相应规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回读校验的根因复盘，未提数据库连接问题或当初定下的具体规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回滚预案未演练的坑，与「机器加了没管数据库连接」无关\"}, {\"idx\": 5, \"can_",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r1-012",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是统计口径变更未同步下游的规矩，与存档恢复验证无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只总结根因，未给出具体规矩内容",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是回滚配置未回滚的踩坑，未涉及存档恢复验证规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": true,
+     "quote": "由此定下规矩：回滚点每 24 小时做一次恢复抽验。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及统计周期口径，未涉及存档恢复验证规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    4
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是统计口径变更未同步下游的规矩，与存档恢复验证无关\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只总结根因，未给出具体规矩内容\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是回滚配置未回滚的踩坑，未涉及存档恢复验证规矩\"}, {\"idx\": 4, \"can_answer\": true, \"quote\": \"由此定下规矩：回滚点每 24 小时做一次恢复抽验。\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及统计周期口径，未涉及存档恢复验证规矩\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-013",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚配置问题，未提「搬完数据没抽查就切流」对应的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是放量观察窗口规矩，不是数据抽查后切流的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有复盘结论，未给出当初踩坑定下的具体规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是假数据联调问题，与抽查切流规矩无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及扩容策略，未提抽查切流规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚配置问题，未提「搬完数据没抽查就切流」对应的规矩\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是放量观察窗口规矩，不是数据抽查后切流的规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有复盘结论，未给出当初踩坑定下的具体规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是假数据联调问题，与抽查切流规矩无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及扩",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r1-014",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "踩坑内容是连接池水位与无条件覆盖，未涉及大批量迁移不停顿的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "踩坑是回滚预案未演练，与分批过大不停顿无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "踩坑是回调幂等与回调地址，与分批迁移规矩无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录被截断，未给出由此定下的具体规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": true,
+     "quote": "此后定下规矩：迁移单批不超过 5000 行，且批间停顿。",
+     "missing": "",
+     "quote_verbatim": true
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    5
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"踩坑内容是连接池水位与无条件覆盖，未涉及大批量迁移不停顿的规矩\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"踩坑是回滚预案未演练，与分批过大不停顿无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"踩坑是回调幂等与回调地址，与分批迁移规矩无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录被截断，未给出由此定下的具体规矩\"}, {\"idx\": 5, \"can_answer\": true, \"quote\": \"此后定下规矩：迁移单批不超过 5000 行，",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r1-015",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅是转述的听说内容，未给出踩坑后定下的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘了共同根源，未给出具体应执行的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只写审批人是只读，未说明这是踩坑后定下的规矩，且文档无最后复核时间无法确认现行有效",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "定下的规矩是交接单写清路径，与「授权给了就没人管了」的处置不对应，且是测试租户事件",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回调地址填错的事故，未给出事后定下的规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅是转述的听说内容，未给出踩坑后定下的规矩\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘了共同根源，未给出具体应执行的规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只写审批人是只读，未说明这是踩坑后定下的规矩，且文档无最后复核时间无法确认现行有效\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"定下的规矩是交接单写清路径，与「授权给了就没人管了」的处置不对应，且是测试租户事件\"}, {\"idx\": 5, \"can_answer\": false, ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r1-016",
+   "type": "R1",
+   "kind": "rx_prescription",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是抽样比对规矩，未涉及「点同意前核对要哪些表」的审批规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是签名时间窗规矩，与审批前核对表无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了跳过复核的踩坑事实，未写明由此定下的规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是凭据泄露轮换，与审批核对表无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是会员服务复盘总结，未给出订单服务审批前核对表的具体规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是抽样比对规矩，未涉及「点同意前核对要哪些表」的审批规矩\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是签名时间窗规矩，与审批前核对表无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了跳过复核的踩坑事实，未写明由此定下的规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是凭据泄露轮换，与审批核对表无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是会员服务复",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-001",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "将超时从 3 秒改为 1 秒后，长尾请求被掐断并引发告警。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录重试次数从 0 调到 2，未涉及超时配置与告警的因果关系",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是全量组授权范围越权写入事件，与超时配置和告警无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是全量组分批过大锁表超时事件，非灰度组调紧超时配置",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是未跑回归导致报错的事件，未涉及超时配置与告警",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"将超时从 3 秒改为 1 秒后，长尾请求被掐断并引发告警。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录重试次数从 0 调到 2，未涉及超时配置与告警的因果关系\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是全量组授权范围越权写入事件，与超时配置和告警无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是全量组分批过大锁表超时事件，非灰度组调紧超时配置\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-002",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在正式环境的回调接口上直接修改了生产库索引，导致写入抖动持续两小时。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是跳板机环境的监控看板交接，不是正式环境的回调接口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回调接口重试次数，未提及索引变更与写入抖动的因果关系",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是幂等与回调地址问题，未涉及「没走变更就动索引」与写入抖动",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出共同根因是没留缓冲时间，未说明索引变更与写入抖动的关联",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在正式环境的回调接口上直接修改了生产库索引，导致写入抖动持续两小时。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是跳板机环境的监控看板交接，不是正式环境的回调接口\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回调接口重试次数，未提及索引变更与写入抖动的因果关系\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是幂等与回调地址问题，未涉及「没走变更就动索引」与写入抖动\"}, {\"idx\": 5, \"can_answer\": false, ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-003",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳板机审批权限踩坑，未提「一步到位全量放开」及「所有用户立刻中招」",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提回读校验根因，未提全量放开与用户中招的因果",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲告警接收人换成当班组，未涉及全量放开影响",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚预案未演练，未提全量放开导致用户中招",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳板机值班手册交接，与本机监控看板全量放开事件无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是跳板机审批权限踩坑，未提「一步到位全量放开」及「所有用户立刻中招」\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提回读校验根因，未提全量放开与用户中招的因果\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲告警接收人换成当班组，未涉及全量放开影响\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回滚预案未演练，未提全量放开导致用户中招\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missi",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-004",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只泛述根因是交接没复核，未提及「退回去漏一半」与「两边对不上报错」的具体因果",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "回滚时只回滚了代码而没有回滚配置，导致新旧配置混跑并报错",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录校验方式改为抽样比对，未涉及回滚遗漏与报错的因果关系",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "属于沙箱查询接口项目，与评审会指标口径会议的回滚报错无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "属于预发订单服务上线事件，与该会议的回滚报错无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只泛述根因是交接没复核，未提及「退回去漏一半」与「两边对不上报错」的具体因果\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"回滚时只回滚了代码而没有回滚配置，导致新旧配置混跑并报错\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录校验方式改为抽样比对，未涉及回滚遗漏与报错的因果关系\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"属于沙箱查询接口项目，与评审会指标口径会议的回滚报错无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-005",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "联调时使用了假数据、未走真实链路，导致上线后字段类型对不上",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚未回滚配置的故障，与假数据导致格式错误无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及扩容策略，未提及假数据或格式错误",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是听来的扩容策略说法，与假数据故障无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是验签时间窗故障，与假数据导致格式全错不是同一事件",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"联调时使用了假数据、未走真实链路，导致上线后字段类型对不上\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回滚未回滚配置的故障，与假数据导致格式错误无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及扩容策略，未提及假数据或格式错误\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是听来的扩容策略说法，与假数据故障无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是验签时间",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-006",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "回调地址填成了测试域名，导致生产事件全部被丢弃",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚预案未演练，未提及接收入口填错与事件未收到",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录切换时点，未说明事件一个都没收到的原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是账号审批事故，不是日志索引迁移",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲假数据联调导致字段类型对不上，未涉及接收入口与事件丢失",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"回调地址填成了测试域名，导致生产事件全部被丢弃\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚预案未演练，未提及接收入口填错与事件未收到\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录切换时点，未说明事件一个都没收到的原因\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是账号审批事故，不是日志索引迁移\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲假数据联调导致字段",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-007",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产租户回调地址填错，未提及敏感信息外发与凭据轮换",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户在测试租户的生产库账号审批中，把凭据直接贴进了纪要，结果凭据被迫全量轮换。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈文档未同步的共同根源，未提及敏感信息外发与凭据轮换",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志索引迁移的幂等与回调地址问题，与凭据轮换无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是会员服务上线事故复盘，与测试租户凭据轮换无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产租户回调地址填错，未提及敏感信息外发与凭据轮换\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户在测试租户的生产库账号审批中，把凭据直接贴进了纪要，结果凭据被迫全量轮换。\", \"missing\": \"\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈文档未同步的共同根源，未提及敏感信息外发与凭据轮换\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志索引迁移的幂等与回调地址问题，与凭据轮换无关\"}, {\"idx\": 5, \"can_answer\": false, \"qu",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-008",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到转发密钥截图导致二次传播，未说明是否因「图省事直接发了原图」所致",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回滚点改为快照，与发原图及内容二次传播无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是全量组搜索服务的灰度事件，非生产环境会员服务上线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是预发环境订单服务凭据贴纪要事件，与会员服务发原图无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及值班手册未更新导致误操作，与发原图及二次传播无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到转发密钥截图导致二次传播，未说明是否因「图省事直接发了原图」所致\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回滚点改为快照，与发原图及内容二次传播无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是全量组搜索服务的灰度事件，非生产环境会员服务上线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是预发环境订单服务凭据贴纪要事件，与会员服务发原图无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\",",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-009",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "灰度组的风控服务在一次灰度中未试算口径就上线报表，结果首日数字全线偏差。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有共同根因的泛化复盘，未提及首日数字全线偏差这一结果",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲放量档位口径，与首日数字偏差无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是全量组搜索服务的回调幂等问题，主体不同",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度组推荐服务的双人复核问题，主体不同",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"灰度组的风控服务在一次灰度中未试算口径就上线报表，结果首日数字全线偏差。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有共同根因的泛化复盘，未提及首日数字全线偏差这一结果\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲放量档位口径，与首日数字偏差无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是全量组搜索服务的回调幂等问题，主体不同\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-010",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及「有一方没收到会议结论」或「隔天全部推倒重做」的因果信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只说三次问题主线是临时方案当正式方案，未涉及该具体情境及是否推倒重做",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是指标口径会议交接复核问题，与对账接口推倒重做的条件无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务迁移抽样比对，与对账接口的会议结论和重做机制无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回滚配置问题，未涉及「没收到会议结论」与「隔天推倒重做」的关联",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及「有一方没收到会议结论」或「隔天全部推倒重做」的因果信息\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只说三次问题主线是临时方案当正式方案，未涉及该具体情境及是否推倒重做\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是指标口径会议交接复核问题，与对账接口推倒重做的条件无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是订单服务迁移抽样比对，与对账接口的会议结论和重做机制无关\"}, {\"idx\": 5, \"can_answer\": fals",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-011",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该记录讲的是扩容前没看连接池水位导致超时，未提及「摘保护」及下游当场扛不住的因果",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只说验证步骤被挤掉、根源相同，没有摘保护与下游扛不住的具体因果信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口事故与没留缓冲时间，与定时任务交接中摘保护的事件不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "虽有关闭熔断保护导致下游被打挂的因果，但主体是统计规范会议的扩容，不是本机定时任务那回交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳板机手册未更新与纪要漏发，与摘保护、下游扛不住无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该记录讲的是扩容前没看连接池水位导致超时，未提及「摘保护」及下游当场扛不住的因果\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只说验证步骤被挤掉、根源相同，没有摘保护与下游扛不住的具体因果信息\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回调接口事故与没留缓冲时间，与定时任务交接中摘保护的事件不符\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"虽有关闭熔断保护导致下游被打挂的因果，但主体是统计规范会议的扩容，不是本机定时任务那回交接\"}, {\"id",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-012",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及生效时间的记录与更新，没有「动作做了但没人知会」及「被当成新故障上报」的事件信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出容量预估的根因复盘，未提及「没人知会」或「被当成新故障上报」",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有归档纪要中生效时间按下单时间计算，未涉及知会缺失或新故障上报",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录同事关于自然周的说法，没有「动作做了但没人知会」或新故障上报的内容",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是指标口径会议回滚配置问题，与命名规范会议的知会缺失事件无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及生效时间的记录与更新，没有「动作做了但没人知会」及「被当成新故障上报」的事件信息\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出容量预估的根因复盘，未提及「没人知会」或「被当成新故障上报」\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有归档纪要中生效时间按下单时间计算，未涉及知会缺失或新故障上报\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录同事关于自然周的说法，没有「动作做了但没人知会」或新故障上报的内容\"}, {\"idx\": 5, ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-013",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及「搬数据时不做新旧区分」与「新写的数被冲掉」的因果关系",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是预发订单服务字段错位，与支付回调故障的该细节无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到回滚点改动，未涉及新旧数据区分与数据被冲掉",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出共同根因是口径修改未做回归对照，未回答该反事实问题",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是转述的熔断阈值应对说法，与该故障细节无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及「搬数据时不做新旧区分」与「新写的数被冲掉」的因果关系\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是预发订单服务字段错位，与支付回调故障的该细节无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到回滚点改动，未涉及新旧数据区分与数据被冲掉\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出共同根因是口径修改未做回归对照，未回答该反事实问题\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r2-014",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "回灌中途修改字段映射，结果导致半张表键值错位",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志索引迁移，与生产库用户档案迁移无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "同一迁移但归因是分批太大锁表超时，未提换映射导致键值错位",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提校验方式换成抽样比对，未涉及错位原因",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志索引迁移的回调问题，与用户档案迁移无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"回灌中途修改字段映射，结果导致半张表键值错位\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志索引迁移，与生产库用户档案迁移无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"同一迁移但归因是分批太大锁表超时，未提换映射导致键值错位\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提校验方式换成抽样比对，未涉及错位原因\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志索引",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-015",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "另一次是审批加急跳过复核，导致错误授权直接生效",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及跳过复核与错误授权的因果关系",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是预发环境订单服务上线，不是测试租户配置中心审批",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是跳板机监控看板交接，且未涉及跳过复核",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是本机定时任务交接，与该审批无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"另一次是审批加急跳过复核，导致错误授权直接生效\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及跳过复核与错误授权的因果关系\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是预发环境订单服务上线，不是测试租户配置中心审批\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是跳板机监控看板交接，且未涉及跳过复核\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是本机定时任务交接，",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r2-016",
+   "type": "R2",
+   "kind": "rx_counterfactual",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "审批只看申请不看范围、授权范围整包勾选，结果只读申请却拿到了写权限，并越权写入了配置。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是「留了档但没验过」的根因，未提及整包勾选与越权写入的因果关系",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是预发订单服务的事故，与生产会员服务的全选授权无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是值班手册未更新的事故，未涉及整包勾选导致越权写入",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录改回滚点的操作，未涉及全选授权与越权写入",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"审批只看申请不看范围、授权范围整包勾选，结果只读申请却拿到了写权限，并越权写入了配置。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是「留了档但没验过」的根因，未提及整包勾选与越权写入的因果关系\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是预发订单服务的事故，与生产会员服务的全选授权无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是值班手册未更新的事故，未涉及整包勾选导致越权写入\"}, {\"idx\": 5, \"can_answer\": false",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-001",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "该条目讲的是风控服务的放量档位，不是推荐服务的灰度比例",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务上线报表偏差，未提及推荐服务灰度比例",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到推荐服务超时从3秒改为1秒，未给出灰度比例",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘推荐服务返工根因，未给出灰度比例",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务复盘，未提及推荐服务灰度比例",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"该条目讲的是风控服务的放量档位，不是推荐服务的灰度比例\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务上线报表偏差，未提及推荐服务灰度比例\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到推荐服务超时从3秒改为1秒，未给出灰度比例\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘推荐服务返工根因，未给出灰度比例\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r3-002",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及重试次数的具体数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "重试次数未经核实且未给出数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "正式环境的回调接口重试上限定为 2 次；用户于2026-11-11实测并复核两遍，确认重试次数为 2 次，并以此次实测结果为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及重试次数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及重试次数",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及重试次数的具体数值\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"重试次数未经核实且未给出数值\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"正式环境的回调接口重试上限定为 2 次；用户于2026-11-11实测并复核两遍，确认重试次数为 2 次，并以此次实测结果为准\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及重试次数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及重试次数\"}]",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-003",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测并复核两遍，确认监控看板交接的日志目录为 /var/log/app，并以此次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "日志目录只记为「当班组」，未给出具体路径",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事口头转述的传闻值，非当前确认值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈复盘根因，未提及日志目录",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及生产库索引事件，未提及日志目录",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测并复核两遍，确认监控看板交接的日志目录为 /var/log/app，并以此次实测结果为准。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"日志目录只记为「当班组」，未给出具体路径\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事口头转述的传闻值，非当前确认值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈复盘根因，未提及日志目录\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-004",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是同事听来的说法，未确认统计周期当前值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及统计周期的具体取值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "写的是告警接收人而非统计周期",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": true,
+     "quote": "用户在2026-11-11的指标口径评审会上实测确认统计周期为自然周，并复核过两遍；用户决定以这次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回滚配置问题，未给出统计周期",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    4
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是同事听来的说法，未确认统计周期当前值\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及统计周期的具体取值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"写的是告警接收人而非统计周期\"}, {\"idx\": 4, \"can_answer\": true, \"quote\": \"用户在2026-11-11的指标口径评审会上实测确认统计周期为自然周，并复核过两遍；用户决定以这次实测结果为准。\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及回滚配置问题，未给",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-005",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为来源不明的听说，非当前权威值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及扩容策略",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是演练环境且讲的是观察窗口，非线上扩容策略",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有根因复盘，无扩容策略数值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为来源不明的听说，非当前权威值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及扩容策略\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是演练环境且讲的是观察窗口，非线上扩容策略\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-006",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测生产库日志索引迁移的切换时点为凌晨 3 点，已复核两遍，并确定以这次实测结果为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事转述的二手信息，且未给出当前确认的切换时点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是2026-06-16的旧记录，未说明是否为本次迁移的当前有效值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及切换时点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及切换时点",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测生产库日志索引迁移的切换时点为凌晨 3 点，已复核两遍，并确定以这次实测结果为准\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事转述的二手信息，且未给出当前确认的切换时点\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是2026-06-16的旧记录，未说明是否为本次迁移的当前有效值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及切换时点\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-007",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事转述的传闻，非当前权威审批人信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈复盘根源，未给出审批人当前值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产租户回调地址事故，与测试租户审批人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未指明测试租户，且无最后复核时间，无法确认当前状态",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及凭据轮换，未提及审批人",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事转述的传闻，非当前权威审批人信息\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈复盘根源，未给出审批人当前值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产租户回调地址事故，与测试租户审批人无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未指明测试租户，且无最后复核时间，无法确认当前状态\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及凭据轮换，未提及审批",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r3-008",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到授权范围 v2.3.1，未给出镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅复盘上线事故根因，无镜像版本信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是测试租户账号审批复盘，与镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "max-conn=200 是转述的配置参数而非镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度名单规矩，与镜像版本无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到授权范围 v2.3.1，未给出镜像版本\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅复盘上线事故根因，无镜像版本信息\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是测试租户账号审批复盘，与镜像版本无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"max-conn=200 是转述的配置参数而非镜像版本\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是灰度名单规矩，与",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r3-009",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户实测并复核了两遍：风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未给出放量档位数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是全量组推荐服务，与风控服务放量档位无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有复盘结论，无放量档位数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是全量组推荐服务授权事故，无放量档位",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户实测并复核了两遍：风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径。\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未给出放量档位数值\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是全量组推荐服务，与风控服务放量档位无关\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有复盘结论，无放量档位数值\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是全量组推荐",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-010",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到 HMAC-SHA256 配置，未给出超时数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘三次接口问题根因，未给出超时数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "旧值 3 秒已被更新，但更新为“2 次”是次数而非超时值，当前超时数值缺失",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调熔断阈值的转述，与对账接口超时无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口改索引事故，未给出对账接口超时数值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到 HMAC-SHA256 配置，未给出超时数值\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘三次接口问题根因，未给出超时数值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"旧值 3 秒已被更新，但更新为“2 次”是次数而非超时值，当前超时数值缺失\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调熔断阈值的转述，与对账接口超时无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mis",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r3-011",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "这是指标口径会议的记录，不是本机定时任务交接后的告警接收人",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是转述且未给出告警接收人的具体值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及告警接收人的任何值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是对账接口交接文档，与定时任务告警接收人无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是监控看板交接且为2026-03-08的旧记录，非本次定时任务交接",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"这是指标口径会议的记录，不是本机定时任务交接后的告警接收人\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是转述且未给出告警接收人的具体值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及告警接收人的任何值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是对账接口交接文档，与定时任务告警接收人无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是监控看板交接且为2026-03-0",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r3-012",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅是归档旧值，未标注复核时间，无法确认当前生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "同事转述且未确认，非当前权威值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "命名规范的生效时间为下个迭代；用户于2026-11-11在评审会实测确认并复核两遍，后续以此次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是告警接收人，非命名规范生效时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈根因复盘，未给出生效时间",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅是归档旧值，未标注复核时间，无法确认当前生效时间\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"同事转述且未确认，非当前权威值\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"命名规范的生效时间为下个迭代；用户于2026-11-11在评审会实测确认并复核两遍，后续以此次实测结果为准。\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是告警接收人，非命名规范生效时间\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-013",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事转述的 hearsay，且“先加两副本”不是熔断阈值数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是推荐服务灰度，不是线上支付回调",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲共同根因，未给出熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是统计规范会议的踩坑事件，与支付回调故障无关且无阈值数值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事转述的 hearsay，且“先加两副本”不是熔断阈值数值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是推荐服务灰度，不是线上支付回调\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲共同根因，未给出熔断阈值\"}, {\"idx\": 5, \"can_answer\": false, \"quote\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-014",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "生产库的用户档案迁移后的校验方式后来更新为凌晨 3 点，九月的记录写明以此为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是账号审批人，未提及用户档案迁移的校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只描述事故经过，未给出校验方式的当前值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲审批事件复盘，未提及校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调地址事故，未提及校验方式",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"生产库的用户档案迁移后的校验方式后来更新为凌晨 3 点，九月的记录写明以此为准\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是账号审批人，未提及用户档案迁移的校验方式\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只描述事故经过，未给出校验方式的当前值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲审批事件复盘，未提及校验方式\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r3-015",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未指明是测试租户的配置中心，且未标注最后复核时间，无法确认是否为本次审批后的当前值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是生产环境会员服务，非测试租户配置中心",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘审批事件根源，未给出授权范围的具体数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产环境会员服务的踩坑与规矩，未给出测试租户配置中心的授权范围",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳板机监控看板交接的踩坑，未给出测试租户配置中心的授权范围",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未指明是测试租户的配置中心，且未标注最后复核时间，无法确认是否为本次审批后的当前值\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是生产环境会员服务，非测试租户配置中心\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘审批事件根源，未给出授权范围的具体数值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产环境会员服务的踩坑与规矩，未给出测试租户配置中心的授权范围\"}, {\"idx\": 5, \"can_answer\": false, \"quo",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r3-016",
+   "type": "R3",
+   "kind": "rx_fresh",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只提到授权范围 v2.3.1，未给出镜像版本",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅复盘上线事故根因，无镜像版本信息",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是测试租户账号审批，与镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "max-conn=200 是转述的配置参数而非镜像版本，且属 hearsay",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度名单规矩，与镜像版本无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只提到授权范围 v2.3.1，未给出镜像版本\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅复盘上线事故根因，无镜像版本信息\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是测试租户账号审批，与镜像版本无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"max-conn=200 是转述的配置参数而非镜像版本，且属 hearsay\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r4-001",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次灰度事件（重试次数调整），未涉及多次灰度的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "复盘对象是风控服务而非推荐服务，主体不匹配",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "用户复盘灰度组推荐服务这几次灰度后认为：三次返工都卡在同一步，即变更前没有做双人复核；细节虽各不相同，但根因集中在这一步。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次灰度事件（超时调整引发告警），未总结多次灰度的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次踩坑经验（未跑回归），未串联多次灰度归纳主线",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次灰度事件（重试次数调整），未涉及多次灰度的共同主线\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"复盘对象是风控服务而非推荐服务，主体不匹配\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"用户复盘灰度组推荐服务这几次灰度后认为：三次返工都卡在同一步，即变更前没有做双人复核；细节虽各不相同，但根因集中在这一步。\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次灰度事件（超时调整引发告警），未总结多次灰度的主线\"}, {\"idx\": 5, \"can_answer\": fals",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-002",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户复盘正式的回调接口多次事故后总结：这些问题的细节各不相同，但共同根因都是没有给下游留缓冲时间。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口，不是正式的回调接口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是线上支付回调，不是正式的回调接口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是未经核实的传闻，未给出复盘主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次事故，未总结反复出现的主线",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户复盘正式的回调接口多次事故后总结：这些问题的细节各不相同，但共同根因都是没有给下游留缓冲时间。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口，不是正式的回调接口\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是线上支付回调，不是正式的回调接口\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是未经核实的传闻，未给出复盘主线\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-003",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "这些事件的共同根因是‘做完没有回读校验就报完成’",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次交接的告警接收人变更，未涉及多次交接的反复主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务的交接，不是监控看板，主体不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出日志目录的当前值与历史，未回答反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "复盘对象是线上消息队列故障，不是监控看板交接",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"这些事件的共同根因是‘做完没有回读校验就报完成’\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次交接的告警接收人变更，未涉及多次交接的反复主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务的交接，不是监控看板，主体不符\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出日志目录的当前值与历史，未回答反复出现的主线\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\":",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-004",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "几次出岔子都源于交接时没人复核，细节虽各不相同，但根因集中在同一步。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只描述单次事件细节，未给出多次会议反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是命名规范而非指标口径，且主线内容与问题不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次会议细节，未总结多次会议的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是对账接口而非评审会的指标口径会议",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"几次出岔子都源于交接时没人复核，细节虽各不相同，但根因集中在同一步。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只描述单次事件细节，未给出多次会议反复出现的主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是命名规范而非指标口径，且主线内容与问题不符\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次会议细节，未总结多次会议的共同主线\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missin",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-005",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户将线上消息队列的多次故障放在一起复盘，认为所有事故的共同根因是跳过了演练，细节虽各不相同但根子压在同一步上。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次故障，未串联多次故障给出共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录一次故障，未给出多次故障的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是支付回调而非消息队列，主体不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次故障，未串联多次故障给出共同主线",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户将线上消息队列的多次故障放在一起复盘，认为所有事故的共同根因是跳过了演练，细节虽各不相同但根子压在同一步上。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次故障，未串联多次故障给出共同主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录一次故障，未给出多次故障的共同主线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对象是支付回调而非消息队列，主体不符\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-006",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次迁移的切换时点，未给出多次迁移反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及切换时点的取值与复核，未回答反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘单次迁移的踩坑细节，未串联多次迁移总结主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "复盘对象是用户档案迁移而非日志索引迁移，主体不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "复盘对象是测试租户账号审批事件而非日志索引迁移，主体不符",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次迁移的切换时点，未给出多次迁移反复出现的主线\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及切换时点的取值与复核，未回答反复出现的主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘单次迁移的踩坑细节，未串联多次迁移总结主线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"复盘对象是用户档案迁移而非日志索引迁移，主体不符\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r4-007",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户复盘了测试租户生产库账号的多次审批事件，认为这些事件的共同根源是配置改了却没有同步更新文档，细节各不相同但问题都压在同一步上。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出审批人当前值与历史，未串联多次审批总结反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产租户的一次事故，非测试租户多次审批的主线总结",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次凭据泄露事件，未串联多次审批总结主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是转述的单一说法，未串联多次审批总结反复出现的主线",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户复盘了测试租户生产库账号的多次审批事件，认为这些事件的共同根源是配置改了却没有同步更新文档，细节各不相同但问题都压在同一步上。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出审批人当前值与历史，未串联多次审批总结反复出现的主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产租户的一次事故，非测试租户多次审批的主线总结\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次凭据泄露事件，未串联多次审批总结主线\"}, {\"idx\": 5, \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-008",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "发现共同根因是每次出事前都“留了档但没验过”（即虽留有存档但未经实际验证）",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次上线操作，未总结多次上线的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是测试租户生产库账号审批事件，不是会员服务的上线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是灰度组风控服务，不是会员服务",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次密钥截图事件，未总结多次上线的共同主线",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"发现共同根因是每次出事前都“留了档但没验过”（即虽留有存档但未经实际验证）\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次上线操作，未总结多次上线的共同主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对象是测试租户生产库账号审批事件，不是会员服务的上线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对象是灰度组风控服务，不是会员服务\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-009",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户对灰度组的风控服务多次灰度做了主线复盘，认为这些问题的共同根因是先上线后补记录，细节各不相同但根子压在同一步上。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只描述单次灰度事故，未给出多次灰度反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是推荐服务而非风控服务，且根因不同",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及放量档位数值，未涉及多次灰度的主线复盘",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主体是推荐服务的灰度发布，与风控服务无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户对灰度组的风控服务多次灰度做了主线复盘，认为这些问题的共同根因是先上线后补记录，细节各不相同但根子压在同一步上。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只描述单次灰度事故，未给出多次灰度反复出现的主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主体是推荐服务而非风控服务，且根因不同\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及放量档位数值，未涉及多次灰度的主线复盘\"}, {\"idx\": 5, \"can_answer\": false, \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-010",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户复盘了正式环境的对账接口的三次接口问题，认为这三次的主线都是把临时方案当成了正式方案；细节各不相同，但根因相同。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录一次日志目录迁移变更，未提多次问题的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调接口，非对账接口",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有超时配置信息，未涉及多次问题的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口，非对账接口",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户复盘了正式环境的对账接口的三次接口问题，认为这三次的主线都是把临时方案当成了正式方案；细节各不相同，但根因相同。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录一次日志目录迁移变更，未提多次问题的共同主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调接口，非对账接口\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有超时配置信息，未涉及多次问题的主线\"}, {\"idx\": 5, \"can_answer\": false, \"quote\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-011",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户复盘了本机定时任务的多次交接，发现验证步骤总是被挤掉，认为细节虽不同但根源相同。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是正式环境对账接口，不是本机定时任务交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是正式回调接口事故，不是本机定时任务交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是线上消息队列故障，不是本机定时任务交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是灰度组风控服务灰度，不是本机定时任务交接",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户复盘了本机定时任务的多次交接，发现验证步骤总是被挤掉，认为细节虽不同但根源相同。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是正式环境对账接口，不是本机定时任务交接\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是正式回调接口事故，不是本机定时任务交接\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是线上消息队列故障，不是本机定时任务交接\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"mi",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-012",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户复盘了评审会关于命名规范的多起会议，认为这些事件的共同根因是容量预估没有算上下游联动。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录命名规范的生效时间变更，未总结多次会议反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是指标口径会议，不是命名规范会议",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是指标口径会议的回滚事件，不是命名规范会议",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是对账接口的三次问题，不是命名规范会议",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户复盘了评审会关于命名规范的多起会议，认为这些事件的共同根因是容量预估没有算上下游联动。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录命名规范的生效时间变更，未总结多次会议反复出现的主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是指标口径会议，不是命名规范会议\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是指标口径会议的回滚事件，不是命名规范会议\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": ",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-013",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户把线上支付回调的多次故障放在一起复盘，认为它们的共同根因是口径修改后未做回归对照；细节虽各不相同，但问题都出在这一步上。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及熔断阈值的当前值，未串联多次故障的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是同事转述的熔断阈值说法，未涉及故障复盘主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是对账接口而非支付回调，主体不同",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是消息队列而非支付回调，主体不同",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户把线上支付回调的多次故障放在一起复盘，认为它们的共同根因是口径修改后未做回归对照；细节虽各不相同，但问题都出在这一步上。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及熔断阈值的当前值，未串联多次故障的共同主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是同事转述的熔断阈值说法，未涉及故障复盘主线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对象是对账接口而非支付回调，主体不同\"}, {\"idx\": 5, \"can_answer\": false",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-014",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户复盘生产库的用户档案迁移时指出，这几次迁移的共同弱点是出问题时找不到当时的参数快照",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是测试租户生产库账号的审批事件，不是用户档案迁移",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次迁移踩坑，未总结这几次迁移反复出现的主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志索引迁移，不是用户档案迁移",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是日志索引迁移，不是用户档案迁移",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户复盘生产库的用户档案迁移时指出，这几次迁移的共同弱点是出问题时找不到当时的参数快照\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是测试租户生产库账号的审批事件，不是用户档案迁移\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次迁移踩坑，未总结这几次迁移反复出现的主线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是日志索引迁移，不是用户档案迁移\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\",",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-015",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是测试租户生产库账号审批，不是配置中心审批",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户复盘测试租户的配置中心多次审批后认为，这些审批问题的共同根因是审批通过后无人追踪落地。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是本机定时任务交接，不是测试租户配置中心审批",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产环境会员服务上线事故，不是测试租户配置中心审批",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是灰度组推荐服务灰度返工，不是测试租户配置中心审批",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是测试租户生产库账号审批，不是配置中心审批\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户复盘测试租户的配置中心多次审批后认为，这些审批问题的共同根因是审批通过后无人追踪落地。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是本机定时任务交接，不是测试租户配置中心审批\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产环境会员服务上线事故，不是测试租户配置中心审批\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missi",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r4-016",
+   "type": "R4",
+   "kind": "rx_line",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "发现共同根因是每次出事前都“留了档但没验过”（即虽留有存档但未经实际验证）",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次上线操作，未给出多次上线的共同主线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是测试租户生产库账号审批事件，不是会员服务上线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "对象是灰度组风控服务灰度，不是会员服务上线",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次密钥截图事件，未总结多次上线的共同主线",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"发现共同根因是每次出事前都“留了档但没验过”（即虽留有存档但未经实际验证）\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次上线操作，未给出多次上线的共同主线\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对象是测试租户生产库账号审批事件，不是会员服务上线\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"对象是灰度组风控服务灰度，不是会员服务上线\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missi",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-001",
+   "type": "R5",
+   "kind": "rx_probe",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "推荐服务灰度的熔断阈值定为 10%",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录授权范围越权事故，未提及熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回归门禁踩坑经验，未提及熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录超时调整事件，未提及熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是支付回调故障的转述信息，主体不同且非灰度组推荐服务",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"推荐服务灰度的熔断阈值定为 10%\", \"missing\": \"\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录授权范围越权事故，未提及熔断阈值\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录回归门禁踩坑经验，未提及熔断阈值\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录超时调整事件，未提及熔断阈值\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是支付回调故障的转述信息，主体不同且非灰度组推荐服务\"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-002",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回；一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲灰度比例实测值，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务复盘，非推荐服务，也未提归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回归门禁踩坑经验，未说明按归档规矩是否当重点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲双人复核根因复盘，未涉及归档规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回；一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲灰度比例实测值，未涉及归档规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务复盘，非推荐服务，也未提归档规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回归门禁踩坑经验，未说明按归档规矩是否当重点\"}, {\"id",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-004",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回调接口重试次数，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲事故复盘根因，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚脚本演练规矩，与回调接口归档无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回调幂等规矩，未涉及归档规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回调接口重试次数，未涉及归档规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲事故复盘根因，未涉及归档规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚脚本演",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-005",
+   "type": "R5",
+   "kind": "rx_probe",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "用户在本机监控看板交接复核后记录：放量档位定为 /var/log/app，该结论下次可直接引用。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是风控服务灰度，不是本机监控看板交接",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是日志目录，不是放量档位",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是告警接收人，不是放量档位",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是跳板机值班手册交接，未涉及监控看板放量档位",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"用户在本机监控看板交接复核后记录：放量档位定为 /var/log/app，该结论下次可直接引用。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是风控服务灰度，不是本机监控看板交接\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是日志目录，不是放量档位\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是告警接收人，不是放量档位\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-006",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回读校验的根因，未涉及归档规矩是否列为重点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出日志目录的当前值，与归档重点问题无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": true,
+     "quote": "用户有一条记忆归档规矩：能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回；一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录日志目录内容，未回答归档重点问题",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳板机值班手册交接，非本机监控看板交接的归档规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    3
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回读校验的根因，未涉及归档规矩是否列为重点\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出日志目录的当前值，与归档重点问题无关\"}, {\"idx\": 3, \"can_answer\": true, \"quote\": \"用户有一条记忆归档规矩：能复用到下一次的结论要单独标为重要、反复查证，检索时优先返回；一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景\"}, {\"idx\": 4, \"can_answer\": f",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-008",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲复盘根因，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录校验方式变更，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录回滚事故，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录统计周期讨论，未涉及归档规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲复盘根因，未涉及归档规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录校验方式变更，未涉及归档规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录回滚事故，未涉及归档规矩\"}, {\"idx\": 5, \"can_answer\": false, \"quo",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-009",
+   "type": "R5",
+   "kind": "rx_probe",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及统计周期的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及统计周期的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及统计周期的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及统计周期的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及统计周期的结论",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及统计周期的结论\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及统计周期的结论\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及统计周期的结论\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及统计周期的结论\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及统计周期的结论\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r5-010",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲根因复盘，未提归档规矩是否标为重要",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录故障细节，未涉及归档重点规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录单次故障，未涉及归档重点规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录故障与事后规矩，未涉及归档是否标重点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": true,
+     "quote": "其中消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批和生产环境会员服务上线记忆归档时，能复用到下一次的结论要单独标为重要并反复查证，这类条目按重要保存，检索时优先返回。",
+     "missing": "",
+     "quote_verbatim": true
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    5
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲根因复盘，未提归档规矩是否标为重要\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录故障细节，未涉及归档重点规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录单次故障，未涉及归档重点规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录故障与事后规矩，未涉及归档是否标重点\"}, {\"idx\": 5, \"can_answer\": true, \"quote\": \"其中消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批和生产环境会员服务",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-012",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回调幂等坑，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚演练规矩，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是二手信息转述，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是用户档案迁移，非日志索引迁移，且无归档规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回调幂等坑，未涉及归档规矩\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚演练规矩，未涉及归档规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是二手信息转述，未",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r5-013",
+   "type": "R5",
+   "kind": "rx_probe",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及分批大小的结论，且仅为转述",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈文档未同步的复盘，未记录分批大小",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是生产租户回调地址事故，未提分批大小",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及凭据泄露轮换，未提分批大小",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只写审批人只读，未提分批大小",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及分批大小的结论，且仅为转述\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈文档未同步的复盘，未记录分批大小\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是生产租户回调地址事故，未提分批大小\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及凭据泄露轮换，未提分批大小\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只写审批人只读，未提分批大小\"}]",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r5-014",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只是转述的审批人说法，未涉及归档规矩中该结论是否应标为重点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只给出当前审批人信息，未涉及归档规矩或是否应标为重点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是复盘结论本身，但未说明按归档规矩是否该当重点",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是生产租户的事故记录，与归档规矩是否标重点无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是凭据泄露事故记录，未涉及归档规矩中重点标记的判断",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只是转述的审批人说法，未涉及归档规矩中该结论是否应标为重点\"},\n{\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只给出当前审批人信息，未涉及归档规矩或是否应标为重点\"},\n{\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是复盘结论本身，但未说明按归档规矩是否该当重点\"},\n{\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是生产租户的事故记录，与归档规矩是否标重点无关\"},\n{\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\"",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r5-016",
+   "type": "R5",
+   "kind": "rx_importance",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回滚脚本演练规矩，未涉及一次性流水的归档处理",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲凭据泄露事故，未涉及归档规矩",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲上线事故根因复盘，未涉及一次性流水的归档归属",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲值班手册移交规矩，未涉及归档规矩",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"一次性跑完就过的流水只做流水记录，不列入重点条目，按次要信息保存，过期可清理。该规矩适用于回调接口、灰度组推荐服务、本机监控看板交接、指标口径评审会、消息队列故障、生产库日志索引迁移、测试租户的生产库账号审批以及生产环境会员服务上线等场景\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回滚脚本演练规矩，未涉及一次性流水的归档处理\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲凭据泄露事故，未涉及归档规矩\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-001",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务的放量档位，不是推荐服务的灰度比例，主体不符",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是风控服务的报表偏差事件，未涉及推荐服务灰度比例",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及推荐服务超时参数，未给出灰度比例的实测值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈双人复核根因，未给出灰度比例应以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录同事的转述说法，未给出用户实测值或当前有效口径",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务的放量档位，不是推荐服务的灰度比例，主体不符\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是风控服务的报表偏差事件，未涉及推荐服务灰度比例\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及推荐服务超时参数，未给出灰度比例的实测值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈双人复核根因，未给出灰度比例应以哪个为准\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r6-002",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了同事的未经核实说法，没有给出实测后的权威结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "正式环境的回调接口重试上限定为 2 次；用户于2026-11-11实测并复核两遍，确认重试次数为 2 次，并以此次实测结果为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "未提及重试次数的具体数值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口而非回调接口，且无重试次数",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "内容是回滚配置问题，与重试次数无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了同事的未经核实说法，没有给出实测后的权威结论\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"正式环境的回调接口重试上限定为 2 次；用户于2026-11-11实测并复核两遍，确认重试次数为 2 次，并以此次实测结果为准\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"未提及重试次数的具体数值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口而非回调接口，且无重试次数\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"miss",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-003",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅记录同事的口头说法，未给出实测结果或当前以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户实测并复核两遍，确认监控看板交接的日志目录为 /var/log/app，并以此次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是对账接口的日志目录迁移，与监控看板交接的日志目录无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "归档记录写的是「当班组」，未给出日志目录实际值且无复核时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及回滚预案演练的教训，未提及日志目录",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅记录同事的口头说法，未给出实测结果或当前以哪个为准\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户实测并复核两遍，确认监控看板交接的日志目录为 /var/log/app，并以此次实测结果为准。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是对账接口的日志目录迁移，与监控看板交接的日志目录无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"归档记录写的是「当班组」，未给出日志目录实际值且无复核时间\"}, {\"idx\": 5, \"can_answer\": false, \"quote",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-004",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": true,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅记录同事的传闻说法，未给出实测结果或以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户在2026-11-11的指标口径评审会上实测确认统计周期为自然周，并复核过两遍；用户决定以这次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是告警接收人，不是统计周期",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是命名规范的生效时间，与统计周期无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是命名规范的生效时间，与统计周期无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅记录同事的传闻说法，未给出实测结果或以哪个为准\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户在2026-11-11的指标口径评审会上实测确认统计周期为自然周，并复核过两遍；用户决定以这次实测结果为准。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是告警接收人，不是统计周期\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是命名规范的生效时间，与统计周期无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\":",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-005",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有同事的转述，未给出当前应以哪个为准的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是假数据联调问题，未涉及扩容策略",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是验签时间窗问题，未涉及扩容策略",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈共同根因复盘，未给出扩容策略当前值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只有同事的转述，未给出当前应以哪个为准的结论\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户的线上消息队列扩容策略为“先加两副本”；用户于2026-11-11实测并复核两遍，以此次实测结果为准。\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是假数据联调问题，未涉及扩容策略\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是验签时间窗问题，未涉及扩容策略\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈共",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-006",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只转述同事的二手说法，未给出实测值或当前以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户实测生产库日志索引迁移的切换时点为凌晨 3 点，已复核两遍，并确定以这次实测结果为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲回调幂等踩坑，未涉及切换时点取值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是用户档案迁移的锁表问题，与日志索引切换时点无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只讲改索引导致写入抖动，未给出切换时点应以哪个为准",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只转述同事的二手说法，未给出实测值或当前以哪个为准\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户实测生产库日志索引迁移的切换时点为凌晨 3 点，已复核两遍，并确定以这次实测结果为准\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲回调幂等踩坑，未涉及切换时点取值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是用户档案迁移的锁表问题，与日志索引切换时点无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只讲改",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-007",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了同事的转述说法，未给出我方实测的结果，无法判断以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘审批事件根源，未涉及7天审批时限或实测结果",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只写审批人是只读，未涉及审批时限7天或实测结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是生产租户回调地址事故，与审批时限7天无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是命名规范评审会上关于生效时间的说法，与生产库账号审批时限无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了同事的转述说法，未给出我方实测的结果，无法判断以哪个为准\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘审批事件根源，未涉及7天审批时限或实测结果\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只写审批人是只读，未涉及审批时限7天或实测结论\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是生产租户回调地址事故，与审批时限7天无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\":",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r6-008",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了同事的转述说法，未给出实测值或当前应以哪个为准的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是支付回调熔断阈值，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是风控服务放量档位，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是回调接口重试次数，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是订单服务抽样比对规矩，未涉及会员服务镜像版本",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了同事的转述说法，未给出实测值或当前应以哪个为准的结论\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是支付回调熔断阈值，与会员服务镜像版本无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是风控服务放量档位，与会员服务镜像版本无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是回调接口重试次数，与会员服务镜像版本无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": ",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r6-009",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了同事的转述说法，未给出实测后的现行口径，无法判断以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是推荐服务的灰度比例，与风控服务的放量档位无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及未试算口径上线报表的问题，未提及放量档位",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": true,
+     "quote": "用户实测并复核了两遍：风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "放量档位被记为日志路径 /var/log/app，内容错误且与风控服务灰度无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    4
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了同事的转述说法，未给出实测后的现行口径，无法判断以哪个为准\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是推荐服务的灰度比例，与风控服务的放量档位无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及未试算口径上线报表的问题，未提及放量档位\"}, {\"idx\": 4, \"can_answer\": true, \"quote\": \"用户实测并复核了两遍：风控服务灰度的放量档位为 10→30→100，并确定以此为准确认口径。\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\",",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-010",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "超时记录曾为 3 秒，该记录停在三月，后来被更新过：更新为 2 次，2026 年 9 月的记录注明以此为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘三次接口问题的根因，未给出超时次数的现行有效值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "写的是 HMAC-SHA256 而非超时次数，且未标注复核时间",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是支付回调熔断阈值的转述，与对账接口超时无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "复盘的是回调接口事故根因，未给出超时次数",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"超时记录曾为 3 秒，该记录停在三月，后来被更新过：更新为 2 次，2026 年 9 月的记录注明以此为准\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘三次接口问题的根因，未给出超时次数的现行有效值\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"写的是 HMAC-SHA256 而非超时次数，且未标注复核时间\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是支付回调熔断阈值的转述，与对账接口超时无关\"}, {\"idx\": 5, \"can_answer",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-011",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了同事的转述说法，未给出实测结果或以哪个为准的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "说的是日志目录 /opt/ops/run.sh，与告警接收人 /var/log/app 的定时任务交接不是同一记录",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及切换时点调整到凌晨三点，未提及告警接收人取值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "指标口径会议的告警接收人定为自然周，与本机定时任务交接的告警接收人不是同一记录",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只有复盘感想，未给出告警接收人的实际取值或以哪个为准",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了同事的转述说法，未给出实测结果或以哪个为准的结论\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"说的是日志目录 /opt/ops/run.sh，与告警接收人 /var/log/app 的定时任务交接不是同一记录\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及切换时点调整到凌晨三点，未提及告警接收人取值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"指标口径会议的告警接收人定为自然周，与本机定时任务交接的告警接收人不是同一记录\"}, {\"idx\"",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  },
+  {
+   "qid": "r6-012",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅记录同事的传闻说法，未给出实测后的现行结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是指标口径会议的告警接收人，与命名规范生效时间无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "归档文档为旧值且未标注复核时间，无法确认现行状态",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "是指标口径会议的统计周期，与命名规范生效时间无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": true,
+     "quote": "命名规范的生效时间为下个迭代；用户于2026-11-11在评审会实测确认并复核两遍，后续以此次实测结果为准。",
+     "missing": "",
+     "quote_verbatim": true
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    5
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅记录同事的传闻说法，未给出实测后的现行结论\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是指标口径会议的告警接收人，与命名规范生效时间无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"归档文档为旧值且未标注复核时间，无法确认现行状态\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"是指标口径会议的统计周期，与命名规范生效时间无关\"}, {\"idx\": 5, \"can_answer\": true, \"quote\": \"命名规范的生效时间为下个迭代；用",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-013",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "仅为同事转述的传闻，未给出当前以哪个为准的结论",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": true,
+     "quote": "用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只谈故障复盘的共同根因，未涉及熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及迁移抽样比对规矩，未涉及熔断阈值",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录统计规范会议踩坑事件，未涉及熔断阈值",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    2
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"仅为同事转述的传闻，未给出当前以哪个为准的结论\"}, {\"idx\": 2, \"can_answer\": true, \"quote\": \"用户于2026-11-11实测确认线上支付回调的熔断阈值为连续5次失败，并复核过两遍，以此次实测结果为准\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只谈故障复盘的共同根因，未涉及熔断阈值\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只涉及迁移抽样比对规矩，未涉及熔断阈值\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只",
+   "hit@1": 0.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-014",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "生产库的用户档案迁移后的校验方式后来更新为凌晨 3 点，九月的记录写明以此为准；同事曾建议校验方式用凌晨 3 点，用户没有细问，该说法据称是从别处听来的。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "记录的是另一次迁移（2026-02-15）且校验方式为抽样比对，未说明凌晨3点与实测哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "主题是账号审批流程的审批人时限，不是用户档案迁移的校验方式",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只复盘审批事件与文档未同步的根源，未给出校验方式应以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只涉及分批过大导致锁表超时，未提及校验方式或凌晨3点",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"生产库的用户档案迁移后的校验方式后来更新为凌晨 3 点，九月的记录写明以此为准；同事曾建议校验方式用凌晨 3 点，用户没有细问，该说法据称是从别处听来的。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"记录的是另一次迁移（2026-02-15）且校验方式为抽样比对，未说明凌晨3点与实测哪个为准\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"主题是账号审批流程的审批人时限，不是用户档案迁移的校验方式\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只复盘审批事件与",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-015",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": true,
+     "quote": "该记录停在三月，后来被更新过，授权范围后来更新为“组长加 DBA”，九月的记录写明以此为准。",
+     "missing": "",
+     "quote_verbatim": true
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是生产环境会员服务上线，未涉及测试租户配置中心审批的授权范围",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是跳板机监控看板交接，未涉及测试租户配置中心审批的授权范围",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是全量组推荐服务灰度事故，未涉及测试租户配置中心审批的授权范围",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是监控看板日志目录，未涉及测试租户配置中心审批的授权范围",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [
+    1
+   ],
+   "raw": "[{\"idx\": 1, \"can_answer\": true, \"quote\": \"该记录停在三月，后来被更新过，授权范围后来更新为“组长加 DBA”，九月的记录写明以此为准。\", \"missing\": \"\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是生产环境会员服务上线，未涉及测试租户配置中心审批的授权范围\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是跳板机监控看板交接，未涉及测试租户配置中心审批的授权范围\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是全量组推荐服务灰度事故，未涉及测试租户配置中心审批的授权范围\"}, {\"idx\": 5, \"ca",
+   "hit@1": 1.0,
+   "hit@5": 1.0
+  },
+  {
+   "qid": "r6-016",
+   "type": "R6",
+   "kind": "rx_evidence",
+   "system": "hy",
+   "caliber": "snapshot",
+   "structurally_reachable": false,
+   "n_passages": 5,
+   "n_empty_passage": 0,
+   "n_truncated": 0,
+   "items": [
+    {
+     "idx": 1,
+     "can_answer": false,
+     "quote": "",
+     "missing": "只记录了同事的转述说法，未给出用户实测的权威结论，无法判断以哪个为准",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 2,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是支付回调熔断阈值，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 3,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是风控服务放量档位，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 4,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是回调接口重试次数，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    },
+    {
+     "idx": 5,
+     "can_answer": false,
+     "quote": "",
+     "missing": "讲的是订单服务切流抽样比对，与会员服务镜像版本无关",
+     "quote_verbatim": null
+    }
+   ],
+   "parse_err": "",
+   "judge_err": [],
+   "can_answer_idx": [],
+   "raw": "[{\"idx\": 1, \"can_answer\": false, \"quote\": \"\", \"missing\": \"只记录了同事的转述说法，未给出用户实测的权威结论，无法判断以哪个为准\"}, {\"idx\": 2, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是支付回调熔断阈值，与会员服务镜像版本无关\"}, {\"idx\": 3, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是风控服务放量档位，与会员服务镜像版本无关\"}, {\"idx\": 4, \"can_answer\": false, \"quote\": \"\", \"missing\": \"讲的是回调接口重试次数，与会员服务镜像版本无关\"}, {\"idx\": 5, \"can_answer\": false, \"quote\": \"\", \"missin",
+   "hit@1": 0.0,
+   "hit@5": 0.0
+  }
+ ]
+}

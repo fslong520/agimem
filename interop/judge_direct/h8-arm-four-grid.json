@@ -1,0 +1,79 @@
+{
+ "schema": "arm-four-grid/1",
+ "layer": "H8",
+ "arm": "hy-extractive",
+ "source": [
+  "judge-arm-H8-hy-extractive.json",
+  "h8-fact-ceiling.json"
+ ],
+ "denominator": {
+  "kind": "has_gold",
+  "n": 64,
+  "note": "H8 全甲（F10），judge_err=0，无排除"
+ },
+ "arm_hit_net": 51,
+ "arm_hit_says_answerable": 53,
+ "rate_net": 0.796875,
+ "rate_says": 0.828125,
+ "ceiling_denominator": 0.8125,
+ "ratio_net": 0.9807692307692307,
+ "ratio_says": 1.0192307692307692,
+ "four_grid": {
+  "净命中": 51,
+  "传闻式伪阳": 2,
+  "事实在库漏判": 1,
+  "正确拒答": 10
+ },
+ "self_check": "51+2+1+10==64",
+ "pseudo_positive_qids": [
+  {
+   "qid": "q016",
+   "type": "C1",
+   "subtype": "generalize",
+   "retained_elements": "2/3",
+   "why": "缺「编号锚：第 16 号观察」；判官拿「第 3 版口径」这段相邻但非同一号的记忆作答，属相近替代而非纯幻觉"
+  },
+  {
+   "qid": "q022",
+   "type": "C2",
+   "subtype": "age-1d",
+   "retained_elements": "3/4",
+   "why": "缺「属性值：回滚点=上一个稳定版本」；判官用「回滚点只认当周值班手册第3条」作答，同属相近替代"
+  }
+ ],
+ "missed_qids": [
+  {
+   "qid": "q043",
+   "type": "C3",
+   "subtype": "salience",
+   "retained_elements": "1/1",
+   "why": "事实确在库，判官判不可答 → 真漏判"
+  }
+ ],
+ "背景": {
+  "旧报数": "arm_hit@5=0.8281 (53/64) 为**说可答口径**（判官称某段可作答），非事实确凿命中",
+  "修正": "净命中 = 51/64 = 0.7969；比值由 1.0192 降为 0.9808"
+ },
+ "v2_arm_对照": {
+  "judge-arm-v2-H8-rsrs.json": {
+   "n": 64,
+   "judge_err": 0,
+   "says_answerable": 49,
+   "rate_says": 0.7656,
+   "picked_gold": 42,
+   "rate_picked_gold": 0.6562
+  },
+  "judge-arm-v2-H8-mem0.json": {
+   "n": 48,
+   "judge_err": 0,
+   "says_answerable": 38,
+   "rate_says": 0.7917,
+   "picked_gold": 35,
+   "rate_picked_gold": 0.7292
+  },
+  "限制": "v2 臂是 position 式（判官指段），与 can_answer 式不可直接并表；且两系统无自建事实级 ceiling，四格不成立 → 标未验证"
+ },
+ "note": "说可答率与净命中率必须在同一张表里并列披露；禁止只报 arm_hit@5（F13 同源问题：单值掩盖伪阳）",
+ "generated_at": "2026-11-11",
+ "author": "gongbu-shangshu-5"
+}

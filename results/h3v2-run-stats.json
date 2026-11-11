@@ -3,8 +3,8 @@
   "arms": [
     {
       "arm": "recency",
-      "data_dir": "/tmp/agimem-h3v2/recency",
-      "port": 16221,
+      "data_dir": "/tmp/agimem-h3-v2/recency",
+      "port": 16431,
       "planned_entries": 40,
       "imported_batch": 20,
       "remembered": 20,
@@ -14,17 +14,17 @@
         "worker_active": true,
         "error": null,
         "embedding_model": "m3",
-        "waited_s": 18.9
+        "waited_s": 12.2
       },
       "local_total": 40,
       "n_questions": 20,
-      "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-recency.jsonl",
-      "elapsed_s": 53.0
+      "predictions": "/home/fslong/Documents/agimem/results/h3v2-predictions-recency.jsonl",
+      "elapsed_s": 42.1
     },
     {
       "arm": "correction",
-      "data_dir": "/tmp/agimem-h3v2/correction",
-      "port": 16222,
+      "data_dir": "/tmp/agimem-h3-v2/correction",
+      "port": 16432,
       "planned_entries": 40,
       "imported_batch": 20,
       "remembered": 20,
@@ -34,17 +34,17 @@
         "worker_active": true,
         "error": null,
         "embedding_model": "m3",
-        "waited_s": 19.8
+        "waited_s": 12.1
       },
       "local_total": 40,
       "n_questions": 20,
-      "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-correction.jsonl",
-      "elapsed_s": 54.8
+      "predictions": "/home/fslong/Documents/agimem/results/h3v2-predictions-correction.jsonl",
+      "elapsed_s": 42.2
     },
     {
       "arm": "repeat",
-      "data_dir": "/tmp/agimem-h3v2/repeat",
-      "port": 16223,
+      "data_dir": "/tmp/agimem-h3-v2/repeat",
+      "port": 16433,
       "planned_entries": 80,
       "imported_batch": 20,
       "remembered": 60,
@@ -54,12 +54,12 @@
         "worker_active": true,
         "error": null,
         "embedding_model": "m3",
-        "waited_s": 7.2
+        "waited_s": 12.3
       },
       "local_total": 80,
       "n_questions": 20,
-      "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-repeat.jsonl",
-      "elapsed_s": 74.2
+      "predictions": "/home/fslong/Documents/agimem/results/h3v2-predictions-repeat.jsonl",
+      "elapsed_s": 68.0
     }
   ],
   "notes": "隔离库（/tmp 独立目录+独立端口+独立 super）；未触碰 ~/.rsrs；标题码自造，UUID 不落盘"

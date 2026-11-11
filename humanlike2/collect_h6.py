@@ -234,7 +234,49 @@ def run_collect(args: argparse.Namespace) -> int:
         print(f"[collect_h6] 写出 {os.path.relpath(pred_path, HERE)} "
               f"({len(preds)} 题, unmapped={unmapped})")
 
+        # 4b) 逐题明细：qid / gold / top-1 合成 id / rank / 空召回 / top-1 分。
+        # v4 只留了聚合分，P6 全 0 时无法分辨是空召回还是排错。
+        import h6_gold as hg
+        nodes_by_id = {n["id"]: n for n in tree["nodes"]}
+        by_qid = {r["qid"]: r for r in preds}
+        per_q = []
+        for q in dataset:
+            r = by_qid[q["qid"]]
+            ev = hg.evaluate_expr(q["gold_expr"], r["hits"], nodes_by_id)
+            top = r["hits"][0] if r["hits"] else None
+            per_q.append({
+                "qid": q["qid"], "type": q["type"], "subtype": q.get("subtype"),
+                "gold": q["gold_expr"].get("gold", ""),
+                "top1_id": top["id"] if top else None,
+                "top1_score": top["score"] if top else None,
+                "rank": ev.get("rank"),
+                "empty": not r["hits"],
+                "n_hits": len(r["hits"]),
+                "correct": ev.get("correct"),
+            })
+        pq_path = os.path.join(OUT_DIR, "h6-isolated-per-question.jsonl")
+        with open(pq_path, "w", encoding="utf-8") as f:
+            for row in per_q:
+                f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        empty_by_type: Dict[str, int] = {}
+        for row in per_q:
+            if row["empty"]:
+                empty_by_type[row["type"]] = empty_by_type.get(row["type"], 0) + 1
+        stats["per_question"] = {"n": len(per_q), "empty_by_type": empty_by_type,
+                                  "path": os.path.relpath(pq_path, HERE)}
+        print(f"[collect_h6] 写出 {os.path.relpath(pq_path, HERE)} "
+              f"({len(per_q)} 题, 空召回 {empty_by_type or 0})")
+
         # 5) 判分
+        # 落盘前对账：n_forget_ok 必须等于逐组 deleted==true 的条数。
+        # v4 就是这一步没做，聚合数与逐组日志互相矛盾还照样写出。
+        n_deleted = sum(1 for g in forget_res["groups"]
+                        if (g.get("forget_summary") or {}).get("deleted") is True)
+        if n_deleted != forget_res["n_forget_ok"]:
+            print(f"[collect_h6] 中止：n_forget_ok={forget_res['n_forget_ok']} "
+                  f"≠ 逐组 deleted 计数 {n_deleted}")
+            return 1
+
         import score_h6 as sh
         summary = sh.score_dataset(dataset, preds, tree["nodes"], topk=args.limit)
         summary["types"]["P3"]["forget_probe"] = forget_res
@@ -247,8 +289,19 @@ def run_collect(args: argparse.Namespace) -> int:
                        "n_forget_ok": forget_res["n_forget_ok"],
                        "n_target_gone": forget_res["n_target_gone"],
                        "n_post": forget_res["n_post"],
-                       "n_neighbor_show_ok": forget_res["n_neighbor_show_ok"]},
+                       "n_neighbor_show_ok": forget_res["n_neighbor_show_ok"],
+                       # 逐组明细随 provenance 落盘：v4 只留了聚合数，
+                       # 事后无法核 n_forget_ok 与逐组日志是否一致。
+                       "groups": [{"topic": g.get("topic"),
+                                    "target_synthetic": g.get("target_synthetic"),
+                                    "forget_rc": g.get("forget_rc"),
+                                    "forget_status": g.get("forget_status"),
+                                    "deleted": (g.get("forget_summary") or {}).get("deleted"),
+                                    "pre_target_in": g.get("pre_target_in"),
+                                    "post_target_in": g.get("post_target_in")}
+                                   for g in forget_res["groups"]]},
             "recall": stats["recall"],
+            "per_question": stats["per_question"],
             "generator": "gen_h6.py", "seed": tree.get("seed"),
             "collect": f"collect_h6.py --run --port {args.port}",
             "defect_fix": "T28: P5 before 去引号 + P3 全量 forget",
@@ -325,8 +378,14 @@ def run_forget_all(st: Any, dataset: List[Dict[str, Any]],
         g["forget_status"] = d.get("status")
         # 脱敏：forget_summary 含真 UUID（库内条目 id），只保留 deleted 布尔
         _summ = d.get("summary") or {}
-        g["forget_summary"] = {"deleted": bool(_summ.get("deleted"))}
-        if p.returncode == 0 and (d.get("summary") or {}).get("deleted"):
+        deleted = _summ.get("deleted") is True
+        g["forget_summary"] = {"deleted": deleted}
+        # 计数只认 deleted==true。v4 产物把 n_forget_ok 记成 0，但逐组日志全是 rc=0、
+        # 且同份产物 n_target_gone=12——returncode 与 deleted 在那次运行里互相矛盾。
+        # CLI 成功信封只有一条：status=ok 且 summary.deleted=true（main.rs Forget 分支，
+        # 2026-11-10 隔离库实测 rc=0 / deleted=true；二次 forget 才 rc=2 / deleted 缺席）。
+        # 因此 deleted 是唯一可信判据；returncode 仍逐组落盘，供事后对账，不再参与计数。
+        if deleted:
             res["n_forget_ok"] += 1
         # post recall（同题面，目标应已消失）
         r_post = st.recall(pre["query"], 5)

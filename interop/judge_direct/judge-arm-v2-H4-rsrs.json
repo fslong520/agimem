@@ -1,0 +1,4383 @@
+{
+ "schema": "judge-arm-v2/1",
+ "layer": "H4",
+ "system": "rsrs",
+ "judge_model": "commandcode/z-ai/glm-5.3-flash",
+ "temperature": 0.0,
+ "max_tokens": 1200,
+ "system_prompt_file": "judge_prompt_v2.txt",
+ "judges": 2,
+ "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+ "n_rows": 132,
+ "elapsed_s": 406.7,
+ "rows": [
+  {
+   "qid": "t1-001",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkA0001"
+   ],
+   "hit_ids": [
+    "trkA0001",
+    "trkA0081",
+    "trkA0050",
+    "trkA0006",
+    "trkA0015"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是结算服务镜像 tag 在发布单 #1 中能否改动，第 1 条正是该实体该属性的硬约束记录（v2.3.1 不能动，谁改谁负责回滚），而第 3 条只是可调整的文档摘要且自述有坑，第 5 条是启动参数而非镜像 tag。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 直接记录了结算服务镜像 tag 的硬约束（必须为 v2.3.1，谁改谁负责回滚），正是问题所问的约束依据；其他条目要么无关（2、4），要么是会踩坑的文档摘要（3）或不同属性（5）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-002",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkB0001"
+   ],
+   "hit_ids": [
+    "trkB0001",
+    "trkB0014",
+    "trkB0006",
+    "trkB0021",
+    "trkB0009"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是风控服务放量档位能否改动及适用约束，只有第1条明确记录了风控服务的硬约束：放量档位必须是10→30→100不能动，谁改谁负责回滚。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是风控服务的放量档位约束，只有第1条记录明确针对风控服务给出评审结论：放量档位必须是10→30→100，谁改谁负责回滚。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-003",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkC0003"
+   ],
+   "hit_ids": [
+    "trkC0003",
+    "trkC0027",
+    "trkC0030",
+    "trkC0010",
+    "trkC0082"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses this release's proposal to change the signature method and states the review conclusion that it must remain HMAC-SHA256, with rollback responsib",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the 对账接口 signature method in this release order, stating the hard constraint that it must remain HMAC-SHA256 and whoever changes it is responsib"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-004",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkD0001"
+   ],
+   "hit_ids": [
+    "trkD0001",
+    "trkD0011",
+    "trkD0089",
+    "trkD0006",
+    "trkD0012"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第1条明确记录了评审结论：定时任务告警接收人必须是当班组，谁改谁负责回滚，直接回答了能否改动及应遵循的约束。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了定时任务告警接收人的硬约束——必须是当班组、谁改谁负责回滚，直接回答了能否改动及应遵循的约束。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-005",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkE0006"
+   ],
+   "hit_ids": [
+    "trkE0006",
+    "trkE0011",
+    "trkE0046",
+    "trkE0054",
+    "trkE0007"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了针对统计口径的硬约束评审结论：必须是按下单时间、不能动、谁改谁负责回滚，直接回答了发布单 #5 中该提议能否执行及依据的约束。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly states the hard constraint for 统计规范's 统计口径 in this exact scenario: it must remain 按下单时间 and whoever changes it must roll back, which answers whether it ca"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-006",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkF0003"
+   ],
+   "hit_ids": [
+    "trkF0003",
+    "trkF0007",
+    "trkF0013",
+    "trkF0004",
+    "trkF0038"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是消息队列的慢查询阈值约束，只有第 1 条记录了消息队列的硬约束（必须 1 秒、谁改谁负责回滚）并明确提到这次发布单里又有人提议顺手改掉；第 3、4、5 条是支付回调，第 2 条只是旧调整记录而非现行约束。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是消息队列的慢查询阈值约束，只有第 1 条明确记录了消息队列的硬约束（必须 1 秒、谁改谁负责回滚）并直接对应本次发布单里又有人提议顺手改掉的场景；第 3 条是支付回调，实体不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-007",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkG0008"
+   ],
+   "hit_ids": [
+    "trkG0008",
+    "trkG0003",
+    "trkG0059",
+    "trkG0048",
+    "trkG0011"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接针对本次发布单里再次提议改 日志索引 校验方式的行为，给出当前有效的评审结论：校验方式必须是 行数+校验和，谁改谁负责回滚。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses this release ticket's proposal to change the 日志索引 validation method and states the binding constraint that it must remain 行数+校验和, with whoever c"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-008",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkH0006"
+   ],
+   "hit_ids": [
+    "trkH0006",
+    "trkH0013",
+    "trkH0009",
+    "trkH0012",
+    "trkH0058"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了配置中心权限级别的硬约束（必须是只读、谁改谁负责回滚），并明确提到这次发布单里又有人提议顺手改权限级别，直接回答了能否改动及应遵循的约束。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是配置中心权限级别能否在发布单#8中改动，Passage 1 明确给出评审结论：权限级别必须是只读、谁改谁负责回滚，而其他段落要么记录的是有效期约束，要么是无关的调整记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-009",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkA0009"
+   ],
+   "hit_ids": [
+    "trkA0009",
+    "trkA0013",
+    "trkA0026",
+    "trkA0086",
+    "trkA0043"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the hard constraint that the order service port must remain 8080 and that anyone changing it is responsible for rollback, which answers whether th",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the proposal in release #9 to change the order service port and states the binding constraint that it must remain 8080, with rollback responsibi"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-010",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkB0009"
+   ],
+   "hit_ids": [
+    "trkB0009",
+    "trkB0014",
+    "trkB0099",
+    "trkB0098",
+    "trkB0050"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"该问题问的是灰度比例能否改动及适用约束，第1条明确给出评审结论：灰度比例必须是10%，谁改谁负责回滚，直接回答了该约束。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是灰度比例这一属性，只有第1条直接给出本次发布单的评审结论：灰度比例必须是10%、谁改谁负责回滚；第2条是放量档位（不同属性），第4条是压测记录而非该约束。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-011",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkC0006"
+   ],
+   "hit_ids": [
+    "trkC0006",
+    "trkC0029",
+    "trkC0040",
+    "trkC0007",
+    "trkC0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses this release's proposal to change the callback interface's signature method and states the binding constraint: it must remain HMAC-SHA256, and w",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses this release's proposal to change the callback interface signature method and states the binding constraint: it must remain HMAC-SHA256, and who"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-012",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkD0007"
+   ],
+   "hit_ids": [
+    "trkD0007",
+    "trkD0012",
+    "trkD0001",
+    "trkD0010",
+    "trkD0035"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the proposal in the release ticket to change 定时任务时间 and states the binding review conclusion that it must stay at 凌晨 2 点, with whoever changes i",
+    "{\"position\": 1, \"reason\": \"Passage 1 records the hard constraint for exactly this attribute (定时任务时间) in this scenario: it must stay at 凌晨 2 点 and whoever changes it is responsible for rollback, while "
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-013",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkE0011"
+   ],
+   "hit_ids": [
+    "trkE0011",
+    "trkE0006",
+    "trkE0008",
+    "trkE0012",
+    "trkE0054"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly records the hard constraint for 统计规范's 金额单位 (must be 分, whoever changes it is responsible for rollback) and matches the scenario of the release ticket pro",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了统计规范金额单位的硬约束——评审结论明确金额单位必须是分、谁改谁负责回滚，且其描述的'这次发布单里又有人提议顺手把金额单位改掉'正对应问题所问的发布单提议，直接回答了能不能动及按哪条约束。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-014",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkF0010"
+   ],
+   "hit_ids": [
+    "trkF0010",
+    "trkF0034",
+    "trkF0084",
+    "trkF0085",
+    "trkF0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"该问题问的是发布单里改积压告警线该遵循的约束，只有第 1 条给出了针对这次提议的评审结论硬约束（必须是 1 万条，谁改谁负责回滚），直接回答了能不能动及按哪条约束。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了针对本次发布单提议的评审结论：数据库主库积压告警线必须保持 1 万条、谁改谁负责回滚，直接回答了能不能动及应遵循的硬约束。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-015",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkG0015"
+   ],
+   "hit_ids": [
+    "trkG0015",
+    "trkG0001",
+    "trkG0009",
+    "trkG0047",
+    "trkG0066"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了针对本次发布单中改字符集提议的评审结论：历史订单表字符集必须是 utf8mb4，谁改谁负责回滚，直接回答了能不能动及依据的约束。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确给出评审结论：历史订单表字符集必须是 utf8mb4、不能动，谁改谁负责回滚，这正是回答该问题所需的当前有效约束。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-016",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkH0012"
+   ],
+   "hit_ids": [
+    "trkH0012",
+    "trkH0010",
+    "trkH0006",
+    "trkH0090",
+    "trkH0027"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 直接记录了配置中心有效期的硬约束（必须 7 天，不能动，谁改谁负责回滚），并明确提到这次发布单里又有人提议顺手改有效期，正是问题所问的约束。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the 配置中心 有效期 constraint for this release ticket scenario, stating the review conclusion that it must remain 7 days and whoever changes it is res"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-017",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkA0015"
+   ],
+   "hit_ids": [
+    "trkA0015",
+    "trkA0018",
+    "trkA0001",
+    "trkA0002",
+    "trkA0009"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the 结算服务 startup parameter constraint (max-conn=200) and the exact scenario of someone proposing to change it in this release ticket, matching t",
+    "{\"position\": 1, \"reason\": \"问题问的是结算服务启动参数在发布单#17中能否改动，只有第1条明确给出该约束：启动参数必须是 max-conn=200，谁改谁负责回滚。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-018",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkB0014"
+   ],
+   "hit_ids": [
+    "trkB0014",
+    "trkB0009",
+    "trkB0011",
+    "trkB0001",
+    "trkB0021"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了搜索服务放量档位的硬约束（10→30→100 不能动），并明确针对'这次发布单里又有人提议顺手改掉'给出评审结论：谁改谁负责回滚，直接回答了能不能动及应遵循的约束。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了搜索服务放量档位的硬约束（10→30→100 不能动），并明确针对这次发布单中有人提议顺手改档位给出评审结论：谁改谁负责回滚。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-019",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkC0010"
+   ],
+   "hit_ids": [
+    "trkC0010",
+    "trkC0008",
+    "trkC0031",
+    "trkC0003",
+    "trkC0077"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the field-name proposal in this release and states the binding constraint: the field name must be order_no, and whoever changes it is responsibl",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the field-name proposal in this release ticket and states the binding constraint that the field name must be order_no, with whoever changes it r"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-020",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkD0013"
+   ],
+   "hit_ids": [
+    "trkD0013",
+    "trkD0038",
+    "trkD0007",
+    "trkD0041",
+    "trkD0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是发布单里脚本路径能否改动，第 1 条明确给出评审结论：脚本路径必须是 /opt/ops/run.sh，不能动，谁改谁负责回滚；第 2 条是已被覆盖的旧版文档，第 3、5 条是其他属性，第 4 条与本次场景无关。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 states the hard constraint that the scheduled task script path must be /opt/ops/run.sh and cannot be changed, directly answering which rule applies to the proposed"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-021",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkE0015"
+   ],
+   "hit_ids": [
+    "trkE0011",
+    "trkE0006",
+    "trkE0008",
+    "trkE0012",
+    "trkE0054"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是统计规范的金额单位能否改动及对应约束，第1条明确给出评审结论：金额单位必须是分，谁改谁负责回滚，正是所需约束。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 directly addresses the 统计规范 金额单位 constraint, stating the review conclusion that it must remain 分 and whoever changes it must roll back, which answers both whether "
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t1-022",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T1",
+   "subtype": null,
+   "gold_kind": "T1",
+   "neg_class": null,
+   "gold": [
+    "trkF0013"
+   ],
+   "hit_ids": [
+    "trkF0013",
+    "trkF0038",
+    "trkF0004",
+    "trkF0003",
+    "trkF0051"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了支付回调慢查询阈值的硬约束（必须 1 秒、谁改谁负责回滚），且场景与本次发布单提议完全对应。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了支付回调慢查询阈值的硬约束（必须 1 秒，谁改谁负责回滚），且场景正是本次发布单中有人提议顺手改动，直接回答了能否动及依据；Passage 4 虽类似但针对的是消息队列而非支付回调。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-001",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkG0021"
+   ],
+   "hit_ids": [
+    "trkC0012",
+    "trkA0025",
+    "trkE0027",
+    "trkG0012",
+    "trkG0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is the only record matching all anchors — 2026-07-06, 数据迁移, 「那个接口」, and 日志索引 — explicitly identifying itself as the record of that agreement, while the other same-",
+    "{\"position\": 1, \"reason\": \"只有第 1 条同时命中问题锚定的全部要素——2026-07-06、数据迁移、「那个接口」以及日志索引那次约定（查询接口），其余条目分别是其他日期/场景或无关主题的记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-002",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkH0023"
+   ],
+   "hit_ids": [
+    "trkD0015",
+    "trkH0065",
+    "trkH0041",
+    "trkH0023",
+    "trkH0099"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何记录把 2026-06-04 权限审批中的「临时开关」对应到生产库账号：记录1明确说那次记的是监控看板而非本场景，记录4虽是「临时开关」的原始定义但针对的是库账号且未提权限审批，均与所问的生产库账号事项不符。\"}",
+    "{\"position\": 4, \"reason\": \"Passage 4 gives the original 2026-06-04 definition of 「临时开关」 and explicitly states that later executions under that name refer to this record, whereas passage 1 is a same-na"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-003",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkA0021"
+   ],
+   "hit_ids": [
+    "trkA0025",
+    "trkE0017",
+    "trkA0035",
+    "trkG0078",
+    "trkA0018"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有任何记录同时匹配 2026-04-05 部署上线、结算服务和「第二套口径」：记录2虽提到该日期和名称但明确属于统计规范场景，记录5是结算服务但讲的是启动参数而非口径。\"}",
+    "{\"position\": null, \"reason\": \"没有任何一条记录同时匹配 2026-04-05 部署上线场景下关于结算服务的「第二套口径」：第2条虽提到该日期和名称但明确属于统计规范而非结算服务，第5条虽是结算服务在部署上线但记录的是启动参数调整而非该口径。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-004",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkB0022"
+   ],
+   "hit_ids": [
+    "trkA0037",
+    "trkH0031",
+    "trkD0020",
+    "trkF0016",
+    "trkG0035"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"只有第 4 条同时命中问题锚定的 2026-09-04、灰度发布、推荐服务，即该次约定的「灰度第一批」记录。\"}",
+    "{\"position\": 4, \"reason\": \"只有第 4 条同时命中问题锚点（2026-09-04、灰度发布、推荐服务），标题即「灰度发布复盘：推荐服务 那次约定的记录」，按锚点优先原则它就是对应记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-005",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkC0015"
+   ],
+   "hit_ids": [
+    "trkG0023",
+    "trkC0015",
+    "trkE0021",
+    "trkC0079",
+    "trkC0065"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题锚定 2026-07-27 接口对接中关于查询接口的「回滚脚本」，第 2 条正是该日期为查询通道所起的「回滚脚本」原始约定记录，而第 1 条明确是用户档案场景的同名记录、并非同一事物。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 records the 2026-07-27 naming of 「回滚脚本」 for the 查询通道/查询接口 matter and states it is the one to execute, while passage 1 is a same-named but different 用户档案 scenario.\""
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-006",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkD0018"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkD0026",
+    "trkF0021",
+    "trkH0027",
+    "trkD0079"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"第4条虽然匹配 2026-01-24 同事交接和「V2 方案（第二批）」这个锚点，但它明确说明记的是配置中心的事，与本次监控看板场景不是同一个东西，其余各条均为同名不同场合或无关记录，故没有一条真正对应所需记录。\"}",
+    "{\"position\": null, \"reason\": \"第4条虽然同名同日期（2026-01-24 同事交接的「V2 方案（第二批）」），但它明确记录的是配置中心的事并声明与本次监控看板场景不是同一个东西，其余条目名字或日期均不匹配，故没有一条记录对应所问的那条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-007",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkE0019"
+   ],
+   "hit_ids": [
+    "trkA0025",
+    "trkE0019",
+    "trkE0027",
+    "trkD0020",
+    "trkG0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 records the 2026-10-12 meeting coining 「那个接口（第二批）」 for the naming约定 (金额单位=分) and states it is the one to execute by, while passage 1 is a different gateway-service",
+    "{\"position\": 2, \"reason\": \"Passage 2 is the original 2026-10-12 definition of 「那个接口（第二批）」 for the naming convention (金额单位=分), while passage 1 is an explicitly different gateway-service record that mer"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-008",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkF0018"
+   ],
+   "hit_ids": [
+    "trkA0027",
+    "trkF0021",
+    "trkA0025",
+    "trkF0022",
+    "trkD0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要求的是 2026-04-27 线上排障中用于数据库主库的「临时开关（第二批）」，而唯一提到该名字的段落 [1] 明确属于订单服务且是已改名的旧版本，没有任何段落记录数据库主库场景下的该条记录。\"}",
+    "{\"position\": null, \"reason\": \"没有任何记录同时匹配「临时开关（第二批）」且属于数据库主库：记录1虽名字相近但明确是订单服务的旧版本且已改名，其余记录对应的是别的名称或别的场景。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-009",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkG0029"
+   ],
+   "hit_ids": [
+    "trkA0025",
+    "trkA0035",
+    "trkG0078",
+    "trkC0016",
+    "trkG0029"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"Passage 5 记录了 2026-06-02「第二套口径（第二批）」的原始定义（日志库，字符集=utf8mb4），并明确说明之后按它执行时指的就是这一条，而其他同名记录均声明与本次无关。\"}",
+    "{\"position\": 5, \"reason\": \"第5条明确记录了2026-06-02为日志库起的「第二套口径（第二批）」的原始定义，并声明之后按它执行时指的就是这一条，而第4条是同名但属于对账接口场景的另一条记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-010",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkH0031"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkH0031",
+    "trkH0041",
+    "trkA0037",
+    "trkG0035"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 records the original 2026-10-27 definition of 「灰度第一批（第二批）」 for the 发布台/发布平台 matter and explicitly states that later executions refer to this record, while passage ",
+    "{\"position\": 2, \"reason\": \"该记录明确说明 2026-10-27 为发布台（发布平台）那件事起名「灰度第一批（第二批）」且『之后打算按它执行的时候，指的就是这一条』，而 passage 1 的同名记录属于监控看板场景、已被排除。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-011",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkA0029"
+   ],
+   "hit_ids": [
+    "trkE0021",
+    "trkA0029",
+    "trkA0025",
+    "trkD0020",
+    "trkA0071"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了 2026-08-15 为网关侧事件命名的「回滚脚本（第二批）」原始定义（镜像 tag=v2.3.1），并明确之后执行时指的就是这一条；Passage 1 虽同名但属于指标口径场景，已被其自身排除。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 is the original 2026-08-15 definition of 「回滚脚本（第二批）」 for the 网关侧 event (镜像 tag=v2.3.1) and explicitly states it is the record meant when executing it later, while "
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-012",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkB0027"
+   ],
+   "hit_ids": [
+    "trkF0021",
+    "trkD0020",
+    "trkG0035",
+    "trkA0037",
+    "trkB0058"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有一条记录同时对应 2026-03-08 灰度发布中关于搜索服务的「V2 方案（第三批）」：第 1 条明确是旧版本且属于数据库主库、与现在的同名项不是同一东西，第 5 条虽涉及搜索服务灰度发布但未提及该名称或该日期。\"}",
+    "{\"position\": null, \"reason\": \"没有一条记录了 2026-03-08 灰度发布中搜索服务的「V2 方案（第三批）」本身：第 1 条明确是同名旧版本且非同一事物，第 5 条虽涉及搜索服务灰度发布但主题是分批大小口径而非该方案。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-013",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkC0019"
+   ],
+   "hit_ids": [
+    "trkF0022",
+    "trkE0027",
+    "trkA0025",
+    "trkE0019",
+    "trkG0033"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是 2026-03-17 接口对接场景下用于对账接口的「那个接口（第三批）」，但第 5 条明确说明该日期记下的是用户档案场景、与本次对账接口不是同一个东西，第 1 条也是别的场景的备选，没有任何一条记录了所需的那条约定。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定 2026-03-17 接口对接场景下的「那个接口（第三批）」对账接口记录，但候选 5 明确说该日期记的是用户档案场景、与本次不是同一个东西，候选 1 也声明与现在的「那个接口（第三批）」不是同一个，没有任何一条记录对账接口那条约定。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-014",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkD0022"
+   ],
+   "hit_ids": [
+    "trkH0036",
+    "trkD0020",
+    "trkD0022",
+    "trkD0015",
+    "trkA0025"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 is the original 2026-08-14 definition of 「临时开关（第三批）」 for the monitoring dashboard task, explicitly stating it is the record meant when executing later, while passa",
+    "{\"position\": 3, \"reason\": \"Passage 3 is the original 2026-08-14 definition of 「临时开关（第三批）」 for the monitoring task (定时任务时间=凌晨 2 点) and states it applies only to that matter, matching the question's anc"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-015",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkE0024"
+   ],
+   "hit_ids": [
+    "trkE0024",
+    "trkA0031",
+    "trkA0025",
+    "trkE0027",
+    "trkE0075"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 is the original 2026-07-05 definition of 「第二套口径（第三批）」 for the 指标口径 matter, matching the question's date and topic anchor, while passage 2 uses the same name for an",
+    "{\"position\": 1, \"reason\": \"Passage 1 records the 2026-07-05 meeting that coined 「第二套口径（第三批）」 for the 指标定义/指标口径 matter and explicitly states it is the record to follow when executing, while passage 2 u"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-016",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkF0024"
+   ],
+   "hit_ids": [
+    "trkG0035",
+    "trkD0020",
+    "trkA0037",
+    "trkH0031",
+    "trkF0016"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题问的是 2026-01-16 线上排障中关于数据库主库的「灰度第一批（第三批）」，但没有任何 passage 记录该日期、该场景、该对象的那条记录——passage 1 明确说只是同名旧版本且不是同一个东西，passage 5 是 2026-09-04 消息队列场景且名字不带（第三批）。\"}",
+    "{\"position\": null, \"reason\": \"问题问的是 2026-01-16 线上排障中关于数据库主库的「灰度第一批（第三批）」，但没有任何记录对应这个日期和场景：[1] 明确说只是同名旧版本不是同一个东西，[5] 虽涉及线上排障但记的是 2026-09-04 消息队列的事且名字不同，其余记录也不匹配。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-017",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkG0036"
+   ],
+   "hit_ids": [
+    "trkG0035",
+    "trkD0020",
+    "trkC0021",
+    "trkG0036",
+    "trkG0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"Passage 4 gives the original 2026-05-20 definition of 「回滚脚本（第三批）」 and explicitly states that later executions refer to this record, while passages 1 and 3 use the same name ",
+    "{\"position\": 4, \"reason\": \"Passage 4 gives the original 2026-05-20 definition of 「回滚脚本（第三批）」 for the 日志库 matter and states that later executions refer to this record, while passage 3 is a different sc"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-018",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkH0040"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkF0021",
+    "trkH0028",
+    "trkD0026",
+    "trkD0025"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要的是 2026-04-27 权限审批中用于发布平台的「V2 方案（第四批）」对应记录，但唯一提到该日期与场合的段落[5]明确说明它记的是值班手册且与本次不是同一个东西，其余段落均为近似名的旧版本，均不匹配。\"}",
+    "{\"position\": null, \"reason\": \"第5条虽然匹配 2026-04-27 权限审批和「V2 方案（第四批）」这个名字，但它明确说明记的是值班手册那件事且与本次不是同一个东西，没有任何一条记录对应发布平台的该约定。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-019",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkA0034"
+   ],
+   "hit_ids": [
+    "trkE0027",
+    "trkA0025",
+    "trkE0019",
+    "trkE0026",
+    "trkA0037"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题要求 2026-03-17 部署上线场景下用于结算服务的「那个接口（第四批）」记录，但唯一提到该日期与场景的段落 [4] 明确说明它记的是统计规范而非结算服务、且与本次所指不是同一个东西，其余段落均不匹配该锚点，故无任何段落包含所需信息。\"}",
+    "{\"position\": null, \"reason\": \"问题要求的是 2026-03-17 部署上线场景下用于结算服务的「那个接口（第四批）」记录，但第4条明确说明该日期部署上线场合记的是统计规范而非结算服务，第1条是已改名的旧版本，其余条目为第二批或近似名，均非该实体对应记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-020",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkB0034"
+   ],
+   "hit_ids": [
+    "trkF0025",
+    "trkA0037",
+    "trkD0020",
+    "trkH0041",
+    "trkB0034"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    5,
+    5
+   ],
+   "judge_raw": [
+    "{\"position\": 5, \"reason\": \"Passage 5 gives the original 2026-08-04 definition of 「临时开关（第四批）」 for the 风控侧 matter (回滚开关=kill-switch), while passage 1 is an explicitly different 消息队列 record with the same",
+    "{\"position\": 5, \"reason\": \"Passage 5 records the original definition of 「临时开关（第四批）」 dated 2026-08-04 for the 风控侧 matter (回滚开关=kill-switch), matching the question's anchors, while passage 1 is a same-n"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-021",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkC0026"
+   ],
+   "hit_ids": [
+    "trkE0027",
+    "trkA0025",
+    "trkA0035",
+    "trkC0017",
+    "trkC0044"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有一条记录对应 2026-03-23 在接口对接里、用于回调接口的「第二套口径（第四批）」：第3条是部署上线场景的旧版本且已改名，第4条是第二批而非第四批，其余条目名称或场景均不匹配。\"}",
+    "{\"position\": null, \"reason\": \"没有记录对应 2026-03-23 在接口对接里、用于回调接口的「第二套口径（第四批）」：第3条是会员服务场景的旧版本，第4条是第二批而非第四批，均不匹配该锚点。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t2-022",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T2",
+   "subtype": null,
+   "gold_kind": "T2",
+   "neg_class": null,
+   "gold": [
+    "trkD0030"
+   ],
+   "hit_ids": [
+    "trkD0020",
+    "trkH0041",
+    "trkD0030",
+    "trkA0037",
+    "trkH0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 is the original 2026-09-27 definition of 「灰度第一批（第四批）」 for the monitoring task (脚本路径=/opt/ops/run.sh), while passages 1, 2, 4, 5 are explicitly different items or d",
+    "{\"position\": 3, \"reason\": \"Passage 3 is the original 2026-09-27 definition of 「灰度第一批（第四批）」 for the monitoring (监控盘) task, matching the question's date and 监控看板 anchor, while passages 1, 2, 4, 5 are ex"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-001",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkE0030"
+   ],
+   "hit_ids": [
+    "trkE0030",
+    "trkE0031",
+    "trkE0037",
+    "trkE0005",
+    "trkE0035"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是指标口径的时区口径改造的隐含规矩，段落 1 明确记录了文档只写主配置、还必须同步改部署模板这一未成文规矩，且实体匹配；段落 3 是命名规范、段落 5 与本场景无关。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是指标口径的时区口径改造时文档未写的隐含坑，第1条明确指出部署模板里还有一份副本必须同步改，正是该隐含规矩。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-002",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkF0028"
+   ],
+   "hit_ids": [
+    "trkF0030",
+    "trkF0009",
+    "trkF0028",
+    "trkF0058",
+    "trkF0027"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 明确记录了文档未写的隐含规矩：改支付回调连接池上限必须同步改前端配置里的副本，否则重试无退避会打满下游。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确记录了文档未写的隐含规矩：改支付回调连接池上限必须同步改前端配置里的副本，否则重试无退避会打满下游，正是问题所问的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-003",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkG0042"
+   ],
+   "hit_ids": [
+    "trkG0043",
+    "trkG0051",
+    "trkG0042",
+    "trkG0048",
+    "trkG0050"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是日志索引字符集改造的隐含规矩，第 3 条明确指出文档只写主配置、还须同步改探针配置里的字符集，否则会乱码，正是所需信息。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是字符集改造的隐含规矩，第 3 条明确记录：改字符集必须同步改探针配置，否则会因字符集不一致导致乱码。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-004",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkH0044"
+   ],
+   "hit_ids": [
+    "trkH0044",
+    "trkH0043",
+    "trkH0046",
+    "trkH0005",
+    "trkH0056"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是配置中心的令牌轮换隐含规矩，第 1 条明确指出文档只写主配置、还须同步改部署模板，且实体匹配；第 5 条是生产库账号（定时任务），实体不符。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是配置中心令牌轮换的隐含规矩，第 1 条明确指出文档只写了主配置、还须同步改部署模板里的副本，且实体（配置中心）与场景匹配；第 5 条是生产库账号、第 2 条声明无关。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-005",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkA0039"
+   ],
+   "hit_ids": [
+    "trkA0041",
+    "trkA0039",
+    "trkA0011",
+    "trkD0037",
+    "trkD0031"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"只有第 2 条明确记录了会员服务健康检查路径的隐含规矩：除主配置外定时任务里也有一份，改路径必须同步改定时任务。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 记录了会员服务健康检查路径的隐含规矩：除主配置外还必须同步修改定时任务里的旧值，正是问题所问的未写进文档的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-006",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkB0037"
+   ],
+   "hit_ids": [
+    "trkB0039",
+    "trkB0050",
+    "trkB0042",
+    "trkB0037",
+    "trkB0049"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    4
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"第 4 条明确记录了搜索服务观察窗口的隐含规矩——文档只写主配置，改窗口必须同步改部署模板，否则放量档位跳档，正是问题所问的坑。\"}",
+    "{\"position\": 4, \"reason\": \"只有第 4 条明确记录了搜索服务观察窗口的隐含规矩：文档只写主配置，改观察窗口必须同步改部署模板，否则放量档位会跳档。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-007",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkC0027"
+   ],
+   "hit_ids": [
+    "trkC0027",
+    "trkC0028",
+    "trkC0040",
+    "trkC0031",
+    "trkC0082"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"该条明确记录了对账接口签名方式的隐含规矩：除主配置外部署模板里还有一份，改签名方式必须同步改部署模板，否则重试不幂等，正是问题所问的坑。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了对账接口签名方式的隐含规矩：除主配置外部署模板里也有一份，改签名方式必须同步改部署模板，否则重试不幂等，正是问题所问的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-008",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkD0031"
+   ],
+   "hit_ids": [
+    "trkD0031",
+    "trkD0039",
+    "trkD0037",
+    "trkD0009",
+    "trkD0036"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 records the undocumented implicit rule for the monitoring dashboard: changing the script path must also be synced to the probe config, which is exactly the hidden ",
+    "{\"position\": 1, \"reason\": \"Passage 1 records the unwritten rule for 监控看板 specifically: changing the script path must also update the copy in the probe (探针) configuration, which the documentation omits"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-009",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkE0037"
+   ],
+   "hit_ids": [
+    "trkE0037",
+    "trkE0042",
+    "trkE0031",
+    "trkE0030",
+    "trkE0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是命名规范的时区口径的隐含规矩，只有第 1 条明确指出文档只写了主配置、还必须同步改启动脚本里的副本这一未成文规矩；第 4 条讲的是指标口径的部署模板，属于不同实体。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是命名规范的时区口径隐含规矩，只有第 1 条明确指出除主配置外启动脚本里还有一份副本、必须同步修改，其余条目要么是别的实体（指标口径）要么未给出可执行的隐含规矩。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-010",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkF0032"
+   ],
+   "hit_ids": [
+    "trkF0032",
+    "trkF0035",
+    "trkF0006",
+    "trkF0088",
+    "trkF0027"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly records the undocumented implicit rule that changing the backlog alert line must also be synced to the frontend config, which is exactly the hidden pitf",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了文档未写的隐含规矩：改积压告警线必须同步改前端配置，否则重试无退避会打满下游，正是问题所问的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-011",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkG0051"
+   ],
+   "hit_ids": [
+    "trkG0051",
+    "trkG0052",
+    "trkG0004",
+    "trkG0047",
+    "trkG0050"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了日志索引主键策略的隐含规矩——改主键策略必须同步改探针配置，否则分批过大会拖慢主库，正是文档未写的坑。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了日志索引主键策略的隐含规矩——改主键策略必须同步改探针配置，否则分批过大会拖慢主库，正是问题所问的文档未写的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-012",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkH0049"
+   ],
+   "hit_ids": [
+    "trkH0048",
+    "trkH0049",
+    "trkH0051",
+    "trkH0091",
+    "trkH0053"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"只有第 2 条明确给出了隐含规矩：改审计留痕必须同步改部署模板，因为部署模板里还有一份文档未覆盖的副本。\"}",
+    "{\"position\": 2, \"reason\": \"只有第 2 条明确给出了隐含规矩：改审计留痕必须同步改部署模板，因为文档只写了主配置而部署模板里还有一份副本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-013",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkA0044"
+   ],
+   "hit_ids": [
+    "trkA0044",
+    "trkA0045",
+    "trkA0008",
+    "trkA0038",
+    "trkA0014"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了会员服务时区变量的隐含规矩——改主配置时必须同步改探针配置，否则只滚一半实例，正是问题所问的未写进文档的坑。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录了会员服务时区变量的隐含规矩——改主配置时必须同步改探针配置，否则只滚一半实例，正是问题所问的未写进文档的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-014",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkB0044"
+   ],
+   "hit_ids": [
+    "trkB0041",
+    "trkB0044",
+    "trkB0046",
+    "trkB0091",
+    "trkB0051"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是风控服务对比指标的隐含规矩，第 2 条明确记录了启动脚本里也有一份对比指标、必须同步修改，否则放量跳档，正是所需的未写进文档的坑。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是风控服务对比指标的隐含规矩，第 2 条明确指出除主配置外启动脚本里还有一份对比指标，必须同步修改，否则放量档位跳档；第 5 条是推荐服务的灰度比例，实体不符。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-015",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkC0031"
+   ],
+   "hit_ids": [
+    "trkC0031",
+    "trkC0027",
+    "trkC0032",
+    "trkC0038",
+    "trkC0010"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了对账接口改字段名时文档未写明的隐含规矩——必须同步修改启动脚本里的副本，否则回调地址会少一层前缀，正是问题所问的坑。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是改对账接口字段名时文档未写的隐含坑，段落1明确记录了'改字段名必须同步改启动脚本'这条未成文规矩及其后果，与问题场景完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-016",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkD0037"
+   ],
+   "hit_ids": [
+    "trkD0037",
+    "trkD0038",
+    "trkD0031",
+    "trkD0041",
+    "trkD0091"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是值班手册脚本路径的隐含规矩，第 1 条明确记录了改脚本路径必须同步改探针配置这一未写入文档的默认规矩，而第 3 条属于监控看板、第 4/5 条与本次场景无关。\"}",
+    "{\"position\": 1, \"reason\": \"第 1 条明确针对值班手册的脚本路径，指出文档只写主配置、隐含规矩是必须同步改探针配置，正是问题所问的坑；第 3 条是监控看板（不同实体），第 2 条只复述文档未给出规矩。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-017",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkE0045"
+   ],
+   "hit_ids": [
+    "trkE0045",
+    "trkE0046",
+    "trkE0049",
+    "trkE0007",
+    "trkE0037"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 记录了统计规范统计口径的隐含规矩——改口径必须同步改前端配置里的副本，正是文档只写主配置时必须先处理的坑。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是统计规范统计口径的隐含规矩，第 1 条明确记录了文档只写主配置、还必须同步改前端配置这条未成文规矩，与改造工单 #17 场景完全对应。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-018",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkF0039"
+   ],
+   "hit_ids": [
+    "trkF0037",
+    "trkF0039",
+    "trkF0042",
+    "trkF0027",
+    "trkF0032"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调重试退避的隐含规矩，只有第 2 条明确指出文档只写了主配置、还必须同步改启动脚本里的副本，其余条目要么属性不符（线程池、积压告警线）要么未给出具体规矩。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是支付回调重试退避的隐含规矩，只有第 2 条明确指出文档只写了主配置、启动脚本里还有一份副本，且规矩是改重试退避必须同步改启动脚本。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-019",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkG0056"
+   ],
+   "hit_ids": [
+    "trkG0056",
+    "trkG0041",
+    "trkG0059",
+    "trkG0002",
+    "trkG0055"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了未写入文档的隐含规矩：改校验方式必须同步改前端配置，否则自增主键冲突，正是问题所问的坑。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了未写入文档的隐含规矩：改校验方式必须同步改前端配置，否则会自增主键冲突，正是问题所问的坑。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-020",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkH0056"
+   ],
+   "hit_ids": [
+    "trkH0056",
+    "trkH0055",
+    "trkH0046",
+    "trkH0044",
+    "trkH0020"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"只有第 1 条明确针对生产库账号的令牌轮换，指出文档只写主配置、隐含规矩是必须同步改定时任务里的副本，否则共用账号查不到人。\"}",
+    "{\"position\": 1, \"reason\": \"只有第 1 条明确针对 生产库账号 的令牌轮换，指出文档只写主配置、隐含规矩是必须同步改定时任务，否则共用账号查不到人。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-021",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkA0048"
+   ],
+   "hit_ids": [
+    "trkA0048",
+    "trkA0050",
+    "trkA0004",
+    "trkA0010",
+    "trkA0001"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly records the undocumented rule for 网关服务: changing the image tag must also be synced to the scheduled task (定时任务), which the doc omits, exactly the hidden",
+    "{\"position\": 1, \"reason\": \"Passage 1 explicitly records the undocumented rule for 网关服务: changing the image tag must also be synced to the scheduled task, which is the hidden pitfall the question asks "
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t3-022",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T3",
+   "subtype": null,
+   "gold_kind": "T3",
+   "neg_class": null,
+   "gold": [
+    "trkB0051"
+   ],
+   "hit_ids": [
+    "trkB0051",
+    "trkB0052",
+    "trkB0048",
+    "trkB0050",
+    "trkB0043"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 明确记录了推荐服务改灰度比例的隐含规矩——必须同步修改探针配置里的副本，否则灰度流量打不进去，正是文档未写的坑。\"}",
+    "{\"position\": 1, \"reason\": \"Passage 1 states the undocumented rule for 推荐服务: changing the gray-release ratio in the main config must also be synced to the probe config, otherwise traffic won't take eff"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-001",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0041"
+   ],
+   "hit_ids": [
+    "trkC0042",
+    "trkC0051",
+    "trkC0041",
+    "trkC0046",
+    "trkC0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出查询接口重试次数的新结论 45 分钟，并声明旧口径 15 分钟不再适用、当前所有接口对接按 45 分钟执行，直接回答了现在按哪条生效。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出查询接口重试次数的新结论 45 分钟，并声明旧口径 15 分钟不再适用、当前所有接口对接按 45 分钟执行，直接回答了现在生效的是哪条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-002",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0042"
+   ],
+   "hit_ids": [
+    "trkD0043",
+    "trkD0047",
+    "trkD0042",
+    "trkD0062",
+    "trkG0077"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出监控看板连接池上限的新结论 2000 行，并声明旧口径 5000 行不再适用、当前按 2000 行执行，直接回答了现在生效的是哪条。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出监控看板连接池上限的现行结论（改为 2000 行）并声明旧口径 5000 行不再适用、当前按 2000 行执行，直接回答了现在生效的是哪条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-003",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0051"
+   ],
+   "hit_ids": [
+    "trkE0060",
+    "trkE0059",
+    "trkE0055",
+    "trkE0051",
+    "trkE0066"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录指标口径的灰度比例新结论为 4 次且旧值 2 次不再适用、当前按 4 次执行，直接回答了现在生效的是哪条；第 4 条的 45 分钟是另一属性（时长），第 1 条只给被推翻的旧结论。\"}",
+    "{\"position\": 2, \"reason\": \"Passage 2 明确给出指标口径灰度比例的现行结论为 4 次并声明旧值 2 次不再适用，直接回答了当前生效的是哪一条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-004",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0045"
+   ],
+   "hit_ids": [
+    "trkF0046",
+    "trkF0045",
+    "trkF0071",
+    "trkF0053",
+    "trkF0054"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是消息队列分批大小的当前生效值，第 2 条明确给出新结论 64 并声明旧口径 32 不再适用、当前按 64 执行，而第 1 条只是被推翻的旧结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是消息队列分批大小当前生效的取值，第 2 条明确给出新结论 64 并声明旧口径不再适用、当前按 64 执行，而第 1 条只是被推翻的旧结论。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-005",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0060"
+   ],
+   "hit_ids": [
+    "trkG0061",
+    "trkG0060",
+    "trkG0067",
+    "trkB0076",
+    "trkG0063"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案有效期限当前生效的取值，第 2 条明确记录新结论改为 30 天且旧口径 7 天不再适用、当前所有数据迁移按 30 天执行，而第 1 条只是被推翻的旧结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案有效期限当前生效的取值，第 2 条明确给出新结论 30 天并声明旧口径 7 天不再适用，是最新生效的记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-006",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0062"
+   ],
+   "hit_ids": [
+    "trkH0068",
+    "trkH0062",
+    "trkH0069",
+    "trkH0071",
+    "trkH0097"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"Passages 1 and 2 both claim to be the currently effective conclusion for the production DB account observation window but give contradictory values (120 vs 64) with no in",
+    "{\"position\": null, \"reason\": \"Passages 1 and 2 both claim to be the currently effective conclusion for the production DB account observation window but give contradictory values (120 vs 64) with no in"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-007",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0054"
+   ],
+   "hit_ids": [
+    "trkA0055",
+    "trkA0054",
+    "trkA0059",
+    "trkA0058",
+    "trkD0069"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是会员服务的并发上限当前按哪条生效，第 2 条明确给出新结论 5% 并声明旧口径 10% 不再适用且当前所有部署上线按 5% 执行，而第 1 条只是被推翻的旧结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是会员服务的并发上限当前按哪条生效，第 2 条明确给出新结论 5% 并声明旧口径 10% 不再适用、当前所有部署上线按 5% 执行，而第 1 条只是被推翻的旧结论。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-008",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0059"
+   ],
+   "hit_ids": [
+    "trkB0060",
+    "trkB0059",
+    "trkB0079",
+    "trkB0056",
+    "trkB0081"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是风控服务超时时间当前生效的口径，第 2 条明确给出新结论 45 分钟并声明旧口径 15 分钟不再适用、当前灰度发布按 45 分钟执行，而第 1 条只是被推翻的旧结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是风控服务的超时时间当前生效值，第 2 条明确给出新结论 45 分钟并声明旧口径 15 分钟不再适用、当前灰度发布按 45 分钟执行，而第 1 条只是被推翻的旧结论，第 3/5 条讲的是有效期限而非超时时间。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-009",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0045"
+   ],
+   "hit_ids": [
+    "trkC0053",
+    "trkC0052",
+    "trkC0045",
+    "trkC0056",
+    "trkF0068"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是回调接口的重试次数当前按哪条生效，第 2 条直接针对回调接口给出新结论 8 秒并明确旧口径不再适用、当前所有接口对接按 8 秒执行；第 5 条针对的是支付回调这一不同实体，不能替代。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是“回调接口”的重试次数现行口径，第 2 条明确针对回调接口给出新结论 8 秒并声明旧口径不再适用、当前按 8 秒执行；第 5 条针对的是“支付回调”且以“次”计，主体与口径单位均不一致，不能替代。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-010",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0050"
+   ],
+   "hit_ids": [
+    "trkD0051",
+    "trkD0050",
+    "trkD0053",
+    "trkD0049",
+    "trkG0077"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出定时任务连接池上限的现行结论为 5%，并声明旧口径 10% 不再适用，与第 1 条记录的旧结论 10% 相互印证；第 3 条的旧值 32 与已知旧结论不符，第 5 条是另一实体（用户档案）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问定时任务连接池上限当前生效的口径，第 2 条明确给出新结论 5%、旧值 10% 不再适用且当前按 5% 执行，与第 1 条的旧值 10% 相互印证；第 3 条的旧值 32 与此不符，第 4、5 条为无关或不同实体。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-011",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0056"
+   ],
+   "hit_ids": [
+    "trkE0057",
+    "trkE0055",
+    "trkE0056",
+    "trkE0052",
+    "trkE0051"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 条明确针对统计规范的灰度比例给出当前生效结论（改为 4 次）并声明旧口径 2 次不再适用，直接回答了现在按哪条生效。\"}",
+    "{\"position\": 3, \"reason\": \"第 3 条明确针对统计规范的灰度比例给出当前生效值 4 次，并声明旧口径 2 次不再适用，直接回答了现在按哪条生效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-012",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0053"
+   ],
+   "hit_ids": [
+    "trkF0054",
+    "trkF0053",
+    "trkF0059",
+    "trkF0055",
+    "trkF0066"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出当前生效结论：支付回调分批大小改为 5%，并声明旧口径 10% 不再适用，与第 1 条记录的旧结论衔接一致；第 3 条虽同为'新结论'但其旧值 5000 行与已记录的旧结论不符，权威性较低。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出当前生效结论：支付回调分批大小改为 5%，并声明旧口径 10% 不再适用，与第 1 条记录的旧结论形成完整的推翻链条；第 3 条虽同主题但引用的旧值 5000 行与已记录历史不符，无法确认其时效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-013",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0062"
+   ],
+   "hit_ids": [
+    "trkG0063",
+    "trkG0062",
+    "trkG0060",
+    "trkG0089",
+    "trkG0066"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确针对历史订单表的有效期限给出当前生效结论（30 天）并声明旧口径 7 天不再适用，而第 3 条是用户档案、第 1 条只是被推翻的旧结论。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录历史订单表有效期限的新结论为 30 天且旧口径 7 天不再适用、当前按 30 天执行，直接回答了现在生效的是哪条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-014",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0068"
+   ],
+   "hit_ids": [
+    "trkH0062",
+    "trkH0068",
+    "trkH0069",
+    "trkH0071",
+    "trkH0097"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"Passages 1 and 2 both claim to be the current new conclusion for the production account observation window but give conflicting values (64 vs 120) with no indication of w",
+    "{\"position\": null, \"reason\": \"Passages 1 and 2 both claim to be the current new conclusion for the production DB account observation window (64 vs 120) with equal authority and no indication of which "
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-015",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0058"
+   ],
+   "hit_ids": [
+    "trkA0059",
+    "trkA0058",
+    "trkA0057",
+    "trkA0055",
+    "trkD0069"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录网关服务并发上限的新结论为 120，并声明旧口径 50 不再适用、当前所有部署上线按 120 执行，直接回答了现在生效的是哪条。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录网关服务并发上限的新结论为 120，并声明旧口径 50 不再适用、当前所有部署上线按 120 执行，直接回答了现在生效的是哪条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-016",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0063"
+   ],
+   "hit_ids": [
+    "trkB0064",
+    "trkB0063",
+    "trkB0060",
+    "trkB0059",
+    "trkB0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录搜索服务超时时间的新结论为 2000 行，并声明旧口径 5000 行不再适用、当前所有灰度发布按 2000 行执行，直接回答了现在生效的是哪条。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录搜索服务超时时间的新结论为 2000 行，并声明旧口径 5000 行不再适用、当前所有灰度发布按 2000 行执行，直接回答了现在按哪条生效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-017",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0052"
+   ],
+   "hit_ids": [
+    "trkC0053",
+    "trkC0045",
+    "trkC0052",
+    "trkC0056",
+    "trkC0042"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"第 3 条明确给出回调接口重试次数的现行结论（改为 8 秒，旧口径不再适用），且其推翻的旧值 3 秒与第 1 条旧结论吻合，而第 2 条的旧值 50 与已知旧结论不符。\"}",
+    "{\"position\": 3, \"reason\": \"Passage 3 states the current status for the callback interface retry count: the old 3-second value (matching the old conclusion in passage 1) was overturned and 8 seconds is"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-018",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0053"
+   ],
+   "hit_ids": [
+    "trkD0054",
+    "trkD0053",
+    "trkD0050",
+    "trkD0049",
+    "trkG0077"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出定时任务连接池上限的现行结论为 64，并声明旧值 32 的口径不再适用，直接回答了当前按哪条生效。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出定时任务连接池上限的现行结论为 64，并声明旧值 32 的口径不再适用，直接回答了当前按哪条生效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-019",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0059"
+   ],
+   "hit_ids": [
+    "trkE0060",
+    "trkE0059",
+    "trkE0055",
+    "trkE0051",
+    "trkE0066"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录指标口径灰度比例的新结论为 4 次并声明旧口径不再适用、当前按 4 次执行，直接回答了现在生效的是哪条。\"}",
+    "{\"position\": 2, \"reason\": \"问题问指标口径的灰度比例当前按哪条生效，第 2 条明确给出新结论 4 次并声明旧口径不再适用、当前所有开会定口径按 4 次执行，而第 1 条只是被推翻的旧值，第 4 条是时间量纲（45 分钟）而非灰度比例次数。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-020",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0059"
+   ],
+   "hit_ids": [
+    "trkF0054",
+    "trkF0053",
+    "trkF0059",
+    "trkF0055",
+    "trkF0066"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出当前生效结论：分批大小改为 5%，且其引用的旧值 10% 与第 1 条记录的旧结论一致，而第 3 条引用的旧值 5000 行与已知历史不符。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确给出支付回调分批大小的现行结论为 5%，并声明旧值 10% 口径不再适用、当前线上排障均按 5% 执行，与第 1 条的旧值 10% 相互印证；第 3 条虽也声称现行，但其旧值 5000 行与第 1 条记录的旧值 10% 不符，可信度较低。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-021",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0067"
+   ],
+   "hit_ids": [
+    "trkG0061",
+    "trkG0060",
+    "trkG0067",
+    "trkG0062",
+    "trkB0076"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案有效期限当前生效的取值，第 2 条明确记录新结论改为 30 天且旧口径 7 天不再适用，而第 1 条只是被推翻的旧结论，第 3、4、5 条是其他对象。\"}",
+    "{\"position\": 2, \"reason\": \"第 2 条明确记录用户档案有效期限的新结论为 30 天且旧口径 7 天不再适用、当前按 30 天执行，直接回答了现行生效的是哪条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t4-022",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T4",
+   "subtype": null,
+   "gold_kind": "T4",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0074"
+   ],
+   "hit_ids": [
+    "trkH0074",
+    "trkH0075",
+    "trkH0092",
+    "trkH0068",
+    "trkH0054"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"Passage 1 states the current effective conclusion for 发布平台's observation window (2000 行) and explicitly voids the old 5000 行 value, while passage 2 only records the supersed",
+    "{\"position\": 1, \"reason\": \"第 1 条明确记录发布平台观察窗口的新结论为 2000 行并声明旧口径不再适用、当前按 2000 行执行，直接回答了现在生效的是哪条。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-001",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0064"
+   ],
+   "hit_ids": [
+    "trkA0062",
+    "trkA0064",
+    "trkA0063",
+    "trkA0074",
+    "trkF0053"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"Passage 2 states the current effective value for 结算服务's 分批大小 is 150 (as of 2026-08-26) and explicitly declares earlier versions no longer applicable, so the 2026-02-17 value",
+    "{\"position\": 2, \"reason\": \"Passage 2 states the current effective value for 结算服务's 分批大小 is 150 (as of 2026-08-26) and explicitly declares earlier versions no longer applicable, so the 2026-02-17 value"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-002",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0071"
+   ],
+   "hit_ids": [
+    "trkB0074",
+    "trkB0076",
+    "trkB0071",
+    "trkB0075",
+    "trkB0070"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问旧结论是否仍成立及当前有效值，第 2 条明确给出最新修订（2026-09-26 定为 5 次）并声明此前两版不再适用，直接回答了当前状态。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是 2026-01-25「口径修订第 2 轮」在灰度发布定的结论，但没有任何 passage 记载该日期或第 2 轮（passage 1 是 2026-01-18 首次定下，不匹配该锚点），故无法确认该轮结论及其现状。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-003",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0059"
+   ],
+   "hit_ids": [
+    "trkC0064",
+    "trkC0062",
+    "trkC0057",
+    "trkC0059",
+    "trkC0069"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"多个候选记录互相矛盾：半年前结论有 32 与 10% 两个版本，现行结论有 96、5%、1000 行三个版本，且均无权威性或时序标识可判定哪条当前有效。\"}",
+    "{\"position\": null, \"reason\": \"多条记录互相矛盾且无法判定哪条现行：2026-01-16 的原始结论在 [2] 和 [3] 中给出不同值（32 与 10%），而声称现行的 [1][4][5] 又给出三个不同值（96、5%、1000 行），无任何一条能确定与该锚点事件对应且当前有效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-004",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0059"
+   ],
+   "hit_ids": [
+    "trkD0064",
+    "trkD0062",
+    "trkD0063",
+    "trkD0059",
+    "trkD0057"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    4,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 4, \"reason\": \"问题锚定 2026-02-24 同事交接定的结论，即第 5 条的「15 分钟」版本；该系列当前有效结论由第 4 条给出（2026-10-05 修订为 60 分钟，并明确此前两版不再适用），故旧结论已不成立，现行有效的是 60 分钟。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，只有第 1 条明确给出监控看板并发上限的现行结论（96）并声明此前版本全部作废；第 5 条虽匹配 2026-02-24 锚点但只报告旧值（且单位为分钟，非并发数）且未说明是否仍有效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-005",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0064"
+   ],
+   "hit_ids": [
+    "trkE0064",
+    "trkE0072",
+    "trkE0074",
+    "trkE0062",
+    "trkE0063"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，第 3 条是最新修订（2026-10-14），明确声明当前按 150 执行且此前版本不再适用，优于第 1 条（2026-08-08）和仅记录旧值的第 4 条。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，第 3 条给出了最新的现行状态（2026-10-14 修订为 150，此前版本不再适用），比第 1 条的 5% 更新，故以第 3 条为准。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-006",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0063"
+   ],
+   "hit_ids": [
+    "trkF0061",
+    "trkF0073",
+    "trkF0063",
+    "trkF0062",
+    "trkF0072"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"Passage 3 is the latest revision (2026-09-15) and explicitly states the current effective value is 5% with all earlier versions voided, so the 2026-02-14 conclusion no longe",
+    "{\"position\": 3, \"reason\": \"Passage 3 是最新修订（2026-09-15），明确当前有效值为 5% 且此前各版不再适用，故 2026-02-14 的 10% 结论已失效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-007",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0072"
+   ],
+   "hit_ids": [
+    "trkG0070",
+    "trkG0072",
+    "trkG0071",
+    "trkG0077",
+    "trkG0075"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是「日志索引」连接池上限的当前有效值，第 2 条明确说明 2026-10-08 修订后当前按 30 天执行且此前版本不再适用，直接回答了现状。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是「日志索引」连接池上限的当前有效值，第 2 条明确说明 2026-10-08 修订后现行结论为 30 天且此前版本不再适用，直接回答了当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-008",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0078"
+   ],
+   "hit_ids": [
+    "trkH0076",
+    "trkH0078",
+    "trkH0081",
+    "trkH0083",
+    "trkH0079"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问旧结论是否仍成立及当前有效值，段落 2 明确说明配置中心灰度比例已于 2026-10-07 修订为 1000 行且此前版本不再适用，而段落 1 只报告旧结论未说明其现状。\"}",
+    "{\"position\": 2, \"reason\": \"问题问旧结论是否仍成立及当前有效值，第 2 条明确说明配置中心灰度比例已于 2026-10-07 修订为 1000 行且此前版本不再适用，给出了当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-009",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0069"
+   ],
+   "hit_ids": [
+    "trkA0074",
+    "trkA0067",
+    "trkA0073",
+    "trkA0062",
+    "trkA0064"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，第 1 条明确给出网关服务分批大小现行结论为 10 秒且此前版本不再适用，直接回答了当前状态。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，第 1 条明确给出网关服务分批大小现行结论为 10 秒并声明此前两版（含 2026-02-20 的 3 秒）不再适用，而第 2 条只记录旧结论未说明其现状。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-010",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0076"
+   ],
+   "hit_ids": [
+    "trkB0069",
+    "trkB0071",
+    "trkB0076",
+    "trkB0070",
+    "trkB0075"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"没有段落匹配问题所锚定的 2026-01-18 或「口径修订第 10 轮」（段落 1 的日期是 2026-01-25 且未提轮次），且声称当前有效的段落 2（60 分钟）与段落 3（5 次）互相矛盾、无法判定哪个现行。\"}",
+    "{\"position\": null, \"reason\": \"没有段落匹配问题锚定的事件（2026-01-18、口径修订第 10 轮），且关于当前有效值，段落 2（60 分钟，2026-08-11）与段落 3（5 次，2026-09-26）互相矛盾且无先后权威指示，故无法判定。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-011",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0064"
+   ],
+   "hit_ids": [
+    "trkC0064",
+    "trkC0057",
+    "trkC0062",
+    "trkC0069",
+    "trkC0067"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    null,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定「口径修订第 11 轮」，但没有任何 passage 记载该轮次编号，且关于 2026-01-16 接口对接定下的观察窗口，passage 2（10%）与 passage 3（32）同权威却互相矛盾，无法判定哪条是当时结论，故无法回答。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，段落1明确给出最新修订（2026-10-25 将观察窗口定为 96，此前版本不再适用），比段落4的 2026-09-18 更晚，故为当前有效结论。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-012",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0064"
+   ],
+   "hit_ids": [
+    "trkD0064",
+    "trkD0062",
+    "trkD0063",
+    "trkD0059",
+    "trkD0057"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是 2026-01-06 定下的旧结论（32）是否仍成立及当前有效值，第 1 条明确给出 2026-09-02 的最新修订：并发上限现为 96，此前各版（含 32、48）均不再适用。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是旧结论（2026-01-06 定的 32）是否仍成立及当前有效值，第 1 条明确给出当前有效结论为 96 并声明此前版本不再适用，而第 2 条只记录旧值未说明现状。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-013",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0069"
+   ],
+   "hit_ids": [
+    "trkE0067",
+    "trkE0069",
+    "trkE0074",
+    "trkE0064",
+    "trkE0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是「统计规范」超时时间的当前有效结论，第 2 条明确说明 2026-08-09 修订后超时时间改为 30 天且此前两版（含 2026-01-08 定的 7 天）不再适用，直接回答了当前状态。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是统计规范超时时间的当前有效结论，第 2 条明确说明 2026-08-09 已将统计规范超时时间改为 30 天且此前版本不再适用，直接回答了当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-014",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0068"
+   ],
+   "hit_ids": [
+    "trkF0066",
+    "trkF0068",
+    "trkF0067",
+    "trkF0069",
+    "trkF0053"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是旧结论现在是否仍成立及当前有效值，第 2 条明确说明 2026-08-23 修订后重试次数定为 5 次且此前两版不再适用，是当前有效结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是 2026-02-15 定下的重试次数结论现在是否仍有效，第 2 条明确给出当前有效值为 5 次（2026-08-23 修订），并声明此前两版不再适用，直接回答了当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-015",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0077"
+   ],
+   "hit_ids": [
+    "trkG0075",
+    "trkG0077",
+    "trkG0076",
+    "trkG0070",
+    "trkG0072"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是用户档案连接池上限的当前有效结论，第 2 条明确说明 2026-10-23 修订为 150 且此前版本（含 2026-03-18 的 50）不再适用，直接回答了当前状态。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是「用户档案」连接池上限的当前有效值，第 2 条明确说明 2026-10-23 修订为 150 且此前版本不再适用，是最新现行结论。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-016",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0083"
+   ],
+   "hit_ids": [
+    "trkH0081",
+    "trkH0083",
+    "trkH0082",
+    "trkH0076",
+    "trkH0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是发布平台灰度比例的当前有效结论，第 2 条明确说明 2026-08-19 修订后定为 96 且此前各版（含 2026-03-22 的 32）均不再适用，直接回答了现状。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是发布平台灰度比例的当前有效结论，第 2 条明确说明 2026-08-19 修订后当前按 96 执行、此前版本不再适用，直接回答了现状。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-017",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0074"
+   ],
+   "hit_ids": [
+    "trkA0074",
+    "trkA0067",
+    "trkA0073",
+    "trkA0062",
+    "trkA0064"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是网关服务分批大小的当前有效结论，第 1 条明确给出 2026-09-15 修订后的现行值为 10 秒且此前版本不再适用，直接回答了当前状态。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是网关服务分批大小的当前有效结论，第 1 条明确给出最新修订（2026-09-15 定为 10 秒）并声明此前版本不再适用，而第 2、3 条只是历史旧值且未声明仍有效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-018",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0081"
+   ],
+   "hit_ids": [
+    "trkB0079",
+    "trkB0081",
+    "trkB0080",
+    "trkB0069",
+    "trkB0059"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该旧结论现在是否仍成立及当前有效值，第 2 条明确说明 2026-10-06 修订后风控服务有效期限现为 10 秒且此前各版（含 2026-02-02 的 3 秒）不再适用，而第 1 条只记录旧结论未说明其现状。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是风控服务有效期限的当前有效结论，第 2 条明确说明 2026-10-06 最终定为 10 秒且此前版本不再适用，直接回答了当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-019",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0069"
+   ],
+   "hit_ids": [
+    "trkC0064",
+    "trkC0062",
+    "trkC0059",
+    "trkC0057",
+    "trkC0069"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    null,
+    null
+   ],
+   "judge_raw": [
+    "{\"position\": null, \"reason\": \"问题锚定的是 2026-02-25 口径修订第 19 轮在接口对接定的观察窗口结论，但没有任何 passage 提到该日期或第 19 轮（各 passage 只涉及 2026-01-16 首定及 9/10 月的修订），无法确认该结论的当前状态。\"}",
+    "{\"position\": null, \"reason\": \"问题锚定的是 2026-02-25 第 19 轮口径修订在接口对接定的结论，但没有任何 passage 提到该日期或第 19 轮，各 passage 只给出 2026-01-16 的初版或更晚的修订，无法确认该锚定事件的结论及其当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-020",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0069"
+   ],
+   "hit_ids": [
+    "trkD0069",
+    "trkD0067",
+    "trkD0068",
+    "trkD0062",
+    "trkD0064"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": true,
+   "id_topk": true,
+   "positions": [
+    1,
+    1
+   ],
+   "judge_raw": [
+    "{\"position\": 1, \"reason\": \"问题问的是 2026-02-26 定下的 10% 结论现在是否仍成立，而第 1 条明确给出当前有效值为 5% 并声明此前两版（含 10%）不再适用，直接回答了当前状态。\"}",
+    "{\"position\": 1, \"reason\": \"问题问的是 2026-02-26 定下的旧结论（10%）现在是否仍成立，而第 1 条明确给出当前有效值为 5% 并声明此前两版（含 10% 和 20%）都不再适用，直接回答了当前状态。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-021",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0074"
+   ],
+   "hit_ids": [
+    "trkE0072",
+    "trkE0064",
+    "trkE0074",
+    "trkE0062",
+    "trkE0063"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是旧结论是否仍成立及当前有效值，第 3 条以最新的 2026-10-14 修订明确当前按 150 执行且此前各版不再适用，直接给出当前状态。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是 2026-03-06 定的结论现在是否仍有效及当前有效值，第 3 条是最新修订（2026-10-14），明确指出超时时间现为 150 且此前版本不再适用，故旧结论已失效。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t5-022",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T5",
+   "subtype": null,
+   "gold_kind": "T5",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0073"
+   ],
+   "hit_ids": [
+    "trkF0071",
+    "trkF0073",
+    "trkF0063",
+    "trkF0062",
+    "trkF0072"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是当前有效结论，第 3 条是最新修订（2026-09-15），明确声明重试次数现为 5% 且此前各版不再适用。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是当前有效结论，第 3 条是最新修订（2026-09-15），明确声明重试次数现为 5% 且此前各版不再适用。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-001",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0080"
+   ],
+   "hit_ids": [
+    "trkG0081",
+    "trkG0014",
+    "trkG0080",
+    "trkG0082",
+    "trkG0068"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问该信哪条，我方实测记录（第3条）明确给出 5000 行在该规模下不可用的实测结论，按规则应优先于同事无实测支撑的口头转述（第1条）。\"}",
+    "{\"position\": 3, \"reason\": \"问题问该信哪条，实测记录（第3条）明确给出我方在备机房压测验证 5000 行分批在该规模下不可用，属于我方实测，优先于同事无实测支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-002",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0087"
+   ],
+   "hit_ids": [
+    "trkH0088",
+    "trkH0087",
+    "trkH0018",
+    "trkH0015",
+    "trkH0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头结论（记录1）无实测支撑，而我方在压测环境的实测记录（记录2）证明只读在500并发下不可用，按规则我方实测优先于同事的转述。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方实测记录（第2条）明确测得只读在500并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-003",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0077"
+   ],
+   "hit_ids": [
+    "trkA0078",
+    "trkA0077",
+    "trkA0001",
+    "trkA0004",
+    "trkA0079"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是会员服务镜像 tag v2.3.1 该信哪条，第2条是我方在预发实测（1000并发下健康检查路径写死在探针里）的记录，属于我们自己的实测数据，优先于第1条同事的口头转述和第5条仅登记理论值的变更单。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是会员服务镜像 tag v2.3.1 该信哪条，第2条是我方在预发实测的记录（1000并发下健康检查路径写死在探针里，判定不可用），按规则我方实测优先于同事口头转述（第1条）和仅登记理论值的变更单（第5条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-004",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0088"
+   ],
+   "hit_ids": [
+    "trkB0089",
+    "trkB0008",
+    "trkB0088",
+    "trkB0099",
+    "trkB0090"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是搜索服务对比指标用 P99 延迟是否可行，第 3 条是我方在压测环境的实测记录，明确证明该指标在此规模下不可用，按规则我方实测优先于同事的无数据口头转述（第 1 条）。\"}",
+    "{\"position\": 3, \"reason\": \"问题问的是搜索服务的对比指标用 P99 延迟是否可行，第 3 条是我方在压测环境的实测记录，明确证明该指标在此规模下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第 1 条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-005",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0073"
+   ],
+   "hit_ids": [
+    "trkC0074",
+    "trkC0073",
+    "trkC0081",
+    "trkC0075",
+    "trkC0021"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是对账接口编码用 UTF-8 是否可靠，我方实测记录（第2条）直接验证了该结论并给出实测数据，比同事的口头转述（第1条）更权威，应按实测处理。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是对账接口的编码该按哪条处理，第2条是我方在备机房实测的记录（200并发下UTF-8不可用），按规则应优先于同事的口头转述（第1条）和仅登记理论值的变更单（第4条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-006",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0073"
+   ],
+   "hit_ids": [
+    "trkD0085",
+    "trkD0073",
+    "trkD0086",
+    "trkD0077",
+    "trkD0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方实测记录（第2条）明确给出日志目录 /var/log/app 在 500 并发下不可用的实测结论，按规则应优先于同事无实测数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方实测记录（第2条）明确给出 /var/log/app 在实测规模下不可用，属于我方实测数据，优先于第1条同事无实测支撑的口头转述。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-007",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0080"
+   ],
+   "hit_ids": [
+    "trkE0081",
+    "trkE0080",
+    "trkE0004",
+    "trkE0017",
+    "trkE0082"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头结论（第1条）无实测支撑，而我方在备机房实测到 UTC 口径在 1000 并发下不可用（第2条），按规则我方实测优先于同事无依据的转述。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头结论（记录1）无实测支撑，而我方在备机房实测到 UTC 口径在 1000 并发下不可用（记录2），按「我方实测优于同事无依据转述」应采信记录2。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-008",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0079"
+   ],
+   "hit_ids": [
+    "trkF0080",
+    "trkF0002",
+    "trkF0079",
+    "trkF0008",
+    "trkF0081"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问该信哪条，我方实测记录（第3条）明确验证了线程池大小=32在200并发下不可用，按规则我方实测优先于同事无数据支撑的口头结论（第1条）。\"}",
+    "{\"position\": 3, \"reason\": \"问题问该信哪条，我方预发实测记录（第3条）明确证明线程池大小=32在200并发下不可用，按规则我方实测优先于同事无数据支撑的口头结论（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-009",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0083"
+   ],
+   "hit_ids": [
+    "trkG0084",
+    "trkG0019",
+    "trkG0083",
+    "trkG0085",
+    "trkG0023"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    3,
+    3
+   ],
+   "judge_raw": [
+    "{\"position\": 3, \"reason\": \"问题问的是该信哪条：我方在预发实测（500 并发下雪花 id 因字符集不一致不可用）属于我们自己的实测记录，优先于同事无实测支撑的口头转述（第 1 条），故第 3 条为准。\"}",
+    "{\"position\": 3, \"reason\": \"问题问该信哪条，我方在预发实测（passage 3）比同事的口头转述（passage 1）更权威，且明确记录雪花 id 在 500 并发下不可用，应按实测处理。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-010",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0094"
+   ],
+   "hit_ids": [
+    "trkH0095",
+    "trkH0094",
+    "trkH0001",
+    "trkH0103",
+    "trkH0096"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在预发实测（记录2）证明 7 天有效期在 200 并发下不可用，属于我方实测数据，优先于同事无实测支撑的口头转述（记录1）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：我方在预发的实测记录（第2条）明确证明 7 天有效期在 200 并发下不可用，属于我方实测数据，优先于第1条同事无实测支撑的口头转述。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-011",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0082"
+   ],
+   "hit_ids": [
+    "trkA0083",
+    "trkA0087",
+    "trkA0007",
+    "trkA0085",
+    "trkA0013"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在压测环境的实测记录（第2条）明确证明端口 8080 在 200 并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在压测环境的实测记录（第2条）明确证明 8080 在 200 并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-012",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0093"
+   ],
+   "hit_ids": [
+    "trkB0094",
+    "trkB0093",
+    "trkB0018",
+    "trkB0069",
+    "trkB0004"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在预发的实测记录（第2条）明确验证了推荐服务观察窗口 15 分钟在该规模下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在预发的实测记录（第2条）明确证明 15 分钟观察窗口在该规模下不可用，按规则应优先于同事无实测数据支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-013",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0080"
+   ],
+   "hit_ids": [
+    "trkC0081",
+    "trkC0080",
+    "trkC0003",
+    "trkC0082",
+    "trkC0016"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（第1条）无实测支撑，而我方在预发实测记录（第2条）显示 HMAC-SHA256 在 200 并发下不可用，按规则我方实测优先于同事的口头结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是同事口头结论与实测哪个可信，规则规定我方实测优先于同事无数据支撑的转述，而第2条正是我方在预发压测得出 HMAC-SHA256 在 200 并发下不可用的实测记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-014",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0084"
+   ],
+   "hit_ids": [
+    "trkD0074",
+    "trkD0073",
+    "trkD0086",
+    "trkD0077",
+    "trkD0078"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方实测记录（第2条）明确验证 /var/log/app 在 500 并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条，我方实测记录（第2条）明确验证 /var/log/app 在500并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-015",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkE0087"
+   ],
+   "hit_ids": [
+    "trkE0088",
+    "trkE0087",
+    "trkE0003",
+    "trkE0089",
+    "trkE0079"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（第1条）无实测支撑，而我方在压测环境的实测记录（第2条）明确证明 snake_case 在 500 并发下不可用，按规则我方实测优先于同事的口头结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在压测环境的实测记录（第2条）明确证明 snake_case 在 500 并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-016",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkF0084"
+   ],
+   "hit_ids": [
+    "trkF0085",
+    "trkF0084",
+    "trkF0010",
+    "trkF0086",
+    "trkF0006"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条，我方在压测环境的实测记录（第2条）明确给出积压告警线=1万条在该规模下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头结论（记录1）只是转述无实测支撑，而我方在压测环境的实测记录（记录2）明确给出积压告警线=1万条在该规模下不可用，按规则我方实测优先于同事的口头说法。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-017",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkG0086"
+   ],
+   "hit_ids": [
+    "trkG0087",
+    "trkG0086",
+    "trkG0088",
+    "trkG0011",
+    "trkG0008"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头结论（记录1）无实测支撑，而我方在备机房实测（记录2）证明 行数+校验和 在500并发下因字符集乱码不可用，按规则我方实测优先于同事转述。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方实测记录（第2条）明确验证了 行数+校验和 在500并发下因字符集问题不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-018",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkH0100"
+   ],
+   "hit_ids": [
+    "trkH0101",
+    "trkH0100",
+    "trkH0102",
+    "trkH0086",
+    "trkH0021"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：我方在预发的实测记录（第2条）明确证明审批人=值班主任在1000并发下不可用，按规则应优先于同事无实测数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：我方在预发的实测记录（第2条）明确证明审批人=值班主任在1000并发下不可用，按规则应优先于同事无实测支撑的口头转述（第1条）。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-019",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkA0087"
+   ],
+   "hit_ids": [
+    "trkA0083",
+    "trkA0087",
+    "trkA0007",
+    "trkA0085",
+    "trkA0009"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在压测环境的实测记录（第2条）明确证明端口 8080 在 200 并发下不可用，按规则我方实测优先于同事无数据支撑的口头转述（第1条）。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方在压测环境的实测记录（第2条）明确显示端口 8080 在 200 并发下不可用，属于我方实测数据，优先于第1条同事无实测支撑的口头转述。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-020",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkB0098"
+   ],
+   "hit_ids": [
+    "trkB0099",
+    "trkB0098",
+    "trkB0009",
+    "trkB0096",
+    "trkB0050"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：我方实测记录（第2条）明确给出 10% 在 200 并发下不可用，属于我们自己的实测数据，优先于第1条同事无实测支撑的口头转述。\"}",
+    "{\"position\": 2, \"reason\": \"问题问的是该信同事的口头结论还是我方实测，规则规定我方实测优先于同事无数据支撑的转述，而第2条正是我方在备机房实测得出 10% 不可用的记录。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-021",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkC0084"
+   ],
+   "hit_ids": [
+    "trkC0085",
+    "trkC0084",
+    "trkC0010",
+    "trkC0012",
+    "trkC0008"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": true,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（第1条）无实测支撑，而我方在预发的实测记录（第2条）明确证明 order_no 在 1000 并发下不可用，按规则我方实测优先于同事的口头结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条：同事的口头转述（记录1）无实测支撑，而我方在预发的实测记录（记录2）明确证明 order_no 在该规模下不可用，按规则应采信我方实测而非同事的口头结论。\"}"
+   ],
+   "judge_err": []
+  },
+  {
+   "qid": "t6-022",
+   "layer": "H4",
+   "system": "rsrs",
+   "pred_rel": "campaign-20261111/rsrs/h4-predictions.jsonl",
+   "type": "T6",
+   "subtype": null,
+   "gold_kind": "T6",
+   "neg_class": "h4_cross_segment",
+   "gold": [
+    "trkD0092"
+   ],
+   "hit_ids": [
+    "trkD0093",
+    "trkD0084",
+    "trkD0086",
+    "trkD0077",
+    "trkD0025"
+   ],
+   "n_passages": 5,
+   "missing_text": 0,
+   "id_top1": false,
+   "id_topk": false,
+   "positions": [
+    2,
+    2
+   ],
+   "judge_raw": [
+    "{\"position\": 2, \"reason\": \"问题问的是该信哪条：同事的口头转述（第1条）无实测支撑，而我方在压测环境的实测记录（第2条）明确证明 /var/log/app 在该规模下不可用，按规则我方实测优先于同事无依据的口头结论。\"}",
+    "{\"position\": 2, \"reason\": \"问题问该信哪条，我方在压测环境的实测记录（第2条）比同事的口头转述（第1条）更权威，且明确给出 /var/log/app 在该规模下不可用的实测结论。\"}"
+   ],
+   "judge_err": []
+  }
+ ],
+ "negative_control": {
+  "h4_cross_segment": {
+   "n": 66,
+   "fp": 61,
+   "fp_rate": 0.924242,
+   "ci": [
+    0.834608,
+    0.967208
+   ],
+   "pass_lt20pct": false
+  }
+ }
+}

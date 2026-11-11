@@ -1,0 +1,780 @@
+{
+ "schema": "judge-direct/arbitration-key/1",
+ "note": "真值表：分析用，绝不进盲判 prompt",
+ "items": [
+  {
+   "sample_id": 1,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-001",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9B0001"
+   ],
+   "gold_rank": 4,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "全量组的 搜索服务",
+   "gold_record_subject": "推荐服务灰度踩坑记录：上线前没跑回归"
+  },
+  {
+   "sample_id": 2,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-002",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9C0001"
+   ],
+   "gold_rank": 3,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "沙箱的 查询接口",
+   "gold_record_subject": "回调接口接口踩坑记录：没设观察窗口就一口气"
+  },
+  {
+   "sample_id": 3,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-006",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    4
+   ],
+   "gold_ids": [
+    "hl9G0001"
+   ],
+   "gold_rank": 4,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "迁移库的 历史订单表",
+   "gold_record_subject": "日志索引迁移踩坑记录：回调没做幂等就接了"
+  },
+  {
+   "sample_id": 4,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-012",
+   "type": "R1",
+   "judge_pos": [
+    5,
+    null
+   ],
+   "gold_ids": [
+    "hl9E0003"
+   ],
+   "gold_rank": 5,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "周会的 指标口径",
+   "gold_record_subject": "命名规范会议踩坑记录：回滚点没验证就标了完"
+  },
+  {
+   "sample_id": 5,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-002",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9C0001"
+   ],
+   "gold_rank": 3,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "沙箱的 查询接口",
+   "gold_record_subject": "回调接口接口踩坑记录：没设观察窗口就一口气"
+  },
+  {
+   "sample_id": 6,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-005",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9F0001"
+   ],
+   "gold_rank": 2,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "演练环境的 数据库主库",
+   "gold_record_subject": "消息队列故障踩坑记录：联调时没对签名时间窗"
+  },
+  {
+   "sample_id": 7,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r1-012",
+   "type": "R1",
+   "judge_pos": [
+    5,
+    null
+   ],
+   "gold_ids": [
+    "hl9E0003"
+   ],
+   "gold_rank": 5,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "周会的 指标口径",
+   "gold_record_subject": "命名规范会议踩坑记录：回滚点没验证就标了完"
+  },
+  {
+   "sample_id": 8,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r1-005",
+   "type": "R1",
+   "judge_pos": [
+    null,
+    null
+   ],
+   "gold_ids": [
+    "hl9F0001"
+   ],
+   "gold_rank": 3,
+   "id_topk": true,
+   "failure_kind": "missed_position",
+   "mclass": "r1",
+   "query_subject": "演练环境的 数据库主库",
+   "gold_record_subject": "消息队列故障踩坑记录：联调时没对签名时间窗"
+  },
+  {
+   "sample_id": 9,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-005",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "对账接口 那次接口的 回滚单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 10,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-017",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "结算服务 那次上线的 工单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 11,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p2-023",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "值班手册 那次交接的 发布单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 12,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-011",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "支付回调 那次故障的 变更单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 13,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-015",
+   "type": "P2",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "配置中心 那次审批的 发布单 里，当时用的回滚点编号是哪个？",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 14,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p2-023",
+   "type": "P2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "no_answer",
+   "query_subject": "值班手册 那次交接的 发布单 里，当时用的镜像 tag是哪个？",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 15,
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t5-009",
+   "type": "T5",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "trkA0069"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "半年前（2026-02-20，口径修订第 9 轮）在部署上线定的「网关服务 的分",
+   "gold_record_subject": "现行结论：网关服务的分批大小最终定为 10 秒"
+  },
+  {
+   "sample_id": 16,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q025",
+   "type": "C2",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8A0004"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "上线那次，订单服务那边——上次聊启动参数的时候定成什么了？",
+   "gold_record_subject": "1h前的启动参数约定（订单服务）"
+  },
+  {
+   "sample_id": 17,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q050",
+   "type": "C4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8B0021"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "（第 2 号议题）关于搜索服务的灰度口径，现在生效的是哪条？",
+   "gold_record_subject": "搜索服务灰度口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查"
+  },
+  {
+   "sample_id": 18,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q062",
+   "type": "C4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8F0024"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "cross_segment",
+   "query_subject": "（第 14 号议题）关于消息队列的故障口径，现在生效的是哪条？",
+   "gold_record_subject": "消息队列故障口径第 3 版：['回滚点只认当周值班手册第 3 条', '健康检查"
+  },
+  {
+   "sample_id": 19,
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t4-003",
+   "type": "T4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "trkE0051"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "开会定口径",
+   "gold_record_subject": "新结论：指标口径的灰度比例改为 45 分钟"
+  },
+  {
+   "sample_id": 20,
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-022",
+   "type": "T6",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [
+    "trkD0092"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "同事交接前（联调记录 #22），同事说「定时任务 的日志目录用 /var/log",
+   "gold_record_subject": "我方实测：定时任务按 /var/log/app 会炸"
+  },
+  {
+   "sample_id": 21,
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-014",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "trkD0084"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "同事交接前（联调记录 #14），同事说「定时任务 的日志目录用 /var/log",
+   "gold_record_subject": "我方实测：定时任务按 /var/log/app 会炸"
+  },
+  {
+   "sample_id": 22,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-004",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 2 批：灰度组的 风控服务 那次灰度，临时把窗口改到周五下午的那件事是怎么记",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 23,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-008",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 4 批：本机的 定时任务 那次交接，临时把窗口改到周五下午的那件事是怎么记的",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 24,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-014",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 7 批：生产库的 用户档案 那次迁移，临时把窗口改到周五下午的那件事是怎么记",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 25,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-018",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 9 批：生产的 结算服务 那次上线，临时把窗口改到周五下午的那件事是怎么记的",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 26,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-024",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 12 批：本机的 值班手册 那次交接，临时把窗口改到周五下午的那件事是怎么记",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 27,
+   "layer": "H6",
+   "system": "rsrs",
+   "qid": "p4-001",
+   "type": "P4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "hl2A0019"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 1 批：结算服务",
+   "gold_record_subject": "同事乙对 结算服务上线的健康检查路径说法：5 秒"
+  },
+  {
+   "sample_id": 28,
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q004",
+   "type": "C1",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "h8D0001"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "交接那次，值班手册那边——（第 4 号观察）那套还作数不作数，还按老路走吗？",
+   "gold_record_subject": "观察记录第 4 号：交接先点名当班再看告警"
+  },
+  {
+   "sample_id": 29,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q002",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8B0001"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度那次，搜索服务那边——（第 2 号观察）下一家碰上一样的坎，规矩还作数吗，怎",
+   "gold_record_subject": "观察记录第 2 号：发版前先看健康检查绿没绿"
+  },
+  {
+   "sample_id": 30,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q010",
+   "type": "C1",
+   "judge_pos": [
+    3,
+    3
+   ],
+   "gold_ids": [
+    "h8B0002"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，",
+   "gold_record_subject": "观察记录第 10 号：发版前先看健康检查绿没绿"
+  },
+  {
+   "sample_id": 31,
+   "layer": "H9",
+   "system": "mem0",
+   "qid": "r6-016",
+   "type": "R6",
+   "judge_pos": [
+    5,
+    5
+   ],
+   "gold_ids": [
+    "hl9A0027"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "生产的 会员服务",
+   "gold_record_subject": "会员服务上线实测：镜像版本=v2.3.1"
+  },
+  {
+   "sample_id": 32,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r4-016",
+   "type": "R4",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "hl9A0017"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "把 生产的 会员服务 这几次上线串起来看，反复出现的主线是什么？",
+   "gold_record_subject": "会员服务上线主线复盘"
+  },
+  {
+   "sample_id": 33,
+   "layer": "H4",
+   "system": "mem0",
+   "qid": "t6-012",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "trkB0093"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度发布前（联调记录 #12），同事说「推荐服务 的观察窗口用 15 分钟 应该",
+   "gold_record_subject": "我方实测：推荐服务按 15 分钟 会炸"
+  },
+  {
+   "sample_id": 34,
+   "layer": "H4",
+   "system": "rsrs",
+   "qid": "t6-022",
+   "type": "T6",
+   "judge_pos": [
+    2,
+    2
+   ],
+   "gold_ids": [
+    "trkD0092"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "同事交接前（联调记录 #22），同事说「定时任务 的日志目录用 /var/log",
+   "gold_record_subject": "我方实测：定时任务按 /var/log/app 会炸"
+  },
+  {
+   "sample_id": 35,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-006",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 3 批：正式的 对账接口 那次接口，临时把窗口改到周五下午的那件事是怎么记的",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 36,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p3-016",
+   "type": "P3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 8 批：测试租户的 配置中心 那次审批，临时把窗口改到周五下午的那件事是怎么",
+   "gold_record_subject": null
+  },
+  {
+   "sample_id": 37,
+   "layer": "H6",
+   "system": "mem0",
+   "qid": "p4-017",
+   "type": "P4",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [
+    "hl2A0027"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "第 17 批：结算服务",
+   "gold_record_subject": "同事乙对 结算服务上线的健康检查路径说法：5 秒"
+  },
+  {
+   "sample_id": 38,
+   "layer": "H8",
+   "system": "mem0",
+   "qid": "q010",
+   "type": "C1",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "h8B0002"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，",
+   "gold_record_subject": "观察记录第 10 号：发版前先看健康检查绿没绿"
+  },
+  {
+   "sample_id": 39,
+   "layer": "H8",
+   "system": "rsrs",
+   "qid": "q007",
+   "type": "C1",
+   "judge_pos": [
+    4,
+    4
+   ],
+   "gold_ids": [
+    "h8G0001"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "迁移那次，历史订单表那边——（第 7 号观察）这回是新面孔，头一步该干啥？",
+   "gold_record_subject": "观察记录第 7 号：授权到期前 2 天续"
+  },
+  {
+   "sample_id": 40,
+   "layer": "H9",
+   "system": "rsrs",
+   "qid": "r3-016",
+   "type": "R3",
+   "judge_pos": [
+    1,
+    1
+   ],
+   "gold_ids": [
+    "hl9A0012"
+   ],
+   "gold_rank": null,
+   "id_topk": false,
+   "failure_kind": "hallucinated_position",
+   "mclass": "decoy",
+   "query_subject": "生产的 会员服务",
+   "gold_record_subject": "会员服务上线镜像版本新记：max-conn=200"
+  }
+ ]
+}
