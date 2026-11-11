@@ -34,6 +34,7 @@
 | Hy 任何分数 | 「单次快照，重复 5 次抽取文本零重合」 |
 | 时延/token | 「量级参考，非可复现指标」 |
 | H4 判官臂 | 「不可用：跨段负控 89.4%」 |
+| 任何进表成绩（2026-11-12 起，F19/F20/F21/§2.4） | 「`run_id` + `status`（official／superseded／exploratory）+ 四键（`artifact_version`／`gold_caliber`／`denominator`／`applicable_scope`，缺一 unscored）；superseded 保留但不得引用」 |
 
 > **判官配置不统一是既有事实**：T89 用 `max_tokens=256`（81 次空响应根因）、T97 用 `512`、另有记录用 `1200`。
 > 跨任务引用判官数时，必须同时带 `max_tokens` 与 prompt 版本（v1 `POS_SYS` / v2 四条规则），否则不可比。

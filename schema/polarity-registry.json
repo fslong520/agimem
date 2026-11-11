@@ -1,0 +1,14 @@
+{
+ "$comment": "新增指标极性登记（EVALUATION.md §五 纪律：新指标必须先声明极性；§八 高危字段名同源）。H10/H11 六个子指标于 2026-11-12（task-15）依 memkit/docs/启发-对agimem.md §2.1 判据登记——两层题库待建、未启用，登记先行，出表时按此核对；b 类字面易误读的条目附 trap_note，出表前须与 schema/high-risk-field-names.json 一并交叉读。",
+ "version": "polarity-registry/1",
+ "date": "2026-11-12",
+ "layer_status": "H10/H11 均未启用（null NOT_BUILT，不参与归一，见 EVALUATION.md §2.2 启用机制）",
+ "metrics": [
+  {"id": "h10_a_hit_attributable", "layer": "H10", "polarity": "higher_better", "desc": "命中且可归因：召回命中且系统能给出区分性原因码的比例", "trap_note": null},
+  {"id": "h10_b_empty_but_written", "layer": "H10", "polarity": "higher_better", "desc": "空结果但已写入：条目在库而召回为空时，系统归因「检索未中」且不硬凑的比例", "trap_note": null},
+  {"id": "h10_c_empty_never_written", "layer": "H10", "polarity": "higher_better", "desc": "空且未写入：从未记录时系统归因「从未记录」且不硬凑的比例", "trap_note": null},
+  {"id": "h11_a_short_term_fresh", "layer": "H11", "polarity": "higher_better", "desc": "短期新鲜：新近条目的命中率", "trap_note": null},
+  {"id": "h11_b_mid_term_fading", "layer": "H11", "polarity": "higher_better", "desc": "中期淡化档：中期年龄条目的命中率（分层参照 H8 C2 陈化分层法）", "trap_note": "字段名/指标名含「淡化」，字面易误读为「淡化越多越好」的反向量——实为该年龄档命中率，越高越好；出表前须与 schema/high-risk-field-names.json 交叉读"},
+  {"id": "h11_c_long_term_unburied", "layer": "H11", "polarity": "higher_better", "desc": "长期不被冲掉：远期条目在新条目涌入后仍被召回的比例", "trap_note": null}
+ ]
+}

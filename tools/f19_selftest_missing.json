@@ -1,0 +1,10 @@
+{
+ "$comment": "F19 自测样例（缺键）：q2 缺 applicable_scope，q3 缺 denominator 与 artifact_version → check_f19.py 必须退出 1。与 f19_selftest_ok.json 成对，输出记录见 EVALUATION.md 文末整改记录（2026-11-12）。",
+ "version": "f19-selftest/1",
+ "table": "h10-selftest",
+ "entries": [
+  {"id": "q1", "table": "h10-selftest", "artifact_version": "selftest-1", "gold_caliber": "textnorm_v1", "denominator": "has_gold", "applicable_scope": "H10 题库待建前的门禁自测", "value": 1.0},
+  {"id": "q2", "table": "h10-selftest", "artifact_version": "selftest-1", "gold_caliber": "textnorm_v1", "denominator": "has_gold", "value": 0.5},
+  {"id": "q3", "table": "h11-selftest", "gold_caliber": "textnorm_v1", "value": 0.0}
+ ]
+}
