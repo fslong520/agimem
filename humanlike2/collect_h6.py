@@ -19,6 +19,7 @@ P5 四事件按 `insert_rank` 排序后再 import，`created_at` 用节点上的
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -50,12 +51,13 @@ def load_jsonl(path: str) -> List[Dict[str, Any]]:
 def node_to_item(n: Dict[str, Any]) -> Dict[str, Any]:
     """合成节点 → import 条目。
 
-    标题/正文都带 hl2 条目号：标题用于召回后解析回合成 id，正文尾部防 import 同文去重。
+    task-48 硬3：F5 clean 三段式——嵌入文本=标题:… 标签:… 内容:…（与 mem0 node_text
+    同构），合成 id 不进标题/正文；召回后按「标题 → 合成 id」映射还原。
     P5 的 created_at 直接用节点上的显式时间戳（这是四象限的唯一自变量）。
     """
     return {
-        "title": f"{n['title']}{TITLE_SEP}{n['id']}",
-        "content": f"{n['content']}\n（条目 {n['id']}；场景 {n['scenario']}）",
+        "title": n["title"],
+        "content": n["content"],
         "kind": "context",
         "importance": "important",
         "created_at": n.get("created_at") or f"{n.get('ts', '2026-06-01')}T09:00:00Z",
@@ -98,6 +100,37 @@ def import_order(nodes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return sorted(nodes, key=lambda n: n["insert_rank"])
 
 
+def title_uuid_map(st: Any, tree: Dict[str, Any]) -> Dict[str, str]:
+    """`rsrs list` 建「合成 id → 库内真 UUID」映射（task-48 硬3：F5 clean 后标题不再带 id）。
+
+    `rsrs show`/`rsrs forget` 都只认真 UUID，合成 id 报 no such entry（T27 已踩）。
+    标题含 id 时按尾注解析；否则按树里 title 精确匹配（同名多条时按节点序取首个，
+    与 import 序一致；完全同文重复条目本就是语料既有结构，见 task-48 报告）。
+    """
+    p = il.run(["rsrs", "list", "--limit", "300", "--json"], st.env, timeout=300, check=False)
+    d = il.parse_env(p.stdout) or {}
+    by_title: Dict[str, str] = {}
+    for e in (d.get("details") or []):
+        t = e.get("title") or ""
+        uid = e.get("id") or ""
+        if not uid:
+            continue
+        if TITLE_SEP in t:
+            sid = t.rsplit(TITLE_SEP, 1)[-1].strip()
+            if sid.startswith("hl2"):
+                by_title.setdefault(sid, uid)  # 带 id 的旧式标题（兼容）
+        else:
+            by_title.setdefault(f"T:{t}", uid)
+    m: Dict[str, str] = {}
+    for n in tree["nodes"]:
+        sid = n["id"]
+        if sid in by_title:
+            m[sid] = by_title[sid]
+        else:
+            m[sid] = by_title.get(f"T:{n['title']}", "")
+    return m
+
+
 def probe_created_at(st: il.IsolatedStore, tree: Dict[str, Any]) -> Dict[str, Any]:
     """T24 未验证项 6：正文互异时，import 的显式 created_at 是否真落库。
 
@@ -108,16 +141,8 @@ def probe_created_at(st: il.IsolatedStore, tree: Dict[str, Any]) -> Dict[str, An
     entry 恒空，会把探针误判成 0/24。必须先 `rsrs list` 建
     「标题尾 `｜<hl2 id>` → 真 UUID」映射，再用 UUID show。
     """
-    # 1) 合成 id → 真 UUID（标题尾分隔符映射）
-    p = il.run(["rsrs", "list", "--limit", "300", "--json"], st.env, timeout=300, check=False)
-    d = il.parse_env(p.stdout) or {}
-    id_map: Dict[str, str] = {}
-    for e in (d.get("details") or []):
-        t = e.get("title") or ""
-        if TITLE_SEP in t:
-            sid = t.rsplit(TITLE_SEP, 1)[-1].strip()
-            if sid.startswith("hl2"):
-                id_map[sid] = e.get("id") or ""
+    # 1) 合成 id → 真 UUID（F5 clean 后按标题精确匹配；见 title_uuid_map 注释）
+    id_map = title_uuid_map(st, tree)
     groups: Dict[str, List[Dict[str, Any]]] = {}
     for n in tree["nodes"]:
         if n["role"] == "order":
@@ -155,6 +180,9 @@ def probe_created_at(st: il.IsolatedStore, tree: Dict[str, Any]) -> Dict[str, An
 
 
 def run_collect(args: argparse.Namespace) -> int:
+    # task-47：产物名可参数化（缺省保持旧名，向后兼容；重采轮传新前缀，
+    # 绝不覆盖现役 h6-isolated* 产物）
+    stem = args.out_stem
     with open(args.tree, encoding="utf-8") as f:
         tree = json.load(f)
     dataset = load_jsonl(args.dataset)
@@ -182,6 +210,21 @@ def run_collect(args: argparse.Namespace) -> int:
               f"({stats['import']['elapsed_s']}s)")
         if pr.returncode != 0:
             print(pr.stdout[-400:], pr.stderr[-400:])
+            return 1
+        # task-48 硬3：F5 clean 后正文不再带 id 尾注，同文条目会被 import 去重吞；
+        # 语料既有重复组必须显式对账（imported + duplicates == 语料条数 才算没丢新数据）
+        _keys = [(n["title"], n["content"]) for n in tree["nodes"]]
+        _uniq = len(set(_keys))
+        _expect_dup = len(_keys) - _uniq
+        _got_dup = summ.get("duplicates") or 0
+        _got_imp = summ.get("imported") or 0
+        stats["dedup_account"] = {"corpus": len(_keys), "corpus_dup_groups": _expect_dup,
+                                  "imported": _got_imp, "duplicates": _got_dup}
+        print(f"[collect_h6] 去重对账 corpus={len(_keys)} uniq={_uniq} "
+              f"imported={_got_imp} duplicates={_got_dup}")
+        if _got_imp != _uniq or _got_dup != _expect_dup:
+            print(f"[collect_h6] 去重对账不符（期望 imported={_uniq} dup={_expect_dup}），"
+                  "语料数据有丢，停止", file=sys.stderr)
             return 1
 
         # 2) 等索引 ready（判据：embedding_model + state=ready，勿信 worker_active）
@@ -212,11 +255,18 @@ def run_collect(args: argparse.Namespace) -> int:
         preds = []
         unmapped = 0
         t2 = time.time()
+        sid_by_title = {n["title"]: n["id"] for n in tree["nodes"]}
         for i, q in enumerate(dataset):
             r = st.recall(q["query"], args.limit)
+            if r.get("error") or r.get("rc") not in (0, None):
+                # task-48 硬1：recall 失败不得吞成空 hits
+                print(f"[collect_h6] recall 失败 qid={q['qid']} rc={r.get('rc')} "
+                      f"err={r.get('error')}", file=sys.stderr)
+                return 1
             hits = []
             for h in r["hits"]:
-                nid = title_to_node(h.get("title") or "")
+                nid = title_to_node(h.get("title") or "") \
+                    or sid_by_title.get(h.get("title") or "", "")
                 if nid is None:
                     unmapped += 1
                     nid = f"ext{unmapped:04d}"
@@ -227,7 +277,7 @@ def run_collect(args: argparse.Namespace) -> int:
                       f"({round(time.time() - t2, 1)}s)")
         stats["recall"] = {"n": len(preds), "unmapped": unmapped,
                            "elapsed_s": round(time.time() - t2, 1)}
-        pred_path = os.path.join(OUT_DIR, "h6-isolated-predictions.jsonl")
+        pred_path = os.path.join(OUT_DIR, f"{stem}-predictions.jsonl")
         with open(pred_path, "w", encoding="utf-8") as f:
             for r in preds:
                 f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
@@ -254,7 +304,7 @@ def run_collect(args: argparse.Namespace) -> int:
                 "n_hits": len(r["hits"]),
                 "correct": ev.get("correct"),
             })
-        pq_path = os.path.join(OUT_DIR, "h6-isolated-per-question.jsonl")
+        pq_path = os.path.join(OUT_DIR, f"{stem}-per-question.jsonl")
         with open(pq_path, "w", encoding="utf-8") as f:
             for row in per_q:
                 f.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
@@ -303,10 +353,17 @@ def run_collect(args: argparse.Namespace) -> int:
             "recall": stats["recall"],
             "per_question": stats["per_question"],
             "generator": "gen_h6.py", "seed": tree.get("seed"),
+            # F7 七字段：题库/语料 digest（sha256 前16），题库变更必须换值
+            "question_digest": hashlib.sha256(
+                open(args.dataset, "rb").read()).hexdigest()[:16],
+            "corpus_digest": hashlib.sha256(
+                open(args.tree, "rb").read()).hexdigest()[:16],
+            "scorer_sha": hashlib.sha256(
+                open(os.path.join(HERE, "score_h6.py"), "rb").read()).hexdigest()[:16],
             "collect": f"collect_h6.py --run --port {args.port}",
             "defect_fix": "T28: P5 before 去引号 + P3 全量 forget",
         }
-        out_path = os.path.join(OUT_DIR, "h6-isolated.json")
+        out_path = os.path.join(OUT_DIR, f"{stem}.json")
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(summary, f, ensure_ascii=False, indent=2)
             f.write("\n")
@@ -318,21 +375,6 @@ def run_collect(args: argparse.Namespace) -> int:
         print("[collect_h6] 已停隔离 runtime（未碰 ~/.rsrs）")
 
 
-def title_uuid_map(st: Any) -> Dict[str, str]:
-    """`rsrs list` 建「标题尾 `｜<hl2 id>` → 库内真 UUID」映射。
-
-    `rsrs show`/`rsrs forget` 都只认真 UUID，合成 id 报 no such entry（T27 已踩）。
-    """
-    p = il.run(["rsrs", "list", "--limit", "300", "--json"], st.env, timeout=300, check=False)
-    d = il.parse_env(p.stdout) or {}
-    m: Dict[str, str] = {}
-    for e in (d.get("details") or []):
-        t = e.get("title") or ""
-        if TITLE_SEP in t:
-            sid = t.rsplit(TITLE_SEP, 1)[-1].strip()
-            if sid.startswith("hl2"):
-                m[sid] = e.get("id") or ""
-    return m
 
 
 def run_forget_all(st: Any, dataset: List[Dict[str, Any]],
@@ -344,7 +386,7 @@ def run_forget_all(st: Any, dataset: List[Dict[str, Any]],
     pre/post 题面相同，所以 post 的 recall 结果就是「遗忘后」状态；
     正式 144 题 recall 在 forget 之后统一跑，post 题自然反映遗忘后。
     """
-    id_map = title_uuid_map(st)
+    id_map = title_uuid_map(st, tree)
     p3_qs = [q for q in dataset if q["type"] == "P3"]
     by_topic: Dict[str, Dict[str, Any]] = {}
     for q in p3_qs:
@@ -424,6 +466,8 @@ def main() -> int:
     ap.add_argument("--port", type=int, default=16341)
     ap.add_argument("--m3", default=il.M3_DEFAULT)
     ap.add_argument("--limit", type=int, default=5)
+    ap.add_argument("--out-stem", default="h6-isolated",
+                    help="results/ 产物文件名前缀（缺省 h6-isolated，重采轮须显式新名）")
     ap.add_argument("--dry-run", action="store_true",
                     help="只打印计划，不写库（缺省行为）")
     ap.add_argument("--run", action="store_true", help="真跑：建库+导入+召回+判分")

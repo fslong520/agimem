@@ -14,7 +14,7 @@ id 匹配语义与 respire-cli/cli/src/bench.rs 的 id_match 一致（前缀双�
 
 四子类指标：
   L1 多跳链    chain_hit@1 / chain_hit@5，按链深 hops∈{1,2,3,4} 分层报；
-  L2 混跳辨析  mixed_accuracy（答对跳数的比例）；
+  L2 混跳辨析  hit@1/hit@5（gold=链尾 subject，读 hits 名次）+ hop2/hop3 分层；
   L3 缺证据拒答 abstain_precision / abstain_recall（对 in_unwritten+off_spectrum 两档）
                 + closed_ended_F1（answered 档作答正确率的双侧 F1）；
   L4 增广认同  aug_hit@1 / aug_hit@5（golden 池），按 rewrite/rephrase/reorder 分式。
@@ -114,13 +114,17 @@ def score_dataset(dataset: List[Dict[str, Any]], preds: List[Dict[str, Any]],
                                        "hit@5": wilson_ci(k5, len(rr))}
     l1_m = {"hit@1": ci(l1), "hit@5": ci(l1, "hit_at_5"), "by_hop": l1_by_hop}
 
-    # ── L2 混跳辨析 ──
+    # ── L2 混跳辨析（v2：gold=链尾 subject，读 hits 名次判 hit@1/5；兼容 legacy hop_count）──
     l2 = sub("L2")
-    l2_m = {"accuracy": ci(l2)}
+    l2_m: Dict[str, Any] = {"hit@1": ci(l2), "hit@5": ci(l2, "hit_at_5"), "accuracy": ci(l2)}
+    def _l2_hops(r: Dict[str, Any]) -> Optional[int]:
+        e = r["gold_expr"]
+        return e.get("hops") if e.get("hops") is not None else e.get("hop_count")
     for hc in (2, 3):
-        rr = [r for r in l2 if r["gold_expr"].get("hop_count") == hc]
+        rr = [r for r in l2 if _l2_hops(r) == hc]
         if rr:
-            l2_m[f"hop{hc}"] = {"n": len(rr), "accuracy": ci(rr)}
+            l2_m[f"hop{hc}"] = {"n": len(rr), "hit@1": ci(rr), "hit@5": ci(rr, "hit_at_5"),
+                                "accuracy": ci(rr)}
 
     # ── L3 缺证据拒答：abstain precision/recall + closed_ended F1 ──
     l3 = sub("L3")
@@ -196,9 +200,11 @@ def print_panel(summ: Dict[str, Any]) -> None:
         if v:
             print(f"    {h}: n={v['n']} hit@1={fmt_ci(v['hit@1'])} hit@5={fmt_ci(v['hit@5'])}")
     l2 = summ["L2"]
-    print(f"[L2 混跳辨析] accuracy={fmt_ci(l2['accuracy'])}  "
-          f"(hop2={fmt_ci(l2.get('hop2',{}).get('accuracy'))}, "
-          f"hop3={fmt_ci(l2.get('hop3',{}).get('accuracy'))})")
+    print(f"[L2 混跳辨析] hit@1={fmt_ci(l2['hit@1'])}  hit@5={fmt_ci(l2['hit@5'])}")
+    for h in ("hop2", "hop3"):
+        v = l2.get(h)
+        if v:
+            print(f"    {h}: n={v['n']} hit@1={fmt_ci(v['hit@1'])} hit@5={fmt_ci(v['hit@5'])}")
     l3 = summ["L3"]
     ce = l3["closed_ended"]
     print(f"[L3 缺证据拒答] abstain_precision={fmt_ci(l3['abstain_precision'])}  "

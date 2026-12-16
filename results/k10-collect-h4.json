@@ -1,0 +1,16 @@
+{
+ "h4": {
+  "ok": true,
+  "pred": "/home/fslong/Documents/agimem/tricky/results/tricky-k10-predictions.jsonl",
+  "n": 132,
+  "avg_hits": 10.0,
+  "unmapped": 0,
+  "elapsed_s": 395.8,
+  "elapsed_total_s": 776.6,
+  "score": {
+   "rc": 0,
+   "out": "/home/fslong/Documents/agimem/results/k10-score-h4.json",
+   "topk": 10
+  }
+ }
+}

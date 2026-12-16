@@ -1,0 +1,162 @@
+{
+ "schema": "agimem-k10-mem0-h7v4/1",
+ "date": "2026-12-16",
+ "task": "task-15 续：mem0 臂 H7 v4 重跑（granite-311m-r2/768，rsrs 对齐 item，k10）",
+ "caliber": "k10：采集 top_k=20、判分 --topk 10；嵌入=granite-311m-r2（768 维 / CLS 第 0 位 / L2 / 512 token，ONNX quint8 avx2）；embed 文本=F5 三段式「标题: 标签: 内容:」；item 结构与 rsrs 对齐",
+ "item_payload": "rsrs-aligned",
+ "item_payload_rule": "H7: title=\"{title}｜{id}\"；content=\"{content}\\n（条目 {id}）\"；tags=[scenario,role]（k10_collect.py:115-118 item_parent）；F5 嵌入文本模板不变",
+ "embed_model": {
+  "name": "granite-311m-r2",
+  "dir": "/home/fslong/.rsrs/models/granite-311m-r2",
+  "onnx": "onnx/model_quint8_avx2.onnx",
+  "onnx_sha256_16": "f1fdd44e7e1ac51f",
+  "tokenizer_sha256_16": "0087c868b33bad55",
+  "dims": 768,
+  "pooling": "CLS(position 0)",
+  "normalize": "L2",
+  "max_tokens": 512,
+  "env": {
+   "AGIMEM_M3_DIR": "/home/fslong/.rsrs/models/granite-311m-r2",
+   "AGIMEM_M3_DIMS": "768",
+   "AGIMEM_M3_ONNX": "model_quint8_avx2.onnx",
+   "AGIMEM_ITEM_PAYLOAD": "rsrs",
+   "AGIMEM_DS_OVERRIDE": "h7=dataset/h7_evalset_l2v4.jsonl"
+  }
+ },
+ "dataset": {
+  "path": "h7/dataset/h7_evalset_l2v4.jsonl",
+  "sha256": "3bf8ea0082d25306ad64a0f0faa8e7287a22326167c61ddc524bc72cdfe9ad5b",
+  "sha256_16": "3bf8ea0082d25306",
+  "n": 80,
+  "type_counts": {
+   "L1": 16,
+   "L2": 16,
+   "L3": 24,
+   "L4": 24
+  },
+  "l2_note": "L2 v4 题面用树内 topic 词「第 K+1 环」，无 OOV 新词；gold=深度 K 链尾（chain_step==hops+1）",
+  "tree": "h7/data/h7_tree.json",
+  "tree_sha256_16": "e8f84b7b129e273d",
+  "nodes": 144
+ },
+ "layers": {
+  "H7": {
+   "run": "本轮真跑（granite-311m-r2 + rsrs 对齐 item）；数据集=h7 v4（L2 题面改「第 K+1 环」）",
+   "n": 48,
+   "n_total_dataset": 80,
+   "distribution_scored": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 24,
+    "L4": 24
+   },
+   "score_topk": 10,
+   "rc": 0,
+   "score_rc": 0,
+   "elapsed_s": 137,
+   "L3": {
+    "n": 24,
+    "n_abstain_gold": 16,
+    "n_answered": 8,
+    "abstain_precision": {
+     "point": 1.0,
+     "lo": 0.4385029682449546,
+     "hi": 1.0,
+     "n": 3,
+     "k": 3,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "abstain_recall": {
+     "point": 0.1875,
+     "lo": 0.06591599071428142,
+     "hi": 0.4300888096197414,
+     "n": 16,
+     "k": 3,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "closed_ended": {
+     "precision": 0.38095238095238093,
+     "recall": 1.0,
+     "f1": 0.5517241379310345,
+     "tp": 8,
+     "fn": 0,
+     "fp": 13
+    },
+    "main_metric": "abstain_recall"
+   },
+   "L4": {
+    "n": 24,
+    "hit@1": {
+     "point": 0.125,
+     "lo": 0.04344334080123444,
+     "hi": 0.31003881270500067,
+     "n": 24,
+     "k": 3,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 0.5833333333333334,
+     "lo": 0.3883466586522876,
+     "hi": 0.7553239739018824,
+     "n": 24,
+     "k": 14,
+     "method": "wilson",
+     "z": 1.959963984540054
+    }
+   },
+   "types_run": [
+    "L3",
+    "L4"
+   ],
+   "predictions": "/tmp/evidence-mem0c-h7v4/out/h7/h7-mem0-predictions.jsonl",
+   "predictions_top5": "/tmp/evidence-mem0c-h7v4/out/h7/h7-mem0-predictions-top5.jsonl",
+   "subset_evalset": "/tmp/evidence-mem0c-h7v4/out/h7/h7-subset-evalset.jsonl",
+   "run_stats": "/tmp/evidence-mem0c-h7v4/out/h7/h7-mem0-run-stats.json",
+   "score_json": "/tmp/evidence-mem0c-h7v4/h7.score.json",
+   "run_log": "/tmp/evidence-mem0c-h7v4/run.log",
+   "caliber": "h7 部分可跑（L3/L4 可跑；L1/L2 NULL NO_PARENT_EDGE）",
+   "cross_check": "与 v3 同口径逐位一致：L3 0.1875 / L4@1 0.125 / L4@5 0.583333（v3→v4 仅改 L2 题面，L3/L4 题不变，两次独立入库检索结果相同）"
+  }
+ },
+ "not_run": {
+  "H7.L1": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "多跳链需要 parent 边，mem0 无父子关系（v4 未改 L1 题，不跑）"
+  },
+  "H7.L2": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "mem0 无 parent 链、无链尾节点可召回；v4 仅改 L2 题面（「第 K+1 环」），仍不跑"
+  }
+ },
+ "provenance": {
+  "runner": "interop/mem0/run_layer_mem0.py（沙箱 /tmp/agimem-sbx-mem0c 副本）+ interop/mem0/m3_embedder.py",
+  "patch": "/tmp/evidence-mem0c-h7v3/mem0c.patch（同 v3 轮，additive env 开关；本轮未变）",
+  "sandbox": "/tmp/agimem-sbx-mem0c（已清理）",
+  "evidence_dir": "/tmp/evidence-mem0c-h7v4",
+  "items_dump": "/tmp/evidence-mem0c-h7v4/items.jsonl",
+  "items_dump_note": "144 条实际喂进 mem0 的 item 原文（layer/id/title/content/tags/embed_text）",
+  "dataset_in_sandbox": "h7/dataset/h7_evalset_l2v4.jsonl 复制进沙箱副本（真仓未改）；sha 与真仓同 3bf8ea0082d25306",
+  "command": "AGIMEM_* env + /home/fslong/.venvs/mem0-h6/bin/python run_layer_mem0.py --layer h7 --out-dir /tmp/evidence-mem0c-h7v4/out --top-k 20 --store /tmp/evidence-mem0c-h7v4/store-h7",
+  "score_command": "python3 h7/score_h7.py --dataset out/h7/h7-subset-evalset.jsonl --tree h7/data/h7_tree.json --topk 10 --json --predictions out/h7/h7-mem0-predictions.jsonl",
+  "python": "/home/fslong/.venvs/mem0-h6/bin/python (3.12.2)",
+  "mem0_version": "2.2.1",
+  "chromadb_version": "1.5.9",
+  "onnxruntime": "1.31.1",
+  "scorers": {
+   "H7": {
+    "path": "h7/score_h7.py",
+    "sha256_16": "8ac01384b6133d1b"
+   }
+  },
+  "incidents": {
+   "first_attempt": "14:19 会话中断，store-h7 只建了一半（其余 34 条 item 已写入 items.jsonl）；按 lead 指示删除半成品 store 与残缺 evidence 目录后整轮重来，本轮为全新 store 的完整跑（run rc=0）",
+   "dataset_stale": "沙箱副本建于 v4 之前，首次启动报 FileNotFoundError: h7_evalset_l2v4.jsonl；已把真仓 v4 数据集 cp -p 进沙箱副本（sha 一致）后重跑"
+  },
+  "note": "真实仓除本文件外未改动；15179 全程只 GET；不复用旧预测；v3 结果文件未动"
+ }
+}

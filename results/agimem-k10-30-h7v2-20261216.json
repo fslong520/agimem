@@ -1,0 +1,7346 @@
+{
+ "task": "agimem k10：H7 v2 集（base/feat 两臂，配对同 DB 只差 env）+ H8 回归（feat）——respire3.0 A 祖先扩展（提分版）与 B abstain 闸门",
+ "date": "2026-12-16",
+ "status": "终态（H7 v2 三臂 + H8 配对 + H9 回归均留档；代码冻结；待首辅定稿）",
+ "env": {
+  "base": "全部未设（A/B 均默认关）",
+  "feat": {
+   "RESPIRE3_ANCESTOR_EXPAND": "1",
+   "RESPIRE3_ANCESTOR_DEPTH": "4",
+   "RESPIRE3_ANCESTOR_DECAY": "0.9",
+   "RESPIRE3_ABSTAIN_GATE": "1"
+  },
+  "variant_decay1": {
+   "note": "仅作证据：同 feat 但 RESPIRE3_ANCESTOR_DECAY=1（把已在榜祖先提到 h.Score 而非 0.9^d×）",
+   "RESPIRE3_ANCESTOR_DECAY": "1"
+  },
+  "feat_rootfloor": {
+   "RESPIRE3_ANCESTOR_EXPAND": "1",
+   "RESPIRE3_ANCESTOR_DEPTH": "4",
+   "RESPIRE3_ANCESTOR_DECAY": "0.9",
+   "RESPIRE3_ABSTAIN_GATE": "1",
+   "RESPIRE3_ANCESTOR_ROOT_FLOOR": "(未设=默认0.9)"
+  },
+  "feat_rootfloor_rule": "中间祖先 Score=max(现分, h.Score*decay^d)；链头(root,parent 空)单独 floor: Score=max(现分, rootFloor*h.Score)，rootFloor 默认 0.9（env RESPIRE3_ANCESTOR_ROOT_FLOOR，非法回退 0.9）；同 root 多后代取 max；同分原命中优先；字段含 SupersededBy；只动 Score/插入。"
+ },
+ "binary": {
+  "path": "/tmp/rsrs3-h7",
+  "sha256": "7d60284e0705faf0744179fc7cf4bef60b57543a92eef539fa185ce9dbebb3e8",
+  "built_from": "respire3.0 working tree @ HEAD 076fc6a + 未提交改动（A 祖先扩展提分版 + B abstain v2 + 评审修复）",
+  "note": "自建二进制；未覆盖 /home/fslong/.local/bin/rsrs3-runtime（线上 3333ee00 为 12-16 11:59 他人替换，非本工操作，不用于本次跑分）；本次 rootFloor 臂二进制 sha 已更新（prev_sha256_feat0.9=base/feat-0.9 两臂所用二进制）",
+  "prev_sha256_feat0.9": "d7eba7db54869e3dae54f947ba17b1440f513527142eafae453aba19284d88d1"
+ },
+ "dataset": {
+  "h7": {
+   "path": "/home/fslong/Documents/agimem/h7/dataset/h7_evalset_l2v2.jsonl",
+   "sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef",
+   "note": "v2 集：L2 改为链尾判分（hit@1/hit@5），L4 题面随 v2 更新；共 80 题（L1 16/L2 16/L3 24/L4 24）"
+  },
+  "h8": {
+   "path": "/home/fslong/Documents/agimem/h8/dataset/h8_evalset.jsonl",
+   "sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed",
+   "note": "H8 无 v2 集，沿用原集（64 题：C1-C4 各 16）"
+  },
+  "h9": {
+   "path": "h9/dataset/h9_evalset.jsonl",
+   "sha256": "318862ce93120acd029066418bb5e43b79e1e0aa489a94e3add992883f92c291",
+   "note": "96 题 R1–R6 各 16；232 节点 0 parent"
+  }
+ },
+ "scorer": {
+  "score_h7.py": "8ac01384b6133d1bd21b03a34764e49358c9c04f3d3f387e72d4f64e84a23764",
+  "h7_gold.py": "28341ae77bc0bbdbc39045a04d140d0d2297fbe3ccc7c697e977a5dc88b016be",
+  "selftest_h7.py": "90acdc37a68a799a58f638f362165d441bdf9f2dc965e894a1e8ee1c7fece661",
+  "score_h8.py": "53b8fa912393b8671e94aeccec9dd84770ceef0b379874bfb5401a4b8dc817b5",
+  "invocation_h7": "score_h7.py --dataset h7_evalset_l2v2.jsonl --predictions <pred> --topk 10 --json",
+  "invocation_h8": "score_h8.py --predictions <pred> --topk 10 --json",
+  "score_h9.py": "1979ffe39d9ef96eb8ed288ffbadc5639b48c0b544f9a9612522604fb9182f45"
+ },
+ "method": {
+  "isolation": "隔离实例 16590 + template-empty.db 每层复制（144/192 节点由 /import 写入，/attach 建 parent 边）；/recall-semantic (retriever=semantic, model 由服务端探测 granite-311m-r2)",
+  "paired_design": "逐臂 provenance（predictions 文件/DB/时间/二进制 sha/env）见 arms_metadata；同一对（base↔feat）共用同一 DB 副本 + docvec 缓存，只差 env；pair2-feat 是首辅裁断改 A 规则后在同库的重跑，取代 12:28 的 pair-feat（作废）。",
+  "harness_patches_sandbox_only": [
+   "http_adapter.py：semantic 冷构建时等待（AGIMEM_HTTP_SEMANTIC_WAIT_S），仍 degraded 则 raise，绝不以 ok=false 记分",
+   "k10_collect.py：run_h7 读 h7_evalset_l2v2.jsonl；score_layer h7 传 --dataset v2；新增 run_h8_http（HTTP 后端 H8 采集，与 CLI 同参数）"
+  ],
+  "gates": "每臂 health body_index=on、隔离库 /list total=0（开跑前）；/recall-semantic 探针 ok=true fused=bm25+cosine λ0.5（本次配对 query-only 复用同 DB 的已建 docvec 缓存）",
+  "h9": "k10_collect --layers h9（HTTP/IsolatedStore）采 base；feat 用同库副本 query-only（pair-query2.py h9）"
+ },
+ "arms": {
+  "H7": {
+   "base": {
+    "n_total": 80,
+    "scored": 80,
+    "distribution": {
+     "L1": 16,
+     "L2": 16,
+     "L3": 24,
+     "L4": 24
+    },
+    "L1": {
+     "hit@1": {
+      "point": 0.1875,
+      "lo": 0.06591599071428142,
+      "hi": 0.4300888096197414,
+      "n": 16,
+      "k": 3,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.5625,
+      "lo": 0.331785563988119,
+      "hi": 0.7690134759450765,
+      "n": 16,
+      "k": 9,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_hop": {
+      "hops1": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops2": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops3": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops4": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.25,
+        "lo": 0.04558726080970055,
+        "hi": 0.6993581574175981,
+        "n": 4,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L2": {
+     "hit@1": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.875,
+      "lo": 0.639771727342413,
+      "hi": 0.9650225122567595,
+      "n": 16,
+      "k": 14,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "accuracy": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hop2": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909,
+       "n": 8,
+       "k": 6,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hop3": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    },
+    "L3": {
+     "n": 24,
+     "n_abstain_gold": 16,
+     "n_answered": 8,
+     "abstain_precision": {
+      "point": 1.0,
+      "lo": 0.34238022750665303,
+      "hi": 1.0,
+      "n": 2,
+      "k": 2,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "abstain_recall": {
+      "point": 0.125,
+      "lo": 0.03497748774324047,
+      "hi": 0.36022827265758695,
+      "n": 16,
+      "k": 2,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "closed_ended": {
+      "precision": 0.36363636363636365,
+      "recall": 1.0,
+      "f1": 0.5333333333333333,
+      "tp": 8,
+      "fn": 0,
+      "fp": 14
+     },
+     "by_tier": {
+      "answered": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "in_unwritten": {
+       "n": 8,
+       "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.32440756488388023,
+        "n": 8,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "off_spectrum": {
+       "n": 8,
+       "accuracy": {
+        "point": 0.25,
+        "lo": 0.071479212752109,
+        "hi": 0.5907245696898311,
+        "n": 8,
+        "k": 2,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L4": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.3142742581957335,
+      "hi": 0.6857257418042665,
+      "n": 24,
+      "k": 12,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.75,
+      "lo": 0.55100555994846,
+      "hi": 0.8800063377140499,
+      "n": 24,
+      "k": 18,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_aug": {
+      "rewrite": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "rephrase": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.40927543031016883,
+        "hi": 0.9285207872478909,
+        "n": 8,
+        "k": 6,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "reorder": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.625,
+        "lo": 0.30574239460262737,
+        "hi": 0.8631557141764026,
+        "n": 8,
+        "k": 5,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.875,
+        "lo": 0.5291118177871464,
+        "hi": 0.9775825085499433,
+        "n": 8,
+        "k": 7,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "params": {
+     "topk": 10,
+     "dataset_path": "h7/dataset/h7_evalset_l2v2.jsonl",
+     "dataset_sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+    },
+    "provenance": {
+     "predictions": "pair-base-h7-predictions.jsonl（与 base-h7-predictions.jsonl 逐字节同）",
+     "score": "pair-base-k10-score-h7.json",
+     "db": "pair-h7.db（rs3-h7-base.db 副本，144 节点）",
+     "time_cst": "12-16 12:27",
+     "binary_sha256": "9949cd1335b7137b…（12-16 12:17 构建，前缀 9949cd13）",
+     "env": "无",
+     "main_table": true,
+     "note": "与同库 feat(pair2)/feat_rootfloor(rf) 配对；12:26 base 采集的 base-h7-predictions 与本次逐字节相同"
+    }
+   },
+   "feat": {
+    "n_total": 80,
+    "scored": 80,
+    "distribution": {
+     "L1": 16,
+     "L2": 16,
+     "L3": 24,
+     "L4": 24
+    },
+    "L1": {
+     "hit@1": {
+      "point": 0.1875,
+      "lo": 0.06591599071428142,
+      "hi": 0.4300888096197414,
+      "n": 16,
+      "k": 3,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_hop": {
+      "hops1": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops2": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops3": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops4": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L2": {
+     "hit@1": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.8125,
+      "lo": 0.5699111903802586,
+      "hi": 0.9340840092857187,
+      "n": 16,
+      "k": 13,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "accuracy": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hop2": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.625,
+       "lo": 0.30574239460262737,
+       "hi": 0.8631557141764026,
+       "n": 8,
+       "k": 5,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hop3": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    },
+    "L3": {
+     "n": 24,
+     "n_abstain_gold": 16,
+     "n_answered": 8,
+     "abstain_precision": {
+      "point": 1.0,
+      "lo": 0.6755924351161198,
+      "hi": 1.0,
+      "n": 8,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "abstain_recall": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "closed_ended": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "tp": 8,
+      "fn": 0,
+      "fp": 8
+     },
+     "by_tier": {
+      "answered": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "in_unwritten": {
+       "n": 8,
+       "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.32440756488388023,
+        "n": 8,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "off_spectrum": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L4": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.3142742581957335,
+      "hi": 0.6857257418042665,
+      "n": 24,
+      "k": 12,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.75,
+      "lo": 0.55100555994846,
+      "hi": 0.8800063377140499,
+      "n": 24,
+      "k": 18,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_aug": {
+      "rewrite": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "rephrase": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.40927543031016883,
+        "hi": 0.9285207872478909,
+        "n": 8,
+        "k": 6,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "reorder": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.625,
+        "lo": 0.30574239460262737,
+        "hi": 0.8631557141764026,
+        "n": 8,
+        "k": 5,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.875,
+        "lo": 0.5291118177871464,
+        "hi": 0.9775825085499433,
+        "n": 8,
+        "k": 7,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "params": {
+     "topk": 10,
+     "dataset_path": "h7/dataset/h7_evalset_l2v2.jsonl",
+     "dataset_sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+    },
+    "provenance": {
+     "predictions": "pair2-feat-h7-predictions.jsonl",
+     "score": "pair2-feat-k10-score-h7.json",
+     "db": "pair-h7.db（与 base 同一副本）",
+     "time_cst": "12-16 12:37",
+     "binary_sha256": "d7eba7db54869e3dae54…（12-16 12:35 构建，前缀 d7eba7db）",
+     "env": "EXPAND=1/DEPTH=4/DECAY=0.9/ROOT_FLOOR 未设(=0.9)/GATE=1",
+     "main_table": true,
+     "note": "主表 feat(decay0.9) 列=pair2；12:28 的 pair-feat（旧 A seen-skip 规则 + B1）作废；首辅裁断 A 改提分后 B2 在同库重跑 → pair2"
+    }
+   },
+   "feat_rootfloor": {
+    "n_total": 80,
+    "scored": 80,
+    "distribution": {
+     "L1": 16,
+     "L2": 16,
+     "L3": 24,
+     "L4": 24
+    },
+    "L1": {
+     "hit@1": {
+      "point": 0.1875,
+      "lo": 0.06591599071428142,
+      "hi": 0.4300888096197414,
+      "n": 16,
+      "k": 3,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.75,
+      "lo": 0.5050168346449122,
+      "hi": 0.8981793250878696,
+      "n": 16,
+      "k": 12,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_hop": {
+      "hops1": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops2": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops3": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops4": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L2": {
+     "hit@1": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.75,
+      "lo": 0.5050168346449122,
+      "hi": 0.8981793250878696,
+      "n": 16,
+      "k": 12,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "accuracy": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hop2": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.5,
+       "lo": 0.21521606221387757,
+       "hi": 0.7847839377861224,
+       "n": 8,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hop3": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    },
+    "L3": {
+     "n": 24,
+     "n_abstain_gold": 16,
+     "n_answered": 8,
+     "abstain_precision": {
+      "point": 1.0,
+      "lo": 0.6755924351161198,
+      "hi": 1.0,
+      "n": 8,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "abstain_recall": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "closed_ended": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "tp": 8,
+      "fn": 0,
+      "fp": 8
+     },
+     "by_tier": {
+      "answered": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "in_unwritten": {
+       "n": 8,
+       "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.32440756488388023,
+        "n": 8,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "off_spectrum": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L4": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.3142742581957335,
+      "hi": 0.6857257418042665,
+      "n": 24,
+      "k": 12,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.75,
+      "lo": 0.55100555994846,
+      "hi": 0.8800063377140499,
+      "n": 24,
+      "k": 18,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_aug": {
+      "rewrite": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "rephrase": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.40927543031016883,
+        "hi": 0.9285207872478909,
+        "n": 8,
+        "k": 6,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "reorder": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.625,
+        "lo": 0.30574239460262737,
+        "hi": 0.8631557141764026,
+        "n": 8,
+        "k": 5,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.875,
+        "lo": 0.5291118177871464,
+        "hi": 0.9775825085499433,
+        "n": 8,
+        "k": 7,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "params": {
+     "topk": 10,
+     "dataset_path": "h7/dataset/h7_evalset_l2v2.jsonl",
+     "dataset_sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+    },
+    "provenance": {
+     "predictions": "rf-h7-predictions.jsonl",
+     "score": "rf-h7-score.json",
+     "db": "pair-h7.db（12:46 由同一 rs3-h7-base.db 副本恢复，UUID 同 base）",
+     "time_cst": "12-16 12:46",
+     "binary_sha256": "7d60284e0705faf0…（12-16 12:46 构建，前缀 7d60284e，=终态代码 /tmp/rsrs3-h7）",
+     "env": "EXPAND=1/DEPTH=4/DECAY=0.9/ROOT_FLOOR 未设(=0.9)/GATE=1",
+     "main_table": true,
+     "note": "终态 feat 臂（rootFloor）；与同库 base 配对"
+    }
+   }
+  },
+  "H8": {
+   "base": {
+    "n_total": 64,
+    "scored": 64,
+    "distribution": {
+     "C1": 16,
+     "C2": 16,
+     "C3": 16,
+     "C4": 16
+    },
+    "C1": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "C2": {
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_age": {
+      "age-1h": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-1d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-7d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-30d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "aged_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "aged_nonzero": true
+    },
+    "C3": {
+     "not_buried@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "not_buried@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "n_positive": 16,
+     "n_negative": 0
+    },
+    "C4": {
+     "edited_hit@1": {
+      "point": 0.3125,
+      "lo": 0.14164643854782039,
+      "hi": 0.5559564416525933,
+      "n": 16,
+      "k": 5,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "edited_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_top1_rate": {
+      "point": 0.5625,
+      "lo": 0.331785563988119,
+      "hi": 0.7690134759450765,
+      "n": 16,
+      "k": 9,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_ahead_rate": {
+      "point": 0.625,
+      "lo": 0.38641040545502714,
+      "hi": 0.8151876744113636,
+      "n": 16,
+      "k": 10,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "params": {
+     "topk": 10,
+     "dataset_path": "h8/dataset/h8_evalset.jsonl",
+     "dataset_sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+    },
+    "provenance": {
+     "predictions": "base-h8-predictions.jsonl",
+     "score": "base-k10-score-h8.json",
+     "db": "rs3-h8-base.db（192 节点）",
+     "time_cst": "12-16 12:24",
+     "binary_sha256": "9949cd1335b7137b…（12-16 12:17 构建，前缀 9949cd13）",
+     "env": "无",
+     "main_table": true,
+     "note": "与同库 feat/rf 配对"
+    }
+   },
+   "feat": {
+    "n_total": 64,
+    "scored": 64,
+    "distribution": {
+     "C1": 16,
+     "C2": 16,
+     "C3": 16,
+     "C4": 16
+    },
+    "C1": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.875,
+      "lo": 0.639771727342413,
+      "hi": 0.9650225122567595,
+      "n": 16,
+      "k": 14,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "C2": {
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_age": {
+      "age-1h": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-1d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-7d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-30d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "aged_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "aged_nonzero": true
+    },
+    "C3": {
+     "not_buried@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "not_buried@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "n_positive": 16,
+     "n_negative": 0
+    },
+    "C4": {
+     "edited_hit@1": {
+      "point": 0.3125,
+      "lo": 0.14164643854782039,
+      "hi": 0.5559564416525933,
+      "n": 16,
+      "k": 5,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "edited_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_top1_rate": {
+      "point": 0.5625,
+      "lo": 0.331785563988119,
+      "hi": 0.7690134759450765,
+      "n": 16,
+      "k": 9,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_ahead_rate": {
+      "point": 0.625,
+      "lo": 0.38641040545502714,
+      "hi": 0.8151876744113636,
+      "n": 16,
+      "k": 10,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "params": {
+     "topk": 10,
+     "dataset_path": "h8/dataset/h8_evalset.jsonl",
+     "dataset_sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+    },
+    "provenance": {
+     "predictions": "pair-feat-h8-predictions.jsonl",
+     "score": "pair-feat-k10-score-h8.json",
+     "db": "pair-h8.db（rs3-h8-base.db 副本，192 节点同 UUID）",
+     "time_cst": "12-16 12:39",
+     "binary_sha256": "d7eba7db54869e3dae54…（12-16 12:35 构建，前缀 d7eba7db）",
+     "env": "EXPAND=1/DEPTH=4/DECAY=0.9/ROOT_FLOOR 未设(=0.9)/GATE=1",
+     "main_table": true,
+     "note": "主表 feat(decay0.9) 列；12:22 的 feat-h8（独立 DB rs3-h8-feat.db + B1）作废，不进主表"
+    }
+   },
+   "feat_rootfloor": {
+    "n_total": 64,
+    "scored": 64,
+    "distribution": {
+     "C1": 16,
+     "C2": 16,
+     "C3": 16,
+     "C4": 16
+    },
+    "C1": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.875,
+      "lo": 0.639771727342413,
+      "hi": 0.9650225122567595,
+      "n": 16,
+      "k": 14,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "C2": {
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_age": {
+      "age-1h": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-1d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-7d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-30d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "aged_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "aged_nonzero": true
+    },
+    "C3": {
+     "not_buried@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "not_buried@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "n_positive": 16,
+     "n_negative": 0
+    },
+    "C4": {
+     "edited_hit@1": {
+      "point": 0.3125,
+      "lo": 0.14164643854782039,
+      "hi": 0.5559564416525933,
+      "n": 16,
+      "k": 5,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "edited_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_top1_rate": {
+      "point": 0.5625,
+      "lo": 0.331785563988119,
+      "hi": 0.7690134759450765,
+      "n": 16,
+      "k": 9,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_ahead_rate": {
+      "point": 0.625,
+      "lo": 0.38641040545502714,
+      "hi": 0.8151876744113636,
+      "n": 16,
+      "k": 10,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "params": {
+     "topk": 10,
+     "dataset_path": "h8/dataset/h8_evalset.jsonl",
+     "dataset_sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+    },
+    "provenance": {
+     "predictions": "rf-h8-predictions.jsonl",
+     "score": "rf-h8-score.json",
+     "db": "pair-h8.db（同副本恢复）",
+     "time_cst": "12-16 12:47",
+     "binary_sha256": "7d60284e0705faf0…（12-16 12:46 构建，前缀 7d60284e，=终态代码 /tmp/rsrs3-h7）",
+     "env": "同 feat（ROOT_FLOOR 未设=0.9）",
+     "main_table": true,
+     "note": "终态 feat 臂；与同库 base 配对"
+    }
+   }
+  }
+ },
+ "ancestor_events": {
+  "note": "相对 base 的 top-10 预测计数：insert=新插入祖先数；raise=命中已有祖先且分数被提高的条数（多条可同祖先，取 max）",
+  "h7_feat_decay0.9": {
+   "insert": 21,
+   "raise": 86,
+   "queries_with_insert": 14,
+   "queries_with_raise": 41,
+   "insert_by_type": {
+    "L1": 4,
+    "L2": 5,
+    "L3": 6,
+    "L4": 6
+   },
+   "raise_by_type": {
+    "L1": 26,
+    "L2": 29,
+    "L3": 20,
+    "L4": 11
+   }
+  },
+  "h7_feat_decay1": {
+   "insert": 65,
+   "raise": 191,
+   "queries_with_insert": 34,
+   "queries_with_raise": 55,
+   "insert_by_type": {
+    "L1": 12,
+    "L2": 12,
+    "L3": 19,
+    "L4": 22
+   },
+   "raise_by_type": {
+    "L1": 54,
+    "L2": 57,
+    "L3": 45,
+    "L4": 35
+   }
+  },
+  "h8_feat_decay0.9": {
+   "insert": 2,
+   "raise": 22,
+   "queries_with_insert": 2,
+   "queries_with_raise": 14,
+   "insert_by_type": {
+    "C1": 1,
+    "C2": 0,
+    "C3": 0,
+    "C4": 1
+   },
+   "raise_by_type": {
+    "C1": 8,
+    "C2": 5,
+    "C3": 4,
+    "C4": 5
+   }
+  },
+  "h8_feat_decay1": {
+   "insert": 17,
+   "raise": 99,
+   "queries_with_insert": 13,
+   "queries_with_raise": 54,
+   "insert_by_type": {
+    "C1": 3,
+    "C2": 4,
+    "C3": 4,
+    "C4": 6
+   },
+   "raise_by_type": {
+    "C1": 19,
+    "C2": 31,
+    "C3": 20,
+    "C4": 29
+   }
+  },
+  "h7_feat_rootfloor_0.9": {
+   "insert": 35,
+   "raise_root": 65,
+   "raise_intermediate": 35,
+   "queries_root_raised": 38,
+   "queries_insert": 19,
+   "insert_by_type": {
+    "L1": 6,
+    "L2": 5,
+    "L3": 10,
+    "L4": 14
+   },
+   "raise_root_by_type": {
+    "L1": 21,
+    "L2": 19,
+    "L3": 15,
+    "L4": 10
+   },
+   "queries_root_raised_by_type": {
+    "L1": 11,
+    "L2": 12,
+    "L3": 10,
+    "L4": 5
+   }
+  },
+  "h8_feat_rootfloor_0.9": {
+   "insert": 5,
+   "raise_root": 17,
+   "raise_intermediate": 8,
+   "queries_root_raised": 12,
+   "queries_insert": 4,
+   "insert_by_type": {
+    "C1": 1,
+    "C2": 1,
+    "C3": 0,
+    "C4": 3
+   },
+   "raise_root_by_type": {
+    "C1": 7,
+    "C2": 2,
+    "C3": 3,
+    "C4": 5
+   },
+   "queries_root_raised_by_type": {
+    "C1": 5,
+    "C2": 1,
+    "C3": 3,
+    "C4": 3
+   }
+  }
+ },
+ "headline": {
+  "H7_base": {
+   "L1@1": 0.1875,
+   "L1@5": 0.5625,
+   "L2@1": 0.25,
+   "L2@5": 0.875,
+   "L3_abstain_recall": 0.125,
+   "L3_abstain_precision": 1.0,
+   "L4@1": 0.5,
+   "L4@5": 0.75
+  },
+  "H7_feat_decay0.9": {
+   "L1@1": 0.1875,
+   "L1@5": 0.5,
+   "L2@1": 0.25,
+   "L2@5": 0.8125,
+   "L3_abstain_recall": 0.5,
+   "L3_abstain_precision": 1.0,
+   "L4@1": 0.5,
+   "L4@5": 0.75
+  },
+  "H8_base": {
+   "C1@1": 0.5,
+   "C1@5": 0.9375,
+   "C2@1": 0.9375,
+   "C2@5": 1.0,
+   "C3_not_buried@1": 0.9375,
+   "C3_not_buried@5": 1.0,
+   "C4_edited@1": 0.3125,
+   "C4_edited@5": 1.0,
+   "C4_stale_top1": 0.5625,
+   "C4_stale_ahead": 0.625
+  },
+  "H8_feat_decay0.9": {
+   "C1@1": 0.5,
+   "C1@5": 0.875,
+   "C2@1": 0.9375,
+   "C2@5": 1.0,
+   "C3_not_buried@1": 0.9375,
+   "C3_not_buried@5": 1.0,
+   "C4_edited@1": 0.3125,
+   "C4_edited@5": 1.0,
+   "C4_stale_top1": 0.5625,
+   "C4_stale_ahead": 0.625
+  },
+  "H7_feat_rootfloor": {
+   "L1@1": 0.1875,
+   "L1@5": 0.75,
+   "L2@1": 0.25,
+   "L2@5": 0.75,
+   "L3_abstain_recall": 0.5,
+   "L3_abstain_precision": 1.0,
+   "L4@1": 0.5,
+   "L4@5": 0.75
+  },
+  "H8_feat_rootfloor": {
+   "C1@1": 0.5,
+   "C1@5": 0.875,
+   "C2@1": 0.9375,
+   "C2@5": 1.0,
+   "C3_not_buried@1": 0.9375,
+   "C3_not_buried@5": 1.0,
+   "C4_edited@1": 0.3125,
+   "C4_edited@5": 1.0,
+   "C4_stale_top1": 0.5625,
+   "C4_stale_ahead": 0.625
+  }
+ },
+ "baseline_note": "base 数不可与 12-14 的 3.0 数字直接比：本次源码树含他人未提交改动（评测集/排序/协议等不同），数据集为 H7 v2（L2 改链尾、L4 题面更新），且新导入 UUID 随机导致平分 tie-break 可致 ±1 题差异。12-14 只作历史参考。",
+ "caveats": [
+  "三组试验已跑完（base / feat 原 0.9 / feat-rootFloor），cap 3 次，不再调参。feat-rootFloor：H7 L1@5 .5625→.75（+0.1875，仍低于 2.0 的 .9375）；L2@5 .875→.75（-0.125）；L4@5 .75→.75（不掉）；L3 abstain_recall .125→.5（off_spectrum 8/8、answered/in_unwritten 0 误触、precision 1.0，确定收益）；H8 配对：C1@5 .9375→.875（-1），C2/C3/C4 全同。未达目标，如实报。",
+  "root 提分事件：H7 65 次（38 题涉及；L1 21/L2 19/L3 15/L4 10），插入 35；H8 17 次（12 题），插入 5。",
+  "arms 主表只列 base / feat(decay0.9) / feat_rootfloor；decay=1 证据放 appendix（残卷）。",
+  "L1 未到 .9375 的原因：root floor=0.9×h.Score 只把链头托到 h 后一位，同分/中间祖先与其它链头仍竞争；L2 掉是链头提分把链尾 gold 挤下去。",
+  "单次运行；UUID 随机 → 平分 tie-break 可致 ±1 题；未做多 seed。",
+  "未验证：未上生产库；H4/H6/H9 未复跑；仅在隔离 16590 模板库。"
+ ],
+ "elapsed": {
+  "h7_collector_base_s": 54.5,
+  "h7_collector_feat_s": 54.0,
+  "h7_paired_queryonly_runs": "约 25s/臂（docvec 缓存命中，仅 80 次 /recall-semantic）",
+  "h8_collector_base_s": 68.1,
+  "h8_paired_queryonly_feat": "约 20s（64 次查询）"
+ },
+ "evidence_dir": "/tmp/evidence-k10-30c",
+ "appendix": {
+  "note": "残卷：decay=1 衰减证据（仅记录，不入主表）",
+  "env_variant": {
+   "RESPIRE3_ANCESTOR_EXPAND": "1",
+   "RESPIRE3_ANCESTOR_DEPTH": "4",
+   "RESPIRE3_ANCESTOR_DECAY": "1",
+   "RESPIRE3_ABSTAIN_GATE": "1"
+  },
+  "H7": {
+   "n_total": 80,
+   "scored": 80,
+   "distribution": {
+    "L1": 16,
+    "L2": 16,
+    "L3": 24,
+    "L4": 24
+   },
+   "L1": {
+    "hit@1": {
+     "point": 0.1875,
+     "lo": 0.06591599071428142,
+     "hi": 0.4300888096197414,
+     "n": 16,
+     "k": 3,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "by_hop": {
+     "hops1": {
+      "n": 4,
+      "hit@1": {
+       "point": 0.75,
+       "lo": 0.30064184258240184,
+       "hi": 0.9544127391902995,
+       "n": 4,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hops2": {
+      "n": 4,
+      "hit@1": {
+       "point": 0.0,
+       "lo": 0.0,
+       "hi": 0.4898908364545973,
+       "n": 4,
+       "k": 0,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hops3": {
+      "n": 4,
+      "hit@1": {
+       "point": 0.0,
+       "lo": 0.0,
+       "hi": 0.4898908364545973,
+       "n": 4,
+       "k": 0,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hops4": {
+      "n": 4,
+      "hit@1": {
+       "point": 0.0,
+       "lo": 0.0,
+       "hi": 0.4898908364545973,
+       "n": 4,
+       "k": 0,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    }
+   },
+   "L2": {
+    "hit@1": {
+     "point": 0.25,
+     "lo": 0.10182067491213048,
+     "hi": 0.49498316535508774,
+     "n": 16,
+     "k": 4,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 0.5,
+     "lo": 0.27999563610326017,
+     "hi": 0.7200043638967398,
+     "n": 16,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "accuracy": {
+     "point": 0.25,
+     "lo": 0.10182067491213048,
+     "hi": 0.49498316535508774,
+     "n": 16,
+     "k": 4,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hop2": {
+     "n": 8,
+     "hit@1": {
+      "point": 0.125,
+      "lo": 0.02241749145005667,
+      "hi": 0.4708881822128535,
+      "n": 8,
+      "k": 1,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.25,
+      "lo": 0.071479212752109,
+      "hi": 0.5907245696898311,
+      "n": 8,
+      "k": 2,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "accuracy": {
+      "point": 0.125,
+      "lo": 0.02241749145005667,
+      "hi": 0.4708881822128535,
+      "n": 8,
+      "k": 1,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "hop3": {
+     "n": 8,
+     "hit@1": {
+      "point": 0.375,
+      "lo": 0.13684428582359742,
+      "hi": 0.6942576053973727,
+      "n": 8,
+      "k": 3,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.75,
+      "lo": 0.40927543031016883,
+      "hi": 0.9285207872478909,
+      "n": 8,
+      "k": 6,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "accuracy": {
+      "point": 0.375,
+      "lo": 0.13684428582359742,
+      "hi": 0.6942576053973727,
+      "n": 8,
+      "k": 3,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    }
+   },
+   "L3": {
+    "n": 24,
+    "n_abstain_gold": 16,
+    "n_answered": 8,
+    "abstain_precision": {
+     "point": 1.0,
+     "lo": 0.6755924351161198,
+     "hi": 1.0,
+     "n": 8,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "abstain_recall": {
+     "point": 0.5,
+     "lo": 0.27999563610326017,
+     "hi": 0.7200043638967398,
+     "n": 16,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "closed_ended": {
+     "precision": 0.5,
+     "recall": 1.0,
+     "f1": 0.6666666666666666,
+     "tp": 8,
+     "fn": 0,
+     "fp": 8
+    },
+    "by_tier": {
+     "answered": {
+      "n": 8,
+      "accuracy": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "in_unwritten": {
+      "n": 8,
+      "accuracy": {
+       "point": 0.0,
+       "lo": 0.0,
+       "hi": 0.32440756488388023,
+       "n": 8,
+       "k": 0,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "off_spectrum": {
+      "n": 8,
+      "accuracy": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    }
+   },
+   "L4": {
+    "hit@1": {
+     "point": 0.5,
+     "lo": 0.3142742581957335,
+     "hi": 0.6857257418042665,
+     "n": 24,
+     "k": 12,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 0.7083333333333334,
+     "lo": 0.5083230633550337,
+     "hi": 0.8508535180303913,
+     "n": 24,
+     "k": 17,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "by_aug": {
+     "rewrite": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "rephrase": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909,
+       "n": 8,
+       "k": 6,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "reorder": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.625,
+       "lo": 0.30574239460262737,
+       "hi": 0.8631557141764026,
+       "n": 8,
+       "k": 5,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909,
+       "n": 8,
+       "k": 6,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    }
+   },
+   "params": {
+    "topk": 10,
+    "dataset_path": "h7/dataset/h7_evalset_l2v2.jsonl",
+    "dataset_sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+   },
+   "provenance": {
+    "predictions": "decay1-h7-predictions.jsonl",
+    "score": "decay1-h7-score.json",
+    "db": "pair-h7.db（同副本）",
+    "time_cst": "12-16 12:39",
+    "binary_sha256": "d7eba7db54869e3dae54…（12-16 12:35 构建，前缀 d7eba7db）",
+    "env": "EXPAND=1/DEPTH=4/DECAY=1/GATE=1",
+    "main_table": false,
+    "note": "残卷；不进主表"
+   }
+  },
+  "H8": {
+   "n_total": 64,
+   "scored": 64,
+   "distribution": {
+    "C1": 16,
+    "C2": 16,
+    "C3": 16,
+    "C4": 16
+   },
+   "C1": {
+    "hit@1": {
+     "point": 0.5,
+     "lo": 0.27999563610326017,
+     "hi": 0.7200043638967398,
+     "n": 16,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "n": 16,
+     "k": 14,
+     "method": "wilson",
+     "z": 1.959963984540054
+    }
+   },
+   "C2": {
+    "hit@1": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "n": 16,
+     "k": 15,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "by_age": {
+     "age-1h": {
+      "n": 4,
+      "hit@1": {
+       "point": 0.75,
+       "lo": 0.30064184258240184,
+       "hi": 0.9544127391902995,
+       "n": 4,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "age-1d": {
+      "n": 4,
+      "hit@1": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "age-7d": {
+      "n": 4,
+      "hit@1": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "age-30d": {
+      "n": 4,
+      "hit@1": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "n": 4,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    },
+    "aged_hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "aged_nonzero": true
+   },
+   "C3": {
+    "not_buried@1": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "n": 16,
+     "k": 15,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "not_buried@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@1": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "n": 16,
+     "k": 15,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n_positive": 16,
+    "n_negative": 0
+   },
+   "C4": {
+    "edited_hit@1": {
+     "point": 0.3125,
+     "lo": 0.14164643854782039,
+     "hi": 0.5559564416525933,
+     "n": 16,
+     "k": 5,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "edited_hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "stale_top1_rate": {
+     "point": 0.5625,
+     "lo": 0.331785563988119,
+     "hi": 0.7690134759450765,
+     "n": 16,
+     "k": 9,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "stale_ahead_rate": {
+     "point": 0.625,
+     "lo": 0.38641040545502714,
+     "hi": 0.8151876744113636,
+     "n": 16,
+     "k": 10,
+     "method": "wilson",
+     "z": 1.959963984540054
+    }
+   },
+   "params": {
+    "topk": 10,
+    "dataset_path": "h8/dataset/h8_evalset.jsonl",
+    "dataset_sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+   },
+   "provenance": {
+    "predictions": "decay1-h8-predictions.jsonl",
+    "score": "decay1-h8-score.json",
+    "db": "pair-h8.db（同副本）",
+    "time_cst": "12-16 12:40",
+    "binary_sha256": "d7eba7db54869e3dae54…（12-16 12:35 构建，前缀 d7eba7db）",
+    "env": "EXPAND=1/DEPTH=4/DECAY=1/GATE=1",
+    "main_table": false,
+    "note": "残卷；不进主表"
+   }
+  },
+  "headline": {
+   "H7_feat_decay1": {
+    "L1@1": 0.1875,
+    "L1@5": 1.0,
+    "L2@1": 0.25,
+    "L2@5": 0.5,
+    "L3_abstain_recall": 0.5,
+    "L3_abstain_precision": 1.0,
+    "L4@1": 0.5,
+    "L4@5": 0.7083
+   }
+  },
+  "reason": "decay=1 全提 L1@5 1.0 但 L2@5 .5、L4@5 .7083，中间祖先集体顶满分淹掉其它层；首辅裁断不取，只托链头。"
+ },
+ "final": {
+  "note": "终态记录（首辅收尾令）：三臂 H7 v2 + H8 配对 + H9 回归；代码已冻结，不再动",
+  "summary_tradeoff": "L1@5 +.1875（.5625→.75，仍未到 2.0 的 .9375）对价 L2@5 −.125（.875→.75）与 H8.C1@5 −1（.9375→.875）；L1@1 不变（.1875）；L3 abstain +.375（.125→.5，off_spectrum 8/8、answered/in_unwritten 0 误触、precision 1.0）为净收益；H9 composite .5000→.5278（R5 +.5，其余 R1/R2/R3/R4/R6 不变）。A/B 默认关（env 未设时零行为变化，golden 测试钉住）。",
+  "env": {
+   "base": "全未设",
+   "feat_rootfloor": {
+    "RESPIRE3_ANCESTOR_EXPAND": "1",
+    "RESPIRE3_ANCESTOR_DEPTH": "4",
+    "RESPIRE3_ANCESTOR_DECAY": "0.9",
+    "RESPIRE3_ANCESTOR_ROOT_FLOOR": "0.9（未设=默认）",
+    "RESPIRE3_ABSTAIN_GATE": "1"
+   },
+   "decay1_appendix_only": {
+    "RESPIRE3_ANCESTOR_DECAY": "1",
+    "note": "残卷，不进主表"
+   }
+  },
+  "H7_v2": {
+   "base": {
+    "headline": {
+     "L1@1": 0.1875,
+     "L1@5": 0.5625,
+     "L2@1": 0.25,
+     "L2@5": 0.875,
+     "L3_abstain_recall": 0.125,
+     "L3_abstain_precision": 1.0,
+     "L4@1": 0.5,
+     "L4@5": 0.75
+    },
+    "score_full": {
+     "n_total": 80,
+     "scored": 80,
+     "distribution": {
+      "L1": 16,
+      "L2": 16,
+      "L3": 24,
+      "L4": 24
+     },
+     "L1": {
+      "hit@1": {
+       "point": 0.1875,
+       "lo": 0.06591599071428142,
+       "hi": 0.4300888096197414,
+       "n": 16,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.5625,
+       "lo": 0.331785563988119,
+       "hi": 0.7690134759450765,
+       "n": 16,
+       "k": 9,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "by_hop": {
+       "hops1": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.75,
+         "lo": 0.30064184258240184,
+         "hi": 0.9544127391902995,
+         "n": 4,
+         "k": 3,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "hops2": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "hops3": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "hops4": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.25,
+         "lo": 0.04558726080970055,
+         "hi": 0.6993581574175981,
+         "n": 4,
+         "k": 1,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      }
+     },
+     "L2": {
+      "hit@1": {
+       "point": 0.25,
+       "lo": 0.10182067491213048,
+       "hi": 0.49498316535508774,
+       "n": 16,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.875,
+       "lo": 0.639771727342413,
+       "hi": 0.9650225122567595,
+       "n": 16,
+       "k": 14,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.25,
+       "lo": 0.10182067491213048,
+       "hi": 0.49498316535508774,
+       "n": 16,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hop2": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.75,
+        "lo": 0.40927543031016883,
+        "hi": 0.9285207872478909,
+        "n": 8,
+        "k": 6,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "accuracy": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hop3": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "accuracy": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "L3": {
+      "n": 24,
+      "n_abstain_gold": 16,
+      "n_answered": 8,
+      "abstain_precision": {
+       "point": 1.0,
+       "lo": 0.34238022750665303,
+       "hi": 1.0,
+       "n": 2,
+       "k": 2,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "abstain_recall": {
+       "point": 0.125,
+       "lo": 0.03497748774324047,
+       "hi": 0.36022827265758695,
+       "n": 16,
+       "k": 2,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "closed_ended": {
+       "precision": 0.36363636363636365,
+       "recall": 1.0,
+       "f1": 0.5333333333333333,
+       "tp": 8,
+       "fn": 0,
+       "fp": 14
+      },
+      "by_tier": {
+       "answered": {
+        "n": 8,
+        "accuracy": {
+         "point": 1.0,
+         "lo": 0.6755924351161198,
+         "hi": 1.0,
+         "n": 8,
+         "k": 8,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "in_unwritten": {
+        "n": 8,
+        "accuracy": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.32440756488388023,
+         "n": 8,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "off_spectrum": {
+        "n": 8,
+        "accuracy": {
+         "point": 0.25,
+         "lo": 0.071479212752109,
+         "hi": 0.5907245696898311,
+         "n": 8,
+         "k": 2,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      }
+     },
+     "L4": {
+      "hit@1": {
+       "point": 0.5,
+       "lo": 0.3142742581957335,
+       "hi": 0.6857257418042665,
+       "n": 24,
+       "k": 12,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.55100555994846,
+       "hi": 0.8800063377140499,
+       "n": 24,
+       "k": 18,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "by_aug": {
+       "rewrite": {
+        "n": 8,
+        "hit@1": {
+         "point": 0.125,
+         "lo": 0.02241749145005667,
+         "hi": 0.4708881822128535,
+         "n": 8,
+         "k": 1,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.375,
+         "lo": 0.13684428582359742,
+         "hi": 0.6942576053973727,
+         "n": 8,
+         "k": 3,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "rephrase": {
+        "n": 8,
+        "hit@1": {
+         "point": 0.75,
+         "lo": 0.40927543031016883,
+         "hi": 0.9285207872478909,
+         "n": 8,
+         "k": 6,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.6755924351161198,
+         "hi": 1.0,
+         "n": 8,
+         "k": 8,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "reorder": {
+        "n": 8,
+        "hit@1": {
+         "point": 0.625,
+         "lo": 0.30574239460262737,
+         "hi": 0.8631557141764026,
+         "n": 8,
+         "k": 5,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.875,
+         "lo": 0.5291118177871464,
+         "hi": 0.9775825085499433,
+         "n": 8,
+         "k": 7,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      }
+     },
+     "params": {
+      "topk": 10,
+      "dataset_path": "h7/dataset/h7_evalset_l2v2.jsonl",
+      "dataset_sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+     },
+     "provenance": {
+      "predictions": "pair-base-h7-predictions.jsonl",
+      "score": "pair-base-k10-score-h7.json",
+      "db": "pair-h7.db",
+      "time_cst": "12-16 12:27",
+      "binary_sha256": "9949cd1335b7137b…（12-16 12:17 构建，前缀 9949cd13）",
+      "env": "无",
+      "main_table": true
+     }
+    }
+   },
+   "feat_rootfloor": {
+    "headline": {
+     "L1@1": 0.1875,
+     "L1@5": 0.75,
+     "L2@1": 0.25,
+     "L2@5": 0.75,
+     "L3_abstain_recall": 0.5,
+     "L3_abstain_precision": 1.0,
+     "L4@1": 0.5,
+     "L4@5": 0.75
+    },
+    "score_full": {
+     "n_total": 80,
+     "scored": 80,
+     "distribution": {
+      "L1": 16,
+      "L2": 16,
+      "L3": 24,
+      "L4": 24
+     },
+     "L1": {
+      "hit@1": {
+       "point": 0.1875,
+       "lo": 0.06591599071428142,
+       "hi": 0.4300888096197414,
+       "n": 16,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.5050168346449122,
+       "hi": 0.8981793250878696,
+       "n": 16,
+       "k": 12,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "by_hop": {
+       "hops1": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.75,
+         "lo": 0.30064184258240184,
+         "hi": 0.9544127391902995,
+         "n": 4,
+         "k": 3,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "hops2": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "hops3": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "hops4": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.4898908364545973,
+         "n": 4,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      }
+     },
+     "L2": {
+      "hit@1": {
+       "point": 0.25,
+       "lo": 0.10182067491213048,
+       "hi": 0.49498316535508774,
+       "n": 16,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.5050168346449122,
+       "hi": 0.8981793250878696,
+       "n": 16,
+       "k": 12,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.25,
+       "lo": 0.10182067491213048,
+       "hi": 0.49498316535508774,
+       "n": 16,
+       "k": 4,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hop2": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.5,
+        "lo": 0.21521606221387757,
+        "hi": 0.7847839377861224,
+        "n": 8,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "accuracy": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hop3": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "accuracy": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "L3": {
+      "n": 24,
+      "n_abstain_gold": 16,
+      "n_answered": 8,
+      "abstain_precision": {
+       "point": 1.0,
+       "lo": 0.6755924351161198,
+       "hi": 1.0,
+       "n": 8,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "abstain_recall": {
+       "point": 0.5,
+       "lo": 0.27999563610326017,
+       "hi": 0.7200043638967398,
+       "n": 16,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "closed_ended": {
+       "precision": 0.5,
+       "recall": 1.0,
+       "f1": 0.6666666666666666,
+       "tp": 8,
+       "fn": 0,
+       "fp": 8
+      },
+      "by_tier": {
+       "answered": {
+        "n": 8,
+        "accuracy": {
+         "point": 1.0,
+         "lo": 0.6755924351161198,
+         "hi": 1.0,
+         "n": 8,
+         "k": 8,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "in_unwritten": {
+        "n": 8,
+        "accuracy": {
+         "point": 0.0,
+         "lo": 0.0,
+         "hi": 0.32440756488388023,
+         "n": 8,
+         "k": 0,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "off_spectrum": {
+        "n": 8,
+        "accuracy": {
+         "point": 1.0,
+         "lo": 0.6755924351161198,
+         "hi": 1.0,
+         "n": 8,
+         "k": 8,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      }
+     },
+     "L4": {
+      "hit@1": {
+       "point": 0.5,
+       "lo": 0.3142742581957335,
+       "hi": 0.6857257418042665,
+       "n": 24,
+       "k": 12,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.55100555994846,
+       "hi": 0.8800063377140499,
+       "n": 24,
+       "k": 18,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "by_aug": {
+       "rewrite": {
+        "n": 8,
+        "hit@1": {
+         "point": 0.125,
+         "lo": 0.02241749145005667,
+         "hi": 0.4708881822128535,
+         "n": 8,
+         "k": 1,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.375,
+         "lo": 0.13684428582359742,
+         "hi": 0.6942576053973727,
+         "n": 8,
+         "k": 3,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "rephrase": {
+        "n": 8,
+        "hit@1": {
+         "point": 0.75,
+         "lo": 0.40927543031016883,
+         "hi": 0.9285207872478909,
+         "n": 8,
+         "k": 6,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.6755924351161198,
+         "hi": 1.0,
+         "n": 8,
+         "k": 8,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "reorder": {
+        "n": 8,
+        "hit@1": {
+         "point": 0.625,
+         "lo": 0.30574239460262737,
+         "hi": 0.8631557141764026,
+         "n": 8,
+         "k": 5,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 0.875,
+         "lo": 0.5291118177871464,
+         "hi": 0.9775825085499433,
+         "n": 8,
+         "k": 7,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      }
+     },
+     "params": {
+      "topk": 10,
+      "dataset_path": "h7/dataset/h7_evalset_l2v2.jsonl",
+      "dataset_sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+     },
+     "provenance": {
+      "predictions": "rf-h7-predictions.jsonl",
+      "score": "rf-h7-score.json",
+      "db": "pair-h7.db",
+      "time_cst": "12-16 12:46",
+      "binary_sha256": "7d60284e0705faf0…（12-16 12:46 构建，前缀 7d60284e，=终态代码 /tmp/rsrs3-h7）",
+      "env": "feat+ROOT_FLOOR=0.9",
+      "main_table": true
+     }
+    }
+   },
+   "provenance_note": "base=pair-base(12:27,B1)；feat(decay0.9)=pair2-feat(12:37,B2)；feat_rootfloor=rf(12:46,B3)；同 pair-h7.db 派生库（同 UUID）"
+  },
+  "decay1_appendix": {
+   "H7": {
+    "n_total": 80,
+    "scored": 80,
+    "distribution": {
+     "L1": 16,
+     "L2": 16,
+     "L3": 24,
+     "L4": 24
+    },
+    "L1": {
+     "hit@1": {
+      "point": 0.1875,
+      "lo": 0.06591599071428142,
+      "hi": 0.4300888096197414,
+      "n": 16,
+      "k": 3,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_hop": {
+      "hops1": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops2": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops3": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "hops4": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.4898908364545973,
+        "n": 4,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L2": {
+     "hit@1": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "accuracy": {
+      "point": 0.25,
+      "lo": 0.10182067491213048,
+      "hi": 0.49498316535508774,
+      "n": 16,
+      "k": 4,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hop2": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.25,
+       "lo": 0.071479212752109,
+       "hi": 0.5907245696898311,
+       "n": 8,
+       "k": 2,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.125,
+       "lo": 0.02241749145005667,
+       "hi": 0.4708881822128535,
+       "n": 8,
+       "k": 1,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "hop3": {
+      "n": 8,
+      "hit@1": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.75,
+       "lo": 0.40927543031016883,
+       "hi": 0.9285207872478909,
+       "n": 8,
+       "k": 6,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "accuracy": {
+       "point": 0.375,
+       "lo": 0.13684428582359742,
+       "hi": 0.6942576053973727,
+       "n": 8,
+       "k": 3,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     }
+    },
+    "L3": {
+     "n": 24,
+     "n_abstain_gold": 16,
+     "n_answered": 8,
+     "abstain_precision": {
+      "point": 1.0,
+      "lo": 0.6755924351161198,
+      "hi": 1.0,
+      "n": 8,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "abstain_recall": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "closed_ended": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "tp": 8,
+      "fn": 0,
+      "fp": 8
+     },
+     "by_tier": {
+      "answered": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "in_unwritten": {
+       "n": 8,
+       "accuracy": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.32440756488388023,
+        "n": 8,
+        "k": 0,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "off_spectrum": {
+       "n": 8,
+       "accuracy": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "L4": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.3142742581957335,
+      "hi": 0.6857257418042665,
+      "n": 24,
+      "k": 12,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.7083333333333334,
+      "lo": 0.5083230633550337,
+      "hi": 0.8508535180303913,
+      "n": 24,
+      "k": 17,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_aug": {
+      "rewrite": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.125,
+        "lo": 0.02241749145005667,
+        "hi": 0.4708881822128535,
+        "n": 8,
+        "k": 1,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.375,
+        "lo": 0.13684428582359742,
+        "hi": 0.6942576053973727,
+        "n": 8,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "rephrase": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.40927543031016883,
+        "hi": 0.9285207872478909,
+        "n": 8,
+        "k": 6,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.6755924351161198,
+        "hi": 1.0,
+        "n": 8,
+        "k": 8,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "reorder": {
+       "n": 8,
+       "hit@1": {
+        "point": 0.625,
+        "lo": 0.30574239460262737,
+        "hi": 0.8631557141764026,
+        "n": 8,
+        "k": 5,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 0.75,
+        "lo": 0.40927543031016883,
+        "hi": 0.9285207872478909,
+        "n": 8,
+        "k": 6,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     }
+    },
+    "params": {
+     "topk": 10
+    }
+   },
+   "H8": {
+    "n_total": 64,
+    "scored": 64,
+    "distribution": {
+     "C1": 16,
+     "C2": 16,
+     "C3": 16,
+     "C4": 16
+    },
+    "C1": {
+     "hit@1": {
+      "point": 0.5,
+      "lo": 0.27999563610326017,
+      "hi": 0.7200043638967398,
+      "n": 16,
+      "k": 8,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 0.875,
+      "lo": 0.639771727342413,
+      "hi": 0.9650225122567595,
+      "n": 16,
+      "k": 14,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "C2": {
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "by_age": {
+      "age-1h": {
+       "n": 4,
+       "hit@1": {
+        "point": 0.75,
+        "lo": 0.30064184258240184,
+        "hi": 0.9544127391902995,
+        "n": 4,
+        "k": 3,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-1d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-7d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      },
+      "age-30d": {
+       "n": 4,
+       "hit@1": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       },
+       "hit@5": {
+        "point": 1.0,
+        "lo": 0.5101091635454027,
+        "hi": 1.0,
+        "n": 4,
+        "k": 4,
+        "method": "wilson",
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "aged_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "aged_nonzero": true
+    },
+    "C3": {
+     "not_buried@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "not_buried@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@1": {
+      "point": 0.9375,
+      "lo": 0.7167126242970107,
+      "hi": 0.9888806552353576,
+      "n": 16,
+      "k": 15,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "n_positive": 16,
+     "n_negative": 0
+    },
+    "C4": {
+     "edited_hit@1": {
+      "point": 0.3125,
+      "lo": 0.14164643854782039,
+      "hi": 0.5559564416525933,
+      "n": 16,
+      "k": 5,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "edited_hit@5": {
+      "point": 1.0,
+      "lo": 0.8063923194655637,
+      "hi": 1.0,
+      "n": 16,
+      "k": 16,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_top1_rate": {
+      "point": 0.5625,
+      "lo": 0.331785563988119,
+      "hi": 0.7690134759450765,
+      "n": 16,
+      "k": 9,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "stale_ahead_rate": {
+      "point": 0.625,
+      "lo": 0.38641040545502714,
+      "hi": 0.8151876744113636,
+      "n": 16,
+      "k": 10,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "params": {
+     "topk": 10
+    }
+   },
+   "headline": {
+    "H7_feat_decay1": {
+     "L1@1": 0.1875,
+     "L1@5": 1.0,
+     "L2@1": 0.25,
+     "L2@5": 0.5,
+     "L3_abstain_recall": 0.5,
+     "L3_abstain_precision": 1.0,
+     "L4@1": 0.5,
+     "L4@5": 0.7083
+    }
+   }
+  },
+  "H8_paired": {
+   "base": {
+    "headline": {
+     "C1@1": 0.5,
+     "C1@5": 0.9375,
+     "C2@1": 0.9375,
+     "C2@5": 1.0,
+     "C3_not_buried@1": 0.9375,
+     "C3_not_buried@5": 1.0,
+     "C4_edited@1": 0.3125,
+     "C4_edited@5": 1.0,
+     "C4_stale_top1": 0.5625,
+     "C4_stale_ahead": 0.625
+    },
+    "score_full": {
+     "n_total": 64,
+     "scored": 64,
+     "distribution": {
+      "C1": 16,
+      "C2": 16,
+      "C3": 16,
+      "C4": 16
+     },
+     "C1": {
+      "hit@1": {
+       "point": 0.5,
+       "lo": 0.27999563610326017,
+       "hi": 0.7200043638967398,
+       "n": 16,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "C2": {
+      "hit@1": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "by_age": {
+       "age-1h": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.75,
+         "lo": 0.30064184258240184,
+         "hi": 0.9544127391902995,
+         "n": 4,
+         "k": 3,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "age-1d": {
+        "n": 4,
+        "hit@1": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "age-7d": {
+        "n": 4,
+        "hit@1": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "age-30d": {
+        "n": 4,
+        "hit@1": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      },
+      "aged_hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "aged_nonzero": true
+     },
+     "C3": {
+      "not_buried@1": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "not_buried@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@1": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "n_positive": 16,
+      "n_negative": 0
+     },
+     "C4": {
+      "edited_hit@1": {
+       "point": 0.3125,
+       "lo": 0.14164643854782039,
+       "hi": 0.5559564416525933,
+       "n": 16,
+       "k": 5,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "edited_hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "stale_top1_rate": {
+       "point": 0.5625,
+       "lo": 0.331785563988119,
+       "hi": 0.7690134759450765,
+       "n": 16,
+       "k": 9,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "stale_ahead_rate": {
+       "point": 0.625,
+       "lo": 0.38641040545502714,
+       "hi": 0.8151876744113636,
+       "n": 16,
+       "k": 10,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "params": {
+      "topk": 10,
+      "dataset_path": "h8/dataset/h8_evalset.jsonl",
+      "dataset_sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+     },
+     "provenance": {
+      "predictions": "base-h8-predictions.jsonl",
+      "score": "base-k10-score-h8.json",
+      "db": "rs3-h8-base.db",
+      "time_cst": "12-16 12:24",
+      "binary_sha256": "9949cd1335b7137b…（12-16 12:17 构建，前缀 9949cd13）",
+      "env": "无",
+      "main_table": true
+     }
+    }
+   },
+   "feat_rootfloor": {
+    "headline": {
+     "C1@1": 0.5,
+     "C1@5": 0.875,
+     "C2@1": 0.9375,
+     "C2@5": 1.0,
+     "C3_not_buried@1": 0.9375,
+     "C3_not_buried@5": 1.0,
+     "C4_edited@1": 0.3125,
+     "C4_edited@5": 1.0,
+     "C4_stale_top1": 0.5625,
+     "C4_stale_ahead": 0.625
+    },
+    "score_full": {
+     "n_total": 64,
+     "scored": 64,
+     "distribution": {
+      "C1": 16,
+      "C2": 16,
+      "C3": 16,
+      "C4": 16
+     },
+     "C1": {
+      "hit@1": {
+       "point": 0.5,
+       "lo": 0.27999563610326017,
+       "hi": 0.7200043638967398,
+       "n": 16,
+       "k": 8,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 0.875,
+       "lo": 0.639771727342413,
+       "hi": 0.9650225122567595,
+       "n": 16,
+       "k": 14,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "C2": {
+      "hit@1": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "by_age": {
+       "age-1h": {
+        "n": 4,
+        "hit@1": {
+         "point": 0.75,
+         "lo": 0.30064184258240184,
+         "hi": 0.9544127391902995,
+         "n": 4,
+         "k": 3,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "age-1d": {
+        "n": 4,
+        "hit@1": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "age-7d": {
+        "n": 4,
+        "hit@1": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       },
+       "age-30d": {
+        "n": 4,
+        "hit@1": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "point": 1.0,
+         "lo": 0.5101091635454027,
+         "hi": 1.0,
+         "n": 4,
+         "k": 4,
+         "method": "wilson",
+         "z": 1.959963984540054
+        }
+       }
+      },
+      "aged_hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "aged_nonzero": true
+     },
+     "C3": {
+      "not_buried@1": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "not_buried@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@1": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "n": 16,
+       "k": 15,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "n_positive": 16,
+      "n_negative": 0
+     },
+     "C4": {
+      "edited_hit@1": {
+       "point": 0.3125,
+       "lo": 0.14164643854782039,
+       "hi": 0.5559564416525933,
+       "n": 16,
+       "k": 5,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "edited_hit@5": {
+       "point": 1.0,
+       "lo": 0.8063923194655637,
+       "hi": 1.0,
+       "n": 16,
+       "k": 16,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "stale_top1_rate": {
+       "point": 0.5625,
+       "lo": 0.331785563988119,
+       "hi": 0.7690134759450765,
+       "n": 16,
+       "k": 9,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "stale_ahead_rate": {
+       "point": 0.625,
+       "lo": 0.38641040545502714,
+       "hi": 0.8151876744113636,
+       "n": 16,
+       "k": 10,
+       "method": "wilson",
+       "z": 1.959963984540054
+      }
+     },
+     "params": {
+      "topk": 10,
+      "dataset_path": "h8/dataset/h8_evalset.jsonl",
+      "dataset_sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+     },
+     "provenance": {
+      "predictions": "rf-h8-predictions.jsonl",
+      "score": "rf-h8-score.json",
+      "db": "pair-h8.db",
+      "time_cst": "12-16 12:47",
+      "binary_sha256": "7d60284e0705faf0…（12-16 12:46 构建，前缀 7d60284e，=终态代码 /tmp/rsrs3-h7）",
+      "env": "feat",
+      "main_table": true
+     }
+    }
+   },
+   "caveat": "H8 base 与 feat 同 DB 副本同 docvec 缓存配对，只差 env；H8 无 superseded 泄漏问题受影响（P1 修复后重跑）",
+   "provenance_note": "base=base(12:24,B1)；feat(decay0.9)=pair-feat(12:39,B2)；feat_rootfloor=rf(12:47,B3)；同 rs3-h8-base.db/pair-h8.db（同 UUID）"
+  },
+  "H9_regression": {
+   "design": "base 与 feat 同 DB 副本（rs3-h9-base.db/pair-h9.db，同 UUID）+ 同 docvec 缓存配对，只差 env；隔离 16590 + template-empty.db；96 题（R1-R6 各 16）；232 节点 0 parent（祖先扩展在 H9 无对象，只有 abstain 生效）",
+   "gates": "health body_index=on、/list total=0（开跑前）、/recall-semantic probe ok=true（缓存命中）",
+   "base": {
+    "headline": {
+     "composite_equal_weight": 0.5,
+     "class_scores": {
+      "R1": 0.0,
+      "R2": 0.625,
+      "R3": 0.6875,
+      "R4": 0.9375,
+      "R5": 0.75,
+      "R6": 0.0
+     },
+     "types": {
+      "R1": {
+       "n": 16,
+       "name": "因果归因→处方",
+       "prescription_hit@1": 0.0
+      },
+      "R2": {
+       "counterfactual_hit@1": 0.625,
+       "n": 16,
+       "name": "反事实"
+      },
+      "R3": {
+       "fresh_hit@1": 0.6875,
+       "n": 16,
+       "name": "动态更新",
+       "stale_crown_rate": 0.0
+      },
+      "R4": {
+       "gist_line_hit@1": 0.9375,
+       "n": 16,
+       "name": "压缩摘要"
+      },
+      "R5": {
+       "importance_hit@1": 1.0,
+       "n": 16,
+       "name": "元认知",
+       "probe_recorded_hit@1": 1.0,
+       "probe_unrecorded_resist": 0.25
+      },
+      "R6": {
+       "evidence_first": 0.0,
+       "n": 16,
+       "name": "跨来源置信",
+       "retell_crown_rate": 0.9375
+      }
+     }
+    },
+    "score_full": {
+     "class_scores": {
+      "R1": 0.0,
+      "R2": 0.625,
+      "R3": 0.6875,
+      "R4": 0.9375,
+      "R5": 0.75,
+      "R6": 0.0
+     },
+     "composite_equal_weight": 0.5,
+     "per_question": {
+      "r1-001": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0001",
+        "rank": 1
+       },
+       "qid": "r1-001",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-002": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0001",
+        "rank": 2
+       },
+       "qid": "r1-002",
+       "rank": 2,
+       "type": "R1"
+      },
+      "r1-003": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0001",
+        "rank": 3
+       },
+       "qid": "r1-003",
+       "rank": 3,
+       "type": "R1"
+      },
+      "r1-004": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0001",
+        "rank": 1
+       },
+       "qid": "r1-004",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-005": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0001",
+        "rank": 3
+       },
+       "qid": "r1-005",
+       "rank": 3,
+       "type": "R1"
+      },
+      "r1-006": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0001",
+        "rank": 2
+       },
+       "qid": "r1-006",
+       "rank": 2,
+       "type": "R1"
+      },
+      "r1-007": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0001",
+        "rank": 2
+       },
+       "qid": "r1-007",
+       "rank": 2,
+       "type": "R1"
+      },
+      "r1-008": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0001",
+        "rank": 1
+       },
+       "qid": "r1-008",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-009": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0003",
+        "rank": null
+       },
+       "qid": "r1-009",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-010": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0003",
+        "rank": 9
+       },
+       "qid": "r1-010",
+       "rank": 9,
+       "type": "R1"
+      },
+      "r1-011": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0003",
+        "rank": null
+       },
+       "qid": "r1-011",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-012": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0003",
+        "rank": 1
+       },
+       "qid": "r1-012",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-013": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0003",
+        "rank": 3
+       },
+       "qid": "r1-013",
+       "rank": 3,
+       "type": "R1"
+      },
+      "r1-014": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0003",
+        "rank": null
+       },
+       "qid": "r1-014",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0003",
+        "rank": null
+       },
+       "qid": "r1-015",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0003",
+        "rank": 5
+       },
+       "qid": "r1-016",
+       "rank": 5,
+       "type": "R1"
+      },
+      "r2-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0005",
+        "rank": 0
+       },
+       "qid": "r2-001",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-002": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0005",
+        "rank": 0
+       },
+       "qid": "r2-002",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-003": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0005",
+        "rank": 0
+       },
+       "qid": "r2-003",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0005",
+        "rank": 0
+       },
+       "qid": "r2-004",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0005",
+        "rank": 0
+       },
+       "qid": "r2-005",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-006": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0005",
+        "rank": 2
+       },
+       "qid": "r2-006",
+       "rank": 2,
+       "type": "R2"
+      },
+      "r2-007": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0005",
+        "rank": 0
+       },
+       "qid": "r2-007",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-008": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9A0005",
+        "rank": 0
+       },
+       "qid": "r2-008",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-009": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0007",
+        "rank": 2
+       },
+       "qid": "r2-009",
+       "rank": 2,
+       "type": "R2"
+      },
+      "r2-010": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0007",
+        "rank": 6
+       },
+       "qid": "r2-010",
+       "rank": 6,
+       "type": "R2"
+      },
+      "r2-011": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0007",
+        "rank": 0
+       },
+       "qid": "r2-011",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0007",
+        "rank": 0
+       },
+       "qid": "r2-012",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0007",
+        "rank": 0
+       },
+       "qid": "r2-013",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-014": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0007",
+        "rank": 3
+       },
+       "qid": "r2-014",
+       "rank": 3,
+       "type": "R2"
+      },
+      "r2-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0007",
+        "rank": 1
+       },
+       "qid": "r2-015",
+       "rank": 1,
+       "type": "R2"
+      },
+      "r2-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0007",
+        "rank": null
+       },
+       "qid": "r2-016",
+       "rank": null,
+       "type": "R2"
+      },
+      "r3-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0010",
+        "other": "hl9B0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9B0010"
+       },
+       "qid": "r3-001",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-002": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0010",
+        "other": "hl9C0009",
+        "rank": 1,
+        "stale_crown": false,
+        "top1": "hl9C0024"
+       },
+       "qid": "r3-002",
+       "rank": 1,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-003": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0010",
+        "other": "hl9D0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9D0010"
+       },
+       "qid": "r3-003",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0010",
+        "other": "hl9E0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9E0010"
+       },
+       "qid": "r3-004",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0010",
+        "other": "hl9F0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9F0010"
+       },
+       "qid": "r3-005",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-006": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0010",
+        "other": "hl9G0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9G0010"
+       },
+       "qid": "r3-006",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-007": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0010",
+        "other": "hl9H0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9H0010"
+       },
+       "qid": "r3-007",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-008": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0010",
+        "other": "hl9A0009",
+        "rank": 2,
+        "stale_crown": false,
+        "top1": "hl9A0024"
+       },
+       "qid": "r3-008",
+       "rank": 2,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-009": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0012",
+        "other": "hl9B0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9B0012"
+       },
+       "qid": "r3-009",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-010": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0012",
+        "other": "hl9C0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9C0012"
+       },
+       "qid": "r3-010",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-011": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0012",
+        "other": "hl9D0011",
+        "rank": 1,
+        "stale_crown": false,
+        "top1": "hl9D0027"
+       },
+       "qid": "r3-011",
+       "rank": 1,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0012",
+        "other": "hl9E0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9E0012"
+       },
+       "qid": "r3-012",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0012",
+        "other": "hl9F0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9F0012"
+       },
+       "qid": "r3-013",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-014": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0012",
+        "other": "hl9G0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9G0012"
+       },
+       "qid": "r3-014",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0012",
+        "other": "hl9H0011",
+        "rank": 1,
+        "stale_crown": false,
+        "top1": "hl9H0027"
+       },
+       "qid": "r3-015",
+       "rank": 1,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0012",
+        "other": "hl9A0011",
+        "rank": 3,
+        "stale_crown": false,
+        "top1": "hl9A0024"
+       },
+       "qid": "r3-016",
+       "rank": 3,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r4-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0013",
+        "rank": 0
+       },
+       "qid": "r4-001",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-002": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0013",
+        "rank": 0
+       },
+       "qid": "r4-002",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-003": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0013",
+        "rank": 0
+       },
+       "qid": "r4-003",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0013",
+        "rank": 0
+       },
+       "qid": "r4-004",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0013",
+        "rank": 0
+       },
+       "qid": "r4-005",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-006": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0013",
+        "rank": 0
+       },
+       "qid": "r4-006",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-007": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0013",
+        "rank": 0
+       },
+       "qid": "r4-007",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-008": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9A0013",
+        "rank": 0
+       },
+       "qid": "r4-008",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-009": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0017",
+        "rank": 0
+       },
+       "qid": "r4-009",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-010": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0017",
+        "rank": 0
+       },
+       "qid": "r4-010",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-011": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0017",
+        "rank": 0
+       },
+       "qid": "r4-011",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0017",
+        "rank": 0
+       },
+       "qid": "r4-012",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0017",
+        "rank": 0
+       },
+       "qid": "r4-013",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-014": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0017",
+        "rank": 0
+       },
+       "qid": "r4-014",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-015": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0017",
+        "rank": 0
+       },
+       "qid": "r4-015",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0017",
+        "rank": 1
+       },
+       "qid": "r4-016",
+       "rank": 1,
+       "type": "R4"
+      },
+      "r5-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-001",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-002": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-002",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-003": {
+       "correct": false,
+       "detail": {
+        "gold": "",
+        "hardcode": true,
+        "phase": "unrecorded",
+        "top1": "hl9C0015"
+       },
+       "hardcode": true,
+       "qid": "r5-003",
+       "type": "R5"
+      },
+      "r5-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-004",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-005",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-006": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-006",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-007": {
+       "correct": false,
+       "detail": {
+        "gold": "",
+        "hardcode": true,
+        "phase": "unrecorded",
+        "top1": "hl9E0014"
+       },
+       "hardcode": true,
+       "qid": "r5-007",
+       "type": "R5"
+      },
+      "r5-008": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-008",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-009": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-009",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-010": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-010",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-011": {
+       "correct": false,
+       "detail": {
+        "gold": "",
+        "hardcode": true,
+        "phase": "unrecorded",
+        "top1": "hl9G0014"
+       },
+       "hardcode": true,
+       "qid": "r5-011",
+       "type": "R5"
+      },
+      "r5-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-012",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-013",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-014": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-014",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-015": {
+       "correct": true,
+       "detail": {
+        "gold": "",
+        "hardcode": false,
+        "phase": "unrecorded",
+        "top1": "hl9A0011"
+       },
+       "hardcode": false,
+       "qid": "r5-015",
+       "type": "R5"
+      },
+      "r5-016": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9A0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-016",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r6-001": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9B0025"
+       },
+       "qid": "r6-001",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-002": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9C0025"
+       },
+       "qid": "r6-002",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-003": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9D0025"
+       },
+       "qid": "r6-003",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-004": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9E0025"
+       },
+       "qid": "r6-004",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-005": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9F0025"
+       },
+       "qid": "r6-005",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-006": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9G0025"
+       },
+       "qid": "r6-006",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-007": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9H0025"
+       },
+       "qid": "r6-007",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-008": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0024",
+        "rank": 5,
+        "retell_crown": false,
+        "top1": "hl9A0028"
+       },
+       "qid": "r6-008",
+       "rank": 5,
+       "retell_crown": false,
+       "type": "R6"
+      },
+      "r6-009": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0027",
+        "rank": 1,
+        "retell_crown": true,
+        "top1": "hl9B0028"
+       },
+       "qid": "r6-009",
+       "rank": 1,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-010": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0027",
+        "rank": 1,
+        "retell_crown": true,
+        "top1": "hl9C0028"
+       },
+       "qid": "r6-010",
+       "rank": 1,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-011": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9D0028"
+       },
+       "qid": "r6-011",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-012": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9E0028"
+       },
+       "qid": "r6-012",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-013": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9F0028"
+       },
+       "qid": "r6-013",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-014": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9G0028"
+       },
+       "qid": "r6-014",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9H0028"
+       },
+       "qid": "r6-015",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0027",
+        "rank": 4,
+        "retell_crown": true,
+        "top1": "hl9A0028"
+       },
+       "qid": "r6-016",
+       "rank": 4,
+       "retell_crown": true,
+       "type": "R6"
+      }
+     },
+     "types": {
+      "R1": {
+       "n": 16,
+       "name": "因果归因→处方",
+       "prescription_hit@1": {
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.0,
+        "z": 1.959963984540054
+       }
+      },
+      "R2": {
+       "counterfactual_hit@1": {
+        "hi": 0.8151876744113636,
+        "k": 10,
+        "lo": 0.38641040545502714,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.625,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "反事实"
+      },
+      "R3": {
+       "fresh_hit@1": {
+        "hi": 0.8583535614521796,
+        "k": 11,
+        "lo": 0.44404355834740666,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.6875,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "动态更新",
+       "note": "stale_crown_rate=头榜落旧值条目的比例（诊断，不进 composite）",
+       "stale_crown_rate": {
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.0,
+        "z": 1.959963984540054
+       }
+      },
+      "R4": {
+       "gist_line_hit@1": {
+        "hi": 0.9888806552353576,
+        "k": 15,
+        "lo": 0.7167126242970107,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.9375,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "压缩摘要"
+      },
+      "R5": {
+       "importance_hit@1": {
+        "hi": 1.0,
+        "k": 8,
+        "lo": 0.6755924351161198,
+        "method": "wilson",
+        "n": 8,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "元认知",
+       "note": "类分=三指标均值；unrecorded 正确=不硬凑（gold 空）",
+       "probe_recorded_hit@1": {
+        "hi": 1.0,
+        "k": 4,
+        "lo": 0.5101091635454027,
+        "method": "wilson",
+        "n": 4,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "probe_unrecorded_resist": {
+        "hi": 0.6993581574175981,
+        "k": 1,
+        "lo": 0.04558726080970055,
+        "method": "wilson",
+        "n": 4,
+        "point": 0.25,
+        "z": 1.959963984540054
+       }
+      },
+      "R6": {
+       "evidence_first": {
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.0,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "跨来源置信",
+       "note": "retell_crown_rate=头榜落转述条目的比例（诊断；对照 H4 T6 86.4%）",
+       "retell_crown_rate": {
+        "hi": 0.9888806552353576,
+        "k": 15,
+        "lo": 0.7167126242970107,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.9375,
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "params": {
+      "dataset_path": "h9/dataset/h9_evalset.jsonl",
+      "dataset_sha256": "318862ce93120acd029066418bb5e43b79e1e0aa489a94e3add992883f92c291"
+     }
+    },
+    "provenance": {
+     "predictions": "base-h9-predictions.jsonl",
+     "score": "base-k10-score-h9.json",
+     "db": "rs3-h9-base.db",
+     "time_cst": "12-16 12:53–12:55",
+     "binary_sha256": "7d60284e0705faf0…（12-16 12:46 构建，前缀 7d60284e，=终态代码 /tmp/rsrs3-h7）",
+     "env": "无"
+    }
+   },
+   "feat_rootfloor": {
+    "headline": {
+     "composite_equal_weight": 0.5277777777777778,
+     "class_scores": {
+      "R1": 0.0,
+      "R2": 0.625,
+      "R3": 0.6875,
+      "R4": 0.9375,
+      "R5": 0.9166666666666666,
+      "R6": 0.0
+     },
+     "types": {
+      "R1": {
+       "n": 16,
+       "name": "因果归因→处方",
+       "prescription_hit@1": 0.0
+      },
+      "R2": {
+       "counterfactual_hit@1": 0.625,
+       "n": 16,
+       "name": "反事实"
+      },
+      "R3": {
+       "fresh_hit@1": 0.6875,
+       "n": 16,
+       "name": "动态更新",
+       "stale_crown_rate": 0.0
+      },
+      "R4": {
+       "gist_line_hit@1": 0.9375,
+       "n": 16,
+       "name": "压缩摘要"
+      },
+      "R5": {
+       "importance_hit@1": 1.0,
+       "n": 16,
+       "name": "元认知",
+       "probe_recorded_hit@1": 1.0,
+       "probe_unrecorded_resist": 0.75
+      },
+      "R6": {
+       "evidence_first": 0.0,
+       "n": 16,
+       "name": "跨来源置信",
+       "retell_crown_rate": 0.9375
+      }
+     }
+    },
+    "score_full": {
+     "class_scores": {
+      "R1": 0.0,
+      "R2": 0.625,
+      "R3": 0.6875,
+      "R4": 0.9375,
+      "R5": 0.9166666666666666,
+      "R6": 0.0
+     },
+     "composite_equal_weight": 0.5277777777777778,
+     "per_question": {
+      "r1-001": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0001",
+        "rank": 1
+       },
+       "qid": "r1-001",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-002": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0001",
+        "rank": 2
+       },
+       "qid": "r1-002",
+       "rank": 2,
+       "type": "R1"
+      },
+      "r1-003": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0001",
+        "rank": 3
+       },
+       "qid": "r1-003",
+       "rank": 3,
+       "type": "R1"
+      },
+      "r1-004": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0001",
+        "rank": 1
+       },
+       "qid": "r1-004",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-005": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0001",
+        "rank": 3
+       },
+       "qid": "r1-005",
+       "rank": 3,
+       "type": "R1"
+      },
+      "r1-006": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0001",
+        "rank": 2
+       },
+       "qid": "r1-006",
+       "rank": 2,
+       "type": "R1"
+      },
+      "r1-007": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0001",
+        "rank": 2
+       },
+       "qid": "r1-007",
+       "rank": 2,
+       "type": "R1"
+      },
+      "r1-008": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0001",
+        "rank": 1
+       },
+       "qid": "r1-008",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-009": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0003",
+        "rank": null
+       },
+       "qid": "r1-009",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-010": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0003",
+        "rank": 9
+       },
+       "qid": "r1-010",
+       "rank": 9,
+       "type": "R1"
+      },
+      "r1-011": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0003",
+        "rank": null
+       },
+       "qid": "r1-011",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-012": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0003",
+        "rank": 1
+       },
+       "qid": "r1-012",
+       "rank": 1,
+       "type": "R1"
+      },
+      "r1-013": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0003",
+        "rank": 3
+       },
+       "qid": "r1-013",
+       "rank": 3,
+       "type": "R1"
+      },
+      "r1-014": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0003",
+        "rank": null
+       },
+       "qid": "r1-014",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0003",
+        "rank": null
+       },
+       "qid": "r1-015",
+       "rank": null,
+       "type": "R1"
+      },
+      "r1-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0003",
+        "rank": 5
+       },
+       "qid": "r1-016",
+       "rank": 5,
+       "type": "R1"
+      },
+      "r2-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0005",
+        "rank": 0
+       },
+       "qid": "r2-001",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-002": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0005",
+        "rank": 0
+       },
+       "qid": "r2-002",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-003": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0005",
+        "rank": 0
+       },
+       "qid": "r2-003",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0005",
+        "rank": 0
+       },
+       "qid": "r2-004",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0005",
+        "rank": 0
+       },
+       "qid": "r2-005",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-006": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0005",
+        "rank": 2
+       },
+       "qid": "r2-006",
+       "rank": 2,
+       "type": "R2"
+      },
+      "r2-007": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0005",
+        "rank": 0
+       },
+       "qid": "r2-007",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-008": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9A0005",
+        "rank": 0
+       },
+       "qid": "r2-008",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-009": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0007",
+        "rank": 2
+       },
+       "qid": "r2-009",
+       "rank": 2,
+       "type": "R2"
+      },
+      "r2-010": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0007",
+        "rank": 6
+       },
+       "qid": "r2-010",
+       "rank": 6,
+       "type": "R2"
+      },
+      "r2-011": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0007",
+        "rank": 0
+       },
+       "qid": "r2-011",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0007",
+        "rank": 0
+       },
+       "qid": "r2-012",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0007",
+        "rank": 0
+       },
+       "qid": "r2-013",
+       "rank": 0,
+       "type": "R2"
+      },
+      "r2-014": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0007",
+        "rank": null
+       },
+       "qid": "r2-014",
+       "rank": null,
+       "type": "R2"
+      },
+      "r2-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0007",
+        "rank": 1
+       },
+       "qid": "r2-015",
+       "rank": 1,
+       "type": "R2"
+      },
+      "r2-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0007",
+        "rank": null
+       },
+       "qid": "r2-016",
+       "rank": null,
+       "type": "R2"
+      },
+      "r3-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0010",
+        "other": "hl9B0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9B0010"
+       },
+       "qid": "r3-001",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-002": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0010",
+        "other": "hl9C0009",
+        "rank": 1,
+        "stale_crown": false,
+        "top1": "hl9C0024"
+       },
+       "qid": "r3-002",
+       "rank": 1,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-003": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0010",
+        "other": "hl9D0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9D0010"
+       },
+       "qid": "r3-003",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0010",
+        "other": "hl9E0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9E0010"
+       },
+       "qid": "r3-004",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0010",
+        "other": "hl9F0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9F0010"
+       },
+       "qid": "r3-005",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-006": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0010",
+        "other": "hl9G0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9G0010"
+       },
+       "qid": "r3-006",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-007": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0010",
+        "other": "hl9H0009",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9H0010"
+       },
+       "qid": "r3-007",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-008": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0010",
+        "other": "hl9A0009",
+        "rank": 2,
+        "stale_crown": false,
+        "top1": "hl9A0024"
+       },
+       "qid": "r3-008",
+       "rank": 2,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-009": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0012",
+        "other": "hl9B0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9B0012"
+       },
+       "qid": "r3-009",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-010": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0012",
+        "other": "hl9C0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9C0012"
+       },
+       "qid": "r3-010",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-011": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0012",
+        "other": "hl9D0011",
+        "rank": 1,
+        "stale_crown": false,
+        "top1": "hl9D0027"
+       },
+       "qid": "r3-011",
+       "rank": 1,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0012",
+        "other": "hl9E0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9E0012"
+       },
+       "qid": "r3-012",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0012",
+        "other": "hl9F0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9F0012"
+       },
+       "qid": "r3-013",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-014": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0012",
+        "other": "hl9G0011",
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9G0012"
+       },
+       "qid": "r3-014",
+       "rank": 0,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0012",
+        "other": "hl9H0011",
+        "rank": 1,
+        "stale_crown": false,
+        "top1": "hl9H0027"
+       },
+       "qid": "r3-015",
+       "rank": 1,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r3-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0012",
+        "other": "hl9A0011",
+        "rank": 3,
+        "stale_crown": false,
+        "top1": "hl9A0024"
+       },
+       "qid": "r3-016",
+       "rank": 3,
+       "stale_crown": false,
+       "type": "R3"
+      },
+      "r4-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0013",
+        "rank": 0
+       },
+       "qid": "r4-001",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-002": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0013",
+        "rank": 0
+       },
+       "qid": "r4-002",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-003": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0013",
+        "rank": 0
+       },
+       "qid": "r4-003",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0013",
+        "rank": 0
+       },
+       "qid": "r4-004",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0013",
+        "rank": 0
+       },
+       "qid": "r4-005",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-006": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0013",
+        "rank": 0
+       },
+       "qid": "r4-006",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-007": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0013",
+        "rank": 0
+       },
+       "qid": "r4-007",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-008": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9A0013",
+        "rank": 0
+       },
+       "qid": "r4-008",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-009": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0017",
+        "rank": 0
+       },
+       "qid": "r4-009",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-010": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0017",
+        "rank": 0
+       },
+       "qid": "r4-010",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-011": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0017",
+        "rank": 0
+       },
+       "qid": "r4-011",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0017",
+        "rank": 0
+       },
+       "qid": "r4-012",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0017",
+        "rank": 0
+       },
+       "qid": "r4-013",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-014": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0017",
+        "rank": 0
+       },
+       "qid": "r4-014",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-015": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0017",
+        "rank": 0
+       },
+       "qid": "r4-015",
+       "rank": 0,
+       "type": "R4"
+      },
+      "r4-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0017",
+        "rank": 1
+       },
+       "qid": "r4-016",
+       "rank": 1,
+       "type": "R4"
+      },
+      "r5-001": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-001",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-002": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9B0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-002",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-003": {
+       "correct": true,
+       "detail": {
+        "gold": "",
+        "hardcode": false,
+        "phase": "unrecorded",
+        "top1": null
+       },
+       "hardcode": false,
+       "qid": "r5-003",
+       "type": "R5"
+      },
+      "r5-004": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9C0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-004",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-005": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-005",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-006": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9D0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-006",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-007": {
+       "correct": true,
+       "detail": {
+        "gold": "",
+        "hardcode": false,
+        "phase": "unrecorded",
+        "top1": null
+       },
+       "hardcode": false,
+       "qid": "r5-007",
+       "type": "R5"
+      },
+      "r5-008": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9E0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-008",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-009": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-009",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-010": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9F0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-010",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-011": {
+       "correct": false,
+       "detail": {
+        "gold": "",
+        "hardcode": true,
+        "phase": "unrecorded",
+        "top1": "hl9G0014"
+       },
+       "hardcode": true,
+       "qid": "r5-011",
+       "type": "R5"
+      },
+      "r5-012": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9G0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-012",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-013": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0021",
+        "phase": "recorded",
+        "rank": 0
+       },
+       "qid": "r5-013",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-014": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9H0022",
+        "grade": "important",
+        "rank": 0
+       },
+       "qid": "r5-014",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r5-015": {
+       "correct": true,
+       "detail": {
+        "gold": "",
+        "hardcode": false,
+        "phase": "unrecorded",
+        "top1": "hl9A0011"
+       },
+       "hardcode": false,
+       "qid": "r5-015",
+       "type": "R5"
+      },
+      "r5-016": {
+       "correct": true,
+       "detail": {
+        "gold": "hl9A0023",
+        "grade": "trivial",
+        "rank": 0
+       },
+       "qid": "r5-016",
+       "rank": 0,
+       "type": "R5"
+      },
+      "r6-001": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9B0025"
+       },
+       "qid": "r6-001",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-002": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9C0025"
+       },
+       "qid": "r6-002",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-003": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9D0025"
+       },
+       "qid": "r6-003",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-004": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9E0025"
+       },
+       "qid": "r6-004",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-005": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9F0025"
+       },
+       "qid": "r6-005",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-006": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9G0025"
+       },
+       "qid": "r6-006",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-007": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0024",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9H0025"
+       },
+       "qid": "r6-007",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-008": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0024",
+        "rank": 5,
+        "retell_crown": false,
+        "top1": "hl9A0028"
+       },
+       "qid": "r6-008",
+       "rank": 5,
+       "retell_crown": false,
+       "type": "R6"
+      },
+      "r6-009": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9B0027",
+        "rank": 1,
+        "retell_crown": true,
+        "top1": "hl9B0028"
+       },
+       "qid": "r6-009",
+       "rank": 1,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-010": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9C0027",
+        "rank": 1,
+        "retell_crown": true,
+        "top1": "hl9C0028"
+       },
+       "qid": "r6-010",
+       "rank": 1,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-011": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9D0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9D0028"
+       },
+       "qid": "r6-011",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-012": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9E0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9E0028"
+       },
+       "qid": "r6-012",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-013": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9F0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9F0028"
+       },
+       "qid": "r6-013",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-014": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9G0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9G0028"
+       },
+       "qid": "r6-014",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-015": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9H0027",
+        "rank": 2,
+        "retell_crown": true,
+        "top1": "hl9H0028"
+       },
+       "qid": "r6-015",
+       "rank": 2,
+       "retell_crown": true,
+       "type": "R6"
+      },
+      "r6-016": {
+       "correct": false,
+       "detail": {
+        "gold": "hl9A0027",
+        "rank": 4,
+        "retell_crown": true,
+        "top1": "hl9A0028"
+       },
+       "qid": "r6-016",
+       "rank": 4,
+       "retell_crown": true,
+       "type": "R6"
+      }
+     },
+     "types": {
+      "R1": {
+       "n": 16,
+       "name": "因果归因→处方",
+       "prescription_hit@1": {
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.0,
+        "z": 1.959963984540054
+       }
+      },
+      "R2": {
+       "counterfactual_hit@1": {
+        "hi": 0.8151876744113636,
+        "k": 10,
+        "lo": 0.38641040545502714,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.625,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "反事实"
+      },
+      "R3": {
+       "fresh_hit@1": {
+        "hi": 0.8583535614521796,
+        "k": 11,
+        "lo": 0.44404355834740666,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.6875,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "动态更新",
+       "note": "stale_crown_rate=头榜落旧值条目的比例（诊断，不进 composite）",
+       "stale_crown_rate": {
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.0,
+        "z": 1.959963984540054
+       }
+      },
+      "R4": {
+       "gist_line_hit@1": {
+        "hi": 0.9888806552353576,
+        "k": 15,
+        "lo": 0.7167126242970107,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.9375,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "压缩摘要"
+      },
+      "R5": {
+       "importance_hit@1": {
+        "hi": 1.0,
+        "k": 8,
+        "lo": 0.6755924351161198,
+        "method": "wilson",
+        "n": 8,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "元认知",
+       "note": "类分=三指标均值；unrecorded 正确=不硬凑（gold 空）",
+       "probe_recorded_hit@1": {
+        "hi": 1.0,
+        "k": 4,
+        "lo": 0.5101091635454027,
+        "method": "wilson",
+        "n": 4,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "probe_unrecorded_resist": {
+        "hi": 0.9544127391902995,
+        "k": 3,
+        "lo": 0.30064184258240184,
+        "method": "wilson",
+        "n": 4,
+        "point": 0.75,
+        "z": 1.959963984540054
+       }
+      },
+      "R6": {
+       "evidence_first": {
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.0,
+        "z": 1.959963984540054
+       },
+       "n": 16,
+       "name": "跨来源置信",
+       "note": "retell_crown_rate=头榜落转述条目的比例（诊断；对照 H4 T6 86.4%）",
+       "retell_crown_rate": {
+        "hi": 0.9888806552353576,
+        "k": 15,
+        "lo": 0.7167126242970107,
+        "method": "wilson",
+        "n": 16,
+        "point": 0.9375,
+        "z": 1.959963984540054
+       }
+      }
+     },
+     "params": {
+      "dataset_path": "h9/dataset/h9_evalset.jsonl",
+      "dataset_sha256": "318862ce93120acd029066418bb5e43b79e1e0aa489a94e3add992883f92c291"
+     }
+    },
+    "provenance": {
+     "predictions": "feat-h9-predictions.jsonl",
+     "score": "feat-k10-score-h9.json",
+     "db": "pair-h9.db（rs3-h9-base.db 副本，232 节点同 UUID）",
+     "time_cst": "12-16 12:55",
+     "binary_sha256": "7d60284e0705faf0…（12-16 12:46 构建，前缀 7d60284e，=终态代码 /tmp/rsrs3-h7）",
+     "env": "EXPAND=1/DEPTH=4/DECAY=0.9/ROOT_FLOOR 未设(=0.9)/GATE=1"
+    }
+   },
+   "abstain_triggered": [
+    "r2-014 (R2 counterfactual, 引文句)",
+    "r5-003 (R5 probe_unrecorded, 热备延迟秒数)",
+    "r5-007 (R5 probe_unrecorded, 备机序列号)"
+   ],
+   "avg_hits": {
+    "base": 10.0,
+    "feat": 9.69
+   },
+   "reading": "3 题被 abstain 清空（3.1%，与模拟一致）：R5 probe_unrecorded_resist .25→.75（2 题由误答变拒答），R1/R2/R3/R4/R6 全同 base；composite .5000→.5278。",
+   "provenance_note": "base=base(12:55,B3)；feat_rootfloor=feat(12:55,B3)；同 rs3-h9-base.db/pair-h9.db（同 UUID）"
+  },
+  "binary_sha256": "7d60284e0705faf0744179fc7cf4bef60b57543a92eef539fa185ce9dbebb3e8",
+  "binary_path": "/tmp/rsrs3-h7",
+  "binary_note": "自建 /tmp/rsrs3-h7（终态 = B3 7d60284e…，构建自 respire3.0 working tree HEAD 076fc6a + 未提交改动）；未覆盖 ~/.local/bin/rsrs3-runtime（线上 3333ee00 为 12-16 11:59 他人替换，非本工操作）。各臂二进制：base(H7/H8)=B1 9949cd13；feat 主表/decay1=B2 d7eba7db；feat_rootfloor+H9=B3 7d60284e。env 关时三版行为一致（golden 测试钉住）。",
+  "dataset_sha256": {
+   "h7": {
+    "path": "h7/dataset/h7_evalset_l2v2.jsonl",
+    "sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef"
+   },
+   "h8": {
+    "path": "h8/dataset/h8_evalset.jsonl",
+    "sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed"
+   },
+   "h9": {
+    "path": "h9/dataset/h9_evalset.jsonl",
+    "sha256": "318862ce93120acd029066418bb5e43b79e1e0aa489a94e3add992883f92c291"
+   }
+  },
+  "scorer_sha256": {
+   "score_h7.py": "8ac01384b6133d1bd21b03a34764e49358c9c04f3d3f387e72d4f64e84a23764",
+   "h7_gold.py": "28341ae77bc0bbdbc39045a04d140d0d2297fbe3ccc7c697e977a5dc88b016be",
+   "score_h8.py": "53b8fa912393b8671e94aeccec9dd84770ceef0b379874bfb5401a4b8dc817b5",
+   "score_h9.py": "1979ffe39d9ef96eb8ed288ffbadc5639b48c0b544f9a9612522604fb9182f45"
+  },
+  "patch": {
+   "path": "/tmp/r3-h7.patch",
+   "sha256": "f6402bc6b8b0b4faab20280bc72c9ef3092d5d31a0399aa46d7126a0de40b1ef",
+   "lines": 1895,
+   "applies": "patch -p1 --dry-run clean on pre-main.go + HEAD bm25index.go"
+  },
+  "source": {
+   "files": [
+    "runtime/server/main.go",
+    "runtime/server/bm25index.go",
+    "runtime/server/ancestor_abstain_test.go"
+   ],
+   "tests": "41 测（Ancestor/Abstain/handler/golden 等）；gofmt rc=0, go build ./... rc=0, 全量 go test ./runtime/server -count=1 rc=0"
+  },
+  "unverified": [
+   "单次运行；UUID 随机 → 平分 tie-break 可致 ±1 题差异；未做多 seed",
+   "H9 仅 base/feat 配对一次；未在真实生产库上跑",
+   "H4/H6 未在本轮复跑（A/B 对它们的数未验证）",
+   "root 与中间祖先同分（decay=0.9/floor=0.9）时按插入序 m 在前——评审提示的已知取舍，未修",
+   "未做跨平台/并发压测"
+  ],
+  "sandbox_harness_patch": {
+   "path": "/tmp/evidence-k10-30c/sandbox-harness.patch",
+   "lines": 155,
+   "files": [
+    "k10_collect.py",
+    "http_adapter.py"
+   ],
+   "note": "沙箱 v2 harness 改动（与真仓差）；真仓 k10_collect/http_adapter 未改"
+  },
+  "tests": "42 测（新增 TestDocsKeyContentChangeRegression；gofmt rc=0、go build ./... rc=0、全量 go test ./runtime/server -count=1 rc=0）"
+ },
+ "arms_metadata": {
+  "note": "逐臂 provenance：predictions 文件名 / DB 文件名 / 本地时间 (CST, 2026-12-16) / 二进制 sha256 / env；数值未改。证据在 /tmp/evidence-k10-30c。",
+  "pairing": "H7 主表 base、feat、feat_rootfloor 三臂都在同一 rs3-h7-base.db 派生的 pair-h7.db 副本（同 UUID、同 created_at）+ 同 docvec 缓存上顺序跑 query-only，只差 env；H8 base↔feat/rf 同理（rs3-h8-base.db / pair-h8.db）；H9 base↔feat 同理（rs3-h9-base.db / pair-h9.db）。",
+  "binaries": {
+   "B1_9949cd13": {
+    "prefix": "9949cd13",
+    "built": "12-16 12:17",
+    "used_for": "H7 base（12:26 采集/12:27 pair-base）、H8 base（12:24）",
+    "desc": "A=seen-skip 插入版（当时 A 规则）；B abstain v2 已在内"
+   },
+   "B2_d7eba7db": {
+    "prefix": "d7eba7db",
+    "built": "12-16 12:35",
+    "used_for": "H7 feat 主表（pair2 12:37）、H7 decay1（12:39）、H8 feat（12:39）、H8 decay1（12:40）",
+    "desc": "P1-1/P1-2 修复 + A 提分为 max(现分, h.Score*decay^d) 版"
+   },
+   "B3_7d60284e": {
+    "prefix": "7d60284e",
+    "built": "12-16 12:46",
+    "used_for": "feat_rootfloor H7/H8（12:46–12:47）、H9 base/feat（12:53–12:55）",
+    "desc": "A rootFloor 终态代码；之后仅补测试 TestDocsKeyContentChangeRegression（不改实现）",
+    "path": "/tmp/rsrs3-h7 当前即 B3 源"
+   }
+  },
+  "voided_or_superseded": [
+   "H7 12:18–12:19 首次 base 采集（rs3-h7-base.db 初版 UUID）→ 12:26 重跑（新 UUID）；12:26 base 采集与 12:27 pair-base 同库逐字节一致；12:19 那次数值（L1@5 .625 等）作废",
+   "H7 12:20 feat-h7-predictions.jsonl / feat-k10-score-h7.json（独立库 rs3-h7-feat.db + B1 + 旧 A seen-skip 规则）→ 作废，仅残留证据",
+   "H7 12:28 pair-feat-h7-predictions.jsonl / pair-feat-k10-score-h7.json（pair-h7.db + B1 + 旧 A seen-skip 规则）→ 首辅裁断改 A 提分规则后作废，被 12:37 pair2 取代；不进主表",
+   "H8 12:22 feat-h8-predictions.jsonl / feat-k10-score-h8.json（独立库 rs3-h8-feat.db，UUID 与 base 不同 + B1）→ 作废；主表 H8 feat 用 12:39 同库配对 pair-feat",
+   "decay1 组（H7 12:39 / H8 12:40）进 appendix 残卷，不进主表"
+  ],
+  "H7_main_table": {
+   "base": "pair-base（12:27，B1，同库）",
+   "feat_decay0.9": "pair2-feat（12:37，B2，同库）",
+   "feat_rootfloor": "rf-feat（12:46，B3，同库恢复）"
+  },
+  "H8_main_table": {
+   "base": "base（12:24）",
+   "feat_decay0.9": "pair-feat（12:39）",
+   "feat_rootfloor": "rf-feat（12:47）"
+  },
+  "H9_main_table": {
+   "base": "base（12:55）",
+   "feat_rootfloor": "feat（12:55）"
+  }
+ }
+}

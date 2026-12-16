@@ -78,6 +78,10 @@ class IsolatedStore:
         if os.path.isdir(self.dir):
             shutil.rmtree(self.dir)
         os.makedirs(self.dir, exist_ok=True)
+        # 预置主库完整 bin 树（runtime.json + runtime/2.0.0-dev.31/），否则
+        # read_manifest() 找不到 manifest，keygen 报 offline_keygen_handoff_unsupported
+        shutil.copytree(os.path.expanduser("~/.rsrs/bin"),
+                        os.path.join(self.dir, "bin"), dirs_exist_ok=True)
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("RSRS_", "ONEMEMORY_", "RESPIRE_"))}
         env.update(RSRS_DATA_DIR=self.dir, RSRS_RPC_PORT=str(self.port),

@@ -47,11 +47,16 @@ UUID_RE = re.compile(
 #   I  早 created / 早插入     II 晚 created / 早插入
 #   III 早 created / 晚插入    IV 晚 created / 晚插入
 # created_at 顺序必须是 I < III < II < IV，这样「IV 的前驱」正好是 III，
-# 而按插入顺序（I < II < III < IV）IV 的前驱是 II。比较这两格即可分离两个变量。
+# task-47 重排（修 before 题 gold 退化）：
+#   created 序 = I(03-04) < II(05-12) < III(07-18) < IV(09-28)
+#   insert 序 = I(rank0) < III(rank1) < II(rank2) < IV(rank3)
+# → IV 的 created 前一位 = III（gold，早 created、晚插入）
+# → IV 的 insert  前一位 = II（other，晚 created、早插入）
+# 两答案必不同；II/III 十字交叉（III created 晚于 II、但插入早于 II）。
 QUADRANT_SPEC = [
     ("I", "early", "early", "2026-03-04T02:00:00Z", 0),
-    ("II", "late", "early", "2026-07-18T02:00:00Z", 1),
-    ("III", "early", "late", "2026-05-12T02:00:00Z", 2),
+    ("II", "early", "late", "2026-05-12T02:00:00Z", 2),
+    ("III", "late", "early", "2026-07-18T02:00:00Z", 1),
     ("IV", "late", "late", "2026-09-28T02:00:00Z", 3),
 ]
 
@@ -376,28 +381,49 @@ def build_p5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         "note": "问最早；此题 created_at 与插入顺序给出同一答案（象限 I）",
     }
     anchor = by_q["IV"]
-    # gold 直接取 created_at 排序里 IV 的前一位，避免手算象限写错
-    by_created_iv_prev = by_created[by_created.index(anchor) - 1]
-    pred_created = by_created_iv_prev
+    # gold = created_at 序里 IV 的前一位（象限 III：早 created、晚插入）。
+    # other = 插入序里 IV 的前一位（象限 II：晚 created、早插入）。
+    # 关键：**按内容指认锚点**——锚点动作原文含「最后」，题面引号复述它会把答案
+    # 钉死在锚点（旧缺陷）；改用与锚点正文不同的一句内容（切回流量）作指认语，
+    # 问「按发生时间，紧接在它之前做的上一步」，答案由 created_at 序机械推出。
+    pred_created = by_created[by_created.index(anchor) - 1]
     pred_insert = by_q["II"]
     insert_first = by_insert[0]
-    # before 题面（T32 重设计）：旧「排在最后的那一步之前」语义仍指向锚点 IV，
-    # 系统返回 IV 是正确理解题面 → 测不到时序（verdict 恒 neither）。
-    # 改用「倒数第二步」直接指涉 gold（象限 III），使「向前一步」的推理真正被触发。
-    # 断言：题面不得含「最后/IV/第 4 步」等直接指向锚点的词；不得含 step 原文连续 ≥3 字。
+    # 指认语（首辅定稿，禁止改措辞）：anchor(IV) 的 step 去掉「最后」前缀。
+    # anchor step = 「最后把流量切回来并对账」→ ident = 「把流量切回来并对账」。
+    ident_step = anchor["attrs"]["step"]
+    if ident_step.startswith("最后"):
+        ident_step = ident_step[len("最后"):]
+    query = (f"第 {idx} 批：{env}的{comp}这次{mark}，"
+             f"按发生时间，紧接在「{ident_step}」这一步之前做的是哪一步？")
+    # 断言三条（首辅已验通过，勿加新断言）：
+    # ① 题面不含「最后/倒数/第4步/IV」；② 题面与 gold 正文无 ≥3 字连续子串；
+    # ③ gold ≠ insert + quadrant 自检（gold III / insert II）。
+    assert pred_created["id"] != pred_insert["id"], \
+        f"{topic}: before gold 退化（gold==insert 答案）"
+    assert pred_created["attrs"]["quadrant"] == "III" and \
+        pred_insert["attrs"]["quadrant"] == "II", f"{topic}: 象限自检失败"
+    for bad in ("最后", "倒数", "第 4 步", "第4步", "IV"):
+        assert bad not in query, f"{topic}: 题面含直接指向锚点的词 {bad!r}"
+    gold_c = pred_created["attrs"]["step"].replace(" ", "")
+    q_c = query.replace(" ", "")
+    for i in range(len(gold_c) - 2):
+        frag = gold_c[i:i + 3]
+        if frag and frag in q_c:
+            raise AssertionError(f"{topic}: 题面与 gold 正文连续 ≥3 字 {frag!r}")
     before = {
         "type": "P5", "scenario": scenario, "subtype": "before", "quadrant_probe": "II-vs-III",
-        "query": (f"第 {idx} 批：{env}的 {comp} 这次{mark}，四步里的倒数第二步之前，"
-                  f"紧接着做的上一步是什么？"),
+        "query": query,
         "gold_expr": {"kind": "order", "topic": topic, "mode": "before",
                       "gold": pred_created["id"], "other": pred_insert["id"],
                       "anchor": anchor["id"],
                       "anchor_step": anchor["attrs"]["step"],
+                      "ident_step": ident_step,
                       "quadrant_of_gold": "III", "quadrant_of_insert_answer": "II",
                       "insert_first": insert_first["id"]},
         "expect": [pred_created["id"]],
-        "note": "gold=象限 III（早 created、晚插入）；题面不复述锚点 step 或标题字面"
-                "（用「排在最后的那一步」指涉）；若 top-1=象限 II 则系统跟的是插入顺序",
+        "note": "gold=象限 III（早 created、晚插入）；题面按内容指认锚点（切回流量），"
+                "不复述锚点 step 或标题字面；若 top-1=象限 II 则系统跟的是插入顺序",
     }
     return nodes, [earliest, before]
 
@@ -611,11 +637,51 @@ def sanity_checks(doc: Dict[str, Any], per_type: int,
             raise SystemExit(f"{topic}: 四象限不齐 {quads}")
         ii = next(n for n in g if n["attrs"]["quadrant"] == "II")
         iii = next(n for n in g if n["attrs"]["quadrant"] == "III")
-        if not (iii["created_at"] < ii["created_at"] and ii["insert_rank"] < iii["insert_rank"]):
-            raise SystemExit(f"{topic}: II/III 没有十字交叉")
+        # task-47 新语义：created 序 I<II<III<IV；insert 序 I<III<II<IV。
+        # 交叉 = III created 晚于 II（created 序在后），但 III 插入早于 II（insert 序在前）。
+        if not (iii["created_at"] > ii["created_at"] and iii["insert_rank"] < ii["insert_rank"]):
+            raise SystemExit(f"{topic}: II/III 没有交叉（created 序与 insert 序须不同向）")
+        # IV 的 created 前一位必须是 III（gold），insert 前一位必须是 II（other）
+        by_c = sorted(g, key=lambda n: n["created_at"])
+        by_r = sorted(g, key=lambda n: n["insert_rank"])
+        anchor_n = next(n for n in g if n["attrs"]["quadrant"] == "IV")
+        if by_c[by_c.index(anchor_n) - 1]["attrs"]["quadrant"] != "III":
+            raise SystemExit(f"{topic}: IV 的 created 前一位不是 III")
+        if by_r[by_r.index(anchor_n) - 1]["attrs"]["quadrant"] != "II":
+            raise SystemExit(f"{topic}: IV 的 insert 前一位不是 II")
         bodies = [n["content"] for n in g]
         if len(set(bodies)) != 4:
             raise SystemExit(f"{topic}: 四事件正文不互异，会被 import 去重")
+
+    by_topic_nodes: Dict[str, List[Dict[str, Any]]] = {}
+    for n in nodes:
+        if n["role"] == "order":
+            by_topic_nodes.setdefault(n["topic"], []).append(n)
+
+    # task-47 断言：before 题面自洽三件——
+    # ① 不含直接指向锚点的序数词（最后/倒数/第4步/IV）；
+    # ② 与 gold 正文无 ≥3 字连续子串（题面不点名答案）；
+    # ③ gold ≠ 插入序答案（否则退化为基线）。
+    for q in questions:
+        if q["type"] != "P5" or q.get("subtype") != "before":
+            continue
+        e = q["gold_expr"]
+        g = by_topic_nodes.get(e["topic"], [])
+        by_id_q = {n["id"]: n for n in g}
+        gold_n = by_id_q.get(e.get("gold"))
+        if gold_n is None:
+            raise SystemExit(f"{q['qid']}: before gold 不在时序组")
+        for bad in ("最后", "倒数", "第 4 步", "第4步", "IV"):
+            if bad in q["query"]:
+                raise SystemExit(f"{q['qid']}: before 题面含直接指向锚点的词 {bad!r}")
+        gc = gold_n["attrs"]["step"].replace(" ", "")
+        qc = q["query"].replace(" ", "")
+        for i in range(len(gc) - 2):
+            frag = gc[i:i + 3]
+            if frag and frag in qc:
+                raise SystemExit(f"{q['qid']}: before 题面与 gold 步骤连续 ≥3 字 {frag!r}")
+        if e.get("other") and e["gold"] == e.get("other"):
+            raise SystemExit(f"{q['qid']}: before gold 退化（gold==other，测不到时序）")
 
     # T28 缺陷一断言：before 题面不得含锚点 step 原文的任意连续 ≥3 字子串
     # （原题面用「{step}」引号复述，导致 top-1 必落锚点，0.042 是题面泄漏不是时序能力）
@@ -636,13 +702,18 @@ def sanity_checks(doc: Dict[str, Any], per_type: int,
             raise SystemExit(f"{q['qid']}: 锚点不在时序组")
         step = anchor_n["attrs"]["step"]
         compact_q = q["query"].replace(" ", "")
+        # task-47 定稿：题面按内容指认锚点（引号复述 anchor step 去序数前缀），
+        # 这是首辅裁定的指认设计，不再按「step 片段 ≥3 字」判泄漏
+        # （否则定稿模板必然自撞）。改拦两件：
+        #   ① 题面不得出现 anchor step 全文（含「最后」前缀的完整原句）；
+        #   ② 题面不得含序数词（最后/倒数/第4步/IV）——与 build_p5 断言①同源。
         step_c = step.replace(" ", "")
-        for i in range(len(step_c) - 2):
-            frag = step_c[i:i + 3]
-            if frag and frag in compact_q:
-                raise SystemExit(
-                    f"{q['qid']}: before 题面泄漏锚点 step 连续 ≥3 字 "
-                    f"{frag!r}（step={step!r}）")
+        if step_c and step_c in compact_q:
+            raise SystemExit(
+                f"{q['qid']}: before 题面复述锚点 step 全文（step={step!r}）")
+        for bad in ("最后", "倒数", "第 4 步", "第4步", "IV"):
+            if bad in q["query"]:
+                raise SystemExit(f"{q['qid']}: before 题面含序数词 {bad!r}")
 
     # 题面唯一；P3 的 pre/post 有意共用同一段题面，按 (题型, 子型, 题面) 分桶
     qids = [q["qid"] for q in questions]

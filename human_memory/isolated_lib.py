@@ -26,7 +26,16 @@ from typing import Any, Dict, List, Optional
 M3_DEFAULT = os.path.expanduser("~/.rsrs/models/bge-m3")
 
 
+NEWBIN_RSRS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "newbin", "rsrs")
+
+
 def run(args: List[str], env: Dict[str, str], timeout: int = 600, check: bool = True):
+    # task-40 新二进制闸：隔离库（env 带 RSRS_DATA_DIR）一律走本机新编 rsrs
+    # （PATH 前置会被 supervise 子进程剥离，故对父进程调用直接换绝对路径）。
+    if args and args[0] == "rsrs" and env.get("RSRS_DATA_DIR") \
+            and os.path.isfile(NEWBIN_RSRS):
+        args = [NEWBIN_RSRS] + list(args[1:])
     p = subprocess.run(args, env=env, capture_output=True, text=True, timeout=timeout)
     if check and p.returncode != 0:
         sys.stderr.write(f"[fail] {' '.join(args[:3])} rc={p.returncode}\n"
@@ -59,8 +68,22 @@ class IsolatedStore:
         if os.path.isdir(self.dir):
             shutil.rmtree(self.dir)
         os.makedirs(self.dir, exist_ok=True)
+        # task-40 三件套（850a5d62）：预置主库 bin 树（manifest+runtime/<ver>/），
+        # 否则 read_manifest 找不到 manifest、keygen 报 offline_keygen_handoff_unsupported；
+        # dafeiyu 真 ort copytree（runtime 硬禁 symlink）。
+        shutil.copytree(os.path.expanduser("~/.rsrs/bin"),
+                        os.path.join(self.dir, "bin"), dirs_exist_ok=True)
+        for leftover in ("runtime.json.bak-dev24-20261118-235411",):
+            lp = os.path.join(self.dir, "bin", leftover)
+            if os.path.exists(lp):
+                os.remove(lp)
+        shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+                        os.path.join(self.dir, "models", "bge-m3"), dirs_exist_ok=True)
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("RSRS_", "ONEMEMORY_", "RESPIRE_"))}
+        # 显式指向隔离树 bin（client-host/paths.rs:102-110），manifest 与
+        # stable_bin_path 都落隔离树，主库绝不参与
+        env["RSRS_BIN_DIR"] = os.path.join(self.dir, "bin")
         env.update(RSRS_DATA_DIR=self.dir, RSRS_RPC_PORT=str(self.port),
                    RSRS_SUPER="A3-000000-000000-000000-000000-000000-000000",
                    RSRS_NO_AUTOSYNC="1", RSRS_UPDATE_CHECK="0", RSRS_ENGINE="cpu",
@@ -72,9 +95,11 @@ class IsolatedStore:
             raise RuntimeError(f"{self.tag}: keygen 未返回 super：{p.stdout[-300:]} {p.stderr[-200:]}")
         env["RSRS_SUPER"] = self.super
         self.env = env
-        # keygen 用占位 super 拉起了 runtime，必须停掉，让后续命令用真 super 重新 spawn
-        run(["rsrs", "--runtime-internal", "--stop"], env, timeout=180, check=False)
-        time.sleep(0.5)
+        # keygen 后默认 Paused（offline_keygen.rs:337），必须 runtime start 推进
+        # serving，否则 import 报 maintenance incomplete（850a5d62 实测链）；
+        # 必须带 RSRS_RPC_PORT：probe_runtime 探 rpc_port()，缺省会探到主库 15169。
+        run(["rsrs", "runtime", "start", "--json"], env, timeout=300, check=False)
+        time.sleep(1)
         return self
 
     def import_items(self, items: List[Dict[str, Any]]):

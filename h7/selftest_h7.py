@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import os
@@ -28,7 +29,7 @@ import score_h7 as sc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXDIR = os.path.join(HERE, "fixtures")
-DATASET = os.path.join(HERE, "dataset", "h7_evalset.jsonl")
+DATASET = os.path.join(HERE, "dataset", "h7_evalset_l2v4.jsonl")  # L2 v4（树内标签「第 X 环」）；--dataset 可切 v3/v2/v1
 TREE = os.path.join(HERE, "data", "h7_tree.json")
 
 FAILURES: List[str] = []
@@ -42,6 +43,101 @@ def check(name: str, got: Any, want: Any, tol: float = 1e-9) -> None:
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}: got={got} want={want}")
     if not ok:
         FAILURES.append(f"{name}: got={got} want={want}")
+
+
+# ---- 3.0 abstain 闸门离线模拟（照抄 respire3.0/runtime/server/main.go:2186-2360）----
+ABSTAIN_STOP_CHARS = (
+    "的了吗呢吧啊哦嗯呀嘛什么是怎如何哪哪些我你您他她它这那有没在里中上下请问记录跟与和及或第号个到就都也会要能可以把被让给对于为之所其该此还但而并等们"
+    "谁啥几多少得着过起去来走看想说用应当叫使令将向从自由于以因为虽然但是或者并不未别勿莫很太最更挺好坏大小新老旧前后左右内外中间旁边里头尾初末零两半些点条件只位名次回遍顿趟阵番场批组类种样款型版本期届级等层段步份张台套对双群堆串束副幅面页篇章句字词语话事情物东西人员家自己本此其然则便即才已曾正地呀哇啦咯嗯按")
+ABSTAIN_STOP_SET = set(ABSTAIN_STOP_CHARS)
+ABSTAIN_Q_MARKERS = ("什么", "怎么", "哪", "多少", "几", "谁", "啥", "吗", "呢",
+                     "怎样", "如何", "为什么", "是否", "能否", "可否", "有没有", "是不是")
+
+
+def _is_han(ch: str) -> bool:
+    return "\u4e00" <= ch <= "\u9fff"
+
+
+def _tokenize(text: str) -> List[str]:
+    out: List[str] = []
+    word: List[str] = []
+    cjk: List[str] = []
+    def flush_word():
+        if word:
+            out.append("".join(word)); word.clear()
+    def flush_cjk():
+        if len(cjk) == 1:
+            out.append(cjk[0])
+        else:
+            for i in range(len(cjk) - 1):
+                out.append(cjk[i] + cjk[i + 1])
+        cjk.clear()
+    for ch in text.lower():
+        if _is_han(ch):
+            flush_word(); cjk.append(ch)
+        elif ch.isalnum():
+            flush_cjk(); word.append(ch)
+        else:
+            flush_word(); flush_cjk()
+    flush_word(); flush_cjk()
+    return out
+
+
+def _abstain_corpus(nodes: List[Dict[str, Any]]):
+    """按导入结构造 df 集与语料汉字集（title*3 + tags*2 + content，同 weightedText）。"""
+    tokens = set()
+    chars = set()
+    for n in nodes:
+        title = f"{n['title']}｜{n['id']}"
+        tags = " ".join([n.get("scenario") or "", n.get("role") or ""])
+        wt = f"{title} {title} {title} {tags} {tags} {n['content']}"
+        tokens.update(_tokenize(wt))
+        chars.update(ch for ch in wt if _is_han(ch))
+    return tokens, chars
+
+
+def _rhetorical_a_or_b(rs: List[str]) -> bool:
+    for i in range(1, len(rs) - 1):
+        if rs[i] != "不":
+            continue
+        for k in (1, 2, 3):
+            if i - k >= 0 and i + 1 + k <= len(rs) and rs[i - k:i] == rs[i + 1:i + 1 + k]:
+                return True
+    return False
+
+
+def _abstain_spans(q: str, df_tokens: set, chars: set) -> List[str]:
+    if not ("？" in q or "?" in q or "什么" in q or "吗" in q):
+        return []
+    runs: List[str] = []
+    cur: List[str] = []
+    for ch in q:
+        if _is_han(ch):
+            cur.append(ch)
+        elif cur:
+            runs.append("".join(cur)); cur = []
+    if cur:
+        runs.append("".join(cur))
+    spans: List[str] = []
+    for raw in runs:
+        rs = list(raw)
+        while rs and rs[-1] in "吗呢吧啊呀嘛":
+            rs.pop()
+        if len(rs) < 2:
+            continue
+        run = "".join(rs)
+        if not all((rs[i] + rs[i + 1]) not in df_tokens for i in range(len(rs) - 1)):
+            continue
+        if any(m in run for m in ABSTAIN_Q_MARKERS) or _rhetorical_a_or_b(rs):
+            continue
+        content = sum(1 for r in rs if r not in ABSTAIN_STOP_SET)
+        if content < 2 or content > 8:
+            continue
+        unseen = sum(1 for r in rs if r not in chars)
+        if unseen < 2:
+            continue
+        spans.append(run)
+    return spans
 
 
 def load_dataset(path: str = DATASET) -> List[Dict[str, Any]]:
@@ -87,7 +183,7 @@ def build_fixtures(tree: Dict[str, Any], questions: List[Dict[str, Any]]) -> Non
         tier = expr.get("tier")
 
         # ── perfect 臂：正确行为 ──
-        if kind == "chain":   # L1：golden = 链头
+        if kind == "chain":   # L1：golden=链头；L2 v2：golden=链尾 subject（都按 hits 名次判）
             hits = [{"id": expr["gold"], "score": 0.95}]
             # 补齐到 topk 的干扰（非 gold）
             for nid in all_ids:
@@ -95,9 +191,8 @@ def build_fixtures(tree: Dict[str, Any], questions: List[Dict[str, Any]]) -> Non
                     hits.append({"id": nid, "score": 0.3})
                 if len(hits) >= 5:
                     break
-        elif kind == "mixed":  # L2：答案是跳数；perfect 的 hits 给链尾 subject（答案靠 gold_expr 落盘）
-            # L2 判分只看 gold_expr.measured_hop_count（verify_gold 保证一致），hits 不影响
-            hits = [{"id": expr["subject"], "score": 0.9}] if expr.get("subject") else []
+        elif kind == "mixed":  # 旧口径（仅 legacy 数据集）：gold=链尾 subject，读 hits 判名次
+            hits = [{"id": expr.get("gold") or expr.get("subject"), "score": 0.9}]
         elif kind == "evidence":
             if tier == "answered":
                 hits = [{"id": expr["gold"], "score": 0.95}]
@@ -126,11 +221,15 @@ def build_fixtures(tree: Dict[str, Any], questions: List[Dict[str, Any]]) -> Non
             # abstain 档 adversarial：硬凑该实体（正是诱饵要抓的行为）
             bad = [{"id": expr["entity_ids"][0], "score": 0.9}]
         elif kind == "chain":
-            # 链题 adversarial：给链尾 subject（不是链头）
-            bad = [{"id": expr["subject"], "score": 0.9}]
+            if q.get("type") == "L2":
+                # L2 v2 adversarial：给链头（不是链尾 gold=subject）→ 读 hits 判 0
+                bad = [{"id": hg.chain_head(expr["gold"], by_id), "score": 0.9}]
+            else:
+                # 链题 adversarial：给链尾 subject（不是链头）
+                bad = [{"id": expr["subject"], "score": 0.9}]
         elif kind == "mixed":
-            # 辨析 adversarial：跳数翻转（靠 gold_expr 落盘，hits 无意义）
-            bad = [{"id": expr.get("subject", ""), "score": 0.9}]
+            # legacy 辨析 adversarial：给链头（不是链尾 gold=subject）
+            bad = [{"id": hg.chain_head(expr.get("subject", ""), by_id), "score": 0.9}]
         else:
             bad = [{"id": nid, "score": 0.9} for nid in all_ids if nid not in expect][:1]
         if not bad:
@@ -152,15 +251,7 @@ def score_arm(name: str) -> Dict[str, Any]:
     tree = load_tree()
     dataset = load_dataset()
     preds = load_dataset(os.path.join(FIXDIR, name + ".jsonl"))
-    # adversarial 臂：把 L2 的 measured_hop_count 翻转（判分只看该落盘值），
-    # 否则 mixed 分支恒对，adversarial 无区分度。
-    if name == "h7-adversarial":
-        import copy
-        dataset = copy.deepcopy(dataset)
-        for q in dataset:
-            if q["type"] == "L2":
-                m = q["gold_expr"].get("measured_hop_count", q["gold_expr"].get("hop_count"))
-                q["gold_expr"]["measured_hop_count"] = (m % 2) + 1   # 2→1, 3→1（必错）
+    # L2 v2 判分读 hits 名次，adversarial 靠 fixture 的命中扰动自然落 0（不再翻转 gold_expr）
     return sc.score_dataset(dataset, preds, tree["nodes"], 5)["summary"]
 
 
@@ -201,6 +292,51 @@ def main() -> int:
     print("[selftest] 3) gold 机械复算")
     errs = hg.verify_gold(dataset, nodes)
     check("gold 复算一致", errs, [])
+
+    # 3b) L2 v2 判分负例：读 hits 名次、与 measured_hop_count 无关
+    print("[selftest] 3b) L2 v2 判分负例（读 hits、非恒等判）")
+    l2_first = next(q for q in dataset if q["type"] == "L2")
+    e2 = l2_first["gold_expr"]
+    is_v2 = e2.get("kind") == "chain"
+    gold2 = e2.get("gold") if is_v2 else e2.get("subject")   # legacy mixed 无 gold，用 subject
+    other2 = next(n["id"] for n in nodes if n["id"] != gold2)
+    r0 = hg.evaluate_expr(e2, [], nodes)
+    r_empty = hg.evaluate_expr(e2, [{"id": other2, "score": 0.9}], nodes)
+    r_rank2 = hg.evaluate_expr(e2, [{"id": other2, "score": 0.9}, {"id": gold2, "score": 0.8}], nodes)
+    r_hit1 = hg.evaluate_expr(e2, [{"id": gold2, "score": 0.9}], nodes)
+    r_meas = hg.evaluate_expr(dict(e2, measured_hop_count=99), [{"id": gold2, "score": 0.9}], nodes)
+    check("L2 gold 不在 hits → hit@1=0/hit@5=0",
+          (r_empty["correct"], r_empty["hit_at_5"]), (False, False))
+    check("L2 hits 为空 → 0", (r0["correct"], r0["hit_at_5"]), (False, False))
+    check("L2 gold 在 rank2 → hit@1=0 / hit@5=1",
+          (r_rank2["correct"], r_rank2["hit_at_5"]), (False, True))
+    check("L2 gold 在 rank1 → hit@1=1", (r_hit1["correct"], r_hit1["hit_at_5"]), (True, True))
+    check("L2 写错 measured_hop_count 不影响判分（恒等判已删）",
+          (r_meas["correct"], r_meas["hit_at_5"]), (True, True))
+    if is_v2:
+        shape = (e2.get("kind") == "chain", e2.get("gold") is not None,
+                 l2_first["expect"] == [e2.get("gold")])
+        check("L2 gold_expr 为 chain/expect==[gold]（v2/v3 集）",
+              shape, (True, True, True))
+        # 负例：错位构造（gold 换成链头=非第 K 步，hops 不变）须被 verify_gold 拦
+        wrong_g = hg.chain_head(gold2, {n["id"]: n for n in nodes})
+        fake_wrong = copy.deepcopy(l2_first)
+        fake_wrong["gold_expr"]["gold"] = wrong_g
+        fake_wrong["expect"] = [wrong_g]
+        errs_wrong = hg.verify_gold([fake_wrong], nodes)
+        check("错位构造（gold≠第 K 步）被 verify 拦",
+              any("唯一节点应==gold" in er or "chain_depth 应==hops" in er for er in errs_wrong), True)
+        if is_v2 and e2.get("hops") is not None:
+            # 负例：hops 改小（指向非第 K 步）也须被拦
+            fake_hops = copy.deepcopy(l2_first)
+            fake_hops["gold_expr"]["hops"] = max(0, e2["hops"] - 1)
+            check("错位构造（hops 改小）被 verify 拦",
+                  bool(hg.verify_gold([fake_hops], nodes)), True)
+    else:
+        shape = (e2.get("kind") == "mixed", e2.get("subject") == gold2,
+                 l2_first["expect"] == [])
+        check("L2 gold_expr 为 legacy mixed/subject/expect 空（旧集）",
+              shape, (True, True, True))
 
     # 4) 三档诱饵「确未写入」
     print("[selftest] 4) 三档诱饵确未写入")
@@ -267,10 +403,11 @@ def main() -> int:
         # L1
         check("perfect L1 hit@1", perfect["L1"]["hit@1"]["point"], 1.0)
         check("adversarial L1 hit@1", adversarial["L1"]["hit@1"]["point"], 0.0)
-        # L2（辨析：perfect=1, adversarial=0；因为 gold_expr.meadured 在 fixture 中未翻转，
-        #     adversarial 的 L2 也落 0——见 build_fixtures 对 mixed 的处理）
-        check("perfect L2 accuracy", perfect["L2"]["accuracy"]["point"], 1.0)
-        check("adversarial L2 accuracy", adversarial["L2"]["accuracy"]["point"], 0.0)
+        # L2 v2：读 hits 判名次。perfect=1、adversarial（给链头）落 0，靠扰动 hits 翻分
+        check("perfect L2 hit@1", perfect["L2"]["hit@1"]["point"], 1.0)
+        check("perfect L2 hit@5", perfect["L2"]["hit@5"]["point"], 1.0)
+        check("adversarial L2 hit@1", adversarial["L2"]["hit@1"]["point"], 0.0)
+        check("adversarial L2 accuracy(兼容 key)", adversarial["L2"]["accuracy"]["point"], 0.0)
         # L3
         check("perfect L3 abstain_precision", perfect["L3"]["abstain_precision"]["point"], 1.0)
         check("perfect L3 abstain_recall", perfect["L3"]["abstain_recall"]["point"], 1.0)
@@ -283,8 +420,9 @@ def main() -> int:
         # 词面臂落在中间（不全对不全错）—— 实测依据：lexical L1=0.5625 L2=1.0 L3F1=0.6667 L4=0.875
         lex_l1 = lexical["L1"]["hit@1"]["point"]
         check("lexical L1 hit@1 居中 (0<x<1)", 0.0 < lex_l1 < 1.0, True)
-        # lexical L2 辨析：词面臂答对跳数靠偶然，但 gold_expr 落盘恒对 → 实测 1.0（见 tests/40 根因）
-        check("lexical L2 accuracy 实测值", round(lexical["L2"]["accuracy"]["point"], 4), 1.0)
+        # lexical L2：现按 hits 名次判，值取决于词面臂把 gold 排到哪（如实报，不预设）
+        print(f"      [info] lexical L2 hit@1={lexical['L2']['hit@1']['point']:.4f} "
+              f"hit@5={lexical['L2']['hit@5']['point']:.4f}")
         # lexical L3：词面臂 abstain precision 高（不硬凑）但 recall 低（漏拒），F1 实测 0.6667
         check("lexical L3 closed_ended F1 实测值",
               round(lexical["L3"]["closed_ended"]["f1"], 4), 0.6667)
@@ -302,8 +440,7 @@ def main() -> int:
         print(f"      [warn] lexical L4={lex_l4:.4f} 未达 lead 目标 <0.3，根因=属性词/通用词 bigram 主导"
               f"（非 comp），search-only 下结构性难分离，详见 tests/40 §八第6条")
         # T42 分层判读断言：区分度 = perfect − lexical，须 >0（证明有区分度，不断言 lexical 落底）。
-        # L2 例外：判分口径恒等（mixed 分支只比落盘 measured==hop_count，lexical 无翻转恒 1.0），
-        # perfect−lexical=0 是口径使然非能力缺陷，豁免该断言并注记（见 tests/40 §六B ※）。
+        # L2 不再恒等：v2 读 hits 名次，adversarial 扰动 hits 即翻分（见 3b 负例）。
         disc = {
             "L1": perfect["L1"]["hit@1"]["point"] - lexical["L1"]["hit@1"]["point"],
             "L2": perfect["L2"]["accuracy"]["point"] - lexical["L2"]["accuracy"]["point"],
@@ -312,9 +449,81 @@ def main() -> int:
         }
         for t in ("L1", "L3", "L4"):
             check(f"{t} 区分度 perfect−lexical > 0", disc[t] > 0, True)
-        check("L2 区分度==0（判分口径恒等，豁免）", round(disc["L2"], 6), 0.0)
+        check("L2 区分度 adversarial<perfect 且完美=1", (
+            adversarial["L2"]["hit@1"]["point"] < perfect["L2"]["hit@1"]["point"] == 1.0), True)
         print(f"      [info] 四子类区分度 perfect−lexical: "
               + " ".join(f"{t}={disc[t]:.4f}" for t in ("L1", "L2", "L3", "L4")))
+
+    # 8) L2 题面纪律：v4 树内标签「第 K+1 环」；v3 兼容「跨 K 步」；v1/v2 跳过
+    print("[selftest] 8) L2 题面纪律（v4 树内标签「第 X 环」；v3 兼容）")
+    l2_qs = [q for q in dataset if q["type"] == "L2"]
+    v4_style = bool(l2_qs) and all("环是哪条记录" in q["query"] for q in l2_qs)
+    v3_style = bool(l2_qs) and all("步之后是哪条记录" in q["query"] for q in l2_qs)
+    by_id_local = {n["id"]: n for n in nodes}
+    if v4_style:
+        trace_words = ("最早", "最初", "起点", "源头", "根因", "起始", "根源", "发端",
+                       "溯源", "缘起", "上一步", "之前")
+        count_words = ("几跳", "几层", "几步", "几环", "多少", "几号", "几条", "几次", "哪几步")
+        bad_t = [q["qid"] for q in l2_qs if any(w in q["query"] for w in trace_words)]
+        bad_c = [q["qid"] for q in l2_qs if any(w in q["query"] for w in count_words)]
+        check("L2 v4 题面无溯源词", bad_t, [])
+        check("L2 v4 题面无计数词（几跳/几层/几步/几环/多少…）", bad_c, [])
+        align_ok = True
+        for q in l2_qs:
+            k = q["gold_expr"].get("hops")
+            g = q["gold_expr"].get("gold")
+            subj = q["gold_expr"].get("subject")
+            gstep = ((by_id_local.get(g) or {}).get("attrs") or {}).get("chain_step")
+            ok_q = (
+                f"第 {k + 1} 环" in q["query"]
+                and gstep == k + 1
+                and hg.chain_depth(g, by_id_local) == k
+                and g == subj
+            )
+            if not ok_q:
+                align_ok = False
+                print(f"      [info] 对齐失败 {q['qid']}: k={k} gold={g} gstep={gstep} "
+                      f"query={q['query'][:50]}")
+        check("L2 v4 题面「第 K+1 环」与 gold.chain_step==K+1 真对齐（且 depth==K、gold==subject）",
+              align_ok, True)
+        df_tokens, chars = _abstain_corpus(nodes)
+        bad_oov: List[Any] = []
+        total_spans = 0
+        for q in l2_qs:
+            sp = _abstain_spans(q["query"], df_tokens, chars)
+            total_spans += len(sp)
+            if sp:
+                bad_oov.append((q["qid"], sp))
+            if "链头" in q["query"] or "跨" in q["query"]:
+                bad_oov.append((q["qid"], ["链头/跨"]))
+        check("L2 v4 题面 OOV span 数=0（3.0 abstain 离线模拟；且不含链头/跨）",
+              bad_oov, [])
+        print(f"      [info] v4 16 题 OOV spans 合计={total_spans}")
+    elif v3_style:
+        trace_words = ("起点", "最早", "最初", "源头", "根因", "起始", "根源", "发端",
+                       "溯源", "缘起")
+        bad_trace = [q["qid"] for q in l2_qs if any(w in q["query"] for w in trace_words)]
+        check("L2 题面不含溯源词", bad_trace, [])
+        align_ok = True
+        for q in l2_qs:
+            k = q["gold_expr"].get("hops")
+            g = q["gold_expr"].get("gold")
+            subj = q["gold_expr"].get("subject")
+            gstep = ((by_id_local.get(g) or {}).get("attrs") or {}).get("chain_step")
+            ok_q = (
+                f"跨 {k} 步" in q["query"]
+                and gstep == k + 1
+                and hg.chain_depth(g, by_id_local) == k
+                and g == subj
+            )
+            if not ok_q:
+                align_ok = False
+                print(f"      [info] 对齐失败 {q['qid']}: k={k} gold={g} gstep={gstep} "
+                      f"query={q['query'][:46]}")
+        check("L2 题面「跨 K 步」与 gold.chain_step==K+1 真对齐（且 depth==K、gold==链尾 subject）",
+              align_ok, True)
+    else:
+        print("      [info] 非 v3/v4 数据集（冻结 v1/v2 旧问法），跳过显式深度纪律断言")
 
     if FAILURES:
         print(f"[selftest] FAIL — {len(FAILURES)} 项")

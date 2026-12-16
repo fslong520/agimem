@@ -41,14 +41,45 @@ SYN_RE = re.compile(r"hl[0-9]?[A-Z]?\d{4}|h[789][A-Z]\d{4}")
 UUID_RE = re.compile(
     r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 
+# F5 嵌入模板冻结（EVALUATION.md §八-F5、respire-benchmark/tests/48 §三-1）：
+# 送向量文本固定为「标题:… 标签:… 内容:…」三段，content 取前 400 字符（按字符，
+# 对齐 respire-cli engine.rs:234 的 chars().take(400)）。不拼合成 id、不拼场景、不加尾巴。
+EMBED_CONTENT_LIMIT = 400
+
+
+def tags_of(layer: str, n: dict):
+    """与 rsrs 各层采集时写入的 tags 对齐（embed_text 里按空格连接）。
+
+    逐层依据（与 mem0-h6-bench/run_t63_campaign.py:92-106 同源）：
+      h6  humanlike2/collect_h6.py:62   -> [scenario, role]
+      h7  h7/results/run_h7_iso.py     -> [scenario, role]
+      h8  h8/results/collect_iso.py:113-> ["h8", role]
+      h9  与 h6/h7 同族树，取 [scenario, role]
+    """
+    if layer == "h8":
+        return ["h8", n.get("role") or ""]
+    return [n.get("scenario") or "", n.get("role") or ""]
+
+
+def node_text(layer: str, n):
+    """F5 冻结嵌入文本：标题:{title} 标签:{tags} 内容:{content[:400]}。
+
+    与 campaign-20261110 mem0 臂同源（run_t63_campaign.py node_text → embed_template.embed_text），
+    保证两边嵌入文本同构；旧版「title｜id + 正文 +（条目…场景…）」违反 F5，已作废。
+    """
+    tag_str = " ".join(t for t in tags_of(layer, n) if t)
+    head = (n.get("content") or "")[:EMBED_CONTENT_LIMIT]
+    return f"标题:{n['title']} 标签:{tag_str} 内容:{head}"
+
 LAYERS = {
     "h6": {"dir": "humanlike2", "tree": "data/h6_tree.json", "ds": "dataset/h6_evalset.jsonl",
            "types": {"P1", "P2", "P3", "P4", "P5", "P6"}, "skipped": {},
            "p3_delete": True},
     "h7": {"dir": "h7", "tree": "data/h7_tree.json", "ds": "dataset/h7_evalset.jsonl",
            "types": {"L3", "L4"},
-           "skipped": {"L1": "多跳链需要 parent 边，mem0 无父子关系",
-                       "L2": "链深判定依赖链结构"}, "p3_delete": False},
+           "skipped": {"L1": "多跳链需要 parent 边，mem0 无父子关系（NULL/NO_PARENT_EDGE）",
+                       "L2": "L2 v2 判分已不依赖 parent（gold=链尾 subject），但 mem0 无 parent 链、无链尾节点可召回，仍 NOT_RUN/NULL（NO_PARENT_EDGE）"},
+           "p3_delete": False},
     "h8": {"dir": "h8", "tree": "data/h8_tree.json", "ds": "dataset/h8_evalset.jsonl",
            "types": {"C1", "C3", "C4"},
            "skipped": {"C2": "陈化依赖 created_at，mem0 OSS 拒写显式时间戳（ValueError）"},
@@ -61,12 +92,6 @@ LAYERS = {
 def load_jsonl(p):
     with open(p, encoding="utf-8") as f:
         return [json.loads(x) for x in f if x.strip()]
-
-
-def node_text(n):
-    """与 rsrs 臂同词面：标题带 id 后缀、正文带条目尾注，拼成 mem0 的单字段文本。"""
-    return (f"{n['title']}{TITLE_SEP}{n['id']}\n"
-            f"{n['content']}\n（条目 {n['id']}；场景 {n.get('scenario', '')}）")
 
 
 def syn_of(item):
@@ -123,7 +148,7 @@ def main() -> int:
     for i, n in enumerate(nodes, 1):
         md = {"syn_id": n["id"], "role": n.get("role", ""),
               "scenario": n.get("scenario", ""), "topic": n.get("topic", "")}
-        r = mem.add(node_text(n), user_id=user, infer=False, metadata=md)
+        r = mem.add(node_text(args.layer, n), user_id=user, infer=False, metadata=md)
         if len(r["results"]) != 1:
             raise SystemExit(f"{n['id']}: add 落 {len(r['results'])} 条（期望 1）")
         syn2uuid[n["id"]] = r["results"][0]["id"]
@@ -207,6 +232,14 @@ def main() -> int:
     stats = {"schema": "agimem-mem0-run/1", "layer": args.layer,
              "system": "mem0 + chroma + 本地 bge-m3 ONNX（quantized / CLS / L2 / 512）",
              "arm": {"infer": False, "top_k": args.top_k, "user_id": user, "store": store},
+             "embed_text_template": ("f\"标题:{title} 标签:{' '.join(tags)} 内容:{content[:400]}\""
+                                     "（F5 冻结，对齐 engine.rs:234，2026-11-21 由旧"
+                                     "「title｜id+正文+尾注」模板改齐，旧模板违反 F5）"),
+             "embed_text_example": node_text(args.layer, nodes[0])[:160],
+             "tags_source": {"h6": "scenario+role（collect_h6.py:62）",
+                             "h7": "scenario+role（run_h7_iso.py）",
+                             "h8": "h8+role（collect_iso.py:113）",
+                             "h9": "scenario+role（同族树）"}[args.layer],
              "nodes": len(nodes), "questions_run": len(qs),
              "types_run": sorted(spec["types"]), "types_skipped": spec["skipped"],
              "p3_deleted": deleted, "p3_delete_errors": del_err,

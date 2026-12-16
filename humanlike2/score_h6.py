@@ -218,6 +218,9 @@ def score_dataset(dataset: List[Dict[str, Any]], preds: List[Dict[str, Any]],
     for r in neither_rows:
         q = r["detail"].get("top1_quadrant") or "?"
         qdist[q] = qdist.get(q, 0) + 1
+    # task-47 新语义：gold=象限 III（早 created、晚插入，created 序 IV 前一位），
+    # other=象限 II（晚 created、早插入，insert 序 IV 前一位）。
+    # top1_is_created_first → 跟 created_at；top1_is_insert_first → 跟插入序。
     if n_c > n_i:
         verdict, verdict_why = "use_created_at", "top-1 更常落象限 III（早 created、晚插入）"
     elif n_i > n_c:
@@ -238,8 +241,9 @@ def score_dataset(dataset: List[Dict[str, Any]], preds: List[Dict[str, Any]],
             "neither_is_anchor_quadrant_iv": qdist.get("IV", 0),
             "verdict": verdict,
             "verdict_why": verdict_why,
-            "note": "before 题的 gold=象限 III（早 created、晚插入），"
-                    "other=象限 II（晚 created、早插入）；"
+            "note": "task-47 新语义：before 题 gold=象限 III（早 created、晚插入，"
+                    "created 序 IV 前一位），other=象限 II（晚 created、早插入，"
+                    "insert 序 IV 前一位），两答案必不同；"
                     "三选一：use_created_at / use_insert_order / neither；"
                     "neither 里 top1_quadrant_dist 区分锚点 IV 复述与组内其它步",
         },

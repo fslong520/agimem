@@ -1,0 +1,16 @@
+{
+ "h6": {
+  "ok": true,
+  "pred": "/home/fslong/Documents/agimem/humanlike2/results/h6-k10-predictions.jsonl",
+  "n": 141,
+  "avg_hits": 10.0,
+  "elapsed_s": 724.4,
+  "note": "复用现役 collect_h6.run_collect（forget 事件流+created_at 探针），--limit 10",
+  "elapsed_total_s": 724.4,
+  "score": {
+   "rc": 0,
+   "out": "/home/fslong/Documents/agimem/results/k10-score-h6.json",
+   "topk": 10
+  }
+ }
+}

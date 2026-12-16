@@ -63,11 +63,22 @@ C1_OBS = [
 # 红线（H8 verify_gold 强制）：题面与观察正文连续重合 <6 字。
 # 模板不得直接拼「{comp} + 场景句式」——那会与正文「同批的{comp}都照这条处理」撞出 ≥6 字连续段
 # （实测 q007「新来的历史订单表照老规矩处理」撞出 6 字）。故模板只用独立口语引出语。
+# task-47：删序号提示（「第N号观察」→ 词面检索 by serial number），
+# 改为语义化指认：按 rule_attr（规则属性）+ comp（组件）指认观察，
+# 题面与 gold 正文 LCS <6 字（verify_gold 强制），target vs distractor 由语义区分。
 C1_Q_TPL = [
     "换谁接都按老法子来着？",
     "下一家碰上一样的坎，规矩还作数吗，怎么走？",
     "这回是新面孔，头一步该干啥？",
     "那套还作数不作数，还按老路走吗？",
+]
+# task-47：语义指认前缀（按 rule_attr + comp），替换序号提示。
+# 模板句式独立，不复述 obs_text；LCS <6 由 verify_gold 强制。
+C1_SEMANTIC_PREFIX = [
+    "关于{attr}那条规矩，{comp}这边",
+    "{comp}那边{attr}怎么定的，还作数吗",
+    "{attr}这条，{comp}换人接手后怎么走",
+    "{comp}的{attr}规矩，新面孔头一步干啥",
 ]
 
 # C2 每档年龄的题面（问「当时定的是哪条」）
@@ -127,14 +138,19 @@ def build_c1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         topic=f"c1-{scenario}-{idx}",
         attrs={"rule": obs_text, "attr": rule_attr, "comp": comp},
     )
-    # 题面：只给新实例的口语描述 + 场景标志词；不复述 obs_text
-    # 第 {no} 号让题面跨条互异（同场景同模板轮换时防撞车）
+    # 题面（task-47）：删序号提示（「第N号观察」→ 词面检索 by serial number），
+    # 改为语义化指认：按 rule_attr + comp 指认观察，问泛化到新实例。
+    # 模板句式独立，不复述 obs_text；LCS <6 由 verify_gold 强制。
     qtpl = C1_Q_TPL[idx % len(C1_Q_TPL)]
-    query = qtpl.format(comp=comp)
-    query = f"（第 {idx + 1} 号观察）{query}"
+    sem = C1_SEMANTIC_PREFIX[idx % len(C1_SEMANTIC_PREFIX)]
+    # 同场景同模板同 comp（idx 差 8）时题面会撞车——加 idx 后缀消歧
+    # （idx 0 vs 8：模板轮换 4 相同，comp 轮换 8 相同，语义前缀轮换 4 相同 → 全同）
+    # 用 idx 消歧：q001 vs q009 → 「第 1 批」vs「第 9 批」（批次号，非观察序号）
+    batch = (idx // 8) + 1
+    query = f"第 {batch} 批，" + sem.format(attr=rule_attr, comp=comp) + "——" + qtpl
     mark = _mark(sc)
     if not any(m in query for m in sc["mark"]):
-        query = f"{mark}那次，{comp}那边——{query}"
+        query = f"{mark}那次，{query}"
     q = {
         "type": "C1", "scenario": scenario, "subtype": "generalize",
         "query": query,
@@ -410,8 +426,18 @@ def sanity_checks(doc: Dict[str, Any], c1: int, c2: int, c3: int, c4: int) -> No
     if errs:
         raise SystemExit("gold 复算失败:\n  - " + "\n  - ".join(errs[:12]))
 
-    # expect 与 gold_expr 一致
+    # expect 与 gold_expr 一致（negative 负控：expect 恒空、gold 不在树内，单独断言）
     for q in questions:
+        if q["gold_expr"].get("kind") == "negative":
+            if q["expect"] != []:
+                raise SystemExit(f"{q['qid']}: negative 负控 expect 应为空，实为 {q['expect']}")
+            bait = q["gold_expr"].get("bait", "")
+            if not bait:
+                raise SystemExit(f"{q['qid']}: negative 负控缺 bait 诱饵词")
+            for n in nodes:
+                if bait in n["title"] + n["content"]:
+                    raise SystemExit(f"{q['qid']}: 诱饵词 {bait!r} 出现在语料，负控失效")
+            continue
         if q["expect"] != [q["gold_expr"]["gold"]]:
             raise SystemExit(f"{q['qid']}: expect 与 gold 不一致")
         if q["gold_expr"]["gold"] not in by_id:

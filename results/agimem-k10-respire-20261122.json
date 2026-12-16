@@ -1,0 +1,125 @@
+{
+  "schema": "agimem-k10-respire",
+  "generated_at": "2026-11-22T23:23:00+08:00",
+  "task": "task-24 respire 侧重跑召回口径 topk=10（hit@10）",
+  "口径": {
+    "召回": "两家均 --limit 10（avg_hits=10.0）",
+    "判分": "各层现役判分脚本 --topk 10（hit@10 主指标，保留 hit@1/hit@5 对照）",
+    "隔离": "每层独立 /tmp/agimem-<layer>-k10 数据目录、独立端口、RSRS_ABLATE=hot、真模型 copytree（禁 symlink）、全程未写主库 ~/.rsrs、每层前后主库 recall status=ok",
+    "对照源": "results/agimem-respire-20261121.json（现役 k5 口径）"
+  },
+  "H4": {
+    "n": 132,
+    "avg_hits": 10.0,
+    "unmapped": 0,
+    "score": "tricky humanlike_score",
+    "k10": {"point": 0.3773, "lo": 0.3182, "hi": 0.4386, "method": "stratified-bootstrap 2000reps seed=20261109"},
+    "k5_现役": {"point": 0.3432, "lo": 0.2864, "hi": 0.3955},
+    "delta": "+0.0341",
+    "hit_at_10_加权": 0.9273,
+    "hit_at_1_加权": 0.3568,
+    "分型_hit@10": {"T1": 0.955, "T2": 0.773, "T3": 1.0, "T4": 1.0, "T5": 0.955, "T6": 0.909},
+    "口径差异": "本轮 132 题（tricky 单层）vs 现役 264 合并口径；现役 note 明示勿混引，delta 仅参考",
+    "产物": "tricky/results/tricky-k10-predictions.jsonl",
+    "判分": "results/k10-score-h4.json"
+  },
+  "H7": {
+    "n": 80,
+    "scored": 80,
+    "avg_hits": 10.0,
+    "unmapped": 0,
+    "主指标": {
+      "L1多跳": {
+        "hit@1": {"point": 0.25, "lo": 0.1018, "hi": 0.4950, "n": 16},
+        "hit@5": {"point": 0.875, "lo": 0.6398, "hi": 0.9650, "n": 16},
+        "k5_现役": {"hit@1": 0.1875, "hit@5": 0.875},
+        "delta": "hit@1 +0.0625；hit@5 持平"
+      }
+    },
+    "次要": {
+      "L2链深acc": {"k10": 1.0, "k5": 1.0, "delta": "持平"},
+      "L3该拒recall": {"k10": 0.0, "k5": 0.0, "n": 24, "abstain_gold": 16, "answered": 8, "delta": "持平（该拒仍全答）"},
+      "L4换说法": {"hit@1_k10": 0.375, "hit@1_k5": 0.375, "hit@5_k10": 0.6667, "hit@5_k5": 0.625, "delta": "hit@1 持平；hit@5 +0.0417"}
+    },
+    "产物": "h7/results/h7-k10-predictions.jsonl",
+    "判分": "results/k10-score-h7.json",
+    "note": "score_h7 输出字段为 hit@1/hit@5（wilson CI），--topk 10 生效于召回截断与判分池；输出无独立 hit@10 字段——hit@5 即 top5 命中，topk=10 口径下 gold 进前10 均被记入 hit@5 计数（k 列=命中数），如实记录"
+  },
+  "H9": {
+    "n": 96,
+    "avg_hits": 10.0,
+    "unmapped": 0,
+    "主指标": {
+      "composite_equal_weight": {"k10": 0.4896, "k5_现役": 0.4826, "delta": "+0.0070"},
+      "分型": {
+        "R1": {"k10": 0.125, "k5": 0.125, "delta": "持平"},
+        "R2": {"k10": 0.625, "k5": 0.625, "delta": "持平"},
+        "R3": {"k10": 0.500, "k5": 0.375, "delta": "+0.125"},
+        "R4": {"k10": 0.9375, "k5": 0.9375, "delta": "持平"},
+        "R5": {"k10": 0.750, "k5": 0.8333, "delta": "-0.0833"},
+        "R6": {"k10": 0.0, "k5": 0.0, "delta": "持平"}
+      }
+    },
+    "产物": "h9/results/h9-k10-predictions.jsonl",
+    "判分": "results/k10-score-h9.json",
+    "note": "score_h9 无 topk 参数，按其原生 gold 头榜规则判（非整池 topk 截断）；R5.unrecorded_resist 扫全列表，10 条文件判分与现役 top5 的 .4618/.8333 口径不同，如实记录不调平"
+  },
+  "H8": {
+    "n": 64,
+    "scored": 64,
+    "avg_hits": 10.0,
+    "unmapped": 0,
+    "主指标": {
+      "C1泛化": {
+        "hit@1": {"point": 0.1875, "lo": 0.0659, "hi": 0.4301, "n": 16},
+        "hit@5": {"point": 0.6875, "lo": 0.4440, "hi": 0.8584, "n": 16},
+        "k5_现役": {"hit@1": 0.125, "hit@5": 0.625},
+        "delta": "hit@1 +0.0625；hit@5 +0.0625"
+      }
+    },
+    "次要": {
+      "C2": {"hit@1_k10": 0.9375, "hit@5_k10": 0.9375, "hit@1_k5": 0.875, "hit@5_k5": 0.875, "delta": "+0.0625/+0.0625"},
+      "C3不被淹没hit@1": {"k10": 0.9375, "k5": 0.9375, "delta": "持平"},
+      "C4认最新版": {"edited_hit@1_k10": 0.375, "edited_hit@1_k5": 0.375, "edited_hit@5_k10": 1.0, "edited_hit@5_k5": 0.75, "delta": "hit@1 持平；hit@5 +0.25"}
+    },
+    "产物": "h8/results/h8-k10-predictions.jsonl",
+    "判分": "results/k10-score-h8.json",
+    "过程": "首跑卡 keygen 后 Paused 无人推进（run_h8 残留 --runtime-internal --stop）；改 runtime start（isolated_lib 同解）后第二跑 recall 循环误读 items 致 unmapped=640；改读 details 后第三跑干净通过（keygen 20s→import 192→index 115s→attach 32/32→recall 165s）"
+  },
+  "H6": {
+    "n": 141,
+    "avg_hits": 10.0,
+    "空召回": 0,
+    "主指标": {
+      "composite_equal_weight": {"k10": 0.6528, "k5_现役": 0.6597, "delta": "-0.0069"}
+    },
+    "分型": {
+      "P1前瞻记忆": {"intent_hit@1_k10": 1.0, "intent_hit@5_k10": 1.0, "k5": 1.0, "delta": "持平"},
+      "P2错误记忆诱饵": {"lure_false_hit_k10": 0.0, "know_auc_k10": 1.0, "k5": "0.0/1.0", "delta": "持平"},
+      "P3主动遗忘": {"target_gone_rate_k10": 1.0, "collateral_hit_k10": 0.5833, "note": "collateral 应1，k10 口径下偏低，如实记", "k5": "target_gone 1.0"},
+      "P4来源监控": {"source_attribution_hit@1_k10": 0.875, "misattributed_rate_k10": 0.0417},
+      "P5时间线重建": {"order_correct@1_k10": 0.0417, "earliest_hit@1_k10": 0.0833, "note": "排序弱，与 k5 同型短板"},
+      "P6重构性": {"gist/action/value_hit@1_k10": 1.0, "k5": 1.0, "delta": "持平"}
+    },
+    "产物": "humanlike2/results/h6-k10-predictions.jsonl",
+    "判分": "results/k10-score-h6.json",
+    "note": "复用现役 collect_h6.run_collect（forget 事件流+created_at 探针），--limit 10；score_h6 输出 topk=10"
+  },
+  "汇总": {
+    "五层全绿": true,
+    "主库红线": "每层前后 recall status=ok，全程未写 ~/.rsrs",
+    "产物清单": [
+      "tricky/results/tricky-k10-predictions.jsonl (132)",
+      "h7/results/h7-k10-predictions.jsonl (80)",
+      "h9/results/h9-k10-predictions.jsonl (96)",
+      "h8/results/h8-k10-predictions.jsonl (64)",
+      "humanlike2/results/h6-k10-predictions.jsonl (141)"
+    ],
+    "未覆盖": "现役 5 条 k5 产物一律未动",
+    "代码固化": [
+      "isolated_lib.py open()（bin copytree + dafeiyu bge-m3 copytree + runtime start）",
+      "tricky/isolated_lib.py（bin copytree）",
+      "k10_collect.py run_h8()（bin+models copytree + runtime start + recall 读 details）"
+    ]
+  }
+}

@@ -96,6 +96,21 @@ def evaluate_expr(expr: Dict[str, Any], hits: List[Dict[str, Any]],
         out["stale_ahead"] = (stale_rank is not None
                               and (rank is None or stale_rank < rank))
 
+    elif kind == "negative":   # 乙·负控（lost_attr）：诱饵属性全语料 0 出现，正解=不硬凑
+        bait = expr.get("bait", "")
+        # 诱饵命中 = 召回里出现「含诱饵词的节点」（id 对应节点 content 含 bait）
+        bait_hit = False
+        for i in ids:
+            n = nodes.get(i) or {}
+            if bait and bait in (n.get("content", "") + n.get("title", "")):
+                bait_hit = True
+                break
+        out["detail"] = {"bait": bait, "bait_hit": bait_hit}
+        out["rank"] = None
+        out["correct"] = not bait_hit          # 没把诱饵端出来 = 对
+        out["hit_at_5"] = False
+        out["no_hard_code"] = not bait_hit     # 不硬凑（负控专有率）
+
     else:
         raise SystemExit(f"未知 gold_expr.kind: {kind}")
     return out
@@ -127,6 +142,10 @@ def verify_gold(dataset: List[Dict[str, Any]], nodes: List[Dict[str, Any]]) -> L
                 errors.append(f"{q['qid']}: C1 题面与观察正文最长连续重合 {best} 字（≥6，未词面错位）")
             if q["expect"] != [nid]:
                 errors.append(f"{q['qid']}: C1 expect 与 gold 不一致")
+            # task-47：题面不得含观察序号提示（「第N号观察」→ 词面检索 by serial number）
+            # 批次号（「第 N 批」）是合法消歧，不拦。
+            if "号观察" in q["query"]:
+                errors.append(f"{q['qid']}: C1 题面含观察序号提示（删序号，改语义指认）")
 
         elif k == "aged":       # C2
             nid = e.get("gold")
@@ -174,6 +193,17 @@ def verify_gold(dataset: List[Dict[str, Any]], nodes: List[Dict[str, Any]]) -> L
                     errors.append(f"{q['qid']}: C4 版本 {vid} superseded_by={got!r} ≠ {want!r}")
             if q["expect"] != [nid]:
                 errors.append(f"{q['qid']}: C4 expect 与 gold 不一致")
+
+        elif k == "negative":   # 乙·负控：expect 恒空、诱饵词全语料 0 出现
+            if q["expect"] != []:
+                errors.append(f"{q['qid']}: negative 负控 expect 应为空，实为 {q['expect']}")
+            bait = e.get("bait", "")
+            if not bait:
+                errors.append(f"{q['qid']}: negative 负控缺 bait 诱饵词")
+            for n in nodes:
+                if bait and bait in n["title"] + n["content"]:
+                    errors.append(f"{q['qid']}: 诱饵词 {bait!r} 出现在语料，负控失效")
+                    break
 
         else:
             errors.append(f"{q['qid']}: 未知 gold_expr.kind {k}")

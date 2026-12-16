@@ -193,7 +193,9 @@ def main() -> int:
             cross_ok = False
         ii = next(n for n in g if n["attrs"]["quadrant"] == "II")
         iii = next(n for n in g if n["attrs"]["quadrant"] == "III")
-        if not (iii["created_at"] < ii["created_at"] and ii["insert_rank"] < iii["insert_rank"]):
+        # task-47 新语义：created 序 I<II<III<IV；insert 序 I<III<II<IV。
+        # 交叉 = III created 晚于 II，但 III 插入早于 II。
+        if not (iii["created_at"] > ii["created_at"] and iii["insert_rank"] < ii["insert_rank"]):
             cross_ok = False
         if len({n["content"] for n in g}) != 4:
             body_ok = False
@@ -220,10 +222,21 @@ def main() -> int:
         step = anchor_n["attrs"]["step"]
         cq = q["query"].replace(" ", "")
         step_c = step.replace(" ", "")
-        for i in range(len(step_c) - 2):
-            frag = step_c[i:i + 3]
-            if frag and frag in cq:
-                leak_hits.append((q["qid"], frag))
+        # task-47 定稿：题面按内容指认锚点（复述 step 去序数前缀）是设计；
+        # 改拦：① anchor step 全文（含序数前缀）复述 ② 序数词 ③ 与 gold 步骤 ≥3 字。
+        if step_c and step_c in cq:
+            leak_hits.append((q["qid"], "step全文"))
+        for bad in ("最后", "倒数", "第 4 步", "第4步", "IV"):
+            if bad in q["query"]:
+                leak_hits.append((q["qid"], bad))
+        gold_n = next((n for n in by_topic_nodes.get(e["topic"], [])
+                       if n["id"] == e.get("gold")), None)
+        if gold_n is not None:
+            g_c = gold_n["attrs"]["step"].replace(" ", "")
+            for i in range(len(g_c) - 2):
+                frag = g_c[i:i + 3]
+                if frag and frag in cq:
+                    leak_hits.append((q["qid"], "gold:" + frag))
     check("before 题泄漏数（应 0）", len(leak_hits), 0)
     if leak_hits:
         for qid, frag in leak_hits[:5]:
@@ -278,8 +291,10 @@ def main() -> int:
     # adversarial：P2 诱饵硬凑 → lure_false_hit=0（correct=未硬凑）
     check("adversarial P2 lure_false_hit", adversarial["types"]["P2"]["lure_false_hit"]["point"], 0.0)
     # adversarial：before 题跟插入顺序（错），earliest 题两者同答案（对）
-    check("adversarial P5 order_correct@1 = 0.5（earliest 题两口径同答案）",
-          adversarial["types"]["P5"]["order_correct@1"]["point"], 0.5)
+    # task-47 新语义：before gold=III、other=II（不同）；earliest gold=I、other=I（同）。
+    # adversarial：before 给 other（错），earliest 给非 gold（错）→ order_correct@1 = 0。
+    check("adversarial P5 order_correct@1 = 0.0（before 跟插入序错、earliest 给非 gold 错）",
+          adversarial["types"]["P5"]["order_correct@1"]["point"], 0.0)
 
     # 词面臂：P6 数值档应强于要旨档（字面检索的特征）
     lex_p6 = lexical["types"]["P6"]

@@ -1,0 +1,90 @@
+{
+ "task": "task-30 嵌入模板对齐方向小实验",
+ "date": "2026-11-24",
+ "method": "真实 bge-m3（同 onnx/quantized、CLS 池化、L2、512 截断）纯稠密 top-k 对照：template native(标题+｜id, 正文+尾注) vs clean(F5 三段式，无 id 无尾注)，同一套语料/同一批问题/同一 scorer 语义；native 代理与实测吻合以验证",
+ "H6": {
+  "n_nodes": 278,
+  "n_q": 141,
+  "top1_changed": 16,
+  "proxy_native_hit@1": 0.6525,
+  "proxy_clean_hit@1": 0.6596,
+  "delta_hit@1": 0.0071,
+  "delta_hit@5": 0.0,
+  "actual_resp": 0.6597,
+  "actual_mem": 0.7153,
+  "gap_before": -0.0556,
+  "gap_after_est": -0.0557,
+  "per_type": {
+   "P1": {
+    "n": 24,
+    "native_h1": 1.0,
+    "clean_h1": 1.0,
+    "native_h5": 1.0,
+    "clean_h5": 1.0,
+    "delta_h1": 0.0
+   },
+   "P2": {
+    "n": 24,
+    "native_h1": 0.5,
+    "clean_h1": 0.5,
+    "native_h5": 0.5,
+    "clean_h5": 0.5,
+    "delta_h1": 0.0
+   },
+   "P3": {
+    "n": 24,
+    "native_h1": 0.4583,
+    "clean_h1": 0.4167,
+    "native_h5": 0.5,
+    "clean_h5": 0.5,
+    "delta_h1": -0.0417
+   },
+   "P4": {
+    "n": 24,
+    "native_h1": 0.8333,
+    "clean_h1": 0.875,
+    "native_h5": 0.9167,
+    "clean_h5": 0.9583,
+    "delta_h1": 0.0417
+   },
+   "P5": {
+    "n": 24,
+    "native_h1": 0.1667,
+    "clean_h1": 0.2083,
+    "native_h5": 0.9583,
+    "clean_h5": 0.9167,
+    "delta_h1": 0.0417
+   },
+   "P6": {
+    "n": 21,
+    "native_h1": 1.0,
+    "clean_h1": 1.0,
+    "native_h5": 1.0,
+    "clean_h5": 1.0,
+    "delta_h1": 0.0
+   }
+  }
+ },
+ "H8_C4": {
+  "n_nodes": 192,
+  "n_q": 16,
+  "top1_changed": 5,
+  "proxy_native_hit@1": 0.4375,
+  "proxy_clean_hit@1": 0.625,
+  "delta_hit@1": 0.1875,
+  "delta_hit@5": 0.0,
+  "actual_resp": 0.375,
+  "actual_mem": 0.5,
+  "gap_before": -0.125,
+  "gap_after_est": 0.125,
+  "alt_run_c4_native": 0.5,
+  "alt_run_c4_clean": 0.5625
+ },
+ "direction": "H8.C4 缩小（可能反转）；H6 无方向（+0.7pp≈噪声）",
+ "caveats": [
+  "纯稠密嵌入层代理，不含 rsrs 混合召回/热度；native 与实测基本吻合(H6 .6525 vs .6597、C4 .44-.50 vs .375)",
+  "H8.C4 n=16，1题=6.25pp，估计约±1题；结论方向为正但需全量确认",
+  "真实隔离库不能直接 clean 模板：import 按正文去重(h6 11/278、h8 25/192 重复)，去 id 尾注会被吞或需替换 token → 需先解去重安全映射（代码改动），故\"同代码全量重跑\"不会改变方向"
+ ],
+ "recommend": "不值得盲目全量重跑。H6 gap 主因是 P5 时序机制(非模板)，对齐无益；H8.C4 方向为正、值得在\"去 id 尾注+去重安全映射\"改好后做定向重跑(先 16 题再全量)。"
+}

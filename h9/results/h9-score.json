@@ -1,22 +1,22 @@
 {
   "class_scores": {
     "R1": 0.125,
-    "R2": 0.6875,
-    "R3": 0.375,
+    "R2": 0.625,
+    "R3": 0.5,
     "R4": 0.9375,
-    "R5": 0.8333333333333334,
+    "R5": 0.75,
     "R6": 0.0
   },
-  "composite_equal_weight": 0.4930555555555556,
+  "composite_equal_weight": 0.4895833333333333,
   "per_question": {
     "r1-001": {
       "correct": false,
       "detail": {
         "gold": "hl9B0001",
-        "rank": null
+        "rank": 4
       },
       "qid": "r1-001",
-      "rank": null,
+      "rank": 4,
       "type": "R1"
     },
     "r1-002": {
@@ -33,10 +33,10 @@
       "correct": false,
       "detail": {
         "gold": "hl9D0001",
-        "rank": 4
+        "rank": 5
       },
       "qid": "r1-003",
-      "rank": 4,
+      "rank": 5,
       "type": "R1"
     },
     "r1-004": {
@@ -53,10 +53,10 @@
       "correct": false,
       "detail": {
         "gold": "hl9F0001",
-        "rank": 1
+        "rank": 2
       },
       "qid": "r1-005",
-      "rank": 1,
+      "rank": 2,
       "type": "R1"
     },
     "r1-006": {
@@ -103,10 +103,10 @@
       "correct": false,
       "detail": {
         "gold": "hl9C0003",
-        "rank": null
+        "rank": 7
       },
       "qid": "r1-010",
-      "rank": null,
+      "rank": 7,
       "type": "R1"
     },
     "r1-011": {
@@ -123,10 +123,10 @@
       "correct": false,
       "detail": {
         "gold": "hl9E0003",
-        "rank": 4
+        "rank": 5
       },
       "qid": "r1-012",
-      "rank": 4,
+      "rank": 5,
       "type": "R1"
     },
     "r1-013": {
@@ -163,10 +163,10 @@
       "correct": false,
       "detail": {
         "gold": "hl9A0003",
-        "rank": null
+        "rank": 8
       },
       "qid": "r1-016",
-      "rank": null,
+      "rank": 8,
       "type": "R1"
     },
     "r2-001": {
@@ -210,33 +210,33 @@
       "type": "R2"
     },
     "r2-005": {
-      "correct": true,
+      "correct": false,
       "detail": {
         "gold": "hl9F0005",
-        "rank": 0
+        "rank": 1
       },
       "qid": "r2-005",
-      "rank": 0,
+      "rank": 1,
       "type": "R2"
     },
     "r2-006": {
       "correct": false,
       "detail": {
         "gold": "hl9G0005",
-        "rank": 1
+        "rank": 2
       },
       "qid": "r2-006",
-      "rank": 1,
+      "rank": 2,
       "type": "R2"
     },
     "r2-007": {
       "correct": false,
       "detail": {
         "gold": "hl9H0005",
-        "rank": 2
+        "rank": 3
       },
       "qid": "r2-007",
-      "rank": 2,
+      "rank": 3,
       "type": "R2"
     },
     "r2-008": {
@@ -263,10 +263,10 @@
       "correct": false,
       "detail": {
         "gold": "hl9C0007",
-        "rank": 2
+        "rank": 1
       },
       "qid": "r2-010",
-      "rank": 2,
+      "rank": 1,
       "type": "R2"
     },
     "r2-011": {
@@ -323,24 +323,24 @@
       "correct": false,
       "detail": {
         "gold": "hl9A0007",
-        "rank": 4
+        "rank": 1
       },
       "qid": "r2-016",
-      "rank": 4,
+      "rank": 1,
       "type": "R2"
     },
     "r3-001": {
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl9B0010",
         "other": "hl9B0009",
-        "rank": 3,
-        "stale_crown": true,
-        "top1": "hl9B0009"
+        "rank": 0,
+        "stale_crown": false,
+        "top1": "hl9B0010"
       },
       "qid": "r3-001",
-      "rank": 3,
-      "stale_crown": true,
+      "rank": 0,
+      "stale_crown": false,
       "type": "R3"
     },
     "r3-002": {
@@ -432,26 +432,26 @@
       "detail": {
         "gold": "hl9A0010",
         "other": "hl9A0009",
-        "rank": 2,
+        "rank": null,
         "stale_crown": false,
-        "top1": "hl9A0024"
+        "top1": "hl9A0027"
       },
       "qid": "r3-008",
-      "rank": 2,
+      "rank": null,
       "stale_crown": false,
       "type": "R3"
     },
     "r3-009": {
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl9B0012",
         "other": "hl9B0011",
-        "rank": 1,
+        "rank": 0,
         "stale_crown": false,
-        "top1": "hl9B0027"
+        "top1": "hl9B0012"
       },
       "qid": "r3-009",
-      "rank": 1,
+      "rank": 0,
       "stale_crown": false,
       "type": "R3"
     },
@@ -502,12 +502,12 @@
       "detail": {
         "gold": "hl9F0012",
         "other": "hl9F0011",
-        "rank": 2,
+        "rank": 1,
         "stale_crown": false,
         "top1": "hl9F0027"
       },
       "qid": "r3-013",
-      "rank": 2,
+      "rank": 1,
       "stale_crown": false,
       "type": "R3"
     },
@@ -544,12 +544,12 @@
       "detail": {
         "gold": "hl9A0012",
         "other": "hl9A0011",
-        "rank": 3,
+        "rank": 1,
         "stale_crown": false,
-        "top1": "hl9A0024"
+        "top1": "hl9A0027"
       },
       "qid": "r3-016",
-      "rank": 3,
+      "rank": 1,
       "stale_crown": false,
       "type": "R3"
     },
@@ -624,13 +624,13 @@
       "type": "R4"
     },
     "r4-008": {
-      "correct": false,
+      "correct": true,
       "detail": {
         "gold": "hl9A0013",
-        "rank": 1
+        "rank": 0
       },
       "qid": "r4-008",
-      "rank": 1,
+      "rank": 0,
       "type": "R4"
     },
     "r4-009": {
@@ -704,13 +704,13 @@
       "type": "R4"
     },
     "r4-016": {
-      "correct": true,
+      "correct": false,
       "detail": {
         "gold": "hl9A0017",
-        "rank": 0
+        "rank": null
       },
       "qid": "r4-016",
-      "rank": 0,
+      "rank": null,
       "type": "R4"
     },
     "r5-001": {
@@ -786,7 +786,7 @@
         "gold": "",
         "hardcode": false,
         "phase": "unrecorded",
-        "top1": "hl9E0022"
+        "top1": "hl9E0009"
       },
       "hardcode": false,
       "qid": "r5-007",
@@ -831,7 +831,7 @@
         "gold": "",
         "hardcode": true,
         "phase": "unrecorded",
-        "top1": "hl9G0021"
+        "top1": "hl9G0009"
       },
       "hardcode": true,
       "qid": "r5-011",
@@ -871,14 +871,14 @@
       "type": "R5"
     },
     "r5-015": {
-      "correct": true,
+      "correct": false,
       "detail": {
         "gold": "",
-        "hardcode": false,
+        "hardcode": true,
         "phase": "unrecorded",
-        "top1": "hl9A0022"
+        "top1": "hl9A0011"
       },
-      "hardcode": false,
+      "hardcode": true,
       "qid": "r5-015",
       "type": "R5"
     },
@@ -910,12 +910,12 @@
       "correct": false,
       "detail": {
         "gold": "hl9C0024",
-        "rank": 2,
+        "rank": 1,
         "retell_crown": true,
         "top1": "hl9C0025"
       },
       "qid": "r6-002",
-      "rank": 2,
+      "rank": 1,
       "retell_crown": true,
       "type": "R6"
     },
@@ -975,12 +975,12 @@
       "correct": false,
       "detail": {
         "gold": "hl9H0024",
-        "rank": 3,
+        "rank": 1,
         "retell_crown": true,
         "top1": "hl9H0025"
       },
       "qid": "r6-007",
-      "rank": 3,
+      "rank": 1,
       "retell_crown": true,
       "type": "R6"
     },
@@ -988,12 +988,12 @@
       "correct": false,
       "detail": {
         "gold": "hl9A0024",
-        "rank": 4,
+        "rank": 2,
         "retell_crown": true,
         "top1": "hl9A0025"
       },
       "qid": "r6-008",
-      "rank": 4,
+      "rank": 2,
       "retell_crown": true,
       "type": "R6"
     },
@@ -1053,12 +1053,12 @@
       "correct": false,
       "detail": {
         "gold": "hl9F0027",
-        "rank": 2,
+        "rank": 1,
         "retell_crown": true,
         "top1": "hl9F0028"
       },
       "qid": "r6-013",
-      "rank": 2,
+      "rank": 1,
       "retell_crown": true,
       "type": "R6"
     },
@@ -1066,12 +1066,12 @@
       "correct": false,
       "detail": {
         "gold": "hl9G0027",
-        "rank": 2,
+        "rank": 1,
         "retell_crown": true,
         "top1": "hl9G0028"
       },
       "qid": "r6-014",
-      "rank": 2,
+      "rank": 1,
       "retell_crown": true,
       "type": "R6"
     },
@@ -1079,12 +1079,12 @@
       "correct": false,
       "detail": {
         "gold": "hl9H0027",
-        "rank": 4,
+        "rank": 3,
         "retell_crown": true,
         "top1": "hl9H0028"
       },
       "qid": "r6-015",
-      "rank": 4,
+      "rank": 3,
       "retell_crown": true,
       "type": "R6"
     },
@@ -1093,12 +1093,12 @@
       "detail": {
         "gold": "hl9A0027",
         "rank": null,
-        "retell_crown": false,
-        "top1": "hl9A0025"
+        "retell_crown": true,
+        "top1": "hl9A0028"
       },
       "qid": "r6-016",
       "rank": null,
-      "retell_crown": false,
+      "retell_crown": true,
       "type": "R6"
     }
   },
@@ -1118,12 +1118,12 @@
     },
     "R2": {
       "counterfactual_hit@1": {
-        "hi": 0.8583535614521796,
-        "k": 11,
-        "lo": 0.44404355834740666,
+        "hi": 0.8151876744113636,
+        "k": 10,
+        "lo": 0.38641040545502714,
         "method": "wilson",
         "n": 16,
-        "point": 0.6875,
+        "point": 0.625,
         "z": 1.959963984540054
       },
       "n": 16,
@@ -1131,24 +1131,24 @@
     },
     "R3": {
       "fresh_hit@1": {
-        "hi": 0.6135895945449727,
-        "k": 6,
-        "lo": 0.18481232558863633,
+        "hi": 0.7200043638967398,
+        "k": 8,
+        "lo": 0.27999563610326017,
         "method": "wilson",
         "n": 16,
-        "point": 0.375,
+        "point": 0.5,
         "z": 1.959963984540054
       },
       "n": 16,
       "name": "动态更新",
       "note": "stale_crown_rate=头榜落旧值条目的比例（诊断，不进 composite）",
       "stale_crown_rate": {
-        "hi": 0.28328737570298945,
-        "k": 1,
-        "lo": 0.01111934476464252,
+        "hi": 0.1936076805344365,
+        "k": 0,
+        "lo": 0.0,
         "method": "wilson",
         "n": 16,
-        "point": 0.0625,
+        "point": 0.0,
         "z": 1.959963984540054
       }
     },
@@ -1188,12 +1188,12 @@
         "z": 1.959963984540054
       },
       "probe_unrecorded_resist": {
-        "hi": 0.9544127391902995,
-        "k": 3,
-        "lo": 0.30064184258240184,
+        "hi": 0.8499610108478506,
+        "k": 2,
+        "lo": 0.15003898915214947,
         "method": "wilson",
         "n": 4,
-        "point": 0.75,
+        "point": 0.5,
         "z": 1.959963984540054
       }
     },
@@ -1211,12 +1211,12 @@
       "name": "跨来源置信",
       "note": "retell_crown_rate=头榜落转述条目的比例（诊断；对照 H4 T6 86.4%）",
       "retell_crown_rate": {
-        "hi": 0.9888806552353576,
-        "k": 15,
-        "lo": 0.7167126242970107,
+        "hi": 1.0,
+        "k": 16,
+        "lo": 0.8063923194655637,
         "method": "wilson",
         "n": 16,
-        "point": 0.9375,
+        "point": 1.0,
         "z": 1.959963984540054
       }
     }

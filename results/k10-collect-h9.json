@@ -1,0 +1,19 @@
+{
+ "h9": {
+  "ok": true,
+  "pred": "/home/fslong/Documents/agimem/h9/results/h9-k10-predictions.jsonl",
+  "n": 96,
+  "avg_hits": 10.0,
+  "unmapped": 0,
+  "attach_ok": 0,
+  "attach_fail": 0,
+  "elapsed_s": 265.0,
+  "elapsed_total_s": 410.3,
+  "score": {
+   "rc": 0,
+   "out": "/home/fslong/Documents/agimem/results/k10-score-h9.json",
+   "topk": null,
+   "note": "score_h9 无 topk 参数；按其原生 gold 规则判（头榜口径），非整池 topk 截断"
+  }
+ }
+}

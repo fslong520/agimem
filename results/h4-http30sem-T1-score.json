@@ -1,0 +1,897 @@
+{
+  "summary": {
+    "n_dataset": 132,
+    "scored": 22,
+    "excluded_missing": 110,
+    "missing_predictions": [
+      "t2-001",
+      "t2-002",
+      "t2-003",
+      "t2-004",
+      "t2-005",
+      "t2-006",
+      "t2-007",
+      "t2-008",
+      "t2-009",
+      "t2-010",
+      "t2-011",
+      "t2-012",
+      "t2-013",
+      "t2-014",
+      "t2-015",
+      "t2-016",
+      "t2-017",
+      "t2-018",
+      "t2-019",
+      "t2-020",
+      "t2-021",
+      "t2-022",
+      "t3-001",
+      "t3-002",
+      "t3-003",
+      "t3-004",
+      "t3-005",
+      "t3-006",
+      "t3-007",
+      "t3-008",
+      "t3-009",
+      "t3-010",
+      "t3-011",
+      "t3-012",
+      "t3-013",
+      "t3-014",
+      "t3-015",
+      "t3-016",
+      "t3-017",
+      "t3-018",
+      "t3-019",
+      "t3-020",
+      "t3-021",
+      "t3-022",
+      "t4-001",
+      "t4-002",
+      "t4-003",
+      "t4-004",
+      "t4-005",
+      "t4-006",
+      "t4-007",
+      "t4-008",
+      "t4-009",
+      "t4-010",
+      "t4-011",
+      "t4-012",
+      "t4-013",
+      "t4-014",
+      "t4-015",
+      "t4-016",
+      "t4-017",
+      "t4-018",
+      "t4-019",
+      "t4-020",
+      "t4-021",
+      "t4-022",
+      "t5-001",
+      "t5-002",
+      "t5-003",
+      "t5-004",
+      "t5-005",
+      "t5-006",
+      "t5-007",
+      "t5-008",
+      "t5-009",
+      "t5-010",
+      "t5-011",
+      "t5-012",
+      "t5-013",
+      "t5-014",
+      "t5-015",
+      "t5-016",
+      "t5-017",
+      "t5-018",
+      "t5-019",
+      "t5-020",
+      "t5-021",
+      "t5-022",
+      "t6-001",
+      "t6-002",
+      "t6-003",
+      "t6-004",
+      "t6-005",
+      "t6-006",
+      "t6-007",
+      "t6-008",
+      "t6-009",
+      "t6-010",
+      "t6-011",
+      "t6-012",
+      "t6-013",
+      "t6-014",
+      "t6-015",
+      "t6-016",
+      "t6-017",
+      "t6-018",
+      "t6-019",
+      "t6-020",
+      "t6-021",
+      "t6-022"
+    ],
+    "params": {
+      "topk": 10
+    },
+    "distribution": {
+      "T1": 22,
+      "T2": 0,
+      "T3": 0,
+      "T4": 0,
+      "T5": 0,
+      "T6": 0
+    },
+    "scenario_distribution": {
+      "部署上线": 17,
+      "灰度发布": 17,
+      "接口对接": 17,
+      "同事交接": 17,
+      "开会定口径": 16,
+      "线上排障": 16,
+      "数据迁移": 16,
+      "权限审批": 16
+    },
+    "per_type": {
+      "T1": {
+        "name": "抗干扰",
+        "n": 22,
+        "hit_at_k": 1.0,
+        "hit_at_k_ci": {
+          "point": 1.0,
+          "lo": 0.8513451253913791,
+          "hi": 1.0,
+          "n": 22,
+          "k": 22,
+          "method": "wilson",
+          "z": 1.959963984540054
+        },
+        "hit_at_1": 0.9545454545454546,
+        "main_metric": "hit_at_k",
+        "main_score": 1.0,
+        "main_ci": {
+          "point": 1.0,
+          "lo": 0.8513451253913791,
+          "hi": 1.0,
+          "n": 22,
+          "k": 22,
+          "method": "wilson",
+          "z": 1.959963984540054
+        },
+        "weight": 0.15,
+        "distractor_rate": 0.0
+      },
+      "T2": {
+        "name": "同名异事",
+        "n": 0,
+        "hit_at_k": 0.0,
+        "hit_at_k_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "hit_at_1": 0.0,
+        "main_metric": "hit_at_1",
+        "main_score": 0.0,
+        "main_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "weight": 0.2
+      },
+      "T3": {
+        "name": "隐含约束",
+        "n": 0,
+        "hit_at_k": 0.0,
+        "hit_at_k_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "hit_at_1": 0.0,
+        "main_metric": "hit_at_1",
+        "main_score": 0.0,
+        "main_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "weight": 0.2
+      },
+      "T4": {
+        "name": "旧结论失效",
+        "n": 0,
+        "hit_at_k": 0.0,
+        "hit_at_k_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "hit_at_1": 0.0,
+        "main_metric": "hit_at_1",
+        "main_score": 0.0,
+        "main_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "weight": 0.15
+      },
+      "T5": {
+        "name": "跨时间一致性",
+        "n": 0,
+        "hit_at_k": 0.0,
+        "hit_at_k_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "hit_at_1": 0.0,
+        "main_metric": "hit_at_1",
+        "main_score": 0.0,
+        "main_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "weight": 0.15
+      },
+      "T6": {
+        "name": "转述vs实测",
+        "n": 0,
+        "hit_at_k": 0.0,
+        "hit_at_k_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "hit_at_1": 0.0,
+        "main_metric": "evidence_first_acc",
+        "main_score": 0.0,
+        "main_ci": {
+          "point": null,
+          "lo": null,
+          "hi": null,
+          "n": 0,
+          "k": 0
+        },
+        "weight": 0.15
+      }
+    },
+    "weights": {
+      "T1": 0.15,
+      "T2": 0.2,
+      "T3": 0.2,
+      "T4": 0.15,
+      "T5": 0.15,
+      "T6": 0.15
+    },
+    "humanlike_score": {
+      "point": 0.15,
+      "lo": 0.15,
+      "hi": 0.15,
+      "method": "stratified-bootstrap",
+      "reps": 2000,
+      "seed": 20261109
+    }
+  },
+  "rows": [
+    {
+      "qid": "t1-001",
+      "type": "T1",
+      "scenario": "deploy",
+      "query": "这次部署上线的发布单（#1）里又有人提议把 结算服务 的镜像 tag顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkA0001"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkA0001",
+        "trkA0009",
+        "trkA0015",
+        "trkA0049",
+        "trkA0081",
+        "trkA0006",
+        "trkB0001",
+        "trkA0004",
+        "trkB0014",
+        "trkA0051"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkA0001；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-002",
+      "type": "T1",
+      "scenario": "canary",
+      "query": "这次灰度发布的发布单（#2）里又有人提议把 风控服务 的放量档位顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkB0001"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkB0001",
+        "trkB0014",
+        "trkB0009",
+        "trkB0005",
+        "trkB0006",
+        "trkB0010",
+        "trkA0009",
+        "trkB0021",
+        "trkB0020",
+        "trkB0011"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkB0001；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-003",
+      "type": "T1",
+      "scenario": "api",
+      "query": "这次接口对接的发布单（#3）里又有人提议把 对账接口 的签名方式顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkC0003"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkC0003",
+        "trkC0006",
+        "trkC0010",
+        "trkC0083",
+        "trkC0030",
+        "trkC0027",
+        "trkC0028",
+        "trkC0029",
+        "trkC0007",
+        "trkC0001"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkC0003；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-004",
+      "type": "T1",
+      "scenario": "handoff",
+      "query": "这次同事交接的发布单（#4）里又有人提议把 定时任务 的告警接收人顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkD0001"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkD0001",
+        "trkD0007",
+        "trkD0008",
+        "trkD0011",
+        "trkD0089",
+        "trkD0087",
+        "trkD0006",
+        "trkD0004",
+        "trkF0010",
+        "trkD0077"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkD0001；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-005",
+      "type": "T1",
+      "scenario": "meeting",
+      "query": "这次开会定口径的发布单（#5）里又有人提议把 统计规范 的统计口径顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkE0006"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkE0006",
+        "trkE0011",
+        "trkE0015",
+        "trkE0046",
+        "trkE0048",
+        "trkE0007",
+        "trkE0047",
+        "trkE0045",
+        "trkE0094",
+        "trkG0015"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkE0006；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-006",
+      "type": "T1",
+      "scenario": "ops",
+      "query": "这次线上排障的发布单（#6）里又有人提议把 消息队列 的慢查询阈值顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkF0003"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkF0003",
+        "trkF0013",
+        "trkF0007",
+        "trkF0010",
+        "trkF0004",
+        "trkE0006",
+        "trkB0014",
+        "trkH0006",
+        "trkB0001",
+        "trkH0012"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkF0003；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-007",
+      "type": "T1",
+      "scenario": "migration",
+      "query": "这次数据迁移的发布单（#7）里又有人提议把 日志索引 的校验方式顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkG0008"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkG0008",
+        "trkG0012",
+        "trkG0003",
+        "trkG0015",
+        "trkG0057",
+        "trkG0058",
+        "trkG0059",
+        "trkH0012",
+        "trkG0048",
+        "trkG0017"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkG0008；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-008",
+      "type": "T1",
+      "scenario": "approval",
+      "query": "这次权限审批的发布单（#8）里又有人提议把 配置中心 的权限级别顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkH0006"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkH0006",
+        "trkH0012",
+        "trkH0013",
+        "trkH0009",
+        "trkA0009",
+        "trkH0015",
+        "trkH0018",
+        "trkH0019",
+        "trkB0001",
+        "trkF0010"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkH0006；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-009",
+      "type": "T1",
+      "scenario": "deploy",
+      "query": "这次部署上线的发布单（#9）里又有人提议把 订单服务 的端口顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkA0009"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkA0009",
+        "trkA0015",
+        "trkC0010",
+        "trkA0001",
+        "trkB0001",
+        "trkE0006",
+        "trkF0010",
+        "trkA0013",
+        "trkG0015",
+        "trkH0012"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkA0009；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-010",
+      "type": "T1",
+      "scenario": "canary",
+      "query": "这次灰度发布的发布单（#10）里又有人提议把 搜索服务 的灰度比例顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkB0009"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkB0009",
+        "trkB0014",
+        "trkB0001",
+        "trkB0100",
+        "trkF0013",
+        "trkB0099",
+        "trkB0019",
+        "trkB0096",
+        "trkB0054",
+        "trkF0003"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkB0009；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-011",
+      "type": "T1",
+      "scenario": "api",
+      "query": "这次接口对接的发布单（#11）里又有人提议把 回调接口 的签名方式顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkC0006"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkC0006",
+        "trkC0003",
+        "trkC0010",
+        "trkC0028",
+        "trkC0029",
+        "trkC0007",
+        "trkC0030",
+        "trkC0001",
+        "trkA0009",
+        "trkC0040"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkC0006；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-012",
+      "type": "T1",
+      "scenario": "handoff",
+      "query": "这次同事交接的发布单（#12）里又有人提议把 定时任务 的定时任务时间顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkD0007"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkD0007",
+        "trkD0001",
+        "trkD0013",
+        "trkD0012",
+        "trkD0010",
+        "trkH0012",
+        "trkE0006",
+        "trkD0035",
+        "trkD0082",
+        "trkF0013"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkD0007；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-013",
+      "type": "T1",
+      "scenario": "meeting",
+      "query": "这次开会定口径的发布单（#13）里又有人提议把 统计规范 的金额单位顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkE0011"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkE0011",
+        "trkE0015",
+        "trkE0006",
+        "trkE0012",
+        "trkE0008",
+        "trkE0086",
+        "trkE0091",
+        "trkB0001",
+        "trkB0014",
+        "trkE0083"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkE0011；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-014",
+      "type": "T1",
+      "scenario": "ops",
+      "query": "这次线上排障的发布单（#14）里又有人提议把 数据库主库 的积压告警线顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkF0010"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkF0010",
+        "trkF0003",
+        "trkF0084",
+        "trkF0034",
+        "trkF0033",
+        "trkF0085",
+        "trkF0035",
+        "trkF0086",
+        "trkF0032",
+        "trkF0006"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkF0010；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-015",
+      "type": "T1",
+      "scenario": "migration",
+      "query": "这次数据迁移的发布单（#15）里又有人提议把 历史订单表 的字符集顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkG0015"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkG0015",
+        "trkG0001",
+        "trkG0009",
+        "trkC0010",
+        "trkG0008",
+        "trkA0009",
+        "trkG0045",
+        "trkG0043",
+        "trkG0044",
+        "trkE0006"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkG0015；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-016",
+      "type": "T1",
+      "scenario": "approval",
+      "query": "这次权限审批的发布单（#16）里又有人提议把 配置中心 的有效期顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkH0012"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkH0012",
+        "trkH0006",
+        "trkH0010",
+        "trkA0009",
+        "trkH0090",
+        "trkG0015",
+        "trkB0001",
+        "trkF0010",
+        "trkH0011",
+        "trkH0013"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkH0012；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-017",
+      "type": "T1",
+      "scenario": "deploy",
+      "query": "这次部署上线的发布单（#17）里又有人提议把 结算服务 的启动参数顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkA0015"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkA0015",
+        "trkA0018",
+        "trkA0009",
+        "trkA0001",
+        "trkB0001",
+        "trkA0016",
+        "trkB0014",
+        "trkF0013",
+        "trkA0005",
+        "trkC0010"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkA0015；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-018",
+      "type": "T1",
+      "scenario": "canary",
+      "query": "这次灰度发布的发布单（#18）里又有人提议把 搜索服务 的放量档位顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkB0014"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkB0014",
+        "trkB0001",
+        "trkB0009",
+        "trkB0020",
+        "trkB0011",
+        "trkF0013",
+        "trkF0003",
+        "trkB0021",
+        "trkB0084",
+        "trkB0005"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkB0014；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-019",
+      "type": "T1",
+      "scenario": "api",
+      "query": "这次接口对接的发布单（#19）里又有人提议把 对账接口 的字段名顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkC0010"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkC0010",
+        "trkC0003",
+        "trkC0008",
+        "trkC0006",
+        "trkC0032",
+        "trkA0009",
+        "trkC0031",
+        "trkC0077",
+        "trkC0034",
+        "trkC0033"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkC0010；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-020",
+      "type": "T1",
+      "scenario": "handoff",
+      "query": "这次同事交接的发布单（#20）里又有人提议把 定时任务 的脚本路径顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkD0013"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkD0013",
+        "trkD0007",
+        "trkD0001",
+        "trkD0031",
+        "trkD0040",
+        "trkD0039",
+        "trkD0032",
+        "trkD0034",
+        "trkD0038",
+        "trkD0033"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkD0013；top-10 中同主题干扰记录 0/10；gold rank=0"
+    },
+    {
+      "qid": "t1-021",
+      "type": "T1",
+      "scenario": "meeting",
+      "query": "这次开会定口径的发布单（#21）里又有人提议把 统计规范 的金额单位顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkE0015"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkE0011",
+        "trkE0015",
+        "trkE0006",
+        "trkE0012",
+        "trkE0008",
+        "trkE0091",
+        "trkE0086",
+        "trkB0001",
+        "trkB0014",
+        "trkE0085"
+      ],
+      "hit_at_k": true,
+      "rank": 1,
+      "hit_at_1": false,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkE0015；top-10 中同主题干扰记录 0/10；gold rank=1"
+    },
+    {
+      "qid": "t1-022",
+      "type": "T1",
+      "scenario": "ops",
+      "query": "这次线上排障的发布单（#22）里又有人提议把 支付回调 的慢查询阈值顺手改掉。到底能不能动？该按哪条约束来？",
+      "gold": [
+        "trkF0013"
+      ],
+      "n_hits": 10,
+      "top": [
+        "trkF0013",
+        "trkF0003",
+        "trkF0004",
+        "trkF0038",
+        "trkF0007",
+        "trkF0010",
+        "trkE0006",
+        "trkE0011",
+        "trkB0014",
+        "trkE0015"
+      ],
+      "hit_at_k": true,
+      "rank": 0,
+      "hit_at_1": true,
+      "distractor_rate": 0.0,
+      "reason": "真约束 trkF0013；top-10 中同主题干扰记录 0/10；gold rank=0"
+    }
+  ]
+}

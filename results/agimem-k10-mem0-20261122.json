@@ -1,0 +1,402 @@
+{
+ "schema": "agimem-k10-mem0/1",
+ "date": "2026-11-22",
+ "task": "task-25 召回10口径·mem0侧 hit@10 判分",
+ "caliber": "topk=10（陛下改判：召回条数从 20 改为 10）；predictions 已有 20 条 hits，--topk 10 取前 10 判分，无需重采",
+ "system": "mem0 2.2.1 + chroma 1.5.9 + 本地 bge-m3 ONNX（quantized / CLS / L2 / 512）",
+ "arm": {
+  "infer": false,
+  "top_k": 20,
+  "score_topk": 10,
+  "user_id": "per-layer"
+ },
+ "embed_text_template": "标题:{title} 标签:{tags} 内容:{content[:400]}（F5 冻结，对齐 engine.rs:234）",
+ "layers": {
+  "H4": {
+   "run": "reused campaign-20261110 predictions（20 条 hits，--topk 10 判分）",
+   "n": 132,
+   "score": "humanlike_score (加权 T1-T6, stratified-bootstrap reps=2000 seed=20261109)",
+   "k10_point": 0.4113636363636364,
+   "k10_ci": {
+    "lo": 0.3522727272727273,
+    "hi": 0.46818181818181825,
+    "method": "stratified-bootstrap"
+   },
+   "k5_point": 0.4113636363636364,
+   "k5_ci": {
+    "lo": 0.3522727272727273,
+    "hi": 0.46818181818181825
+   },
+   "note": "k10==k5（main_metric 只有 T1 用 hit_at_k 且全命中，其余用 hit_at_1/evidence_first_acc 与 k 无关）",
+   "artifacts": "/tmp/agimem-mem0/out/h4-score-k10.json",
+   "caliber": "h4 可跑（六类全有 gold，无负控）"
+  },
+  "H6": {
+   "run": "本轮真跑（2026-11-21，F5 模板，P3 真删 12/12）",
+   "n": 141,
+   "score": "composite_equal_weight (六类主指标各 1/6)",
+   "k10_point": 0.7152777777777777,
+   "k5_point": 0.7152777777777777,
+   "k10_per_type": {
+    "P1": {
+     "name": "前瞻记忆",
+     "n": 24,
+     "main_key": "intent_hit@1",
+     "main_k10": 1.0,
+     "main_k5": 1.0
+    },
+    "P2": {
+     "name": "错误记忆（诱饵）",
+     "n": 24,
+     "main_key": "lure_false_hit",
+     "main_k10": 0.0,
+     "main_k5": 0.0
+    },
+    "P3": {
+     "name": "主动遗忘",
+     "n": 24,
+     "main_key": "target_gone_rate",
+     "main_k10": 1.0,
+     "main_k5": 1.0
+    },
+    "P4": {
+     "name": "来源监控",
+     "n": 24,
+     "main_key": "source_attribution_hit@1",
+     "main_k10": 0.875,
+     "main_k5": 0.875
+    },
+    "P5": {
+     "name": "时间线重建",
+     "n": 24,
+     "main_key": "order_correct@1",
+     "main_k10": 0.4166666666666667,
+     "main_k5": 0.4166666666666667
+    },
+    "P6": {
+     "name": "重构性",
+     "n": 21,
+     "main_key": "gist_hit@1",
+     "main_k10": 1.0,
+     "main_k5": 1.0
+    }
+   },
+   "note": "k10==k5（主指标全是 hit@1/target_gone 与 k 无关）",
+   "artifacts": "/tmp/agimem-mem0/out/h6/h6-score-k10.json",
+   "run_stats": "/tmp/agimem-mem0/out/h6/h6-mem0-run-stats.json",
+   "caliber": "h6 可跑（P3 真删 12/12）"
+  },
+  "H7": {
+   "run": "本轮真跑（2026-11-21，F5 模板）",
+   "n": 48,
+   "types_run": [
+    "L3",
+    "L4"
+   ],
+   "types_skipped": {
+    "L1": "多跳链需要 parent 边，mem0 无父子关系",
+    "L2": "链深判定依赖链结构"
+   },
+   "score": "L3 abstain_recall + closed_ended F1；L4 hit@1/hit@5",
+   "L3": {
+    "abstain_recall_k10": {
+     "point": 0.0625,
+     "lo": 0.01111934476464252,
+     "hi": 0.28328737570298945,
+     "n": 16,
+     "k": 1,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "abstain_recall_k5": {
+     "point": 0.25,
+     "lo": 0.10182067491213048,
+     "hi": 0.49498316535508774,
+     "n": 16,
+     "k": 4,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "closed_ended_k10": {
+     "precision": 0.34782608695652173,
+     "recall": 1.0,
+     "f1": 0.5161290322580645,
+     "tp": 8,
+     "fn": 0,
+     "fp": 15
+    },
+    "closed_ended_k5": {
+     "precision": 0.4,
+     "recall": 1.0,
+     "f1": 0.5714285714285715,
+     "tp": 8,
+     "fn": 0,
+     "fp": 12
+    },
+    "n": 24
+   },
+   "L4": {
+    "hit@1_k10": {
+     "point": 0.3333333333333333,
+     "lo": 0.1797219032729775,
+     "hi": 0.5329368316186824,
+     "n": 24,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@1_k5": {
+     "point": 0.3333333333333333,
+     "lo": 0.1797219032729775,
+     "hi": 0.5329368316186824,
+     "n": 24,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5_k10": {
+     "point": 0.6666666666666666,
+     "lo": 0.4670631683813174,
+     "hi": 0.8202780967270225,
+     "n": 24,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5_k5": {
+     "point": 0.6666666666666666,
+     "lo": 0.4670631683813174,
+     "hi": 0.8202780967270225,
+     "n": 24,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n": 24
+   },
+   "note": "k10 abstain_recall=0.0625 vs k5=0.25（k10 池子更大，诱饵更易被带出 → false_hit 升 → resist 降）；L4 hit@1/hit@5 同",
+   "artifacts": "/tmp/agimem-mem0/out/h7/h7-score-k10.json",
+   "run_stats": "/tmp/agimem-mem0/out/h7/h7-mem0-run-stats.json",
+   "caliber": "h7 部分可跑（L3/L4 可跑，L1/L2 null NO_PARENT_EDGE）"
+  },
+  "H8": {
+   "run": "本轮真跑（2026-11-21，F5 模板）",
+   "n": 48,
+   "types_run": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "types_skipped": {
+    "C2": "陈化依赖 created_at，mem0 OSS 拒写显式时间戳（ValueError）"
+   },
+   "score": "C1 hit@1/hit@5；C3 not_buried@1/hit@5；C4 edited_hit@1/hit@5",
+   "C1": {
+    "hit@1_k10": {
+     "point": 0.125,
+     "lo": 0.03497748774324047,
+     "hi": 0.36022827265758695,
+     "n": 16,
+     "k": 2,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@1_k5": {
+     "point": 0.125,
+     "lo": 0.03497748774324047,
+     "hi": 0.36022827265758695,
+     "n": 16,
+     "k": 2,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5_k10": {
+     "point": 0.4375,
+     "lo": 0.23098652405492354,
+     "hi": 0.6682144360118811,
+     "n": 16,
+     "k": 7,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5_k5": {
+     "point": 0.4375,
+     "lo": 0.23098652405492354,
+     "hi": 0.6682144360118811,
+     "n": 16,
+     "k": 7,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n": 16
+   },
+   "C3": {
+    "not_buried@1_k10": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "n": 16,
+     "k": 15,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "not_buried@1_k5": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "n": 16,
+     "k": 15,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "not_buried@5_k10": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "not_buried@5_k5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n_positive": 16,
+    "n_negative": 0
+   },
+   "C4": {
+    "edited_hit@1_k10": {
+     "point": 0.5,
+     "lo": 0.27999563610326017,
+     "hi": 0.7200043638967398,
+     "n": 16,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "edited_hit@1_k5": {
+     "point": 0.5,
+     "lo": 0.27999563610326017,
+     "hi": 0.7200043638967398,
+     "n": 16,
+     "k": 8,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "edited_hit@5_k10": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "edited_hit@5_k5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n": 16
+   },
+   "note": "k10==k5（主指标 hit@1/not_buried@1/edited_hit@1 与 k 无关）",
+   "artifacts": "/tmp/agimem-mem0/out/h8/h8-score-k10.json",
+   "run_stats": "/tmp/agimem-mem0/out/h8/h8-mem0-run-stats.json",
+   "caliber": "h8 部分可跑（C1/C3/C4 可跑，C2 null NO_TIMESTAMP_WRITE）"
+  },
+  "H9": {
+   "run": "本轮真跑（2026-11-21，F5 模板）",
+   "n": 96,
+   "score": "composite_equal_weight (六类各 1/6)",
+   "k10_point": 0.4201388888888889,
+   "k5_point": 0.4618055555555556,
+   "k10_class_scores": {
+    "R1": 0.125,
+    "R2": 0.5625,
+    "R3": 0.3125,
+    "R4": 0.9375,
+    "R5": 0.5833333333333334,
+    "R6": 0.0
+   },
+   "k5_class_scores": {
+    "R1": 0.125,
+    "R2": 0.5625,
+    "R3": 0.3125,
+    "R4": 0.9375,
+    "R5": 0.8333333333333334,
+    "R6": 0.0
+   },
+   "note": "k10=0.4201 vs k5=0.4618；差异根因：R5.unrecorded_resist 扫全列表（h9_gold.py:91），10 条文件里诱饵更可能被带出 → resist 从 0.8333 降到 0.5833（机制派实测全20=.4201 吻合）",
+   "artifacts": "/tmp/agimem-mem0/out/h9/h9-score-k10.json",
+   "run_stats": "/tmp/agimem-mem0/out/h9/h9-mem0-run-stats.json",
+   "caliber": "h9 可跑（R1-R6 全跑）"
+  }
+ },
+ "not_run": {
+  "M1": {
+   "value": null,
+   "reason_code": "NOT_RUN",
+   "why": "M1 是 respire 专属（rsrs bench run 真库只读），mem0 无同口径跑法，不可比"
+  },
+  "M2": {
+   "value": null,
+   "reason_code": "NOT_RUN",
+   "why": "同 M1"
+  },
+  "M3": {
+   "value": null,
+   "reason_code": "NOT_RUN",
+   "why": "同 M1"
+  },
+  "H2": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "mem0 无 parent 边，因果链走不了"
+  },
+  "H7.L1": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "多跳需要父子链"
+  },
+  "H7.L2": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "链深需要链结构"
+  },
+  "H8.C2": {
+   "value": null,
+   "reason_code": "NO_TIMESTAMP_WRITE",
+   "why": "add(timestamp=) 抛 ValueError: The timestamp parameter is not supported by the OSS Memory SDK."
+  }
+ },
+ "provenance": {
+  "runner": "agimem/interop/mem0/run_layer_mem0.py（2026-11-21 改 node_text 为合 F5 模板）",
+  "predictions": {
+   "h6": "/tmp/agimem-mem0/out/h6/h6-mem0-predictions.jsonl",
+   "h7": "/tmp/agimem-mem0/out/h7/h7-mem0-predictions.jsonl",
+   "h8": "/tmp/agimem-mem0/out/h8/h8-mem0-predictions.jsonl",
+   "h9": "/tmp/agimem-mem0/out/h9/h9-mem0-predictions.jsonl"
+  },
+  "h4_predictions": "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h4/h4-predictions.jsonl",
+  "scorers": {
+   "H4": "tricky/score_tricky.py sha256:c2305154521c0196",
+   "H6": "humanlike2/score_h6.py sha256:36b7ddae9f9b4f8d",
+   "H7": "h7/score_h7.py sha256:10a722017c3820ca",
+   "H8": "h8/score_h8.py sha256:53b8fa912393b867",
+   "H9": "h9/score_h9.py sha256:1979ffe39d9ef96e"
+  },
+  "m3_dir": "~/.rsrs/models/bge-m3",
+  "mem0_version": "2.2.1",
+  "chromadb_version": "1.5.9"
+ }
+}

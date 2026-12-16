@@ -79,7 +79,7 @@ def run_arm(arm: str, plan: Dict[str, Any], root: str, base_port: int,
         if i % 10 == 0:
             print(f"[{arm}] recall {i}/{len(questions)}", flush=True)
 
-    out = os.path.join(RESDIR, f"h3v2-predictions-{arm}.jsonl")
+    out = os.path.join(RESDIR, f"h3v2-newbin-predictions-{arm}.jsonl")
     os.makedirs(RESDIR, exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         for r in rows:
@@ -111,7 +111,7 @@ def main() -> int:
     for arm in [a for a in ARMS if a in args.only.split(",")]:
         stats.append(run_arm(arm, plan, args.root, args.base_port, args.limit))
 
-    out = os.path.join(RESDIR, "h3v2-run-stats.json")
+    out = os.path.join(RESDIR, "h3v2-newbin-run-stats.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"schema": "agimem-h3-v2-run/1", "arms": stats,
                    "notes": "隔离库（/tmp 独立目录+独立端口+独立 super）；未触碰 ~/.rsrs；"

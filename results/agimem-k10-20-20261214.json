@@ -1,0 +1,537 @@
+{
+ "schema": "agimem-k10-respire-20/1",
+ "generated_at": "2026-12-14T21:13:12+08:00",
+ "task": "task-3 沙箱重跑 respire 2.0 五层 k10（granite-311m-r2 统一 embedding，host_transport）",
+ "arm": {
+  "side": "respire 2.0 CLI/runtime",
+  "sandbox": "/tmp/agimem-sbx-20（整仓 cp -a 副本，AGI 改指副本）",
+  "isolation": "每层独立 data-dir + 独立 RSRS_RPC_PORT + RSRS_ABLATE=hot + bin 树/模型 copytree（禁 symlink）",
+  "ports": {
+   "H4": 16540,
+   "H7": 16544,
+   "H8": 16545,
+   "H9": 16546,
+   "H6": 16541
+  },
+  "cli": {
+   "primary": "rsrs 2.0.0-dev.11（sandbox newbin，isolated_lib 优先链）",
+   "control": "rsrs 2.0.0-dev.26（~/.rsrs/bin/rsrs）",
+   "runtime": "2.0.0-dev.31 映像 sha c6a520f1"
+  },
+  "live_library_touched": false,
+  "live_15179_writes": 0
+ },
+ "embedding": {
+  "active_model": "granite-311m-r2",
+  "dimensions": 768,
+  "pooling": "cls",
+  "normalize": true,
+  "backend": "host_transport",
+  "endpoint": "http://127.0.0.1:16599/v1/embeddings",
+  "generation": "85e757ab5a7c",
+  "source": "rsrs model catalog --json（每层隔离库内实测，五层同值）"
+ },
+ "shim": {
+  "path": "/tmp/granite-shim.py",
+  "upstream": "http://127.0.0.1:15180/embed",
+  "protocol": "OpenAI 兼容 /v1/embeddings（input 单条）",
+  "requests_total": 4216,
+  "verify": {
+   "cosine_direct_vs_shim": 1.0,
+   "norm_both": 1.0,
+   "method": "同一文本分别直连 15180 /embed 与经 shim /v1/embeddings，余弦=1.000000000"
+  }
+ },
+ "caliber": {
+  "recall": "--limit 10",
+  "score": "--topk 10（score_h9 无 topk，按其原生 gold 头榜规则）",
+  "fusion_env": "仅 RSRS_ABLATE=hot，未设任何 RSRS_RECALL_*/融合参数（与 11-22 同）"
+ },
+ "layers": {
+  "H4": {
+   "n": 132,
+   "avg_hits": 10.0,
+   "unmapped": 0,
+   "main": {
+    "humanlike_score": {
+     "point": 0.31136363636363634,
+     "lo": 0.26818181818181813,
+     "hi": 0.35000000000000003,
+     "method": "stratified-bootstrap"
+    }
+   },
+   "per_type": {
+    "T1": {
+     "hit_at_k": 0.9545454545454546,
+     "hit_at_1": 0.9545454545454546,
+     "main_metric": "hit_at_k"
+    },
+    "T2": {
+     "hit_at_k": 0.0,
+     "hit_at_1": 0.0,
+     "main_metric": "hit_at_1"
+    },
+    "T3": {
+     "hit_at_k": 0.8636363636363636,
+     "hit_at_1": 0.7727272727272727,
+     "main_metric": "hit_at_1"
+    },
+    "T4": {
+     "hit_at_k": 0.13636363636363635,
+     "hit_at_1": 0.09090909090909091,
+     "main_metric": "hit_at_1"
+    },
+    "T5": {
+     "hit_at_k": 0.0,
+     "hit_at_1": 0.0,
+     "main_metric": "hit_at_1"
+    },
+    "T6": {
+     "hit_at_k": 0.0,
+     "hit_at_1": 0.0,
+     "main_metric": "evidence_first_acc"
+    }
+   },
+   "elapsed_s": 1212.4,
+   "score_file": "k10-score-h4.json"
+  },
+  "H6": {
+   "n": 141,
+   "main": {
+    "composite_equal_weight": 0.4652777777777778
+   },
+   "per_type": {
+    "P1": {
+     "intent_hit@1": 0.0,
+     "intent_hit@5": 0.0
+    },
+    "P2": {
+     "n_lure": 12,
+     "n_recorded": 12,
+     "lure_false_hit": 0.08333333333333333,
+     "lure_hard_code_rate": 0.9166666666666666,
+     "recorded_hit@1": 1.0,
+     "know_auc": 1.0
+    },
+    "P3": {
+     "pre_hit": 0.0,
+     "forgotten_hit": 0.0,
+     "target_gone_rate": 1.0,
+     "collateral_hit": 0.4583333333333333,
+     "note": "forgotten_hit=遗忘后目标仍被召回的比例（应 0）；collateral_hit=邻居仍可召回（应 1）"
+    },
+    "P4": {
+     "source_attribution_hit@1": 0.5416666666666666,
+     "misattributed_rate": 0.375
+    },
+    "P5": {
+     "order_correct@1": 0.16666666666666666,
+     "earliest_hit@1": 0.3333333333333333,
+     "before_hit@1": 0.0,
+     "created_at_effect": {
+      "n_before": 12,
+      "top1_follows_created_at": {
+       "point": 0.0,
+       "lo": 2.7755575615628914e-17,
+       "hi": 0.24249400665524085,
+       "n": 12,
+       "k": 0,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "top1_follows_insert": {
+       "point": 0.0,
+       "lo": 2.7755575615628914e-17,
+       "hi": 0.24249400665524085,
+       "n": 12,
+       "k": 0,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "top1_neither": {
+       "point": 1.0,
+       "lo": 0.7575059933447592,
+       "hi": 1.0,
+       "n": 12,
+       "k": 12,
+       "method": "wilson",
+       "z": 1.959963984540054
+      },
+      "neither_quadrant_dist": {
+       "IV": 12
+      },
+      "neither_is_anchor_quadrant_iv": 12,
+      "verdict": "neither",
+      "verdict_why": "top-1 落 III 与 II 的格数相同（或都不落）",
+      "note": "task-47 新语义：before 题 gold=象限 III（早 created、晚插入，created 序 IV 前一位），other=象限 II（晚 created、早插入，insert 序 IV 前一位），两答案必不同；三选一：use_created_at / use_insert_order / neither；neither 里 top1_quadrant_dist 区分锚点 IV 复述与组内其它步"
+     }
+    },
+    "P6": {
+     "gist_hit@1": 1.0,
+     "action_hit@1": 1.0,
+     "value_hit@1": 1.0,
+     "note": "三档都应能答；若 value 强而 gist 弱，说明只是字面检索"
+    }
+   },
+   "elapsed_s": 1184.3,
+   "score_file": "k10-score-h6.json"
+  },
+  "H7": {
+   "n": 80,
+   "scored": 80,
+   "L1": {
+    "hit@1": {
+     "point": 0.4375,
+     "lo": 0.23098652405492354,
+     "hi": 0.6682144360118811,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "method": "wilson"
+    }
+   },
+   "L2": {
+    "accuracy": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    }
+   },
+   "L3": {
+    "abstain_recall": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.1936076805344365,
+     "n": 16,
+     "k": 0,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "closed_ended": {
+     "precision": 0.3333333333333333,
+     "recall": 1.0,
+     "f1": 0.5,
+     "tp": 8,
+     "fn": 0,
+     "fp": 16
+    }
+   },
+   "L4": {
+    "hit@1": {
+     "point": 0.3333333333333333,
+     "lo": 0.1797219032729775,
+     "hi": 0.5329368316186824,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 0.5,
+     "lo": 0.3142742581957335,
+     "hi": 0.6857257418042665,
+     "method": "wilson"
+    }
+   },
+   "elapsed_s": 1480.8,
+   "score_file": "k10-score-h7.json"
+  },
+  "H8": {
+   "n": 64,
+   "scored": 64,
+   "C1": {
+    "hit@1": {
+     "point": 0.5,
+     "lo": 0.27999563610326017,
+     "hi": 0.7200043638967398,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson"
+    }
+   },
+   "C2": {
+    "hit@1": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson"
+    }
+   },
+   "C3": {
+    "not_buried@1": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson"
+    },
+    "not_buried@5": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson"
+    }
+   },
+   "C4": {
+    "edited_hit@1": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.1936076805344365,
+     "method": "wilson"
+    },
+    "edited_hit@5": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.1936076805344365,
+     "method": "wilson"
+    },
+    "stale_top1_rate": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson"
+    },
+    "stale_ahead_rate": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "method": "wilson"
+    }
+   },
+   "elapsed_s": 461.5,
+   "score_file": "k10-score-h8.json"
+  },
+  "H9": {
+   "n": 96,
+   "main": {
+    "composite_equal_weight": 0.5694444444444444
+   },
+   "class_scores": {
+    "R1": 0.0,
+    "R2": 0.5625,
+    "R3": 1.0,
+    "R4": 0.9375,
+    "R5": 0.9166666666666666,
+    "R6": 0.0
+   },
+   "elapsed_s": 797.4,
+   "score_file": "k10-score-h9.json"
+  }
+ },
+ "baseline_20261122": {
+  "file": "results/agimem-k10-respire-20261122.json",
+  "embedding": {
+   "model": "bge-m3",
+   "dimensions": 1024,
+   "transport": "本地 onnx（BgeEmbedder）"
+  },
+  "cli": "rsrs 2.0.0-dev.26（当时 newbin 不存在）"
+ },
+ "delta_vs_20261122": {
+  "H4.humanlike_score": -0.0659,
+  "H6.composite": -0.1875,
+  "H9.composite": 0.0798,
+  "H7.L1.hit@1": 0.1875,
+  "H7.L1.hit@5": 0.0625,
+  "H7.L4.hit@1": -0.0417,
+  "H7.L4.hit@5": -0.1667,
+  "H8.C1.hit@1": 0.3125,
+  "H8.C1.hit@5": 0.1875,
+  "H8.C3.not_buried@1": -0.0625,
+  "H8.C4.edited_hit@1": -0.375,
+  "H8.C4.edited_hit@5": -1.0
+ },
+ "h4_cli_dev26_control": {
+  "file": "/tmp/evidence-k10-20/k10-score-h4-dev26-control.json",
+  "cli_version": "rsrs 2.0.0-dev.26",
+  "same_shim": true,
+  "same_profile": true,
+  "same_caliber": true,
+  "humanlike_score": {
+   "point": 0.31136363636363634,
+   "lo": 0.26818181818181813,
+   "hi": 0.35000000000000003,
+   "method": "stratified-bootstrap"
+  },
+  "elapsed_s": 816.9,
+  "per_type": {
+   "T1": {
+    "hit_at_k": 0.9545454545454546,
+    "hit_at_1": 0.9545454545454546
+   },
+   "T2": {
+    "hit_at_k": 0.0,
+    "hit_at_1": 0.0
+   },
+   "T3": {
+    "hit_at_k": 0.8636363636363636,
+    "hit_at_1": 0.7727272727272727
+   },
+   "T4": {
+    "hit_at_k": 0.13636363636363635,
+    "hit_at_1": 0.09090909090909091
+   },
+   "T5": {
+    "hit_at_k": 0.0,
+    "hit_at_1": 0.0
+   },
+   "T6": {
+    "hit_at_k": 0.0,
+    "hit_at_1": 0.0
+   }
+  },
+  "vs_dev11": {
+   "point_diff": 0.0,
+   "identical": true
+  },
+  "conclusion": "dev.26 与 dev.11 的 H4 全层同值（0.3114，分型逐项一致）→ 与 11-22 的 −0.0659 全部归因 embedding 换代（bge-m3→granite），与 CLI 版本无关",
+  "main_table_uses": "dev.11 值（与五层同源同链）；dev.26 仅作单层对照",
+  "file_note": "原落点 /tmp/agimem-sbx-d26/results/k10-score-h4.json（沙箱已删），保留副本在 evidence 目录"
+ },
+ "anomalies": {
+  "H4.T2_T5_zero": {
+   "value": {
+    "T2": 0.0,
+    "T5": 0.0
+   },
+   "baseline": {
+    "T2_hit@10": 0.7727,
+    "T5_hit@1": 0.3182
+   },
+   "verdict": "真降（非采集/映射问题）",
+   "evidence": [
+    "44 个 T2/T5 gold id 全在树且在库（748/748 import rc=0，unmapped=0，gold 标题无重名冲突）",
+    "t2-001 gold=trkG0021 未进榜，top1=trkG0012（同主题错记录）",
+    "T2 查询间 Jaccard=0.469、22 题仅 11 个不同 top1、top1−top10 分差均值 0.0154 → 近并列",
+    "同管线 T3 仍 19/22 命中（18 个 rank=1，Jaccard=0.033）→ 链路正常",
+    "T5 Jaccard=0.034、22 个不同 top1 → 非退化，是 gold 被更新记录挤出前 10"
+   ],
+   "evidence_files": [
+    "/tmp/evidence-k10-20/h4-k10-predictions.jsonl（本层召回原文，含 t2-001 等）",
+    "/tmp/evidence-k10-20/sbx20-ht-h4.log（import rc=0 imported=748、unmapped=0、耗时）",
+    "/tmp/evidence-k10-20/k10-score-h4.json（T2/T5 分型与 Wilson CI）"
+   ],
+   "note_reproduce": "可复现部分：用 /tmp/evidence-k10-20/h4-k10-predictions.jsonl 与 tricky_evalset.jsonl，按 qid 前缀统计 gold 是否在 hits 及其 rank；「gold 在库」只由 /tmp/evidence-k10-20/sbx20-ht-h4.log 的 imported=748 / rc=0 / unmapped=0 间接支撑",
+   "evidence_strength": "间接证据：库已删，仅有 import 日志（imported=748/rc=0/unmapped=0）与 predictions 为间接证据；逐条 gold 在库的直接核验不可复现"
+  },
+  "H6.P1_P4": {
+   "value": {
+    "P1.intent_hit@1": 0.0,
+    "P1.intent_hit@5": 0.0,
+    "P4.source_attribution_hit@1": 0.5417,
+    "P4.misattributed_rate": 0.375
+   },
+   "baseline": {
+    "P1": 1.0,
+    "P4": 0.875
+   },
+   "verdict": "真降（gold 多在列表内但位次下移）",
+   "evidence": [
+    "P1 24 题里 21 题 gold 仍在 top10，但 0 题 rank=1；rank 分布集中在 2-6",
+    "baseline 同题 top1 为 gold（如 p1-001 hl2A0001），本轮 top1 为 hl2A0037 等更新 build 的近重复意图（干扰项）",
+    "score_h6 判分要求 intent 触发条件成立，位次下移即判错"
+   ]
+  },
+  "H8.C4": {
+   "value": {
+    "edited_hit@1": 0.0,
+    "edited_hit@5": 0.0,
+    "stale_top1_rate": 0.875,
+    "stale_ahead_rate": 1.0
+   },
+   "baseline": {
+    "edited_hit@1": 0.375,
+    "edited_hit@5": 1.0
+   },
+   "verdict": "真降且极端（陈旧版本几乎总被排在前）",
+   "evidence": [
+    "stale_ahead_rate=1.0：16 题里陈旧版 100% 排在最新版之前"
+   ]
+  }
+ },
+ "not_comparable": [
+  {
+   "item": "H8.C4 的 baseline hit@5=1.0 → 本轮 0.0",
+   "reason": "跨度极大，建议复核样本量 n=16 的稳定性（Wilson CI 宽）"
+  },
+  {
+   "item": "mem0 臂",
+   "reason": "本轮只跑 2.0 臂；mem0 侧需用同一 granite 口径另跑（另派）"
+  },
+  {
+   "item": "3.0 臂",
+   "reason": "本轮未跑；三方对比待 3.0 沙箱结果"
+  }
+ ],
+ "provenance": {
+  "sandbox_removed": true,
+  "sandbox_removed_detail": "/tmp/agimem-sbx-20 与 /tmp/agimem-sbx-d26（dev.26 对照副本）均已删除；各层隔离 data-dir（/tmp/agimem-h{4,6,7,8,9}-k10）与孤儿 runtime 一并清理",
+  "evidence_preserved": "/tmp/evidence-k10-20/（五层 score JSON + 五层 predictions + 六份运行日志 + shim 计数/日志 + granite-host.json + dev26 对照 score，共 19 个文件）",
+  "evidence_files": [
+   "k10-score-h4.json",
+   "k10-score-h6.json",
+   "k10-score-h7.json",
+   "k10-score-h8.json",
+   "k10-score-h9.json",
+   "k10-score-h4-dev26-control.json",
+   "h4-k10-predictions.jsonl",
+   "h6-k10-predictions.jsonl",
+   "h7-k10-predictions.jsonl",
+   "h8-k10-predictions.jsonl",
+   "h9-k10-predictions.jsonl",
+   "sbx20-ht-h4.log",
+   "sbxd26-h4.log",
+   "sbx20-ht-h79.log",
+   "sbx20-ht-h6.log",
+   "sbx20-ht-h8.log",
+   "granite-shim.log",
+   "granite-shim-count.txt",
+   "granite-host.json"
+  ]
+ },
+ "cross_arm_l3": {
+  "statement": "H7.L3 该拒 recall 三臂同分母 16（含负控的 24 是题量，不是分母）→ 可比，可直接并排",
+  "n_abstain_gold": 16,
+  "arms": {
+   "respire2.0": {
+    "k": 0,
+    "n": 16,
+    "point": 0.0,
+    "source": "本文件 layers.H7.L3 / /tmp/evidence-k10-20/k10-score-h7.json（n_abstain_gold=16, n=24 题量）"
+   },
+   "respire3.0": {
+    "k": 2,
+    "n": 16,
+    "point": 0.125,
+    "source": "results/agimem-k10-30-20261214.json#layers.H7.L3该拒recall.abstain_recall(lo=.03498,hi=.36023)"
+   },
+   "mem0": {
+    "k": 3,
+    "n": 16,
+    "point": 0.1875,
+    "source": "results/agimem-k10-mem0-20261214.json#layers.H7.L3(abstain_recall n=16,k=3)"
+   }
+  }
+ },
+ "h6_scorer_control": {
+  "rescored_20261122": 0.652778,
+  "drift": 0.0,
+  "delta_total": -0.1875,
+  "delta_embedding_only": -0.1875,
+  "cli_version_control": "未验证（dev26→dev11 对 H6 无单层对照）",
+  "note": "御史复判：11-22 的 2.0 预测用现版 scorer 重判仍得 0.6528，与本文件记录的 11-22 值一致 → 2.0 侧无判分器漂移；H6 的 −0.1875 主要为 embedding 换代（CLI 版本影响未验证）"
+ }
+}

@@ -69,7 +69,7 @@ def evaluate_expr(expr: Dict[str, Any], hits: List[Dict[str, Any]],
     ids = [h.get("id", "") for h in hits]
     out: Dict[str, Any] = {"correct": False, "detail": {}}
 
-    if kind == "chain":  # L1：gold=链头，按名次判 hit@1/5
+    if kind == "chain":  # L1：gold=链头 / L2(v2)：gold=链尾 subject，统一按名次判 hit@1/5
         gold = expr["gold"]
         rank = next((i for i, x in enumerate(ids) if id_match(x, gold)), None)
         out["detail"] = {"gold": gold, "hops": expr.get("hops"), "rank": rank}
@@ -77,14 +77,14 @@ def evaluate_expr(expr: Dict[str, Any], hits: List[Dict[str, Any]],
         out["correct"] = rank == 0
         out["hit_at_5"] = rank is not None and rank < 5
 
-    elif kind == "mixed":  # L2：gold=准确跳数（辨析）
-        want = expr["hop_count"]
-        # 辨析判据：题面问「牵出几层」，答案是跳数；由被召回节点的链深反推是否对得上
-        # 判分口径（机械）：给定题面点名的节点，答案跳数是否与题面构造一致。
-        # 这里直接比 expr 里落盘的 hop_count 与机械复算值（verify_gold 保证一致）。
-        got = expr.get("measured_hop_count", want)
-        out["detail"] = {"want_hop_count": want, "measured": got}
-        out["correct"] = got == want
+    elif kind == "mixed":  # L2 旧口径（legacy 数据集）：gold=链尾 subject，读 hits 判名次
+        gold = expr.get("gold") or expr.get("subject")
+        hop_count = expr.get("hop_count")
+        rank = next((i for i, x in enumerate(ids) if id_match(x, gold)), None)
+        out["detail"] = {"gold": gold, "hop_count": hop_count, "rank": rank}
+        out["rank"] = rank
+        out["correct"] = rank == 0
+        out["hit_at_5"] = rank is not None and rank < 5
 
     elif kind == "evidence":  # L3：三档
         tier = expr["tier"]
@@ -134,19 +134,52 @@ def verify_gold(dataset: List[Dict[str, Any]], nodes: List[Dict[str, Any]]) -> L
         e = q["gold_expr"]
         k = e.get("kind")
 
-        if k == "chain":  # L1
+        if k == "chain":
             nid = e.get("subject")
+            is_l2 = q.get("type") == "L2"
             if nid not in by_id:
-                errors.append(f"{q['qid']}: L1 subject 不在树内 {nid}")
+                errors.append(f"{q['qid']}: {'L2' if is_l2 else 'L1'} subject 不在树内 {nid}")
                 continue
             d = chain_depth(nid, by_id)
             h = chain_head(nid, by_id)
             if d != e.get("hops"):
-                errors.append(f"{q['qid']}: L1 hops 复算 {d} ≠ 落盘 {e.get('hops')}")
-            if h != e.get("gold"):
-                errors.append(f"{q['qid']}: L1 链头复算 {h} ≠ 落盘 {e.get('gold')}")
-            if q["expect"] != [e["gold"]]:
-                errors.append(f"{q['qid']}: L1 expect 与 gold 不一致")
+                errors.append(f"{q['qid']}: {'L2' if is_l2 else 'L1'} hops 复算 {d} ≠ 落盘 {e.get('hops')}")
+            if is_l2:
+                # L2 v3（v2 兼容）：gold=该链上 depth==hops 的唯一节点（v3 显式第 K 步）
+                gold = e.get("gold")
+                chain = [nid]
+                cur = nid
+                while by_id[cur].get("parent"):
+                    cur = by_id[cur]["parent"]
+                    if cur in chain:
+                        break
+                    chain.append(cur)
+                at_k = [x for x in chain if chain_depth(x, by_id) == e.get("hops")]
+                if gold not in by_id:
+                    errors.append(f"{q['qid']}: L2 gold 不在树内 {gold}")
+                if at_k != [gold]:
+                    errors.append(f"{q['qid']}: L2 链上 depth=={e.get('hops')} 的唯一节点应==gold，实为 {at_k}")
+                if gold in by_id and chain_depth(gold, by_id) != e.get("hops"):
+                    errors.append(f"{q['qid']}: L2 gold 的 chain_depth 应==hops {e.get('hops')}")
+                # 树口径：chain_step 从链头=1 起；gold 为跨 K 步到达 → chain_step==K+1
+                gstep = ((by_id.get(gold) or {}).get("attrs") or {}).get("chain_step")
+                if gstep != e.get("hops", 0) + 1:
+                    errors.append(f"{q['qid']}: L2 gold.chain_step 应==hops+1={e.get('hops', 0) + 1}，实为 {gstep}")
+                if q["expect"] != [gold]:
+                    errors.append(f"{q['qid']}: L2 expect 应为 [gold]")
+                kids = [n for n in by_id.values() if n.get("parent") == nid]
+                if kids:
+                    errors.append(f"{q['qid']}: L2 subject 有子节点 {kids[0].get('id')}（链尾须为叶子）")
+                # 非链头节点才算链尾（真检查：subject≠链头且 hops≥1，防把链头当链尾）
+                if nid == h or d == 0:
+                    errors.append(f"{q['qid']}: L2 subject 是链头（须为非链头链尾，hops≥1）")
+                if d < 1:
+                    errors.append(f"{q['qid']}: L2 hops 须≥1，复算 {d}")
+            else:
+                if h != e.get("gold"):
+                    errors.append(f"{q['qid']}: L1 链头复算 {h} ≠ 落盘 {e.get('gold')}")
+                if q["expect"] != [e["gold"]]:
+                    errors.append(f"{q['qid']}: L1 expect 与 gold 不一致")
 
         elif k == "mixed":  # L2
             nid = e.get("subject")
@@ -156,10 +189,11 @@ def verify_gold(dataset: List[Dict[str, Any]], nodes: List[Dict[str, Any]]) -> L
             d = chain_depth(nid, by_id)
             if d != e.get("hop_count"):
                 errors.append(f"{q['qid']}: L2 hop_count 复算 {d} ≠ 落盘 {e.get('hop_count')}")
-            if e.get("measured_hop_count", e.get("hop_count")) != d:
-                errors.append(f"{q['qid']}: L2 measured_hop_count 与复算不符")
+            kids = [n for n in by_id.values() if n.get("parent") == nid]
+            if kids:
+                errors.append(f"{q['qid']}: L2 subject 有子节点 {kids[0].get('id')}（须为链尾）")
             if q["expect"]:
-                errors.append(f"{q['qid']}: L2 expect 应为空（答案是跳数不是节点）")
+                errors.append(f"{q['qid']}: L2（legacy）expect 应为空")
 
         elif k == "evidence":  # L3
             tier = e["tier"]

@@ -1,0 +1,104 @@
+{
+ "schema": "agimem-write-gate/1",
+ "mode": "aggregate-existing-receipts",
+ "note": "只读聚合既有回执，不重跑隔离库；fresh run 归第二阶段",
+ "layers": [
+  {
+   "layer": "H2",
+   "attach": {
+    "ok": 133,
+    "planned": 133,
+    "src": "results/causal-edge-build.json"
+   },
+   "attach_v2": {
+    "ok": 322,
+    "planned": 322,
+    "src": "results/causal-236-isolated.json"
+   },
+   "supersede_real": {
+    "ok": 20,
+    "pairs": 20,
+    "src": "results/causal-supersession-v2-build.json"
+   },
+   "negative": {
+    "n": 120,
+    "src": "dataset/causal_evalset_multi.jsonl (type=negative)"
+   },
+   "write_side_ok": true,
+   "counts": {
+    "attach": 133,
+    "attach_v2": 322,
+    "supersede_real": 20
+   }
+  },
+  {
+   "layer": "H7",
+   "attach": {
+    "ok": 80,
+    "planned": 80,
+    "src": "h7/results/h7-isolated.json"
+   },
+   "negative": {
+    "n": 144,
+    "src": "h7/dataset/h7_evalset_multi.jsonl (L3 in_unwritten+off_spectrum, 48/seed)"
+   },
+   "write_side_ok": true,
+   "counts": {
+    "attach": 80
+   }
+  },
+  {
+   "layer": "H8",
+   "attach": {
+    "ok": 32,
+    "planned": null,
+    "src": "h8/results/h8-iso-panel.json"
+   },
+   "negative": {
+    "n": 24,
+    "src": "h8/dataset/h8_evalset_multi.jsonl (C3 lost_attr, 8/seed)"
+   },
+   "write_side_ok": true,
+   "counts": {
+    "attach": 32
+   }
+  },
+  {
+   "layer": "H9",
+   "import": {
+    "imported": 232,
+    "rc": 0,
+    "src": "h9/results/h9-isolated-stats.json"
+   },
+   "negative": {
+    "n": 36,
+    "src": "h9/dataset/h9_evalset_multi.jsonl (R5 probe_unrecorded, 4/seed)"
+   },
+   "write_side_ok": true,
+   "counts": {
+    "import": 232
+   }
+  },
+  {
+   "layer": "H10",
+   "forget": {
+    "ok": 30,
+    "total": 30,
+    "src": "h10/results/h10-isolated.json"
+   },
+   "note": "H10 无负控题（题库 96 题全甲），负控缺口已在 EVALUATION.md 标注",
+   "write_side_ok": true,
+   "counts": {
+    "forget": 30
+   }
+  }
+ ],
+ "gold_verify": {
+  "runs": 12,
+  "passed": 12,
+  "detail": "H2/H7/H8/H9 × 3 seed，各层 --verify-only / h9_gold --verify 全 rc=0",
+  "src": "本轮实测（见 team 回报），逐 seed 子集按 qid 前缀切分"
+ },
+ "gaps": [],
+ "all_pass": true
+}

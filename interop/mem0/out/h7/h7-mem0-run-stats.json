@@ -1,0 +1,316 @@
+{
+ "schema": "agimem-mem0-run/1",
+ "layer": "h7",
+ "system": "mem0 + chroma + 本地 bge-m3 ONNX（quantized / CLS / L2 / 512）",
+ "arm": {
+  "infer": false,
+  "top_k": 20,
+  "user_id": "h7",
+  "store": "/tmp/agimem-mem0/h7"
+ },
+ "embed_text_template": "f\"标题:{title} 标签:{' '.join(tags)} 内容:{content[:400]}\"（F5 冻结，对齐 engine.rs:234，2026-11-21 由旧「title｜id+正文+尾注」模板改齐，旧模板违反 F5）",
+ "embed_text_example": "标题:订单服务上线链路第1环：预发健康检查首现抖动 标签:deploy chain 内容:【前因】订单服务 这次上线时，发布单先在预发跑健康检查\n【行为】随后 预发健康检查首现抖动（第 1 环）\n【后果】这一环挂进 订单服务 的链路记录",
+ "tags_source": "scenario+role（run_h7_iso.py）",
+ "nodes": 144,
+ "questions_run": 48,
+ "types_run": [
+  "L3",
+  "L4"
+ ],
+ "types_skipped": {
+  "L1": "多跳链需要 parent 边，mem0 无父子关系",
+  "L2": "链深判定依赖链结构"
+ },
+ "p3_deleted": [],
+ "p3_delete_errors": [],
+ "per_query": [
+  {
+   "qid": "q033",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q034",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q035",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q036",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q037",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q038",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q039",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q040",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q041",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q042",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q043",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q044",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q045",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q046",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q047",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q048",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q049",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q050",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q051",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q052",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q053",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q054",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q055",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q056",
+   "type": "L3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q057",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q058",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q059",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q060",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q061",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q062",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q063",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q064",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q065",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q066",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q067",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q068",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q069",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q070",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q071",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q072",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q073",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q074",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q075",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q076",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q077",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q078",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q079",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q080",
+   "type": "L4",
+   "n_raw": 20,
+   "n_hits": 20
+  }
+ ]
+}

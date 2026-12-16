@@ -1,0 +1,215 @@
+{
+ "schema": "agimem-expand-multi/1",
+ "layers": [
+  {
+   "layer": "H2",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 312,
+     "suffix_rewritten": 26,
+     "tree": "dataset/causal_tree_multi_seed20261110.json",
+     "nodes": 332
+    },
+    {
+     "seed": 20261111,
+     "n": 312,
+     "suffix_rewritten": 29,
+     "tree": "dataset/causal_tree_multi_seed20261111.json",
+     "nodes": 331
+    },
+    {
+     "seed": 20261112,
+     "n": 312,
+     "suffix_rewritten": 30,
+     "tree": "dataset/causal_tree_multi_seed20261112.json",
+     "nodes": 331
+    }
+   ],
+   "total": 936,
+   "types": {
+    "chain_ancestor": 288,
+    "chain_descendant": 288,
+    "intervention": 180,
+    "supersession": 60,
+    "negative": 120
+   },
+   "file": "dataset/causal_evalset_multi.jsonl",
+   "old_n_per_seed": 122,
+   "wilson_halfwidth_pp": {
+    "old": 8.7,
+    "new_per_seed": 5.5,
+    "new_3seed": 3.2,
+    "note": "p=0.5 最坏情形"
+   }
+  },
+  {
+   "layer": "H7",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 240,
+     "nodes": 432,
+     "suffix_rewritten": 48,
+     "tree": "h7/dataset/h7_tree_multi_seed20261110.json"
+    },
+    {
+     "seed": 20261111,
+     "n": 240,
+     "nodes": 432,
+     "suffix_rewritten": 48,
+     "tree": "h7/dataset/h7_tree_multi_seed20261111.json"
+    },
+    {
+     "seed": 20261112,
+     "n": 240,
+     "nodes": 432,
+     "suffix_rewritten": 48,
+     "tree": "h7/dataset/h7_tree_multi_seed20261112.json"
+    }
+   ],
+   "total": 720,
+   "types": {
+    "L1": 144,
+    "L2": 144,
+    "L3": 216,
+    "L4": 216
+   },
+   "file": "h7/dataset/h7_evalset_multi.jsonl",
+   "old_n_per_seed": 80,
+   "wilson_halfwidth_pp": {
+    "old": 10.7,
+    "new_per_seed": 6.3,
+    "new_3seed": 3.6,
+    "note": "p=0.5 最坏情形"
+   }
+  },
+  {
+   "layer": "H8",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 200,
+     "nodes": 576,
+     "suffix_rewritten": 24,
+     "tree": "h8/dataset/h8_tree_multi_seed20261110.json"
+    },
+    {
+     "seed": 20261111,
+     "n": 200,
+     "nodes": 576,
+     "suffix_rewritten": 24,
+     "tree": "h8/dataset/h8_tree_multi_seed20261111.json"
+    },
+    {
+     "seed": 20261112,
+     "n": 200,
+     "nodes": 576,
+     "suffix_rewritten": 24,
+     "tree": "h8/dataset/h8_tree_multi_seed20261112.json"
+    }
+   ],
+   "total": 600,
+   "types": {
+    "C1": 144,
+    "C2": 144,
+    "C3": 168,
+    "C4": 144
+   },
+   "file": "h8/dataset/h8_evalset_multi.jsonl",
+   "old_n_per_seed": 64,
+   "wilson_halfwidth_pp": {
+    "old": 11.9,
+    "new_per_seed": 6.9,
+    "new_3seed": 4.0,
+    "note": "p=0.5 最坏情形"
+   }
+  },
+  {
+   "layer": "H9",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 288,
+     "nodes": 696,
+     "suffix_rewritten": 89,
+     "tree": "h9/dataset/h9_tree_multi_seed20261110.json"
+    },
+    {
+     "seed": 20261111,
+     "n": 288,
+     "nodes": 696,
+     "suffix_rewritten": 89,
+     "tree": "h9/dataset/h9_tree_multi_seed20261111.json"
+    },
+    {
+     "seed": 20261112,
+     "n": 288,
+     "nodes": 696,
+     "suffix_rewritten": 89,
+     "tree": "h9/dataset/h9_tree_multi_seed20261112.json"
+    }
+   ],
+   "total": 864,
+   "types": {
+    "R1": 144,
+    "R2": 144,
+    "R3": 144,
+    "R4": 144,
+    "R5": 144,
+    "R6": 144
+   },
+   "file": "h9/dataset/h9_evalset_multi.jsonl",
+   "old_n_per_seed": 96,
+   "wilson_halfwidth_pp": {
+    "old": 9.8,
+    "new_per_seed": 5.7,
+    "new_3seed": 3.3,
+    "note": "p=0.5 最坏情形"
+   }
+  }
+ ],
+ "coverage_matrix": {
+  "language": "zh only（本四层全中文题面，i18n/多语言维度归 H5，未在本阶段扩展）",
+  "note": "能力×难度矩阵见各层 types 与 per-class 分布；语言维度如实标未覆盖"
+ },
+ "cross_seed_query_duplication": {
+  "H2": "534/936 unique (57%)",
+  "H7": "240/720 (33%)",
+  "H8": "200/600 (33%)",
+  "H9": "288/864 (33%)",
+  "note": "qid 前缀 s{seed}_ 保证可 join；跨 seed 题面文本会重复（后缀去重只在 seed 内生效），独立题面数=每 seed 题量"
+ },
+ "gold_verify": {
+  "runs": 12,
+  "passed": 12,
+  "detail": "H2/H7/H8/H9 × 3 seed 全 rc=0（--verify-only / h9_gold --verify）"
+ },
+ "negative_control": {
+  "H2": "120 (40/seed)",
+  "H7": "144 (48/seed, L3 in_unwritten+off_spectrum)",
+  "H8": "24 (8/seed, C3 lost_attr, 本轮新增)",
+  "H9": "36 (12/seed, R5 probe_unrecorded)",
+  "H10": "0（题库无负控，已在 EVALUATION.md 标注）"
+ }
+}

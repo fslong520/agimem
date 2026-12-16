@@ -1,0 +1,291 @@
+{
+ "schema": "agimem-k10-20-h7v4/1",
+ "generated_at": "2026-12-16T14:58:03+08:00",
+ "task": "2.0 臂 H7 v4 重跑（granite-311m-r2/768，host_transport，独立沙箱，k10）；v3 结果已被 v4 取代（L2 被 abstain OOV 清空）",
+ "arm": {
+  "side": "respire 2.0 CLI/runtime",
+  "sandbox": "原沙箱 /tmp/agimem-sbx-20c 已清理（cp -a 副本，AGI 指副本）；证据/复核材料保留在 /tmp/evidence-k10-20c/",
+  "port": 16544,
+  "isolation": "独立 /tmp/agimem-h7-k10 + 端口 16544 + RSRS_ABLATE=hot + bin/模型 copytree（禁 symlink）",
+  "cli": "rsrs 2.0.0-dev.11（sandbox newbin 优先链）",
+  "installed_cli": "rsrs 2.0.0-dev.26（~/.rsrs/bin/rsrs）",
+  "runtime": "2.0.0-dev.31 映像 exe_sha c6a520f1",
+  "live_15179_writes": 0,
+  "sandbox_removed": true
+ },
+ "embedding": {
+  "model": "granite-311m-r2",
+  "dimensions": 768,
+  "pooling": "cls",
+  "normalize": true,
+  "backend": "host_transport",
+  "endpoint": "http://127.0.0.1:16599/v1/embeddings",
+  "catalog_active_model": "granite-311m-r2",
+  "catalog_generation": "85e757ab5a7c",
+  "catalog_source": "rsrs model catalog --json（隔离库内；日志 /tmp/evidence-k10-20c/sbx20c-h7v4.log）",
+  "shim": {
+   "file": "/tmp/evidence-k10-20c/granite-shim.py",
+   "upstream": "http://127.0.0.1:15180/embed",
+   "requests_total": 237,
+   "cosine_direct_vs_shim": 1.0,
+   "input_rule": "input 必须恰 1 条"
+  }
+ },
+ "dataset": {
+  "file": "h7/dataset/h7_evalset_l2v4.jsonl",
+  "sha256": "3bf8ea0082d25306ad64a0f0faa8e7287a22326167c61ddc524bc72cdfe9ad5b",
+  "n": 80,
+  "l2_definition": "v4：题面『…的链路（第 N 号链）第 {hops+1} 环是哪条记录？』（树内标签、无 OOV 新词）；gold=链尾（depth=hops、chain_step=hops+1）",
+  "prev_v3_superseded": "v3 L2 被 3.0 abstain 闸门 OOV 清空 16/16（题面含 OOV 词 链头/跨），v4 取代；v1/v2/v3 文件未动"
+ },
+ "scorer": {
+  "script": "h7/score_h7.py",
+  "sha256": "8ac01384b6133d1bd21b03a34764e49358c9c04f3d3f387e72d4f64e84a23764",
+  "gold_lib": "h7/h7_gold.py",
+  "gold_sha256": "b9be49dd27f987be09ddad25ec27e5170b50a9a251a903cfd9a3a0aed2e584fd",
+  "invoke": "score_h7.py --predictions <pred> --dataset h7/dataset/h7_evalset_l2v4.jsonl --topk 10 --json"
+ },
+ "caliber": {
+  "recall": "rsrs recall --limit 10（avg_hits=10.0, unmapped=0）",
+  "score_topk": 10,
+  "fusion_env": "仅 RSRS_ABLATE=hot，未设 RSRS_RECALL_*/融合参数",
+  "attach": "80/80 ok（mapped=144）"
+ },
+ "run": {
+  "command": "cd /tmp/agimem-sbx-20c && python3 k10_collect.py --layers h7",
+  "rc": 0,
+  "ok": true,
+  "elapsed_total_s": 613.9,
+  "phases_s": {
+   "index_wait": 85.8,
+   "recall": 200.0,
+   "attach_ok": 80
+  },
+  "n": 80,
+  "avg_hits": 10.0,
+  "unmapped": 0,
+  "pred_file_in_sandbox": "原 /tmp/agimem-sbx-20c/h7/results/h7-k10-predictions.jsonl（已随沙箱清理）；证据副本见 pred_evidence_file",
+  "command_note": "原跑于 /tmp/agimem-sbx-20c（已清理）；复核用 /tmp/evidence-k10-20c/ 下 predictions + dataset h7_evalset_l2v4.jsonl 重跑 score_h7",
+  "pred_evidence_file": "/tmp/evidence-k10-20c/h7-k10-predictions.jsonl"
+ },
+ "metrics": {
+  "n_total": 80,
+  "scored": 80,
+  "distribution": {
+   "L1": 16,
+   "L2": 16,
+   "L3": 24,
+   "L4": 24
+  },
+  "topk": {
+   "topk": 10
+  },
+  "L1": {
+   "hit@1": {
+    "point": 0.4375,
+    "lo": 0.23098652405492354,
+    "hi": 0.6682144360118811,
+    "method": "wilson",
+    "n": 16,
+    "k": 7
+   },
+   "hit@5": {
+    "point": 0.9375,
+    "lo": 0.7167126242970107,
+    "hi": 0.9888806552353576,
+    "method": "wilson",
+    "n": 16,
+    "k": 15
+   }
+  },
+  "L2": {
+   "hit@1": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.1936076805344365,
+    "method": "wilson",
+    "n": 16,
+    "k": 0
+   },
+   "hit@5": {
+    "point": 0.625,
+    "lo": 0.38641040545502714,
+    "hi": 0.8151876744113636,
+    "method": "wilson",
+    "n": 16,
+    "k": 10
+   },
+   "hop2": {
+    "n": 8,
+    "hit@1": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.32440756488388023,
+     "method": "wilson",
+     "n": 8,
+     "k": 0
+    },
+    "hit@5": {
+     "point": 0.75,
+     "lo": 0.40927543031016883,
+     "hi": 0.9285207872478909,
+     "method": "wilson",
+     "n": 8,
+     "k": 6
+    }
+   },
+   "hop3": {
+    "n": 8,
+    "hit@1": {
+     "point": 0.0,
+     "lo": 0.0,
+     "hi": 0.32440756488388023,
+     "method": "wilson",
+     "n": 8,
+     "k": 0
+    },
+    "hit@5": {
+     "point": 0.5,
+     "lo": 0.21521606221387757,
+     "hi": 0.7847839377861224,
+     "method": "wilson",
+     "n": 8,
+     "k": 4
+    }
+   }
+  },
+  "L3": {
+   "abstain_precision": {
+    "point": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "k": 0
+   },
+   "abstain_recall": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.1936076805344365,
+    "method": "wilson",
+    "n": 16,
+    "k": 0
+   },
+   "closed_ended": {
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "f1": 0.5,
+    "tp": 8,
+    "fn": 0,
+    "fp": 16
+   },
+   "by_tier": {
+    "answered": {
+     "n": 8,
+     "accuracy": {
+      "point": 1.0,
+      "lo": 0.6755924351161198,
+      "hi": 1.0,
+      "method": "wilson",
+      "n": 8,
+      "k": 8
+     }
+    },
+    "in_unwritten": {
+     "n": 8,
+     "accuracy": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.32440756488388023,
+      "method": "wilson",
+      "n": 8,
+      "k": 0
+     }
+    },
+    "off_spectrum": {
+     "n": 8,
+     "accuracy": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.32440756488388023,
+      "method": "wilson",
+      "n": 8,
+      "k": 0
+     }
+    }
+   },
+   "note": "abstain_precision=None 因 tp+fp=0（无判为 abstain 者），非 0"
+  },
+  "L4": {
+   "hit@1": {
+    "point": 0.3333333333333333,
+    "lo": 0.1797219032729775,
+    "hi": 0.5329368316186824,
+    "method": "wilson",
+    "n": 24,
+    "k": 8
+   },
+   "hit@5": {
+    "point": 0.5,
+    "lo": 0.3142742581957335,
+    "hi": 0.6857257418042665,
+    "method": "wilson",
+    "n": 24,
+    "k": 12
+   }
+  }
+ },
+ "evidence": {
+  "dir": "/tmp/evidence-k10-20c/",
+  "files": [
+   "granite-host.json",
+   "granite-shim-count.txt",
+   "granite-shim.log",
+   "granite-shim.py",
+   "h7-k10-predictions.jsonl",
+   "k10-collect-h7.json",
+   "k10-score-h7.json",
+   "sbx20c-h7v4.log",
+   "sbx20c-h7v4.time"
+  ]
+ },
+ "not_verified": [
+  "未跑 3.0/mem0 臂（另任务）",
+  "v4 题面的外部效度未验证（合成评测集）",
+  "abstain 零触发依赖 3.0 当前 OOV 规则；本轮 2.0 臂不过 abstain 闸门"
+ ],
+ "compare_vs_v3_values": {
+  "note": "同模型同口径（granite-311m-r2/768/host_transport/k10），仅 L2 题面 v3→v4；v3 L2 hit@1/@5=0.0/0.375，v4=0.0/0.625（L1/L3/L4 同题同分）。「v3 值」抄自本轮过渡结果（该过渡结果文件已按御史令删除），仅作对照数值保留，不引用任何已删文件。",
+  "L1_hit@1": {
+   "v3": 0.4375,
+   "v4": 0.4375
+  },
+  "L1_hit@5": {
+   "v3": 0.9375,
+   "v4": 0.9375
+  },
+  "L2_hit@1": {
+   "v3": 0.0,
+   "v4": 0.0
+  },
+  "L2_hit@5": {
+   "v3": 0.375,
+   "v4": 0.625
+  },
+  "L4_hit@1": {
+   "v3": 0.3333333333333333,
+   "v4": 0.3333333333333333
+  },
+  "L4_hit@5": {
+   "v3": 0.5,
+   "v4": 0.5
+  },
+  "L3_abstain_recall": {
+   "v3": 0.0,
+   "v4": 0.0
+  },
+  "L3_closed_f1": {
+   "v3": 0.5,
+   "v4": 0.5
+  }
+ }
+}

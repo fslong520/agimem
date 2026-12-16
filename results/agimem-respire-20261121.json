@@ -1,0 +1,690 @@
+{
+ "schema": "agimem-respire-20261121/1",
+ "system": "rsrs (respire)",
+ "suite": "agimem 主套件 M1-M3 + H1-H9",
+ "generated_at": "2026-11-21T23:43:00",
+ "scoring": {
+  "gold_caliber": "textnorm_v1",
+  "k": 5,
+  "ci": "Wilson 95% z=1.959963984540054（比例类）；H4 stratified-bootstrap reps=2000 seed=20261109；H1 overall mean±1.96se",
+  "score_all": "results/score-all-rerun-20261121.json（本轮 2026-11-21 两次复算逐位一致，f10/consistency 全 ok，无 denominator_issues）",
+  "A_B_caliber": "类人总分 A/B 口径不在本产物重算（EVALUATION.md §2.1 定稿：rsrs A=0.5856/B=0.5654），本产物只给逐层分"
+ },
+ "M": {
+  "M1": {
+   "rerun_this_round": true,
+   "n": 300,
+   "metrics": {
+    "hit@1": {
+     "point": 0.25,
+     "lo": 0.20437,
+     "hi": 0.301952,
+     "n": 300,
+     "k": 75,
+     "method": "wilson"
+    },
+    "hit@3": {
+     "point": 0.483333,
+     "lo": 0.427354,
+     "hi": 0.539734,
+     "n": 300,
+     "k": 145,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 0.633333,
+     "lo": 0.577437,
+     "hi": 0.685858,
+     "n": 300,
+     "k": 190,
+     "method": "wilson"
+    },
+    "hit@10": {
+     "point": 0.783333,
+     "lo": 0.73329,
+     "hi": 0.826212,
+     "n": 300,
+     "k": 235,
+     "method": "wilson"
+    },
+    "hit@20": {
+     "point": 0.856667,
+     "lo": 0.812499,
+     "hi": 0.891815,
+     "n": 300,
+     "k": 257,
+     "method": "wilson"
+    },
+    "mrr": 0.411952
+   },
+   "runtime_p50_s": 0.684343,
+   "runtime_p95_s": 0.776108,
+   "embedding_model": "m3",
+   "recall_mode": "fast",
+   "index_pending": "0",
+   "store_entries": 6795,
+   "report_ts": "2026-11-21T15:20:06.555570384+00:00",
+   "artifact": "results/machine-m1-rerun-20261121.raw.json",
+   "runner": "machine/run_machine.py m1_from_raw()(同函数) + rsrs bench run --save 直跑（runner wait_report 在本环境误判循环，见 incident）",
+   "caliber": "bench-recall/evalset_l2train300.jsonl（L2-train seed=20261109）topk=20；真库只读（bench 不写 query_log：跑前16862 跑后16862）；本轮 expect 用 8-char 前缀（bench CLI 现要求，语义不变）",
+   "gate_note": "硬门槛 M1 hit@20≥0.50【建议·待用户裁】：本轮 0.8567 过线（仅报数，未代裁）"
+  },
+  "M2": {
+   "rerun_this_round": false,
+   "runtime_p50_s": 1.06428,
+   "runtime_p95_s": 1.47161,
+   "e2e": {
+    "n": 300,
+    "p50": 1.3,
+    "p95": 1.934,
+    "p99": 2.453,
+    "min": 0.796,
+    "max": 6.192,
+    "mean": 1.3824,
+    "wall_total_s": 414.7,
+    "metric_unit": "s/query"
+   },
+   "throughput": {
+    "c1": {
+     "n": 300,
+     "wall_s": 343.496,
+     "qps": 0.8734
+    },
+    "c4": {
+     "n": 300,
+     "wall_s": 132.85,
+     "qps": 2.2582,
+     "per_process": [
+      {
+       "n": 75,
+       "p50_us": "1516984",
+       "p95_us": "2802099"
+      },
+      {
+       "n": 75,
+       "p50_us": "1451483",
+       "p95_us": "2543147"
+      },
+      {
+       "n": 75,
+       "p50_us": "1385504",
+       "p95_us": "2737014"
+      },
+      {
+       "n": 75,
+       "p50_us": "1425943",
+       "p95_us": "2539742"
+      }
+     ],
+     "speedup_vs_c1": 2.59
+    }
+   },
+   "cold": {
+    "store": "隔离库 /tmp/agimem-machine-cold（20 条合成条目）",
+    "definition": "stop runtime → spawn `rsrs --runtime-internal` → 首个 bench 查询完成（含模型加载）",
+    "index_wait_s": 30.0,
+    "samples_s": [
+     9.772,
+     9.936,
+     9.932
+    ],
+    "median_s": 9.932
+   },
+   "artifact": "machine/results/machine-scorecard.json",
+   "artifact_date": "2026-11-09",
+   "note": "复用现役产物（2026-11-09 口径）；本轮 M2 e2e 300 次单题 bench 首题即 120s timeout（首辅裁断停止硬跑），runtime p50/p95 本轮可从 M1 报告取 0.684/0.776s 作参考（见 M1.runtime_p50_s）但 M2 正式数以现役为准"
+  },
+  "M3": {
+   "rerun_this_round": false,
+   "aggregate": {
+    "bge-m3": {
+     "query_tokens": {
+      "p50": 18,
+      "p95": 28,
+      "mean": 22.59,
+      "sum": 6778,
+      "n": 300
+     },
+     "title_tokens": {
+      "p50": 608,
+      "p95": 713,
+      "mean": 610.47,
+      "sum": 183141,
+      "n": 300
+     },
+     "retrieved_content_tokens": {
+      "p50": 10181,
+      "p95": 13655,
+      "mean": 10462.14,
+      "sum": 3138643,
+      "n": 300
+     },
+     "injected_tokens": {
+      "p50": 10942,
+      "p95": 14372,
+      "mean": 11218.21,
+      "sum": 3365462,
+      "n": 300
+     }
+    },
+    "cl100k_base": {
+     "query_tokens": {
+      "p50": 19,
+      "p95": 31,
+      "mean": 23.16,
+      "sum": 6947,
+      "n": 300
+     },
+     "title_tokens": {
+      "p50": 698,
+      "p95": 822,
+      "mean": 697.83,
+      "sum": 209350,
+      "n": 300
+     },
+     "retrieved_content_tokens": {
+      "p50": 11689,
+      "p95": 15695,
+      "mean": 11828.59,
+      "sum": 3548576,
+      "n": 300
+     },
+     "injected_tokens": {
+      "p50": 12595,
+      "p95": 16401,
+      "mean": 12663.58,
+      "sum": 3799073,
+      "n": 300
+     }
+    }
+   },
+   "n_queries": 300,
+   "tokenizers": {
+    "bge-m3": "tokenizers.Tokenizer.from_file(/home/fslong/.rsrs/models/bge-m3/tokenizer.json)（嵌入模型同源）",
+    "cl100k_base": "tiktoken 0.14.0 cl100k_base（对照口径）"
+   },
+   "artifact": "machine/results/machine-scorecard.json",
+   "artifact_date": "2026-11-09",
+   "note": "复用现役产物（2026-11-09 口径）：bge-m3 injected_tokens 中位 10,942、cl100k 对照同报；未复跑（export 全文只落 /tmp 的流程本轮未重做）"
+  }
+ },
+ "H": {
+  "H1": {
+   "primary": {
+    "name": "端到端 overall mean",
+    "value": 0.5603,
+    "n": 199,
+    "ci95": [
+     0.4977,
+     0.6229
+    ],
+    "ci_method": "normal-approx(mean±1.96*se), se=0.0319"
+   },
+   "secondary": {
+    "会话命中 top5": {
+     "point": 0.9035532994923858,
+     "lo": 0.8542848778267329,
+     "hi": 0.9373843369540209,
+     "n": 197,
+     "k": 178,
+     "method": "wilson",
+     "z": 1.959963984540054,
+     "denominator": 197
+    },
+    "unknown_rate": 0.2965,
+    "n_questions": 199
+   },
+   "artifact": "results/locomo-e2e.json",
+   "artifact_mtime": "2026-11-09 17:42",
+   "rerun_this_round": false,
+   "note": "复用现役产物（本轮实测 2026-11-09，round 字段自证）"
+  },
+  "H2": {
+   "primary": {
+    "name": "因果链 hit@5（chain_hit_at_k，检索 topk=5）",
+    "value": 0.7352941176470589,
+    "ci": {
+     "point": 0.7352941176470589,
+     "lo": 0.655424390111397,
+     "hi": 0.8022367394257408,
+     "n": 136,
+     "k": 100,
+     "method": "wilson",
+     "z": 1.959963984540054
+    }
+   },
+   "secondary": {
+    "chain_hit_at_k": 0.7352941176470589,
+    "chain_cov": 0.2968574929971989,
+    "intervention_acc": 0.6,
+    "false_alarm_rate": 0.8,
+    "supersession_acc": 0.0,
+    "negative_noise_rate": 0.325
+   },
+   "n": 236,
+   "distribution": {
+    "chain_ancestor": 68,
+    "chain_descendant": 68,
+    "intervention": 40,
+    "supersession": 20,
+    "negative": 40
+   },
+   "run": {
+    "n_questions": 236,
+    "n_hits": 1016,
+    "elapsed_s": 1200.8,
+    "index_waited_s": 2.7
+   },
+   "artifact": "results/causal-236-isolated.json",
+   "artifact_mtime": "2026-11-09 23:48",
+   "rerun_this_round": false,
+   "note": "复用现役隔离产物 2026-11-09；run_causal_isolated 需整库 import+index_wait≈20min，未复跑"
+  },
+  "H3": {
+   "primary": {
+    "name": "三臂主指标 later_first/repeated_first（各 n=20）",
+    "recency": {
+     "point": 0.9,
+     "lo": 0.6989663547715128,
+     "hi": 0.9721335187862319,
+     "n": 20,
+     "k": 18,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "correction": {
+     "point": 0.95,
+     "lo": 0.763868806553258,
+     "hi": 0.9911185511992047,
+     "n": 20,
+     "k": 19,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "repeat": {
+     "point": 0.95,
+     "lo": 0.763868806553258,
+     "hi": 0.9911185511992047,
+     "n": 20,
+     "k": 19,
+     "method": "wilson",
+     "z": 1.959963984540054
+    }
+   },
+   "controls": {
+    "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-controls.json",
+    "insertion_control": {
+     "later_first": {
+      "point": 0.85,
+      "lo": 0.6395811352592431,
+      "hi": 0.9476312541037835,
+      "n": 20,
+      "k": 17,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "tie_rate": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.16112515805281938,
+      "n": 20,
+      "k": 0,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "score_gap_mean": 0.0228862464427948
+    },
+    "repeat1_control": {
+     "fact_first": {
+      "point": 0.95,
+      "lo": 0.763868806553258,
+      "hi": 0.9911185511992047,
+      "n": 20,
+      "k": 19,
+      "method": "wilson",
+      "z": 1.959963984540054
+     },
+     "fact_beats_single": {
+      "point": 0.95,
+      "lo": 0.763868806553258,
+      "hi": 0.9911185511992047,
+      "n": 20,
+      "k": 19,
+      "method": "wilson",
+      "z": 1.959963984540054
+     }
+    },
+    "reversed_insertion_control": null
+   },
+   "artifact": "results/human-dimension-v2.json",
+   "artifact_mtime": "2026-11-09 16:49",
+   "rerun_this_round": false,
+   "note": "复用现役产物 2026-11-09；三臂分库 runner（run_h3_v2）需三轮 import+index，未复跑"
+  },
+  "H4": {
+   "primary": {
+    "name": "类人加权分（六型 stratified-bootstrap；对齐版 0.343）",
+    "value": 0.3431818181818182,
+    "ci": {
+     "lo": 0.2863636363636364,
+     "hi": 0.39545454545454545,
+     "method": "stratified-bootstrap",
+     "reps": 2000,
+     "n": null
+    }
+   },
+   "local_recompute": {
+    "merged264": 0.3386363636363636,
+    "old132": 0.30454545454545456,
+    "new132": 0.37272727272727274,
+    "ci_merged264": [
+     0.2931818181818182,
+     0.3829545454545455
+    ],
+    "artifact": "tricky/results/tricky-264-isolated.json"
+   },
+   "artifact": "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/rsrs/h4-score.json",
+   "artifact_mtime": "2026-11-10 19:48",
+   "rerun_this_round": false,
+   "note": "口径核对：现役对齐版 0.343182（campaign h4-score.json::summary.humanlike_score，F16 override 定稿，EVALUATION.md §九 573 行）；本仓 tricky-264-isolated.json merged264=0.33864 为初轮分段产物、点估计口径略异，勿混引"
+  },
+  "H5": {
+   "primary": {
+    "name": "D3 四语言都召回 overall（core 槽位口径）",
+    "value": 0.9375,
+    "n": 96,
+    "ci95": [
+     0.8703,
+     0.971
+    ],
+    "hits": 90
+   },
+   "secondary": {
+    "identity_consistency": {
+     "n": 24,
+     "hits": 18,
+     "rate": 0.75,
+     "ci95": [
+      0.551,
+      0.88
+     ]
+    },
+    "by_lang": {
+     "en": {
+      "n": 24,
+      "hits": 22,
+      "rate": 0.9166666666666666,
+      "ci95": [
+       0.7415,
+       0.9768
+      ]
+     },
+     "es": {
+      "n": 24,
+      "hits": 22,
+      "rate": 0.9166666666666666,
+      "ci95": [
+       0.7415,
+       0.9768
+      ]
+     },
+     "ja": {
+      "n": 24,
+      "hits": 23,
+      "rate": 0.9583333333333334,
+      "ci95": [
+       0.7976,
+       0.9926
+      ]
+     },
+     "zh": {
+      "n": 24,
+      "hits": 23,
+      "rate": 0.9583333333333334,
+      "ci95": [
+       0.7976,
+       0.9926
+      ]
+     }
+    },
+    "D1": {
+     "by_lang": {
+      "overall": null,
+      "by_lang": null
+     },
+     "overall": {
+      "overall": null,
+      "by_lang": null
+     },
+     "lang_range": 0.0417,
+     "worst_lang": "en",
+     "best_lang": "es"
+    }
+   },
+   "artifact": "i18n/results/i18n-score.json",
+   "artifact_mtime": "2026-11-09 16:26",
+   "rerun_this_round": false,
+   "note": "复用现役产物 2026-11-09；run_d3_important 需四语言 import+index，未复跑"
+  },
+  "H6": {
+   "primary": {
+    "name": "六类等权 composite_equal_weight（k=5, gold=textnorm_v1）",
+    "value": 0.6597222222222222,
+    "n": 141,
+    "ci": null,
+    "ci_note": "composite 层未附 CI（score_h6 仅逐型给 Wilson）",
+    "per_type": {
+     "P1": {
+      "intent_hit@1": 1.0,
+      "n": 24
+     },
+     "P2": {
+      "know_auc": 1.0,
+      "lure_false_hit": 0.0,
+      "n": 24
+     },
+     "P3": {
+      "n": 24
+     },
+     "P4": {
+      "n": 24
+     },
+     "P5": {
+      "n": 24
+     },
+     "P6": {
+      "gist_hit@1": 1.0,
+      "n": 21
+     }
+    }
+   },
+   "artifact": "humanlike2/results/h6-isolated.json",
+   "artifact_mtime": "2026-11-11 04:46",
+   "rerun_this_round": "复算（score_all --all，本轮 2026-11-21 两次复算逐位一致）",
+   "note": "现役 0.6597 非污染版（v4 污染版 0.4861 已作废 tests/39 §13.7）；predictions 2026-11-11 落盘，本轮 score_all 复算=0.6597222222222222 与现役一致，f10_ok=True"
+  },
+  "H7": {
+   "primary": {
+    "name": "L1 多跳 hit@1/hit@5（n=16/16）",
+    "hit@1": {
+     "hi": 0.4300888096197414,
+     "k": 3,
+     "lo": 0.06591599071428142,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.1875,
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "hi": 0.9650225122567595,
+     "k": 14,
+     "lo": 0.639771727342413,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.875,
+     "z": 1.959963984540054
+    }
+   },
+   "secondary": {
+    "L2链深acc": {
+     "hi": 1.0,
+     "k": 16,
+     "lo": 0.8063923194655637,
+     "method": "wilson",
+     "n": 16,
+     "point": 1.0,
+     "z": 1.959963984540054
+    },
+    "L3该拒recall": {
+     "abstain_precision": null,
+     "abstain_recall": 0.0,
+     "n": 24
+    },
+    "L4换说法hit@1": {
+     "hi": 0.5729003755732572,
+     "k": 9,
+     "lo": 0.21159367559548778,
+     "method": "wilson",
+     "n": 24,
+     "point": 0.375,
+     "z": 1.959963984540054
+    },
+    "L4换说法hit@5": {
+     "hi": 0.7884063244045122,
+     "k": 15,
+     "lo": 0.42709962442674276,
+     "method": "wilson",
+     "n": 24,
+     "point": 0.625,
+     "z": 1.959963984540054
+    },
+    "n_total": 80
+   },
+   "artifact": "h7/results/h7-isolated.json",
+   "artifact_mtime": "2026-11-10 18:09",
+   "rerun_this_round": "复算（score_all --all，本轮）",
+   "note": "predictions 2026-11-10；本轮复算逐值与现役一致（L1 hit@1=0.1875, L4 hit@1=0.375 与 EVALUATION §四 24/28 行一致；§九 194 行 0.4167 为口径差，以 score_all/现役产物为准）"
+  },
+  "H8": {
+   "primary": {
+    "name": "C1 泛化 hit@1/hit@5（n=16/16）",
+    "hit@1": {
+     "hi": 0.36022827265758695,
+     "k": 2,
+     "lo": 0.03497748774324047,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.125,
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "hi": 0.8151876744113636,
+     "k": 10,
+     "lo": 0.38641040545502714,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.625,
+     "z": 1.959963984540054
+    }
+   },
+   "secondary": {
+    "C2": {
+     "hit@1": 0.875,
+     "hit@5": 0.875
+    },
+    "C3不被淹没hit@1": {
+     "hi": 0.9888806552353576,
+     "k": 15,
+     "lo": 0.7167126242970107,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.9375,
+     "z": 1.959963984540054
+    },
+    "C4认最新版hit@1": {
+     "hi": 0.6135895945449727,
+     "k": 6,
+     "lo": 0.18481232558863633,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.375,
+     "z": 1.959963984540054
+    },
+    "C4hit@5": {
+     "hi": 0.8981793250878696,
+     "k": 12,
+     "lo": 0.5050168346449122,
+     "method": "wilson",
+     "n": 16,
+     "point": 0.75,
+     "z": 1.959963984540054
+    },
+    "n_total": 64
+   },
+   "artifact": "h8/results/h8-iso-panel.json",
+   "artifact_mtime": "2026-11-10 18:09",
+   "rerun_this_round": "复算（score_all --all，本轮）",
+   "note": "predictions 2026-11-10；本轮复算与现役一致（C1 0.125/0.625、C3 0.9375、C4 0.375/0.75 与 EVALUATION §四 30-35 行一致）"
+  },
+  "H9": {
+   "primary": {
+    "name": "六类等权 composite_equal_weight（k=5, gold=textnorm_v1）",
+    "value": 0.4826388888888889,
+    "ci": null,
+    "per_class": {
+     "R1": 0.125,
+     "R2": 0.625,
+     "R3": 0.375,
+     "R4": 0.9375,
+     "R5": 0.8333333333333334,
+     "R6": 0.0
+    },
+    "n": 96
+   },
+   "artifact": "campaign-20261110/rsrs/h9-score.json（agimem score_all LAYERS.official 指向）",
+   "local_artifact": "h9/results/h9-isolated-predictions.jsonl",
+   "artifact_mtime": "2026-11-10 18:20",
+   "rerun_this_round": "复算（score_all --all，本轮两次逐位一致）",
+   "note": "现役 rsrs 值 0.4826388888888889（campaign-20261110/rsrs/h9-score.json，score_all LAYERS.H9 official）；本仓 h9/results/h9-score.json=0.49306 系 mem0 同名产物，勿引用（score_all 注释明示）"
+  }
+ },
+ "rerun_summary": {
+  "本轮真跑": [
+   "M1 全量 bench 300 题（--save 报告）",
+   "H6/H7/H8/H9 score_all 判分复算（两次一致）"
+  ],
+  "复用现役产物": [
+   "M2",
+   "M3",
+   "H1",
+   "H2",
+   "H3",
+   "H4",
+   "H5"
+  ],
+  "未跑且不编数": [
+   "M2 e2e 复跑（首题 120s timeout，首辅裁断停止）",
+   "M2 cold/throughput 复跑",
+   "M3 export 复跑",
+   "H1-H5 采集复跑（需整库/分库 import+index，耗时超预算）"
+  ]
+ },
+ "main_store_proof": {
+  "db": "~/.rsrs/onememory.db（只读 SELECT）",
+  "query_log_before": 16862,
+  "query_log_after": 16862,
+  "aml_active_before": 0,
+  "aml_active_after": 0,
+  "note": "bench 不写 query_log（前后相等）；无 aml-* 写入；全程未写主库"
+ },
+ "incidents": [
+  "bench CLI（2.0.0-dev.24）现要求 evalset expect 为 8-char 前缀数组；full-uuid 数组报 'invalid type: map, expected a string'（本仓 2026-11-09 产物是 full-uuid 跑通的，CLI 已变）——本轮 M1 用前缀版题面复跑，query/语义/题库不变",
+  "machine/run_machine.py wait_report 对本轮 bench --save 报告误判（_report_ok 报告在盘仍进 10s 轮询不 break），两次实跑卡死；本轮改直跑 bench --save + 同函数 m1_from_raw() 判分（raw 报告已核 _report_ok=True）",
+  "M2 e2e 首题 c000 单题 bench 120s timeout（首辅裁断：停止硬跑，复用现役 M2/M3）"
+ ],
+ "gaps": [
+  "composite CI 永久不可得 available=false（T110，8 层不齐+H3 pending_caliber），故各层 composite 只报点估计",
+  "H6/H9 composite 无层 CI（scorer 未提供），逐型/逐类有 Wilson",
+  "M 层为 Diagnostic 不进类人分；H1 检索类亦 Diagnostic"
+ ]
+}

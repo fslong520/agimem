@@ -189,18 +189,30 @@ def verify_gold(dataset: List[Dict[str, Any]], nodes: List[Dict[str, Any]]) -> L
                 if g[0]["id"] != e["gold"]:
                     errors.append(f"{q['qid']}: 最早事件与 created_at 排序不符")
             else:
-                # IV 是 created_at 最晚的一件，前驱就是排序里它前一位（应为 III）
-                ids = [n["id"] for n in g]
-                if e.get("anchor") not in ids:
+                # task-47：before 题 gold = created 序里 IV 的前一位（象限 III），
+                # other = insert 序里 IV 的前一位（象限 II）。两序交叉，答案必不同。
+                ids_c = [n["id"] for n in g]  # created 序
+                if e.get("anchor") not in ids_c:
                     errors.append(f"{q['qid']}: 锚点 {e.get('anchor')} 不在时序组 {e.get('topic')} 内")
                     continue
-                if len(g) < 2 or ids[-1] != e["anchor"]:
-                    errors.append(f"{q['qid']}: 锚点不是时序组里最晚的一件 {ids}")
+                if len(g) < 2 or ids_c[-1] != e["anchor"]:
+                    errors.append(f"{q['qid']}: 锚点不是 created 序里最晚的一件 {ids_c}")
                     continue
                 if g[-2]["id"] != e["gold"]:
                     errors.append(
-                        f"{q['qid']}: 前驱不符 gold={e['gold']} "
-                        f"实际前驱={g[-2]['id']} 顺序={ids}")
+                        f"{q['qid']}: created 前驱不符 gold={e['gold']} "
+                        f"实际前驱={g[-2]['id']} 顺序={ids_c}")
+                # other 必须 ≠ gold（否则退化为基线，测不到时序）
+                if e.get("other") and e["gold"] == e.get("other"):
+                    errors.append(f"{q['qid']}: before gold 退化（gold==other）")
+                # other 必须是 insert 序里 IV 的前一位
+                g_r = sorted(g, key=lambda n: n["insert_rank"])
+                ids_r = [n["id"] for n in g_r]
+                if e.get("anchor") in ids_r and len(ids_r) >= 2:
+                    if ids_r[ids_r.index(e["anchor"]) - 1] != e.get("other"):
+                        errors.append(
+                            f"{q['qid']}: insert 前驱不符 other={e.get('other')} "
+                            f"实际={ids_r[ids_r.index(e['anchor']) - 1]} 顺序={ids_r}")
         elif k == "gist":
             if e["gold"] not in by_id:
                 errors.append(f"{q['qid']}: gist gold 不在树内")

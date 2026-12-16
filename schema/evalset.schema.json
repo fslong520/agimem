@@ -246,8 +246,12 @@
       "has_gold_when": [
         "expect_nonempty"
       ],
-      "negative_control_when": [],
-      "notes": "64 题全部有 expect → 全甲。",
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "negative"
+        }
+      ],
+      "notes": "旧 64 题全部有 expect → 全甲；multi 版每 seed 另加 8 道 lost_attr 负控（gold_expr.kind=negative，expect 恒空）。",
       "scorer": {
         "module": "h8/score_h8.py",
         "func": "score_dataset",

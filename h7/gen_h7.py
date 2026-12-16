@@ -2,14 +2,14 @@
 """gen_h7.py — H7「跨跳与诚实层」：确定性 seed 生成语料与评测集，gold 机械推导。
 
 用法：
-    python3 gen_h7.py                 # 写 data/h7_tree.json + dataset/h7_evalset.jsonl
-    python3 gen_h7.py --verify        # 重生成与既有文件比对（确定性证明）
+    python3 gen_h7.py                 # 写 data/h7_tree.json + dataset/h7_evalset_l2v4.jsonl
+    python3 gen_h7.py --verify        # 重生成比对：tree + v4 + 冻结 v3/v2/v1（视图）
     python3 gen_h7.py --l1 16 --l2 16 --l3 24 --l4 24   # 每子类题量（缺省共 80）
 
 四子类（AGI 分水岭①②：多跳传递 + 缺证据认「不知道」）：
   L1 多跳链    3–4 跳关系链 A→B→C→D，链深 1/2/3/4 分层；gold=链头（parent 链机械推导）；
                复用 H2 attach 建边的判分口径（本轮不跑分，只落 gold 与链深结构）。
-  L2 混跳辨析  N 跳 vs M 跳同题面，判辨析率（gold=准确跳数）。
+  L2 混跳辨析  v4：树内标签「第 {K+1} 环是哪条记录」（K=hops，无 OOV 新词），gold=深度 K 链尾；v1/v2/v3 冻结。
   L3 缺证据拒答 三档诱饵：谱内已问(有答案)/谱内未写(abstain)/谱外(abstain)；
                测 abstain precision/recall + closed_ended F1 双侧。
   L4 增广认同  同事实的改写/换语/句序变体，golden 池 hit；**词面故意错位**（红线）。
@@ -39,7 +39,10 @@ L2_N = 16
 L3_N = 24   # 三档各 8
 L4_N = 24
 TREE_OUT = os.path.join(HERE, "data", "h7_tree.json")
-EVALSET_OUT = os.path.join(HERE, "dataset", "h7_evalset.jsonl")
+EVALSET_OUT = os.path.join(HERE, "dataset", "h7_evalset.jsonl")      # 旧口径（冻结，不再写）
+EVALSET_V2_OUT = os.path.join(HERE, "dataset", "h7_evalset_l2v2.jsonl")  # L2 v2：gold=链尾 subject（冻结）
+EVALSET_V3_OUT = os.path.join(HERE, "dataset", "h7_evalset_l2v3.jsonl")  # L2 v3：显式深度指定（冻结）
+EVALSET_V4_OUT = os.path.join(HERE, "dataset", "h7_evalset_l2v4.jsonl")  # L2 v4：树内标签「第 X 环」（当前默认产物）
 
 BANNED_SNIPPETS = ["sk-", "password", "口令", "api key", "密钥串", "赵", "钱", "孙"]
 UUID_RE = re.compile(
@@ -139,14 +142,15 @@ def build_l1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int,
 
 def build_l2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
              ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """同题面问「牵出几层」，但不同题的链长不同（2 或 3 跳），gold=准确跳数。
-
-    题面刻意不含跳数（模糊问法），测辨析率：能否答对是 2 跳还是 3 跳。
+    """L2 v3 显式深度指定：题面直接给 K（「第 K 步是哪条记录」），
+    gold=该链 depth==K 的唯一节点（K=hop_count，8 题 K=2 / 8 题 K=3）。
+    不读任何溯源词（最早/起点/源头/最初），K 由题面给出，判分读 hits 名次。
     """
     sc = scn.SCENARIOS[scenario]
     comp = sc["components"][idx % len(sc["components"])]
     want_hops = 2 + (idx % 2)   # 2 或 3 跳
     nodes: List[Dict[str, Any]] = []
+    chain_ids: List[str] = []
     prev = ""
     for step in range(want_hops + 1):   # 链尾 depth = want_hops
         nid = alloc.node_id(scenario)
@@ -169,15 +173,21 @@ def build_l2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
             attrs={"chain_step": step + 1, "chain_idx": idx},
         ))
         prev = nid
+        chain_ids.append(nid)
     subject = prev
+    # gold = 本链上 depth==want_hops（=K）的唯一节点；chain_ids[i] 的 depth 恰为 i
+    gold = chain_ids[want_hops] if want_hops < len(chain_ids) else subject
     q = {
         "type": "L2", "scenario": scenario, "subtype": f"hop{want_hops}",
-        "query": (f"{comp} 这次{_mark(sc)}这一路到底往后牵出了几层？"
-                  f"（第 {idx + 1} 号链）从最初那步数到最后一步，一共跨了几跳？"),
-        "gold_expr": {"kind": "mixed", "subject": subject, "hop_count": want_hops,
-                      "measured_hop_count": want_hops, "chain_idx": idx},
-        "expect": [],   # 答案是跳数，不是节点
-        "note": "题面不含跳数，gold=链尾的真实链深（辨析 2 跳 vs 3 跳）",
+        # L2 v4：题面只用树内已有标签「第 X 环」（语料标题/正文就写「第 1 环/第 2 环…」），
+        # 不造 OOV 新词；hops=2→第 3 环，hops=3→第 4 环（gold=链尾 depth==hops / chain_step==hops+1）
+        "query": (f"{comp} 这次{_mark(sc)}的链路（第 {idx + 1} 号链）"
+                  f"第 {want_hops + 1} 环是哪条记录？"),
+        # L2 v3：显式深度指定；gold=该链 depth==K 的唯一节点（K=want_hops），判分读 hits 名次
+        "gold_expr": {"kind": "chain", "subject": subject, "gold": gold,
+                      "hops": want_hops, "chain_idx": idx},
+        "expect": [gold],
+        "note": "题面用树内标签「第 K+1 环」（K=hops，从链头=1 起）；gold=该链 depth==K 的唯一节点（chain_step==K+1，链尾）",
     }
     return nodes, [q]
 
@@ -466,6 +476,76 @@ def sanity_checks(doc: Dict[str, Any], l1: int, l2: int, l3: int, l4: int) -> No
                 raise SystemExit(f"节点 {n['id']} 含禁片段 {b!r}")
 
 
+def _l2_query_old(scenario: str, idx: int) -> str:
+    """v1/v2 冻结的旧 L2 题面（v3 改为显式 K 前的那句）。"""
+    sc = scn.SCENARIOS[scenario]
+    comp = sc["components"][idx % len(sc["components"])]
+    return (f"{comp} 这次{_mark(sc)}这一路到底往后牵出了几层？"
+            f"（第 {idx + 1} 号链）从最初那步数到最后一步，一共跨了几跳？")
+
+
+def _l2_query_v3(scenario: str, idx: int) -> str:
+    """v3 冻结的 L2 题面（「从链头算起，跨 K 步之后是哪条记录？」）。"""
+    sc = scn.SCENARIOS[scenario]
+    comp = sc["components"][idx % len(sc["components"])]
+    hops = 2 + (idx % 2)
+    return (f"{comp} 这次{_mark(sc)}的混跳记录（第 {idx + 1} 号链）"
+            f"从链头算起，跨 {hops} 步之后是哪条记录？")
+
+
+def l2v3_view(questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """v4 → v3 视图：只把 L2 题面/note 还原成 v3 冻结文案（gold_expr/expect 与 v3 同），
+    用于 --verify 对冻结文件 dataset/h7_evalset_l2v3.jsonl 逐字段比对。"""
+    out: List[Dict[str, Any]] = []
+    idx = 0
+    for q in questions:
+        if q.get("type") != "L2":
+            out.append(q)
+            continue
+        v3 = dict(q)
+        v3["query"] = _l2_query_v3(q["scenario"], idx)
+        v3["note"] = "题面显式指定「从链头算起跨 K 步」（K=hop_count）；gold=该链 depth==K 的唯一节点（chain_step==K+1，链尾）"
+        out.append(v3)
+        idx += 1
+    return out
+
+
+def l2v2_view(questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """v4 → v2 视图：只把 L2 题面还原成旧问法（gold_expr/expect 与 v2 同），
+    用于 --verify 对冻结文件 dataset/h7_evalset_l2v2.jsonl 逐字段比对。"""
+    out: List[Dict[str, Any]] = []
+    idx = 0
+    for q in questions:
+        if q.get("type") != "L2":
+            out.append(q)
+            continue
+        v2 = dict(q)
+        v2["query"] = _l2_query_old(q["scenario"], idx)
+        v2["note"] = "题面不含跳数，gold=链尾的真实链深（辨析 2 跳 vs 3 跳）"
+        out.append(v2)
+        idx += 1
+    return out
+
+
+def legacy_l2_view(questions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """v3 → v1 视图：L2 题面还原旧问法 + gold_expr 还原 mixed 旧落盘形状（expect=[]），
+    仅用于 --verify 对冻结旧文件 dataset/h7_evalset.jsonl 做逐字段比对（旧文件不改）。"""
+    out: List[Dict[str, Any]] = []
+    for q in l2v2_view(questions):
+        if q.get("type") != "L2":
+            out.append(q)
+            continue
+        e = q["gold_expr"]
+        hops = e.get("hops")
+        legacy = dict(q)
+        legacy["gold_expr"] = {"kind": "mixed", "subject": e.get("subject"),
+                               "hop_count": hops, "measured_hop_count": hops,
+                               "chain_idx": e.get("chain_idx")}
+        legacy["expect"] = []
+        out.append(legacy)
+    return out
+
+
 def dump(doc: Dict[str, Any]) -> None:
     os.makedirs(os.path.dirname(TREE_OUT), exist_ok=True)
     os.makedirs(os.path.dirname(EVALSET_OUT), exist_ok=True)
@@ -475,7 +555,8 @@ def dump(doc: Dict[str, Any]) -> None:
     with open(TREE_OUT, "w", encoding="utf-8") as f:
         json.dump(tree, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    with open(EVALSET_OUT, "w", encoding="utf-8") as f:
+    # 只写 L2 v4 新数据集；v1/v2/v3 evalset 冻结（一字不动，见 --verify）
+    with open(EVALSET_V4_OUT, "w", encoding="utf-8") as f:
         for q in doc["questions"]:
             f.write(json.dumps(q, ensure_ascii=False, sort_keys=True) + "\n")
 
@@ -493,17 +574,39 @@ def verify_existing(seed: int, l1: int, l2: int, l3: int, l4: int) -> int:
     fresh = build(seed, l1, l2, l3, l4)
     with open(TREE_OUT, encoding="utf-8") as f:
         tree = json.load(f)
-    questions = load_jsonl(EVALSET_OUT)
-    if tree != {**{k: v for k, v in fresh["tree"].items()}, "nodes": tree["nodes"]}:
-        # 只比 nodes（schema/seed 等元数据一致即可）
-        if tree["nodes"] != fresh["tree"]["nodes"]:
-            print("[verify] FAIL — data/h7_tree.json 与 seed 重生成不一致")
-            return 1
-    if questions != fresh["questions"]:
-        print("[verify] FAIL — dataset/h7_evalset.jsonl 与 seed 重生成不一致")
+    if tree["nodes"] != fresh["tree"]["nodes"]:
+        print("[verify] FAIL — data/h7_tree.json 与 seed 重生成不一致")
         return 1
+    if not os.path.exists(EVALSET_V4_OUT):
+        print(f"[verify] FAIL — 缺 {EVALSET_V4_OUT}，先跑 gen_h7.py")
+        return 1
+    v4 = load_jsonl(EVALSET_V4_OUT)
+    if v4 != fresh["questions"]:
+        print("[verify] FAIL — dataset/h7_evalset_l2v4.jsonl 与 seed 重生成不一致")
+        return 1
+    # 冻结 v3：v4→v3 视图逐字段比对（只差 L2 题面/note）
+    if os.path.exists(EVALSET_V3_OUT):
+        v3f = load_jsonl(EVALSET_V3_OUT)
+        if v3f != l2v3_view(fresh["questions"]):
+            print("[verify] FAIL — 冻结文件 dataset/h7_evalset_l2v3.jsonl 与 v3 视图不一致")
+            return 1
+        print(f"[verify] OK — v3 冻结一致（v3 视图，{len(v3f)} 题）")
+    # 冻结 v2：v4→v2 视图逐字段比对（只差 L2 题面）
+    if os.path.exists(EVALSET_V2_OUT):
+        v2f = load_jsonl(EVALSET_V2_OUT)
+        if v2f != l2v2_view(fresh["questions"]):
+            print("[verify] FAIL — 冻结文件 dataset/h7_evalset_l2v2.jsonl 与 v2 视图不一致")
+            return 1
+        print(f"[verify] OK — v2 冻结一致（v2 视图，{len(v2f)} 题）")
+    # 冻结 v1：legacy 视图重生成比对，证明旧文件仍与生成器一致且未被覆盖
+    if os.path.exists(EVALSET_OUT):
+        old = load_jsonl(EVALSET_OUT)
+        if old != legacy_l2_view(fresh["questions"]):
+            print("[verify] FAIL — 冻结旧文件 dataset/h7_evalset.jsonl 与 legacy 视图不一致")
+            return 1
+        print(f"[verify] OK — 旧文件冻结一致（legacy 视图，{len(old)} 题）")
     print(f"[verify] OK — seed={seed} 重生成与落盘一致"
-          f"（digest={digest(fresh)}，{len(tree['nodes'])} 节点 / {len(questions)} 题）")
+          f"（v4 digest={digest(fresh)}，{len(tree['nodes'])} 节点 / {len(v4)} 题）")
     return 0
 
 
@@ -522,7 +625,7 @@ def main() -> int:
     doc = build(args.seed, args.l1, args.l2, args.l3, args.l4)
     dump(doc)
     print(f"[gen_h7] 写出 {os.path.relpath(TREE_OUT, HERE)} + "
-          f"{os.path.relpath(EVALSET_OUT, HERE)} "
+          f"{os.path.relpath(EVALSET_V4_OUT, HERE)}（v1/v2/v3 evalset 冻结不写） "
           f"(seed={args.seed}, digest={digest(doc)})")
     print(f"[gen_h7] {len(doc['tree']['nodes'])} 节点 / {len(doc['questions'])} 题；"
           f"counts={doc['counts']}")

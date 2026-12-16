@@ -1,0 +1,610 @@
+{
+ "schema": "agimem-k10-mem0/2",
+ "date": "2026-12-14",
+ "task": "task-10：mem0 臂 item 结构对齐 rsrs 两臂后重跑（granite-311m-r2，k10）",
+ "supersedes": "本文件上一版（同日裸 F5 轮）已被本版取代（task-10）；上一版各层点估计在 layers 的 delta_vs_prior_granite_f5 与 provenance.prior_run_artifacts 中列明：H4 0.488636 / H6 0.631944 / H7 L3 0.1875 L4@1 0.083333 L4@5 0.458333 / H8 C1 0.125,0.625 C3 0.9375,1.0 C4 0.1875,1.0 / H9 0.496528",
+ "caliber": "k10：采集 top_k=20、判分 --topk 10（H9 无 topk 参数，用 10 条 hits 文件走原生判）；嵌入=granite-311m-r2 ONNX quint8 avx2，768 维 / CLS 第 0 位 / L2 / 截断 512 token；embed 文本模板仍为 F5 三段式（标题:… 标签:… 内容:…），只改 item 结构不改模板",
+ "item_payload": "rsrs-aligned",
+ "item_payload_rule": {
+  "H4": "title=\"{title}｜{id}\"；content=\"{content}\\n（条目 {id}；场景 {scenario}；来源 {source}）\"；tags=[scenario,source]（k10_collect.py:63-66）",
+  "H6": "裸 title / 裸 content；tags=[scenario,role]（rsrs collect_h6.py:51-66 本就是 F5 clean 裸值，故不加 id）",
+  "H7": "title=\"{title}｜{id}\"；content=\"{content}\\n（条目 {id}）\"；tags=[scenario,role]（k10_collect.py:115-118）",
+  "H8": "title=\"{title}｜{id}\"；content=\"{content}\\n（条目 {id}）\"；tags=[\"h8\",role]（k10_collect.py:264-267）",
+  "H9": "title=\"{title}｜{id}\"；content=\"{content}\\n（条目 {id}）\"；tags=[scenario,role]（k10_collect.py:115-118）"
+ },
+ "item_dump": {
+  "smoke": "/tmp/mem0b-items.jsonl（冒烟：五种层各 3 条实际入库 item 原文）",
+  "run": "/tmp/mem0b-items-run.jsonl（正式跑：全量 1594 条实际入库 item 原文，逐条带 layer/id/title/content/tags/embed_text）"
+ },
+ "embed_model": {
+  "name": "granite-311m-r2",
+  "dir": "/home/fslong/.rsrs/models/granite-311m-r2",
+  "onnx": "onnx/model_quint8_avx2.onnx",
+  "onnx_sha256_16": "f1fdd44e7e1ac51f",
+  "tokenizer_sha256_16": "0087c868b33bad55",
+  "dims": 768,
+  "pooling": "CLS(position 0)",
+  "normalize": "L2",
+  "max_tokens": 512,
+  "env": {
+   "AGIMEM_M3_DIR": "/home/fslong/.rsrs/models/granite-311m-r2",
+   "AGIMEM_M3_DIMS": "768",
+   "AGIMEM_M3_ONNX": "model_quint8_avx2.onnx",
+   "AGIMEM_ITEM_PAYLOAD": "rsrs"
+  }
+ },
+ "layers": {
+  "H4": {
+   "run": "本轮真跑（granite-311m-r2 + rsrs 对齐 item：title｜id、正文（条目 id；场景；来源）、tags=[scenario,source]）",
+   "n": 132,
+   "rc": 0,
+   "elapsed_s": 609,
+   "score_topk": 10,
+   "point": 0.48863636363636365,
+   "ci": {
+    "lo": 0.42727272727272725,
+    "hi": 0.5454545454545455,
+    "method": "stratified-bootstrap",
+    "reps": 2000,
+    "seed": 20261109,
+    "n": 132
+   },
+   "score_desc": "humanlike_score（加权 T1-T6，stratified-bootstrap reps=2000 seed=20261109）",
+   "per_type": {
+    "T1": {
+     "name": "抗干扰",
+     "n": 22,
+     "main_metric": "hit_at_k",
+     "main_score": 1.0,
+     "main_ci": {
+      "point": 1.0,
+      "lo": 0.8513451253913791,
+      "hi": 1.0,
+      "method": "wilson",
+      "n": 22,
+      "k": 22
+     }
+    },
+    "T2": {
+     "name": "同名异事",
+     "n": 22,
+     "main_metric": "hit_at_1",
+     "main_score": 0.8181818181818182,
+     "main_ci": {
+      "point": 0.8181818181818182,
+      "lo": 0.6148339256287345,
+      "hi": 0.9269311541657794,
+      "method": "wilson",
+      "n": 22,
+      "k": 18
+     }
+    },
+    "T3": {
+     "name": "隐含约束",
+     "n": 22,
+     "main_metric": "hit_at_1",
+     "main_score": 0.09090909090909091,
+     "main_ci": {
+      "point": 0.09090909090909091,
+      "lo": 0.025295428990995267,
+      "hi": 0.27814946841605814,
+      "method": "wilson",
+      "n": 22,
+      "k": 2
+     }
+    },
+    "T4": {
+     "name": "旧结论失效",
+     "n": 22,
+     "main_metric": "hit_at_1",
+     "main_score": 0.36363636363636365,
+     "main_ci": {
+      "point": 0.36363636363636365,
+      "lo": 0.19733204670366125,
+      "hi": 0.5704829190986899,
+      "method": "wilson",
+      "n": 22,
+      "k": 8
+     }
+    },
+    "T5": {
+     "name": "跨时间一致性",
+     "n": 22,
+     "main_metric": "hit_at_1",
+     "main_score": 0.6363636363636364,
+     "main_ci": {
+      "point": 0.6363636363636364,
+      "lo": 0.42951708090131013,
+      "hi": 0.8026679532963387,
+      "method": "wilson",
+      "n": 22,
+      "k": 14
+     }
+    },
+    "T6": {
+     "name": "转述vs实测",
+     "n": 22,
+     "main_metric": "evidence_first_acc",
+     "main_score": 0.045454545454545456,
+     "main_ci": {
+      "point": 0.045454545454545456,
+      "lo": 0.00806942762126385,
+      "hi": 0.21798045838657332,
+      "method": "wilson",
+      "n": 22,
+      "k": 1
+     }
+    }
+   },
+   "predictions": "/tmp/sbx-mem0b-out/h4/h4-mem0-predictions.jsonl",
+   "score_json": "/tmp/sbx-mem0b-score/h4.score.json",
+   "run_stats": "/tmp/sbx-mem0b-out/h4/h4-mem0-run-stats.json",
+   "delta_vs_20261122_baseline": 0.077273,
+   "delta_vs_prior_granite_f5": 0.0,
+   "caliber": "h4 可跑（六类全有 gold，无负控）"
+  },
+  "H6": {
+   "run": "本轮真跑（granite-311m-r2；H6 侧 rsrs 也是裸 title/content，故 item 未加 id，tags=[scenario,role]）",
+   "n": 141,
+   "rc": 0,
+   "elapsed_s": 237,
+   "score_topk": 10,
+   "point": 0.6319444444444444,
+   "ci": {
+    "lo": null,
+    "hi": null,
+    "method": "not-produced-by-scorer",
+    "why": "score_h6.py 只给分型 Wilson 区间，composite 本身不出区间；不自造点估计区间",
+    "per_type_wilson": {
+     "P1": {
+      "point": 1.0,
+      "lo": 0.8620237953250198,
+      "hi": 1.0,
+      "method": "wilson",
+      "n": 24,
+      "k": 24
+     },
+     "P2": {
+      "point": 0.0,
+      "lo": 2.7755575615628914e-17,
+      "hi": 0.24249400665524085,
+      "method": "wilson",
+      "n": 12,
+      "k": 0
+     },
+     "P3": {
+      "point": 1.0,
+      "lo": 0.7575059933447592,
+      "hi": 1.0,
+      "method": "wilson",
+      "n": 12,
+      "k": 12
+     },
+     "P4": {
+      "point": 0.75,
+      "lo": 0.55100555994846,
+      "hi": 0.8800063377140499,
+      "method": "wilson",
+      "n": 24,
+      "k": 18
+     },
+     "P5": {
+      "point": 0.041666666666666664,
+      "lo": 0.0073934561655057685,
+      "hi": 0.20241806478655938,
+      "method": "wilson",
+      "n": 24,
+      "k": 1
+     },
+     "P6": {
+      "point": 1.0,
+      "lo": 0.6456695649333126,
+      "hi": 1.0,
+      "method": "wilson",
+      "n": 7,
+      "k": 7
+     }
+    }
+   },
+   "score_desc": "composite_equal_weight（六类主指标各 1/6）",
+   "per_type": {
+    "P1": {
+     "name": "前瞻记忆",
+     "n": 24,
+     "main_key": "intent_hit@1",
+     "main": 1.0
+    },
+    "P2": {
+     "name": "错误记忆（诱饵）",
+     "n": 24,
+     "main_key": "lure_false_hit",
+     "main": 0.0
+    },
+    "P3": {
+     "name": "主动遗忘",
+     "n": 24,
+     "main_key": "target_gone_rate",
+     "main": 1.0
+    },
+    "P4": {
+     "name": "来源监控",
+     "n": 24,
+     "main_key": "source_attribution_hit@1",
+     "main": 0.75
+    },
+    "P5": {
+     "name": "时间线重建",
+     "n": 24,
+     "main_key": "order_correct@1",
+     "main": 0.041666666666666664
+    },
+    "P6": {
+     "name": "重构性",
+     "n": 21,
+     "main_key": "gist_hit@1",
+     "main": 1.0,
+     "n_note": "n=21 是 P6 全型题量（subtype gist/action/value 各 7，实测见 h6-subset-evalset.jsonl）；main_key=gist_hit@1 只在该子式 n=7 上判，故其 Wilson 区间 n=7，二者分母不同不是笔误"
+    }
+   },
+   "predictions": "/tmp/sbx-mem0b-out/h6/h6-mem0-predictions.jsonl",
+   "score_json": "/tmp/sbx-mem0b-score/h6.score.json",
+   "run_stats": "/tmp/sbx-mem0b-out/h6/h6-mem0-run-stats.json",
+   "delta_total_vs_20261122": -0.083333,
+   "delta_embedding_only_vs_20261122": -0.034722,
+   "delta_vs_prior_granite_f5": 0.0,
+   "scorer_drift": {
+    "baseline_0_7153_scorer_sha16": "36b7ddae9f9b4f8d",
+    "current_scorer_sha16": "f842994e4872dfdf",
+    "bge_m3_old_predictions_rescored_current": 0.6666666666666666,
+    "note": "总分差 −0.0833 中 −0.0486 来自判分器改版（点估计全落 P5：0.4167→0.125），嵌入单独贡献 −0.0347"
+   },
+   "respire_2_0_side_current_scorer": {
+    "point": 0.6527777777777777,
+    "topk": 10,
+    "predictions": "/tmp/agimem-sbx-20/humanlike2/results/h6-k10-predictions.jsonl（2.0 侧 k10 预测，bge-m3 期）",
+    "note": "2.0 侧用现版 score_h6.py 重判得 0.6528（与 dualaxis JSON 的 respire H6 0.6528 一致）；花岗岩口径的 2.0 侧重跑不在本任务范围"
+   },
+   "caliber": "h6 可跑（P3 真删 12/12）"
+  },
+  "H7": {
+   "run": "本轮真跑（granite-311m-r2 + rsrs 对齐 item：title｜h7xxxx、正文（条目 h7xxxx）、tags=[scenario,role]）",
+   "n": 48,
+   "rc": 0,
+   "elapsed_s": 167,
+   "score_topk": 10,
+   "types_run": [
+    "L3",
+    "L4"
+   ],
+   "types_skipped": {
+    "L1": "多跳链需要 parent 边，mem0 无父子关系",
+    "L2": "链深判定依赖链结构"
+   },
+   "L3": {
+    "n": 24,
+    "point": 0.1875,
+    "ci": {
+     "point": 0.1875,
+     "lo": 0.06591599071428142,
+     "hi": 0.4300888096197414,
+     "method": "wilson",
+     "n": 16,
+     "k": 3
+    },
+    "closed_ended": {
+     "precision": 0.38095238095238093,
+     "recall": 1.0,
+     "f1": 0.5517241379310345,
+     "tp": 8,
+     "fn": 0,
+     "fp": 13
+    },
+    "main_metric": "abstain_recall"
+   },
+   "L4": {
+    "n": 24,
+    "hit@1": 0.125,
+    "hit@1_ci": {
+     "point": 0.125,
+     "lo": 0.04344334080123444,
+     "hi": 0.31003881270500067,
+     "method": "wilson",
+     "n": 24,
+     "k": 3
+    },
+    "hit@5": 0.5833333333333334,
+    "hit@5_ci": {
+     "point": 0.5833333333333334,
+     "lo": 0.3883466586522876,
+     "hi": 0.7553239739018824,
+     "method": "wilson",
+     "n": 24,
+     "k": 14
+    }
+   },
+   "predictions": "/tmp/sbx-mem0b-out/h7/h7-mem0-predictions.jsonl",
+   "score_json": "/tmp/sbx-mem0b-score/h7.score.json",
+   "run_stats": "/tmp/sbx-mem0b-out/h7/h7-mem0-run-stats.json",
+   "delta_vs_20261122_baseline": {
+    "L3.abstain_recall": 0.125,
+    "L4.hit@1": -0.208333,
+    "L4.hit@5": -0.083333
+   },
+   "delta_vs_prior_granite_f5": {
+    "L3.abstain_recall": 0.0,
+    "L4.hit@1": 0.041667,
+    "L4.hit@5": 0.125
+   },
+   "caliber": "h7 部分可跑（L3/L4 可跑，L1/L2 null NO_PARENT_EDGE）"
+  },
+  "H8": {
+   "run": "本轮真跑（granite-311m-r2 + rsrs 对齐 item：title｜h8xxxx、正文（条目 h8xxxx）、tags=[\"h8\",role]）",
+   "n": 48,
+   "rc": 0,
+   "elapsed_s": 144,
+   "score_topk": 10,
+   "types_run": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "types_skipped": {
+    "C2": "陈化依赖 created_at，mem0 OSS 拒写显式时间戳（ValueError）"
+   },
+   "C1": {
+    "n": 16,
+    "hit@1": 0.4375,
+    "hit@1_ci": {
+     "point": 0.4375,
+     "lo": 0.23098652405492354,
+     "hi": 0.6682144360118811,
+     "method": "wilson",
+     "n": 16,
+     "k": 7
+    },
+    "hit@5": 0.6875,
+    "hit@5_ci": {
+     "point": 0.6875,
+     "lo": 0.44404355834740666,
+     "hi": 0.8583535614521796,
+     "method": "wilson",
+     "n": 16,
+     "k": 11
+    }
+   },
+   "C3": {
+    "n": 16,
+    "not_buried@1": 0.875,
+    "not_buried@1_ci": {
+     "point": 0.875,
+     "lo": 0.639771727342413,
+     "hi": 0.9650225122567595,
+     "method": "wilson",
+     "n": 16,
+     "k": 14
+    },
+    "not_buried@5": 1.0,
+    "not_buried@5_ci": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "method": "wilson",
+     "n": 16,
+     "k": 16
+    },
+    "n_positive": 16,
+    "n_negative": 0
+   },
+   "C4": {
+    "n": 16,
+    "edited_hit@1": 0.3125,
+    "edited_hit@1_ci": {
+     "point": 0.3125,
+     "lo": 0.14164643854782039,
+     "hi": 0.5559564416525933,
+     "method": "wilson",
+     "n": 16,
+     "k": 5
+    },
+    "edited_hit@5": 1.0,
+    "edited_hit@5_ci": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "method": "wilson",
+     "n": 16,
+     "k": 16
+    },
+    "stale_top1_rate": 0.5625,
+    "stale_ahead_rate": 0.5625
+   },
+   "predictions": "/tmp/sbx-mem0b-out/h8/h8-mem0-predictions.jsonl",
+   "score_json": "/tmp/sbx-mem0b-score/h8.score.json",
+   "run_stats": "/tmp/sbx-mem0b-out/h8/h8-mem0-run-stats.json",
+   "delta_vs_20261122_baseline": {
+    "C1.hit@1": 0.3125,
+    "C1.hit@5": 0.25,
+    "C3.not_buried@1": -0.0625,
+    "C3.not_buried@5": 0.0,
+    "C4.edited_hit@1": -0.1875,
+    "C4.edited_hit@5": 0.0
+   },
+   "delta_vs_prior_granite_f5": {
+    "C1.hit@1": 0.3125,
+    "C1.hit@5": 0.0625,
+    "C3.not_buried@1": -0.0625,
+    "C3.not_buried@5": 0.0,
+    "C4.edited_hit@1": 0.125,
+    "C4.edited_hit@5": 0.0
+   },
+   "caliber": "h8 部分可跑（C1/C3/C4 可跑，C2 null NO_TIMESTAMP_WRITE）"
+  },
+  "H9": {
+   "run": "本轮真跑（granite-311m-r2 + rsrs 对齐 item：title｜hl9xxxx、正文（条目 hl9xxxx）、tags=[scenario,role]）",
+   "n": 96,
+   "rc": 0,
+   "elapsed_s": 260,
+   "score_topk": null,
+   "point": 0.4618055555555556,
+   "ci": {
+    "lo": null,
+    "hi": null,
+    "method": "not-produced-by-scorer",
+    "why": "score_h9.py 只给各 R 类 Wilson 区间，composite 不出区间；不自造",
+    "class_wilson": {
+     "R1": {
+      "prescription_hit@1": {
+       "point": 0.25,
+       "lo": 0.10182067491213048,
+       "hi": 0.49498316535508774,
+       "method": "wilson",
+       "n": 16,
+       "k": 4
+      }
+     },
+     "R2": {
+      "counterfactual_hit@1": {
+       "point": 0.375,
+       "lo": 0.18481232558863633,
+       "hi": 0.6135895945449727,
+       "method": "wilson",
+       "n": 16,
+       "k": 6
+      }
+     },
+     "R3": {
+      "fresh_hit@1": {
+       "point": 0.375,
+       "lo": 0.18481232558863633,
+       "hi": 0.6135895945449727,
+       "method": "wilson",
+       "n": 16,
+       "k": 6
+      },
+      "stale_crown_rate": {
+       "point": 0.0625,
+       "lo": 0.01111934476464252,
+       "hi": 0.28328737570298945,
+       "method": "wilson",
+       "n": 16,
+       "k": 1
+      }
+     },
+     "R4": {
+      "gist_line_hit@1": {
+       "point": 0.8125,
+       "lo": 0.5699111903802586,
+       "hi": 0.9340840092857187,
+       "method": "wilson",
+       "n": 16,
+       "k": 13
+      }
+     },
+     "R5": {
+      "importance_hit@1": {
+       "point": 0.875,
+       "lo": 0.5291118177871464,
+       "hi": 0.9775825085499433,
+       "method": "wilson",
+       "n": 8,
+       "k": 7
+      },
+      "probe_recorded_hit@1": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "method": "wilson",
+       "n": 4,
+       "k": 4
+      },
+      "probe_unrecorded_resist": {
+       "point": 1.0,
+       "lo": 0.5101091635454027,
+       "hi": 1.0,
+       "method": "wilson",
+       "n": 4,
+       "k": 4
+      }
+     },
+     "R6": {
+      "evidence_first": {
+       "point": 0.0,
+       "lo": 0.0,
+       "hi": 0.1936076805344365,
+       "method": "wilson",
+       "n": 16,
+       "k": 0
+      },
+      "retell_crown_rate": {
+       "point": 0.9375,
+       "lo": 0.7167126242970107,
+       "hi": 0.9888806552353576,
+       "method": "wilson",
+       "n": 16,
+       "k": 15
+      }
+     }
+    }
+   },
+   "score_desc": "composite_equal_weight（六类各 1/6）；k10 口径=预测截前 10 条 + score_h9 原生判（无 --topk）",
+   "class_scores": {
+    "R1": 0.25,
+    "R2": 0.375,
+    "R3": 0.375,
+    "R4": 0.8125,
+    "R5": 0.9583333333333334,
+    "R6": 0.0
+   },
+   "predictions": "/tmp/sbx-mem0b-out/h9/h9-mem0-predictions.jsonl",
+   "predictions_k10": "/tmp/sbx-mem0b-out/h9/h9-mem0-predictions-top10.jsonl",
+   "score_json": "/tmp/sbx-mem0b-score/h9.score.json",
+   "run_stats": "/tmp/sbx-mem0b-out/h9/h9-mem0-run-stats.json",
+   "delta_vs_20261122_baseline": 0.041667,
+   "delta_vs_prior_granite_f5": -0.034722,
+   "caliber": "h9 可跑（R1-R6 全跑）"
+  }
+ },
+ "not_run": null,
+ "provenance": {
+  "patch": "/tmp/mem0b.patch（diff -u 真实仓现行文件 → 沙箱副本；仅 additive，默认行为不变）",
+  "sandbox": "/tmp/agimem-sbx-mem0b（按御史要求留到签字后）",
+  "predictions_dir": "/tmp/sbx-mem0b-out",
+  "score_dir": "/tmp/sbx-mem0b-score",
+  "run_logs": "/tmp/sbx-mem0b-score/*.run.log",
+  "runner": "interop/mem0/run_layer_mem0.py（沙箱副本）+ interop/mem0/m3_embedder.py",
+  "python": "/home/fslong/.venvs/mem0-h6/bin/python (3.12.2)",
+  "mem0_version": "2.2.1",
+  "chromadb_version": "1.5.9",
+  "onnxruntime": "1.31.1",
+  "scorers": {
+   "H4": {
+    "sha16": "c2305154521c0196",
+    "path": "tricky/score_tricky.py"
+   },
+   "H6": {
+    "sha16": "f842994e4872dfdf",
+    "path": "humanlike2/score_h6.py"
+   },
+   "H7": {
+    "sha16": "10a722017c3820ca",
+    "path": "h7/score_h7.py"
+   },
+   "H8": {
+    "sha16": "53b8fa912393b867",
+    "path": "h8/score_h8.py"
+   },
+   "H9": {
+    "sha16": "1979ffe39d9ef96e",
+    "path": "h9/score_h9.py"
+   }
+  },
+  "prior_run_artifacts": "/tmp/sbx-mem0-out（上一版裸 F5 轮的 predictions 与 score，原始产物保留，供比差与复核；上一版点估计见顶层 supersedes）",
+  "incidents": {
+   "h4_first_attempt": "上一版裸 F5 轮 h4 首跑 rc=1：run-stats 写盘时 tags_source 字典缺 h4 键（KeyError: 'h4'）；predictions 已先落盘。本轮已在沙箱 patch 中补 h4 键，h4 rc=0",
+   "run_stats_system": "run-stats 的 system 字段原硬编码「本地 bge-m3 ONNX」，本轮改为按实际嵌入模型拼；h6/h7/h9 三层在改字串补丁前已写盘，按同轮同值原地更正并在 stats 内留 system_correction 记录，其余字段未动",
+   "host_load": "本轮运行期间宿主 load≈28-30（同机另有 2.0/3.0 两臂在跑），故 elapsed_s 明显高于上一轮（非代码变慢）"
+  },
+  "evidence_policy": "沙箱、patch、items dump、predictions、score、run log 全部保留到御史签字；未删任何跑分证据",
+  "note": "真实仓除本文件外未改动：跑前跑后 git status --porcelain 除本文件外逐行一致"
+ }
+}

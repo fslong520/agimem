@@ -1,0 +1,369 @@
+{
+ "schema": "agimem-dualaxis/1",
+ "date": "2026-11-24",
+ "task": "task-27 阶段一A：双轴并报 + H1结果面板 + 点估计叙事",
+ "data_version": "基于 2026-11-23 k10 结果（respire 侧重采 task-24、mem0 侧重判 task-25）；阶段二消噪重跑/阶段三产品机制改造后需刷新",
+ "caliber": {
+  "k10": "两家均召回 10、判分 hit@10（陛下裁定口径，627377fc）",
+  "dual_axis": "每层主指标同时报 hit@1（首选排序轴）与 hit@k（召回窗口轴，k=10 或该层判分窗口）；旧官方 hit@1 数保留、新 hit@k 数标 exploratory",
+  "composite_two_sets": "composite 按对称双轴重算两套：hit@1 轴 composite + hit@k 轴 composite",
+  "h1": "H1 端到端升并列结果面板，不并入类人总分（并入=量身放宽损公信力）；LLM judge 噪声声明",
+  "narrative": "全文点估计+95%CI+不显著措辞；禁用「赢/输 N 项」叙事（Wilson CI 全重叠、无一 p<.05，研究README:80）"
+ },
+ "layers": {
+  "H4": {
+   "name": "类人加权（T1-T6）",
+   "n": 132,
+   "dual_axis": {
+    "hit@1轴": {
+     "respire": 0.3568,
+     "mem0": 0.3977,
+     "ci": null,
+     "note": "加权 hit_at_1（六型各型 hit_at_1 按 WEIGHTS 加权）"
+    },
+    "hit@k轴": {
+     "respire": 0.9273,
+     "mem0": 1.0,
+     "k": 10,
+     "ci": null,
+     "exploratory": true,
+     "note": "加权 hit_at_k（k=10 窗口），exploratory 口径"
+    }
+   },
+   "official_legacy": {
+    "respire": 0.3432,
+    "mem0": 0.4114,
+    "note": "旧官方 main_score 混合口径（T1 hit_at_k + T2-T5 hit_at_1 + T6 evidence_first_acc），保留"
+   },
+   "artifacts": {
+    "respire": "results/k10-score-h4.json",
+    "mem0": "/tmp/agimem-task27/h4-mem0-k10.json（判分产物，campaign predictions 重判）"
+   }
+  },
+  "H6": {
+   "name": "六道分水岭（等权）",
+   "n": 141,
+   "dual_axis": {
+    "hit@1轴": {
+     "respire": 0.6528,
+     "mem0": 0.7153,
+     "note": "六类主指标全为 hit@1/target_gone/lure_false_hit 类，与 k 无关 → 两轴同值"
+    },
+    "hit@k轴": {
+     "respire": 0.6528,
+     "mem0": 0.7153,
+     "k": 10,
+     "exploratory": true,
+     "note": "同上（主指标与 k 无关）"
+    }
+   },
+   "k10_vs_k5": {
+    "respire_k10": 0.6528,
+    "respire_k5": 0.6597,
+    "mem0_k10": 0.7153,
+    "mem0_k5": 0.7153
+   },
+   "per_type_k10": {
+    "respire": {
+     "P1前瞻记忆": {
+      "intent_hit@1_k10": 1.0,
+      "intent_hit@5_k10": 1.0,
+      "k5": 1.0,
+      "delta": "持平"
+     },
+     "P2错误记忆诱饵": {
+      "lure_false_hit_k10": 0.0,
+      "know_auc_k10": 1.0,
+      "k5": "0.0/1.0",
+      "delta": "持平"
+     },
+     "P3主动遗忘": {
+      "target_gone_rate_k10": 1.0,
+      "collateral_hit_k10": 0.5833,
+      "note": "collateral 应1，k10 口径下偏低，如实记",
+      "k5": "target_gone 1.0"
+     },
+     "P4来源监控": {
+      "source_attribution_hit@1_k10": 0.875,
+      "misattributed_rate_k10": 0.0417
+     },
+     "P5时间线重建": {
+      "order_correct@1_k10": 0.0417,
+      "earliest_hit@1_k10": 0.0833,
+      "note": "排序弱，与 k5 同型短板"
+     },
+     "P6重构性": {
+      "gist/action/value_hit@1_k10": 1.0,
+      "k5": 1.0,
+      "delta": "持平"
+     }
+    },
+    "mem0": {
+     "P1": {
+      "name": "前瞻记忆",
+      "n": 24,
+      "main_key": "intent_hit@1",
+      "main_k10": 1.0,
+      "main_k5": 1.0
+     },
+     "P2": {
+      "name": "错误记忆（诱饵）",
+      "n": 24,
+      "main_key": "lure_false_hit",
+      "main_k10": 0.0,
+      "main_k5": 0.0
+     },
+     "P3": {
+      "name": "主动遗忘",
+      "n": 24,
+      "main_key": "target_gone_rate",
+      "main_k10": 1.0,
+      "main_k5": 1.0
+     },
+     "P4": {
+      "name": "来源监控",
+      "n": 24,
+      "main_key": "source_attribution_hit@1",
+      "main_k10": 0.875,
+      "main_k5": 0.875
+     },
+     "P5": {
+      "name": "时间线重建",
+      "n": 24,
+      "main_key": "order_correct@1",
+      "main_k10": 0.4166666666666667,
+      "main_k5": 0.4166666666666667
+     },
+     "P6": {
+      "name": "重构性",
+      "n": 21,
+      "main_key": "gist_hit@1",
+      "main_k10": 1.0,
+      "main_k5": 1.0
+     }
+    }
+   },
+   "artifacts": {
+    "respire": "results/agimem-k10-respire-20261122.json",
+    "mem0": "results/agimem-k10-mem0-20261122.json"
+   }
+  },
+  "H7": {
+   "name": "多跳/链深/该拒/换说法",
+   "n": 48,
+   "types_run": [
+    "L3",
+    "L4"
+   ],
+   "types_skipped": {
+    "L1": "mem0 null NO_PARENT_EDGE",
+    "L2": "mem0 null NO_PARENT_EDGE"
+   },
+   "dual_axis": {
+    "L3_abstain_recall": {
+     "respire": 0.0,
+     "mem0_k10": 0.0625,
+     "mem0_k5": 0.25,
+     "note": "分母不同不可并排（respire 24 vs mem0 16）"
+    },
+    "L4_hit@1": {
+     "respire": 0.375,
+     "mem0": 0.3333,
+     "ci_respire": "[0.212, 0.573]",
+     "ci_mem0": "[0.180, 0.533]"
+    },
+    "L4_hit@5": {
+     "respire": 0.6667,
+     "mem0": 0.6667,
+     "ci_respire": "[0.467, 0.820]",
+     "ci_mem0": "[0.467, 0.820]",
+     "exploratory": true,
+     "note": "k10 口径两家持平（respire hit@5_k10=0.6667、mem0 hit@5_k10=0.6667，Δ=0）；旧值 0.625 是 k5 旧值误引已修"
+    }
+   },
+   "artifacts": {
+    "respire": "results/agimem-k10-respire-20261122.json",
+    "mem0": "results/agimem-k10-mem0-20261122.json"
+   }
+  },
+  "H8": {
+   "name": "泛化/不被淹没/认新/陈化",
+   "n": 48,
+   "types_run": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "types_skipped": {
+    "C2": "mem0 null NO_TIMESTAMP_WRITE"
+   },
+   "dual_axis": {
+    "C1_hit@1": {
+     "respire": 0.1875,
+     "mem0": 0.125,
+     "ci_respire": "[0.066, 0.430]",
+     "ci_mem0": "[0.035, 0.360]"
+    },
+    "C1_hit@5": {
+     "respire": 0.6875,
+     "mem0": 0.4375,
+     "ci_respire": "[0.444, 0.858]",
+     "ci_mem0": null,
+     "exploratory": true
+    },
+    "C3_not_buried@1": {
+     "respire": 0.9375,
+     "mem0": 0.9375,
+     "ci": "[0.717, 0.989]"
+    },
+    "C4_edited_hit@1": {
+     "respire": 0.375,
+     "mem0": 0.5,
+     "ci_respire": "[0.185, 0.614]",
+     "ci_mem0": "[0.280, 0.720]"
+    },
+    "C4_edited_hit@5": {
+     "respire": 1.0,
+     "mem0": 1.0,
+     "exploratory": true
+    }
+   },
+   "artifacts": {
+    "respire": "results/agimem-k10-respire-20261122.json",
+    "mem0": "results/agimem-k10-mem0-20261122.json"
+   }
+  },
+  "H9": {
+   "name": "六类等权（R1-R6）",
+   "n": 96,
+   "dual_axis": {
+    "hit@1轴（k5判分）": {
+     "respire": 0.4826,
+     "mem0": 0.4618,
+     "note": "现役 k5 判分值"
+    },
+    "hit@k轴（k10判分）": {
+     "respire": 0.4896,
+     "mem0": 0.4201,
+     "k": 10,
+     "exploratory": true,
+     "note": "k10 判分值；R5.unrecorded_resist 扫全列表受 k 影响"
+    }
+   },
+   "per_type_k10": {
+    "respire": {
+     "R1": {
+      "k10": 0.125,
+      "k5": 0.125,
+      "delta": "持平"
+     },
+     "R2": {
+      "k10": 0.625,
+      "k5": 0.625,
+      "delta": "持平"
+     },
+     "R3": {
+      "k10": 0.5,
+      "k5": 0.375,
+      "delta": "+0.125"
+     },
+     "R4": {
+      "k10": 0.9375,
+      "k5": 0.9375,
+      "delta": "持平"
+     },
+     "R5": {
+      "k10": 0.75,
+      "k5": 0.8333,
+      "delta": "-0.0833"
+     },
+     "R6": {
+      "k10": 0.0,
+      "k5": 0.0,
+      "delta": "持平"
+     }
+    },
+    "mem0": {
+     "R1": 0.125,
+     "R2": 0.5625,
+     "R3": 0.3125,
+     "R4": 0.9375,
+     "R5": 0.5833333333333334,
+     "R6": 0.0
+    }
+   },
+   "artifacts": {
+    "respire": "results/agimem-k10-respire-20261122.json",
+    "mem0": "results/agimem-k10-mem0-20261122.json"
+   }
+  }
+ },
+ "h1_panel": {
+  "name": "H1 端到端（199 题真 LoCoMo）",
+  "overall": {
+   "respire": 0.5528,
+   "mem0": 0.3455,
+   "n": 199,
+   "source": "respire-benchmark/tests/53-metrics-glossary.md:94 + EVALUATION.md:230"
+  },
+  "non_adversarial": {
+   "respire": 0.7007,
+   "mem0": 0.4326,
+   "source": "EVALUATION.md:231"
+  },
+  "note": "结果层、不并入类人总分（并入=量身放宽损公信力）；LLM judge 噪声声明（混着生成与判次噪声，作参考区间）；respire 单系统实测 0.5603/0.6941（EVAL:541）与三系统表 0.5528/0.7007 有 0.0075/0.0066 分歧，以三系统表为准（任务书裁定）",
+  "in_total_score": false,
+  "session_hit_top5": {
+   "respire": 0.9036,
+   "mem0": 0.5228,
+   "n": 197,
+   "source": "EVALUATION.md:228（D1 会话命中 top5，检索代理量、非记忆机制）"
+  }
+ },
+ "not_run": {
+  "M1": {
+   "value": null,
+   "reason_code": "NOT_RUN",
+   "why": "respire 专属，mem0 无同口径"
+  },
+  "M2": {
+   "value": null,
+   "reason_code": "NOT_RUN",
+   "why": "同 M1"
+  },
+  "M3": {
+   "value": null,
+   "reason_code": "NOT_RUN",
+   "why": "同 M1"
+  },
+  "H2": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "mem0 无 parent 边"
+  },
+  "H7.L1": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "mem0 无 parent 边"
+  },
+  "H7.L2": {
+   "value": null,
+   "reason_code": "NO_PARENT_EDGE",
+   "why": "mem0 无 parent 边"
+  },
+  "H8.C2": {
+   "value": null,
+   "reason_code": "NO_TIMESTAMP_WRITE",
+   "why": "mem0 OSS 拒写时间戳"
+  }
+ },
+ "provenance": {
+  "respire_k10": "results/agimem-k10-respire-20261122.json",
+  "mem0_k10": "results/agimem-k10-mem0-20261122.json",
+  "respire_k5": "results/agimem-respire-20261121.json",
+  "mem0_k5": "results/agimem-mem0-20261121.json",
+  "h4_respire_k10": "results/k10-score-h4.json",
+  "h1_source": "respire-benchmark/tests/53-metrics-glossary.md:94 + EVALUATION.md:230-231",
+  "ci_evidence": "docs/research/respire-agimem-caliber/README.md:80（Wilson 95%CI 全重叠、无一 p<.05）"
+ }
+}

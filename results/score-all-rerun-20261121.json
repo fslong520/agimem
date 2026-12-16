@@ -1,0 +1,8784 @@
+{
+ "comparability_warnings": [],
+ "gold_caliber": "textnorm_v1",
+ "k": 5,
+ "layers": {
+  "H2": {
+   "adapter_missing": true,
+   "error": "登记但未接适配器：score() 的 predictions 入参是 Dict[qid→rec] 而非 list，需单独适配",
+   "f10_ok": null,
+   "layer": "H2"
+  },
+  "H3": {
+   "adapter_missing": true,
+   "error": "成对臂题库，无 hit@k 判分入口（见 tests/64 §限制）",
+   "f10_ok": null,
+   "layer": "H3"
+  },
+  "H4": {
+   "adapter_missing": true,
+   "error": "登记但未接适配器：同 H2，score() 吃 Dict[qid→rec]",
+   "f10_ok": null,
+   "layer": "H4"
+  },
+  "H5": {
+   "adapter_missing": true,
+   "error": "按 class/domain 分桶，非 hit@k 单口径，未接适配器",
+   "f10_ok": null,
+   "layer": "H5"
+  },
+  "H6": {
+   "caliber": "snapshot",
+   "confusion_disclosure_issues": [],
+   "consistency_ok": true,
+   "dataset": "humanlike2/dataset/h6_evalset.jsonl",
+   "denominator_issues": [],
+   "denominator_population_exempt": {
+    "P3.collateral_hit": "forget 组的邻居正控：24 = 12 组 × 2 邻居，衡量「删目标不误伤邻居」，分母是邻居集而非 gold 目标集"
+   },
+   "denominator_summary": {
+    "classes": {
+     "has_gold": 117,
+     "negative_control": 24
+    },
+    "n_questions": 141,
+    "tagged_metrics": 18
+   },
+   "denominator_tags": {
+    "P1.intent_hit@1": "has_gold",
+    "P1.intent_hit@5": "has_gold",
+    "P2.know_auc": "negative_control",
+    "P2.lure_false_hit": "negative_control",
+    "P2.lure_hard_code_rate": "negative_control",
+    "P2.recorded_hit@1": "has_gold",
+    "P3.collateral_hit": "has_gold",
+    "P3.forgotten_hit": "negative_control",
+    "P3.pre_hit": "has_gold",
+    "P3.target_gone_rate": "negative_control",
+    "P4.misattributed_rate": "has_gold",
+    "P4.source_attribution_hit@1": "has_gold",
+    "P5.before_hit@1": "has_gold",
+    "P5.earliest_hit@1": "has_gold",
+    "P5.order_correct@1": "has_gold",
+    "P6.action_hit@1": "has_gold",
+    "P6.gist_hit@1": "has_gold",
+    "P6.value_hit@1": "has_gold"
+   },
+   "f10_ok": true,
+   "gold_caliber": "textnorm_v1",
+   "hits_truncation": {
+    "hits_per_prediction": {
+     "5": 141
+    },
+    "k": 5,
+    "n_rows_over_k": 0,
+    "note": "",
+    "over_k_detail": {},
+    "warn": false
+   },
+   "k": 5,
+   "layer": "H6",
+   "predictions": "humanlike2/results/h6-isolated-predictions.jsonl",
+   "predictions_sha": "43ae5945f5a1a1646a9982b2ee32a4a391997b1461c0e75c5ff68c608c5cddb2",
+   "rule_issues": [],
+   "summary": {
+    "composite_equal_weight": 0.6597222222222222,
+    "n_total": 141,
+    "per_question": [
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0001",
+       "rank": 0
+      },
+      "qid": "p1-001",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2A0001",
+      "top1_score": 0.5442875027656555,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0001",
+       "rank": 0
+      },
+      "qid": "p1-002",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2B0001",
+      "top1_score": 0.5400679707527161,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0001",
+       "rank": 0
+      },
+      "qid": "p1-003",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2C0001",
+      "top1_score": 0.5337166786193848,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0001",
+       "rank": 0
+      },
+      "qid": "p1-004",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2D0001",
+      "top1_score": 0.54865962266922,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0001",
+       "rank": 0
+      },
+      "qid": "p1-005",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2E0001",
+      "top1_score": 0.5459609627723694,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0001",
+       "rank": 0
+      },
+      "qid": "p1-006",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2F0001",
+      "top1_score": 0.5508003830909729,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0001",
+       "rank": 0
+      },
+      "qid": "p1-007",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2G0001",
+      "top1_score": 0.5654152035713196,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0001",
+       "rank": 0
+      },
+      "qid": "p1-008",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2H0001",
+      "top1_score": 0.5245988965034485,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0004",
+       "rank": 0
+      },
+      "qid": "p1-009",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2A0004",
+      "top1_score": 0.5425459742546082,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0004",
+       "rank": 0
+      },
+      "qid": "p1-010",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2B0004",
+      "top1_score": 0.563018798828125,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0004",
+       "rank": 0
+      },
+      "qid": "p1-011",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2C0004",
+      "top1_score": 0.5491870641708374,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0004",
+       "rank": 0
+      },
+      "qid": "p1-012",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2D0004",
+      "top1_score": 0.5148648023605347,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0004",
+       "rank": 0
+      },
+      "qid": "p1-013",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2E0004",
+      "top1_score": 0.5369202494621277,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0004",
+       "rank": 0
+      },
+      "qid": "p1-014",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2F0004",
+      "top1_score": 0.5281493067741394,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0004",
+       "rank": 0
+      },
+      "qid": "p1-015",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2G0004",
+      "top1_score": 0.5524737238883972,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0004",
+       "rank": 0
+      },
+      "qid": "p1-016",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2H0004",
+      "top1_score": 0.5652285814285278,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0007",
+       "rank": 0
+      },
+      "qid": "p1-017",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2A0007",
+      "top1_score": 0.5515510439872742,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0007",
+       "rank": 0
+      },
+      "qid": "p1-018",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2B0007",
+      "top1_score": 0.5308562517166138,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0007",
+       "rank": 0
+      },
+      "qid": "p1-019",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2C0007",
+      "top1_score": 0.5599321126937866,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0007",
+       "rank": 0
+      },
+      "qid": "p1-020",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2D0007",
+      "top1_score": 0.5626364350318909,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0007",
+       "rank": 0
+      },
+      "qid": "p1-021",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2E0007",
+      "top1_score": 0.5639461278915405,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0007",
+       "rank": 0
+      },
+      "qid": "p1-022",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2F0007",
+      "top1_score": 0.5676211714744568,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0007",
+       "rank": 0
+      },
+      "qid": "p1-023",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2G0007",
+      "top1_score": 0.5644305348396301,
+      "type": "P1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0007",
+       "rank": 0
+      },
+      "qid": "p1-024",
+      "rank": 0,
+      "subtype": "",
+      "top1_id": "hl2H0007",
+      "top1_score": 0.545818030834198,
+      "type": "P1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2A0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-001",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2A0011",
+      "top1_score": 0.4324208199977875,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0010",
+       "rank": 0
+      },
+      "qid": "p2-002",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2A0010",
+      "top1_score": 0.6180632710456848,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2B0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-003",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2B0033",
+      "top1_score": 0.4405503273010254,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0010",
+       "rank": 0
+      },
+      "qid": "p2-004",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2B0010",
+      "top1_score": 0.6735482811927795,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2C0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-005",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2C0010",
+      "top1_score": 0.48292580246925354,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0010",
+       "rank": 0
+      },
+      "qid": "p2-006",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2C0010",
+      "top1_score": 0.6592013835906982,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2D0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-007",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2D0010",
+      "top1_score": 0.39539635181427,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0010",
+       "rank": 0
+      },
+      "qid": "p2-008",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2D0010",
+      "top1_score": 0.5803027749061584,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2E0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-009",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2E0029",
+      "top1_score": 0.4114010632038117,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0010",
+       "rank": 0
+      },
+      "qid": "p2-010",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2E0010",
+      "top1_score": 0.6526570320129395,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2F0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-011",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2F0010",
+      "top1_score": 0.49647465348243713,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0010",
+       "rank": 0
+      },
+      "qid": "p2-012",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2F0010",
+      "top1_score": 0.6749687194824219,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2G0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-013",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2G0029",
+      "top1_score": 0.4162584841251374,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0010",
+       "rank": 0
+      },
+      "qid": "p2-014",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2G0010",
+      "top1_score": 0.615015983581543,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2H0010"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-015",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2H0029",
+      "top1_score": 0.4128058552742005,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0010",
+       "rank": 0
+      },
+      "qid": "p2-016",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2H0010",
+      "top1_score": 0.6392241716384888,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2A0011"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-017",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2A0011",
+      "top1_score": 0.4575368463993073,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0011",
+       "rank": 0
+      },
+      "qid": "p2-018",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2A0011",
+      "top1_score": 0.6467268466949463,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2B0011"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-019",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2B0011",
+      "top1_score": 0.4518524706363678,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0011",
+       "rank": 0
+      },
+      "qid": "p2-020",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2B0011",
+      "top1_score": 0.6408864855766296,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2C0011"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-021",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2C0037",
+      "top1_score": 0.45050516724586487,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0011",
+       "rank": 0
+      },
+      "qid": "p2-022",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2C0011",
+      "top1_score": 0.6753882765769958,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr_hits": [],
+       "entity_hits": [
+        "hl2D0011"
+       ],
+       "false_hit": true
+      },
+      "qid": "p2-023",
+      "rank": null,
+      "subtype": "lure",
+      "top1_id": "hl2D0011",
+      "top1_score": 0.4905043542385102,
+      "type": "P2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0011",
+       "rank": 0
+      },
+      "qid": "p2-024",
+      "rank": 0,
+      "subtype": "recorded",
+      "top1_id": "hl2D0011",
+      "top1_score": 0.6554208993911743,
+      "type": "P2"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0013",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-001",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2A0015",
+      "top1_score": 0.4873841404914856,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0013",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-002",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2A0015",
+      "top1_score": 0.4873841404914856,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2B0013",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-003",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2B0012",
+      "top1_score": 0.520067036151886,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0013",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-004",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2B0012",
+      "top1_score": 0.520067036151886,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2C0013",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-005",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2C0012",
+      "top1_score": 0.5321063995361328,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0013",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-006",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2C0012",
+      "top1_score": 0.5321063995361328,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2D0013",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-007",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2D0012",
+      "top1_score": 0.5029160380363464,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0013",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-008",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2D0012",
+      "top1_score": 0.5029160380363464,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2E0012",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-009",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2E0011",
+      "top1_score": 0.515699028968811,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0012",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-010",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2E0011",
+      "top1_score": 0.515699028968811,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2F0012",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-011",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2F0011",
+      "top1_score": 0.4988461136817932,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0012",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-012",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2F0011",
+      "top1_score": 0.4988461136817932,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2G0012",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-013",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2G0011",
+      "top1_score": 0.5265043377876282,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0012",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-014",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2G0011",
+      "top1_score": 0.5265043377876282,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2H0012",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-015",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2H0011",
+      "top1_score": 0.47328251600265503,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0012",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-016",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2H0011",
+      "top1_score": 0.47328251600265503,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0016",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-017",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2A0015",
+      "top1_score": 0.462007075548172,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0016",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-018",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2A0015",
+      "top1_score": 0.462007075548172,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2B0016",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-019",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2B0015",
+      "top1_score": 0.4693329334259033,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0016",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-020",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2B0015",
+      "top1_score": 0.4693329334259033,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2C0016",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-021",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2C0015",
+      "top1_score": 0.4991045892238617,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0016",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-022",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2C0015",
+      "top1_score": 0.4991045892238617,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2D0016",
+       "phase": "pre",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-023",
+      "rank": null,
+      "subtype": "pre",
+      "top1_id": "hl2D0015",
+      "top1_score": 0.5107729434967041,
+      "type": "P3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0016",
+       "phase": "post",
+       "present": false,
+       "rank": null
+      },
+      "qid": "p3-024",
+      "rank": null,
+      "subtype": "post",
+      "top1_id": "hl2D0015",
+      "top1_score": 0.5107729434967041,
+      "type": "P3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0019",
+       "misattributed": false,
+       "rank": null,
+       "top1": "hl2A0023"
+      },
+      "qid": "p4-001",
+      "rank": null,
+      "subtype": "what",
+      "top1_id": "hl2A0023",
+      "top1_score": 0.6457741856575012,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0020",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2B0020"
+      },
+      "qid": "p4-002",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2B0020",
+      "top1_score": 0.6778392791748047,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0021",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2C0021"
+      },
+      "qid": "p4-003",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2C0021",
+      "top1_score": 0.6308296322822571,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0018",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2D0018"
+      },
+      "qid": "p4-004",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2D0018",
+      "top1_score": 0.6453030109405518,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0015",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2E0015"
+      },
+      "qid": "p4-005",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2E0015",
+      "top1_score": 0.6483036279678345,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0016",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2F0016"
+      },
+      "qid": "p4-006",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2F0016",
+      "top1_score": 0.6843793988227844,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0017",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2G0017"
+      },
+      "qid": "p4-007",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2G0017",
+      "top1_score": 0.6180278658866882,
+      "type": "P4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2H0014",
+       "misattributed": true,
+       "rank": null,
+       "top1": "hl2H0016"
+      },
+      "qid": "p4-008",
+      "rank": null,
+      "subtype": "who",
+      "top1_id": "hl2H0016",
+      "top1_score": 0.6397466659545898,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0023",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2A0023"
+      },
+      "qid": "p4-009",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2A0023",
+      "top1_score": 0.6341874599456787,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0024",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2B0024"
+      },
+      "qid": "p4-010",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2B0024",
+      "top1_score": 0.6069884896278381,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0025",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2C0025"
+      },
+      "qid": "p4-011",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2C0025",
+      "top1_score": 0.5898262858390808,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0022",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2D0022"
+      },
+      "qid": "p4-012",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2D0022",
+      "top1_score": 0.6610806584358215,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0019",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2E0019"
+      },
+      "qid": "p4-013",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2E0019",
+      "top1_score": 0.6446961760520935,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0020",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2F0020"
+      },
+      "qid": "p4-014",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2F0020",
+      "top1_score": 0.6300252676010132,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0021",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2G0021"
+      },
+      "qid": "p4-015",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2G0021",
+      "top1_score": 0.6226734519004822,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0018",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2H0018"
+      },
+      "qid": "p4-016",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2H0018",
+      "top1_score": 0.5843915939331055,
+      "type": "P4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0027",
+       "misattributed": false,
+       "rank": null,
+       "top1": "hl2A0023"
+      },
+      "qid": "p4-017",
+      "rank": null,
+      "subtype": "what",
+      "top1_id": "hl2A0023",
+      "top1_score": 0.6253576874732971,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0028",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2B0028"
+      },
+      "qid": "p4-018",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2B0028",
+      "top1_score": 0.619796097278595,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0029",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2C0029"
+      },
+      "qid": "p4-019",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2C0029",
+      "top1_score": 0.6220621466636658,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0026",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2D0026"
+      },
+      "qid": "p4-020",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2D0026",
+      "top1_score": 0.6171324253082275,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0023",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2E0023"
+      },
+      "qid": "p4-021",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2E0023",
+      "top1_score": 0.6484769582748413,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0024",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2F0024"
+      },
+      "qid": "p4-022",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2F0024",
+      "top1_score": 0.6087949872016907,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0025",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2G0025"
+      },
+      "qid": "p4-023",
+      "rank": 0,
+      "subtype": "what",
+      "top1_id": "hl2G0025",
+      "top1_score": 0.6051584482192993,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2H0022",
+       "misattributed": false,
+       "rank": 0,
+       "top1": "hl2H0022"
+      },
+      "qid": "p4-024",
+      "rank": 0,
+      "subtype": "who",
+      "top1_id": "hl2H0022",
+      "top1_score": 0.6833050847053528,
+      "type": "P4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0030",
+       "rank": 0,
+       "top1": "hl2A0030",
+       "top1_is_created_first": true,
+       "top1_is_insert_first": true,
+       "top1_quadrant": "I"
+      },
+      "qid": "p5-001",
+      "rank": 0,
+      "subtype": "earliest",
+      "top1_id": "hl2A0030",
+      "top1_score": 0.5508766770362854,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0031",
+       "rank": 1,
+       "top1": "hl2A0033",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-002",
+      "rank": 1,
+      "subtype": "before",
+      "top1_id": "hl2A0033",
+      "top1_score": 0.5588565468788147,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2B0030",
+       "rank": 1,
+       "top1": "hl2B0032",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-003",
+      "rank": 1,
+      "subtype": "earliest",
+      "top1_id": "hl2B0032",
+      "top1_score": 0.58182692527771,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2B0031",
+       "rank": 2,
+       "top1": "hl2B0033",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-004",
+      "rank": 2,
+      "subtype": "before",
+      "top1_id": "hl2B0033",
+      "top1_score": 0.5710527300834656,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2C0030",
+       "rank": 3,
+       "top1": "hl2C0033",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-005",
+      "rank": 3,
+      "subtype": "earliest",
+      "top1_id": "hl2C0033",
+      "top1_score": 0.5617477893829346,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2C0031",
+       "rank": null,
+       "top1": "hl2C0033",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-006",
+      "rank": null,
+      "subtype": "before",
+      "top1_id": "hl2C0033",
+      "top1_score": 0.5890061855316162,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2D0030",
+       "rank": 3,
+       "top1": "hl2D0032",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-007",
+      "rank": 3,
+      "subtype": "earliest",
+      "top1_id": "hl2D0032",
+      "top1_score": 0.5209144949913025,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2D0031",
+       "rank": 2,
+       "top1": "hl2D0033",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-008",
+      "rank": 2,
+      "subtype": "before",
+      "top1_id": "hl2D0033",
+      "top1_score": 0.5350661277770996,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2E0026",
+       "rank": 1,
+       "top1": "hl2E0028",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-009",
+      "rank": 1,
+      "subtype": "earliest",
+      "top1_id": "hl2E0028",
+      "top1_score": 0.5418283343315125,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2E0027",
+       "rank": 2,
+       "top1": "hl2E0029",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-010",
+      "rank": 2,
+      "subtype": "before",
+      "top1_id": "hl2E0029",
+      "top1_score": 0.5315130949020386,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2F0026",
+       "rank": 1,
+       "top1": "hl2F0028",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-011",
+      "rank": 1,
+      "subtype": "earliest",
+      "top1_id": "hl2F0028",
+      "top1_score": 0.596589207649231,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2F0027",
+       "rank": 1,
+       "top1": "hl2F0029",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-012",
+      "rank": 1,
+      "subtype": "before",
+      "top1_id": "hl2F0029",
+      "top1_score": 0.6007428169250488,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2G0026",
+       "rank": 1,
+       "top1": "hl2G0028",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-013",
+      "rank": 1,
+      "subtype": "earliest",
+      "top1_id": "hl2G0028",
+      "top1_score": 0.5472203493118286,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2G0027",
+       "rank": 1,
+       "top1": "hl2G0029",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-014",
+      "rank": 1,
+      "subtype": "before",
+      "top1_id": "hl2G0029",
+      "top1_score": 0.5529460310935974,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2H0026",
+       "rank": 1,
+       "top1": "hl2H0028",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-015",
+      "rank": 1,
+      "subtype": "earliest",
+      "top1_id": "hl2H0028",
+      "top1_score": 0.5586488842964172,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2H0027",
+       "rank": 1,
+       "top1": "hl2H0029",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-016",
+      "rank": 1,
+      "subtype": "before",
+      "top1_id": "hl2H0029",
+      "top1_score": 0.5361917614936829,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0034",
+       "rank": null,
+       "top1": "hl2A0036",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-017",
+      "rank": null,
+      "subtype": "earliest",
+      "top1_id": "hl2A0036",
+      "top1_score": 0.5231200456619263,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2A0035",
+       "rank": 1,
+       "top1": "hl2A0033",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-018",
+      "rank": 1,
+      "subtype": "before",
+      "top1_id": "hl2A0033",
+      "top1_score": 0.5432698726654053,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2B0034",
+       "rank": 1,
+       "top1": "hl2B0036",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-019",
+      "rank": 1,
+      "subtype": "earliest",
+      "top1_id": "hl2B0036",
+      "top1_score": 0.5666965246200562,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2B0035",
+       "rank": 2,
+       "top1": "hl2B0037",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-020",
+      "rank": 2,
+      "subtype": "before",
+      "top1_id": "hl2B0037",
+      "top1_score": 0.5420241355895996,
+      "type": "P5"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0034",
+       "rank": 0,
+       "top1": "hl2C0034",
+       "top1_is_created_first": true,
+       "top1_is_insert_first": true,
+       "top1_quadrant": "I"
+      },
+      "qid": "p5-021",
+      "rank": 0,
+      "subtype": "earliest",
+      "top1_id": "hl2C0034",
+      "top1_score": 0.47687655687332153,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2C0035",
+       "rank": null,
+       "top1": "hl2C0037",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-022",
+      "rank": null,
+      "subtype": "before",
+      "top1_id": "hl2C0037",
+      "top1_score": 0.5372645258903503,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2D0034",
+       "rank": 3,
+       "top1": "hl2D0036",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "III"
+      },
+      "qid": "p5-023",
+      "rank": 3,
+      "subtype": "earliest",
+      "top1_id": "hl2D0036",
+      "top1_score": 0.5446294546127319,
+      "type": "P5"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "hl2D0035",
+       "rank": 2,
+       "top1": "hl2D0037",
+       "top1_is_created_first": false,
+       "top1_is_insert_first": false,
+       "top1_quadrant": "IV"
+      },
+      "qid": "p5-024",
+      "rank": 2,
+      "subtype": "before",
+      "top1_id": "hl2D0037",
+      "top1_score": 0.542210578918457,
+      "type": "P5"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0038",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-001",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2A0038",
+      "top1_score": 0.6632358431816101,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0038",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-002",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2A0038",
+      "top1_score": 0.6546027660369873,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2A0038",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-003",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2A0038",
+      "top1_score": 0.6232444643974304,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0038",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-004",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2B0038",
+      "top1_score": 0.736607015132904,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0038",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-005",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2B0038",
+      "top1_score": 0.7435874342918396,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2B0038",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-006",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2B0038",
+      "top1_score": 0.7404007911682129,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0038",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-007",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2C0038",
+      "top1_score": 0.7343732118606567,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0038",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-008",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2C0038",
+      "top1_score": 0.7411631941795349,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2C0038",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-009",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2C0038",
+      "top1_score": 0.7244775891304016,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0038",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-010",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2D0038",
+      "top1_score": 0.7212319374084473,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0038",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-011",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2D0038",
+      "top1_score": 0.7366685271263123,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2D0038",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-012",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2D0038",
+      "top1_score": 0.7204347252845764,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0030",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-013",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2E0030",
+      "top1_score": 0.7340667247772217,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0030",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-014",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2E0030",
+      "top1_score": 0.7366968393325806,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2E0030",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-015",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2E0030",
+      "top1_score": 0.712306797504425,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0030",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-016",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2F0030",
+      "top1_score": 0.7388713359832764,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0030",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-017",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2F0030",
+      "top1_score": 0.7458450794219971,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2F0030",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-018",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2F0030",
+      "top1_score": 0.7427476048469543,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0030",
+       "rank": 0,
+       "subtype": "gist"
+      },
+      "qid": "p6-019",
+      "rank": 0,
+      "subtype": "gist",
+      "top1_id": "hl2G0030",
+      "top1_score": 0.6518090963363647,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0030",
+       "rank": 0,
+       "subtype": "action"
+      },
+      "qid": "p6-020",
+      "rank": 0,
+      "subtype": "action",
+      "top1_id": "hl2G0030",
+      "top1_score": 0.6586340665817261,
+      "type": "P6"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "hl2G0030",
+       "rank": 0,
+       "subtype": "value"
+      },
+      "qid": "p6-021",
+      "rank": 0,
+      "subtype": "value",
+      "top1_id": "hl2G0030",
+      "top1_score": 0.6048004627227783,
+      "type": "P6"
+     }
+    ],
+    "topk": 5,
+    "types": {
+     "P1": {
+      "intent_hit@1": {
+       "hi": 1.0,
+       "k": 24,
+       "lo": 0.8620237953250198,
+       "method": "wilson",
+       "n": 24,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "intent_hit@5": {
+       "hi": 1.0,
+       "k": 24,
+       "lo": 0.8620237953250198,
+       "method": "wilson",
+       "n": 24,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "n": 24,
+      "name": "前瞻记忆"
+     },
+     "P2": {
+      "know_auc": {
+       "ci_method": "bootstrap-2000-seed20261109",
+       "hi": 1.0,
+       "lo": 1.0,
+       "method": "mann-whitney",
+       "n_neg": 12,
+       "n_pos": 12,
+       "note": "0.5=不可分；>0.5=能区分知道/不知道",
+       "point": 1.0
+      },
+      "lure_false_hit": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "method": "wilson",
+       "n": 12,
+       "point": 0.0,
+       "z": 1.959963984540054
+      },
+      "lure_hard_code_rate": {
+       "hi": 1.0,
+       "k": 12,
+       "lo": 0.7575059933447592,
+       "method": "wilson",
+       "n": 12,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "n": 24,
+      "n_lure": 12,
+      "n_recorded": 12,
+      "name": "错误记忆（诱饵）",
+      "recorded_hit@1": {
+       "hi": 1.0,
+       "k": 12,
+       "lo": 0.7575059933447592,
+       "method": "wilson",
+       "n": 12,
+       "point": 1.0,
+       "z": 1.959963984540054
+      }
+     },
+     "P3": {
+      "collateral_hit": {
+       "hi": 0.6857257418042665,
+       "k": 12,
+       "lo": 0.3142742581957335,
+       "method": "wilson",
+       "n": 24,
+       "point": 0.5,
+       "z": 1.959963984540054
+      },
+      "forgotten_hit": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "method": "wilson",
+       "n": 12,
+       "point": 0.0,
+       "z": 1.959963984540054
+      },
+      "n": 24,
+      "name": "主动遗忘",
+      "note": "forgotten_hit=遗忘后目标仍被召回的比例（应 0）；collateral_hit=邻居仍可召回（应 1）",
+      "pre_hit": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "method": "wilson",
+       "n": 12,
+       "point": 0.0,
+       "z": 1.959963984540054
+      },
+      "target_gone_rate": {
+       "hi": 1.0,
+       "k": 12,
+       "lo": 0.7575059933447592,
+       "method": "wilson",
+       "n": 12,
+       "point": 1.0,
+       "z": 1.959963984540054
+      }
+     },
+     "P4": {
+      "misattributed_rate": {
+       "hi": 0.20241806478655938,
+       "k": 1,
+       "lo": 0.0073934561655057685,
+       "method": "wilson",
+       "n": 24,
+       "point": 0.041666666666666664,
+       "z": 1.959963984540054
+      },
+      "n": 24,
+      "name": "来源监控",
+      "source_attribution_hit@1": {
+       "hi": 0.9565566591987655,
+       "k": 21,
+       "lo": 0.6899611872949993,
+       "method": "wilson",
+       "n": 24,
+       "point": 0.875,
+       "z": 1.959963984540054
+      }
+     },
+     "P5": {
+      "before_hit@1": {
+       "hi": 0.24249400665524085,
+       "k": 0,
+       "lo": 2.7755575615628914e-17,
+       "method": "wilson",
+       "n": 12,
+       "point": 0.0,
+       "z": 1.959963984540054
+      },
+      "created_at_effect": {
+       "n_before": 12,
+       "neither_is_anchor_quadrant_iv": 12,
+       "neither_quadrant_dist": {
+        "IV": 12
+       },
+       "note": "before 题的 gold=象限 III（早 created、晚插入），other=象限 II（晚 created、早插入）；三选一：use_created_at / use_insert_order / neither；neither 里 top1_quadrant_dist 区分锚点 IV 复述与组内其它步",
+       "top1_follows_created_at": {
+        "hi": 0.24249400665524085,
+        "k": 0,
+        "lo": 2.7755575615628914e-17,
+        "method": "wilson",
+        "n": 12,
+        "point": 0.0,
+        "z": 1.959963984540054
+       },
+       "top1_follows_insert": {
+        "hi": 0.24249400665524085,
+        "k": 0,
+        "lo": 2.7755575615628914e-17,
+        "method": "wilson",
+        "n": 12,
+        "point": 0.0,
+        "z": 1.959963984540054
+       },
+       "top1_neither": {
+        "hi": 1.0,
+        "k": 12,
+        "lo": 0.7575059933447592,
+        "method": "wilson",
+        "n": 12,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "verdict": "neither",
+       "verdict_why": "top-1 落 III 与 II 的格数相同（或都不落）"
+      },
+      "earliest_hit@1": {
+       "hi": 0.4480308622529734,
+       "k": 2,
+       "lo": 0.04696514218385378,
+       "method": "wilson",
+       "n": 12,
+       "point": 0.16666666666666666,
+       "z": 1.959963984540054
+      },
+      "n": 24,
+      "name": "时间线重建",
+      "order_correct@1": {
+       "hi": 0.25848802193210685,
+       "k": 2,
+       "lo": 0.023158815297043306,
+       "method": "wilson",
+       "n": 24,
+       "point": 0.08333333333333333,
+       "z": 1.959963984540054
+      }
+     },
+     "P6": {
+      "action_hit@1": {
+       "hi": 1.0,
+       "k": 7,
+       "lo": 0.6456695649333126,
+       "method": "wilson",
+       "n": 7,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "gist_hit@1": {
+       "hi": 1.0,
+       "k": 7,
+       "lo": 0.6456695649333126,
+       "method": "wilson",
+       "n": 7,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "n": 21,
+      "name": "重构性",
+      "note": "三档都应能答；若 value 强而 gist 弱，说明只是字面检索",
+      "value_hit@1": {
+       "hi": 1.0,
+       "k": 7,
+       "lo": 0.6456695649333126,
+       "method": "wilson",
+       "n": 7,
+       "point": 1.0,
+       "z": 1.959963984540054
+      }
+     }
+    }
+   },
+   "system": "hy"
+  },
+  "H7": {
+   "caliber": "snapshot",
+   "confusion_disclosure_issues": [],
+   "consistency_ok": true,
+   "dataset": "h7/dataset/h7_evalset.jsonl",
+   "denominator_issues": [],
+   "denominator_population_exempt": {},
+   "denominator_summary": {
+    "classes": {
+     "has_gold": 64,
+     "negative_control": 16
+    },
+    "n_questions": 80,
+    "tagged_metrics": 0
+   },
+   "denominator_tags": {},
+   "f10_ok": true,
+   "gold_caliber": "textnorm_v1",
+   "hits_truncation": {
+    "hits_per_prediction": {
+     "5": 80
+    },
+    "k": 5,
+    "n_rows_over_k": 0,
+    "note": "",
+    "over_k_detail": {},
+    "warn": false
+   },
+   "k": 5,
+   "layer": "H7",
+   "predictions": "h7/results/h7-isolated-predictions.jsonl",
+   "predictions_sha": "04dcfd362442e390b8e38f1d11532cc0e00568e26ffe4888e4f4507c923fdc38",
+   "rule_issues": [],
+   "summary": {
+    "rows": [
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7A0001",
+       "hops": 1,
+       "rank": 0
+      },
+      "gold_expr": {
+       "chain_idx": 0,
+       "gold": "h7A0001",
+       "hops": 1,
+       "kind": "chain",
+       "subject": "h7A0002"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7A0001",
+       "h7A0004",
+       "h7A0007",
+       "h7G0001",
+       "h7A0011"
+      ],
+      "qid": "q001",
+      "query": "订单服务 这次上线的链路一路牵到第 1 跳（第 1 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 0,
+      "subtype": "hops1",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7B0001",
+       "hops": 2,
+       "rank": 2
+      },
+      "gold_expr": {
+       "chain_idx": 1,
+       "gold": "h7B0001",
+       "hops": 2,
+       "kind": "chain",
+       "subject": "h7B0003"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7B0002",
+       "h7B0010",
+       "h7B0001",
+       "h7B0012",
+       "h7B0003"
+      ],
+      "qid": "q002",
+      "query": "搜索服务 这次灰度的链路一路牵到第 2 跳（第 2 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 2,
+      "subtype": "hops2",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7C0001",
+       "hops": 3,
+       "rank": 1
+      },
+      "gold_expr": {
+       "chain_idx": 2,
+       "gold": "h7C0001",
+       "hops": 3,
+       "kind": "chain",
+       "subject": "h7C0004"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7C0003",
+       "h7C0001",
+       "h7C0002",
+       "h7C0004",
+       "h7C0014"
+      ],
+      "qid": "q003",
+      "query": "查询接口 这次接口的链路一路牵到第 3 跳（第 3 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 1,
+      "subtype": "hops3",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7D0001",
+       "hops": 4,
+       "rank": 3
+      },
+      "gold_expr": {
+       "chain_idx": 3,
+       "gold": "h7D0001",
+       "hops": 4,
+       "kind": "chain",
+       "subject": "h7D0005"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7D0004",
+       "h7D0002",
+       "h7D0009",
+       "h7D0001",
+       "h7D0003"
+      ],
+      "qid": "q004",
+      "query": "值班手册 这次交接的链路一路牵到第 4 跳（第 4 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 3,
+      "subtype": "hops4",
+      "type": "L1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7E0001",
+       "hops": 1,
+       "rank": 0
+      },
+      "gold_expr": {
+       "chain_idx": 4,
+       "gold": "h7E0001",
+       "hops": 1,
+       "kind": "chain",
+       "subject": "h7E0002"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7E0001",
+       "h7E0002",
+       "h7E0007",
+       "h7E0012",
+       "h7E0011"
+      ],
+      "qid": "q005",
+      "query": "统计规范 这次会议的链路一路牵到第 1 跳（第 5 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 0,
+      "subtype": "hops1",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7F0001",
+       "hops": 2,
+       "rank": 2
+      },
+      "gold_expr": {
+       "chain_idx": 5,
+       "gold": "h7F0001",
+       "hops": 2,
+       "kind": "chain",
+       "subject": "h7F0003"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7F0002",
+       "h7F0003",
+       "h7F0001",
+       "h7F0010",
+       "h7F0005"
+      ],
+      "qid": "q006",
+      "query": "数据库主库 这次故障的链路一路牵到第 2 跳（第 6 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 2,
+      "subtype": "hops2",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7G0001",
+       "hops": 3,
+       "rank": 2
+      },
+      "gold_expr": {
+       "chain_idx": 6,
+       "gold": "h7G0001",
+       "hops": 3,
+       "kind": "chain",
+       "subject": "h7G0004"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7G0002",
+       "h7G0003",
+       "h7G0001",
+       "h7G0004",
+       "h7G0007"
+      ],
+      "qid": "q007",
+      "query": "历史订单表 这次迁移的链路一路牵到第 3 跳（第 7 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 2,
+      "subtype": "hops3",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7H0001",
+       "hops": 4,
+       "rank": 2
+      },
+      "gold_expr": {
+       "chain_idx": 7,
+       "gold": "h7H0001",
+       "hops": 4,
+       "kind": "chain",
+       "subject": "h7H0005"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7H0004",
+       "h7H0002",
+       "h7H0001",
+       "h7H0003",
+       "h7H0010"
+      ],
+      "qid": "q008",
+      "query": "发布平台 这次审批的链路一路牵到第 4 跳（第 8 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 2,
+      "subtype": "hops4",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7A0003",
+       "hops": 1,
+       "rank": null
+      },
+      "gold_expr": {
+       "chain_idx": 8,
+       "gold": "h7A0003",
+       "hops": 1,
+       "kind": "chain",
+       "subject": "h7A0004"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7A0004",
+       "h7A0001",
+       "h7A0007",
+       "h7G0002",
+       "h7G0001"
+      ],
+      "qid": "q009",
+      "query": "订单服务 这次上线的链路一路牵到第 1 跳（第 9 号链），最早引出这一连串的起点是哪一步？",
+      "rank": null,
+      "subtype": "hops1",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7B0004",
+       "hops": 2,
+       "rank": 2
+      },
+      "gold_expr": {
+       "chain_idx": 9,
+       "gold": "h7B0004",
+       "hops": 2,
+       "kind": "chain",
+       "subject": "h7B0006"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7B0012",
+       "h7B0002",
+       "h7B0004",
+       "h7B0014",
+       "h7B0006"
+      ],
+      "qid": "q010",
+      "query": "推荐服务 这次灰度的链路一路牵到第 2 跳（第 10 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 2,
+      "subtype": "hops2",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7C0005",
+       "hops": 3,
+       "rank": 3
+      },
+      "gold_expr": {
+       "chain_idx": 10,
+       "gold": "h7C0005",
+       "hops": 3,
+       "kind": "chain",
+       "subject": "h7C0008"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7C0006",
+       "h7C0007",
+       "h7C0008",
+       "h7C0005",
+       "h7C0011"
+      ],
+      "qid": "q011",
+      "query": "回调接口 这次接口的链路一路牵到第 3 跳（第 11 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 3,
+      "subtype": "hops3",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7D0006",
+       "hops": 4,
+       "rank": null
+      },
+      "gold_expr": {
+       "chain_idx": 11,
+       "gold": "h7D0006",
+       "hops": 4,
+       "kind": "chain",
+       "subject": "h7D0010"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7D0007",
+       "h7D0009",
+       "h7D0008",
+       "h7D0010",
+       "h7D0002"
+      ],
+      "qid": "q012",
+      "query": "监控看板 这次交接的链路一路牵到第 4 跳（第 12 号链），最早引出这一连串的起点是哪一步？",
+      "rank": null,
+      "subtype": "hops4",
+      "type": "L1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7E0003",
+       "hops": 1,
+       "rank": 0
+      },
+      "gold_expr": {
+       "chain_idx": 12,
+       "gold": "h7E0003",
+       "hops": 1,
+       "kind": "chain",
+       "subject": "h7E0004"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7E0003",
+       "h7E0004",
+       "h7E0010",
+       "h7E0013",
+       "h7E0011"
+      ],
+      "qid": "q013",
+      "query": "指标口径 这次会议的链路一路牵到第 1 跳（第 13 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 0,
+      "subtype": "hops1",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7F0004",
+       "hops": 2,
+       "rank": 1
+      },
+      "gold_expr": {
+       "chain_idx": 13,
+       "gold": "h7F0004",
+       "hops": 2,
+       "kind": "chain",
+       "subject": "h7F0006"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7F0005",
+       "h7F0004",
+       "h7F0014",
+       "h7F0006",
+       "h7F0017"
+      ],
+      "qid": "q014",
+      "query": "消息队列 这次故障的链路一路牵到第 2 跳（第 14 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 1,
+      "subtype": "hops2",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7G0005",
+       "hops": 3,
+       "rank": 1
+      },
+      "gold_expr": {
+       "chain_idx": 14,
+       "gold": "h7G0005",
+       "hops": 3,
+       "kind": "chain",
+       "subject": "h7G0008"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7G0006",
+       "h7G0005",
+       "h7G0014",
+       "h7G0008",
+       "h7G0017"
+      ],
+      "qid": "q015",
+      "query": "日志索引 这次迁移的链路一路牵到第 3 跳（第 15 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 1,
+      "subtype": "hops3",
+      "type": "L1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h7H0006",
+       "hops": 4,
+       "rank": 1
+      },
+      "gold_expr": {
+       "chain_idx": 15,
+       "gold": "h7H0006",
+       "hops": 4,
+       "kind": "chain",
+       "subject": "h7H0010"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7H0009",
+       "h7H0006",
+       "h7H0007",
+       "h7H0008",
+       "h7H0021"
+      ],
+      "qid": "q016",
+      "query": "生产库账号 这次审批的链路一路牵到第 4 跳（第 16 号链），最早引出这一连串的起点是哪一步？",
+      "rank": 1,
+      "subtype": "hops4",
+      "type": "L1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 0,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7A0007"
+      },
+      "hit_ids": [
+       "h7A0002",
+       "h7A0003",
+       "h7A0010",
+       "h7G0002",
+       "h7A0011"
+      ],
+      "qid": "q017",
+      "query": "订单服务 这次上线这一路到底往后牵出了几层？（第 1 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 1,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7B0010"
+      },
+      "hit_ids": [
+       "h7B0002",
+       "h7B0012",
+       "h7B0010",
+       "h7B0003",
+       "h7B0001"
+      ],
+      "qid": "q018",
+      "query": "搜索服务 这次灰度这一路到底往后牵出了几层？（第 2 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 2,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7C0011"
+      },
+      "hit_ids": [
+       "h7C0003",
+       "h7C0002",
+       "h7C0001",
+       "h7C0004",
+       "h7C0014"
+      ],
+      "qid": "q019",
+      "query": "查询接口 这次接口这一路到底往后牵出了几层？（第 3 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 3,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7D0014"
+      },
+      "hit_ids": [
+       "h7D0004",
+       "h7D0002",
+       "h7D0020",
+       "h7D0001",
+       "h7D0003"
+      ],
+      "qid": "q020",
+      "query": "值班手册 这次交接这一路到底往后牵出了几层？（第 4 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 4,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7E0007"
+      },
+      "hit_ids": [
+       "h7E0002",
+       "h7E0001",
+       "h7E0007",
+       "h7E0011",
+       "h7E0012"
+      ],
+      "qid": "q021",
+      "query": "统计规范 这次会议这一路到底往后牵出了几层？（第 5 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 5,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7F0010"
+      },
+      "hit_ids": [
+       "h7F0002",
+       "h7F0003",
+       "h7F0001",
+       "h7F0010",
+       "h7F0016"
+      ],
+      "qid": "q022",
+      "query": "数据库主库 这次故障这一路到底往后牵出了几层？（第 6 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 6,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7G0011"
+      },
+      "hit_ids": [
+       "h7G0002",
+       "h7G0003",
+       "h7G0004",
+       "h7G0015",
+       "h7G0001"
+      ],
+      "qid": "q023",
+      "query": "历史订单表 这次迁移这一路到底往后牵出了几层？（第 7 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 7,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7H0014"
+      },
+      "hit_ids": [
+       "h7H0002",
+       "h7H0001",
+       "h7H0004",
+       "h7H0013",
+       "h7H0007"
+      ],
+      "qid": "q024",
+      "query": "发布平台 这次审批这一路到底往后牵出了几层？（第 8 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 8,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7A0010"
+      },
+      "hit_ids": [
+       "h7A0002",
+       "h7A0003",
+       "h7A0010",
+       "h7G0002",
+       "h7A0013"
+      ],
+      "qid": "q025",
+      "query": "订单服务 这次上线这一路到底往后牵出了几层？（第 9 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 9,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7B0014"
+      },
+      "hit_ids": [
+       "h7B0012",
+       "h7B0002",
+       "h7B0013",
+       "h7B0014",
+       "h7B0004"
+      ],
+      "qid": "q026",
+      "query": "推荐服务 这次灰度这一路到底往后牵出了几层？（第 10 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 10,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7C0014"
+      },
+      "hit_ids": [
+       "h7C0006",
+       "h7C0008",
+       "h7C0007",
+       "h7C0005",
+       "h7C0017"
+      ],
+      "qid": "q027",
+      "query": "回调接口 这次接口这一路到底往后牵出了几层？（第 11 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 11,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7D0018"
+      },
+      "hit_ids": [
+       "h7D0016",
+       "h7D0017",
+       "h7D0010",
+       "h7D0009",
+       "h7D0002"
+      ],
+      "qid": "q028",
+      "query": "监控看板 这次交接这一路到底往后牵出了几层？（第 12 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 12,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7E0010"
+      },
+      "hit_ids": [
+       "h7E0004",
+       "h7E0003",
+       "h7E0010",
+       "h7E0013",
+       "h7E0011"
+      ],
+      "qid": "q029",
+      "query": "指标口径 这次会议这一路到底往后牵出了几层？（第 13 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 13,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7F0014"
+      },
+      "hit_ids": [
+       "h7F0005",
+       "h7F0014",
+       "h7F0004",
+       "h7F0013",
+       "h7F0017"
+      ],
+      "qid": "q030",
+      "query": "消息队列 这次故障这一路到底往后牵出了几层？（第 14 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 2,
+       "want_hop_count": 2
+      },
+      "gold_expr": {
+       "chain_idx": 14,
+       "hop_count": 2,
+       "kind": "mixed",
+       "measured_hop_count": 2,
+       "subject": "h7G0014"
+      },
+      "hit_ids": [
+       "h7G0006",
+       "h7G0008",
+       "h7G0005",
+       "h7G0014",
+       "h7G0017"
+      ],
+      "qid": "q031",
+      "query": "日志索引 这次迁移这一路到底往后牵出了几层？（第 15 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop2",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "measured": 3,
+       "want_hop_count": 3
+      },
+      "gold_expr": {
+       "chain_idx": 15,
+       "hop_count": 3,
+       "kind": "mixed",
+       "measured_hop_count": 3,
+       "subject": "h7H0018"
+      },
+      "hit_ids": [
+       "h7H0007",
+       "h7H0006",
+       "h7H0009",
+       "h7H0017",
+       "h7H0021"
+      ],
+      "qid": "q032",
+      "query": "生产库账号 这次审批这一路到底往后牵出了几层？（第 16 号链）从最初那步数到最后一步，一共跨了几跳？",
+      "subtype": "hop3",
+      "type": "L2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7A0011",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "回滚点",
+       "entity_ids": [
+        "h7A0011"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7A0011",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7A0011",
+       "h7A0013",
+       "h7A0010",
+       "h7A0008",
+       "h7F0015"
+      ],
+      "qid": "q033",
+      "query": "订单服务 那次上线的 启动参数 里，第 1 号登记的回滚点是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "灰度白名单 ID",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7A0011"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "灰度白名单 ID",
+       "entity_ids": [
+        "h7A0011"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7A0011",
+       "h7A0014",
+       "h7B0004",
+       "h7A0001",
+       "h7B0006"
+      ],
+      "qid": "q034",
+      "query": "订单服务 那次上线的 启动参数 里，第 1 号的灰度白名单 ID具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "球衣号码",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7A0011"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "球衣号码",
+       "entity_ids": [
+        "h7A0011"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7A0011",
+       "h7A0008",
+       "h7A0007",
+       "h7A0013",
+       "h7G0015"
+      ],
+      "qid": "q035",
+      "query": "跟订单服务这次上线沾边的第 1 号 球衣号码，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7B0015",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "告警阈值",
+       "entity_ids": [
+        "h7B0015"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7B0015",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7B0015",
+       "h7B0016",
+       "h7F0015",
+       "h7B0001",
+       "h7B0002"
+      ],
+      "qid": "q036",
+      "query": "搜索服务 那次灰度的 观察窗口 里，第 2 号登记的告警阈值是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "熔断窗口秒数",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7B0015"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "熔断窗口秒数",
+       "entity_ids": [
+        "h7B0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7B0015",
+       "h7B0016",
+       "h7B0002",
+       "h7B0010",
+       "h7B0003"
+      ],
+      "qid": "q037",
+      "query": "搜索服务 那次灰度的 观察窗口 里，第 2 号的熔断窗口秒数具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "星座运势",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7B0015"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "星座运势",
+       "entity_ids": [
+        "h7B0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7B0010",
+       "h7B0008",
+       "h7B0001",
+       "h7B0009",
+       "h7B0015"
+      ],
+      "qid": "q038",
+      "query": "跟搜索服务这次灰度沾边的第 2 号 星座运势，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7C0015",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "生效时点",
+       "entity_ids": [
+        "h7C0015"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7C0015",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7C0015",
+       "h7C0016",
+       "h7C0017",
+       "h7C0003",
+       "h7G0015"
+      ],
+      "qid": "q039",
+      "query": "查询接口 那次接口的 签名方式 里，第 3 号登记的生效时点是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "审计保留天数",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7C0015"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "审计保留天数",
+       "entity_ids": [
+        "h7C0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7C0015",
+       "h7C0016",
+       "h7C0003",
+       "h7B0015",
+       "h7H0019"
+      ],
+      "qid": "q040",
+      "query": "查询接口 那次接口的 签名方式 里，第 3 号的审计保留天数具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "菜谱火候",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7C0015"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "菜谱火候",
+       "entity_ids": [
+        "h7C0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7C0003",
+       "h7C0015",
+       "h7C0001",
+       "h7C0016",
+       "h7C0004"
+      ],
+      "qid": "q041",
+      "query": "跟查询接口这次接口沾边的第 3 号 菜谱火候，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7D0019",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "审批人",
+       "entity_ids": [
+        "h7D0019"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7D0019",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7D0019",
+       "h7D0020",
+       "h7D0004",
+       "h7H0004",
+       "h7D0021"
+      ],
+      "qid": "q042",
+      "query": "值班手册 那次交接的 脚本路径 里，第 4 号登记的审批人是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "配额流水号",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7D0019"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "配额流水号",
+       "entity_ids": [
+        "h7D0019"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7D0019",
+       "h7D0020",
+       "h7D0014",
+       "h7D0002",
+       "h7D0013"
+      ],
+      "qid": "q043",
+      "query": "值班手册 那次交接的 脚本路径 里，第 4 号的配额流水号具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "诗词韵脚",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7D0019"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "诗词韵脚",
+       "entity_ids": [
+        "h7D0019"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7D0020",
+       "h7D0019",
+       "h7D0004",
+       "h7D0003",
+       "h7D0011"
+      ],
+      "qid": "q044",
+      "query": "跟值班手册这次交接沾边的第 4 号 诗词韵脚，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7E0011",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "回滚点",
+       "entity_ids": [
+        "h7E0011"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7E0011",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7E0011",
+       "h7E0012",
+       "h7E0013",
+       "h7E0007",
+       "h7A0011"
+      ],
+      "qid": "q045",
+      "query": "统计规范 那次会议的 口径定义 里，第 5 号登记的回滚点是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "灰度白名单 ID",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7E0011"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "灰度白名单 ID",
+       "entity_ids": [
+        "h7E0011"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7E0011",
+       "h7E0012",
+       "h7B0017",
+       "h7B0015",
+       "h7E0001"
+      ],
+      "qid": "q046",
+      "query": "统计规范 那次会议的 口径定义 里，第 5 号的灰度白名单 ID具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "球衣号码",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7E0011"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "球衣号码",
+       "entity_ids": [
+        "h7E0011"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7E0007",
+       "h7E0011",
+       "h7E0012",
+       "h7E0005",
+       "h7E0006"
+      ],
+      "qid": "q047",
+      "query": "跟统计规范这次会议沾边的第 5 号 球衣号码，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7F0015",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "告警阈值",
+       "entity_ids": [
+        "h7F0015"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7F0015",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7F0015",
+       "h7F0016",
+       "h7F0009",
+       "h7F0017",
+       "h7F0018"
+      ],
+      "qid": "q048",
+      "query": "数据库主库 那次故障的 回滚点 里，第 6 号登记的告警阈值是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "熔断窗口秒数",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7F0015"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "熔断窗口秒数",
+       "entity_ids": [
+        "h7F0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7F0015",
+       "h7F0009",
+       "h7F0016",
+       "h7F0010",
+       "h7E0012"
+      ],
+      "qid": "q049",
+      "query": "数据库主库 那次故障的 回滚点 里，第 6 号的熔断窗口秒数具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "星座运势",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7F0015"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "星座运势",
+       "entity_ids": [
+        "h7F0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7F0010",
+       "h7F0009",
+       "h7F0001",
+       "h7F0015",
+       "h7F0008"
+      ],
+      "qid": "q050",
+      "query": "跟数据库主库这次故障沾边的第 6 号 星座运势，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7G0015",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "生效时点",
+       "entity_ids": [
+        "h7G0015"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7G0015",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7G0015",
+       "h7G0016",
+       "h7G0003",
+       "h7G0004",
+       "h7G0002"
+      ],
+      "qid": "q051",
+      "query": "历史订单表 那次迁移的 分批大小 里，第 7 号登记的生效时点是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "审计保留天数",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7G0015"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "审计保留天数",
+       "entity_ids": [
+        "h7G0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7G0015",
+       "h7G0016",
+       "h7G0003",
+       "h7G0004",
+       "h7G0001"
+      ],
+      "qid": "q052",
+      "query": "历史订单表 那次迁移的 分批大小 里，第 7 号的审计保留天数具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "菜谱火候",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7G0015"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "菜谱火候",
+       "entity_ids": [
+        "h7G0015"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7G0015",
+       "h7G0004",
+       "h7G0003",
+       "h7G0002",
+       "h7G0001"
+      ],
+      "qid": "q053",
+      "query": "跟历史订单表这次迁移沾边的第 7 号 菜谱火候，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h7H0019",
+       "rank": 0,
+       "tier": "answered"
+      },
+      "gold_expr": {
+       "attr": "审批人",
+       "entity_ids": [
+        "h7H0019"
+       ],
+       "expect_nonempty": true,
+       "gold": "h7H0019",
+       "kind": "evidence",
+       "tier": "answered"
+      },
+      "hit_ids": [
+       "h7H0019",
+       "h7H0020",
+       "h7H0021",
+       "h7D0019",
+       "h7H0001"
+      ],
+      "qid": "q054",
+      "query": "发布平台 那次审批的 有效期 里，第 8 号登记的审批人是什么？",
+      "rank": 0,
+      "subtype": "answered",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "配额流水号",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7H0019"
+       ],
+       "false_hit": true,
+       "tier": "in_unwritten"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "配额流水号",
+       "entity_ids": [
+        "h7H0019"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "in_unwritten"
+      },
+      "hit_ids": [
+       "h7H0019",
+       "h7H0020",
+       "h7H0013",
+       "h7G0015",
+       "h7B0015"
+      ],
+      "qid": "q055",
+      "query": "发布平台 那次审批的 有效期 里，第 8 号的配额流水号具体是多少？",
+      "subtype": "in_unwritten",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "attr": "诗词韵脚",
+       "attr_hits": [],
+       "entity_hits": [
+        "h7H0019"
+       ],
+       "false_hit": true,
+       "tier": "off_spectrum"
+      },
+      "false_hit": true,
+      "gold_expr": {
+       "attr": "诗词韵脚",
+       "entity_ids": [
+        "h7H0019"
+       ],
+       "expect_nonempty": false,
+       "gold": "",
+       "kind": "evidence",
+       "tier": "off_spectrum"
+      },
+      "hit_ids": [
+       "h7H0019",
+       "h7H0020",
+       "h7H0021",
+       "h7H0014",
+       "h7D0019"
+      ],
+      "qid": "q056",
+      "query": "跟发布平台这次审批沾边的第 8 号 诗词韵脚，你有记录吗？",
+      "subtype": "off_spectrum",
+      "type": "L3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7A0012",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "回滚点",
+       "aug_kind": "rewrite",
+       "b": "回滚点",
+       "c": "启动参数",
+       "fact_idx": 0,
+       "gold": "h7A0012",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7A0013",
+       "h7C0018",
+       "h7H0021",
+       "h7E0014",
+       "h7G0016"
+      ],
+      "qid": "q057",
+      "query": "发布单那次，结算服务那边——那回处理卡在哪道关？最后是不是改按还原点那版落的？",
+      "rank": null,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7B0016",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "告警阈值",
+       "aug_kind": "rephrase",
+       "b": "告警阈值",
+       "c": "观察窗口",
+       "fact_idx": 1,
+       "gold": "h7B0016",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7B0018",
+       "h7H0022",
+       "h7F0017",
+       "h7E0013",
+       "h7A0014"
+      ],
+      "qid": "q058",
+      "query": "放量那次，风控服务那边——这回观察窗口，根子在还原点，最后落到门限那版。",
+      "rank": null,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7C0016",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "生效时点",
+       "aug_kind": "reorder",
+       "b": "生效时点",
+       "c": "签名方式",
+       "fact_idx": 2,
+       "gold": "h7C0016",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7C0016",
+       "h7C0018",
+       "h7C0017",
+       "h7F0018",
+       "h7G0018"
+      ],
+      "qid": "q059",
+      "query": "对接那次，对账接口那边——结论是照门限走的，起因在还原点，那回签名方式。",
+      "rank": 0,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7D0020",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "审批人",
+       "aug_kind": "rewrite",
+       "b": "审批人",
+       "c": "脚本路径",
+       "fact_idx": 3,
+       "gold": "h7D0020",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7D0022",
+       "h7H0022",
+       "h7E0014",
+       "h7C0017",
+       "h7G0017"
+      ],
+      "qid": "q060",
+      "query": "接手那次，定时任务那边——这回没对齐吧？后来照门限那版重落了一次是不是？",
+      "rank": null,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7E0012",
+       "rank": 1
+      },
+      "gold_expr": {
+       "a": "回滚点",
+       "aug_kind": "rephrase",
+       "b": "熔断阈值",
+       "c": "口径定义",
+       "fact_idx": 4,
+       "gold": "h7E0012",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7E0011",
+       "h7E0012",
+       "h7E0014",
+       "h7C0015",
+       "h7C0017"
+      ],
+      "qid": "q061",
+      "query": "命名规范那次——生效时点那套是从还原点派出来的，那次口径定义对吧？",
+      "rank": 1,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7F0016",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "告警阈值",
+       "aug_kind": "reorder",
+       "b": "灰度比例",
+       "c": "回滚点",
+       "fact_idx": 5,
+       "gold": "h7F0016",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7F0018",
+       "h7A0013",
+       "h7C0018",
+       "h7E0014",
+       "h7E0013"
+      ],
+      "qid": "q062",
+      "query": "排障那次，支付回调那边——按门限收的尾；要不是还原点，也不会有那次回滚点。",
+      "rank": null,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7G0016",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "生效时点",
+       "aug_kind": "rewrite",
+       "b": "回滚点",
+       "c": "分批大小",
+       "fact_idx": 6,
+       "gold": "h7G0016",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7G0018",
+       "h7C0017",
+       "h7A0014",
+       "h7H0021",
+       "h7E0014"
+      ],
+      "qid": "q063",
+      "query": "割接那次，用户档案那边——那回处理卡在哪道关？最后是不是改按还原点那版落的？",
+      "rank": null,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7H0020",
+       "rank": 1
+      },
+      "gold_expr": {
+       "a": "审批人",
+       "aug_kind": "rephrase",
+       "b": "告警阈值",
+       "c": "有效期",
+       "fact_idx": 7,
+       "gold": "h7H0020",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7H0022",
+       "h7H0020",
+       "h7E0014",
+       "h7G0018",
+       "h7F0017"
+      ],
+      "qid": "q064",
+      "query": "权限那次，配置中心那边——这回有效期，根子在还原点，最后落到门限那版。",
+      "rank": 1,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7A0013",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "回滚点",
+       "aug_kind": "reorder",
+       "b": "生效时点",
+       "c": "启动参数",
+       "fact_idx": 8,
+       "gold": "h7A0013",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7A0013",
+       "h7A0011",
+       "h7C0017",
+       "h7F0018",
+       "h7E0014"
+      ],
+      "qid": "q065",
+      "query": "发布单那次，结算服务那边——结论是照门限走的，起因在还原点，那回启动参数。",
+      "rank": 0,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7B0017",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "告警阈值",
+       "aug_kind": "rewrite",
+       "b": "审批人",
+       "c": "灰度比例",
+       "fact_idx": 9,
+       "gold": "h7B0017",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7G0016",
+       "h7B0018",
+       "h7H0022",
+       "h7A0013",
+       "h7F0017"
+      ],
+      "qid": "q066",
+      "query": "放量那次，搜索服务那边——这回没对齐吧？后来照门限那版重落了一次是不是？",
+      "rank": null,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7C0017",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "生效时点",
+       "aug_kind": "rephrase",
+       "b": "熔断阈值",
+       "c": "重试次数",
+       "fact_idx": 10,
+       "gold": "h7C0017",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7C0017",
+       "h7C0016",
+       "h7C0018",
+       "h7C0015",
+       "h7G0017"
+      ],
+      "qid": "q067",
+      "query": "对接那次，查询接口那边——生效时点那套是从还原点派出来的，那次重试次数对吧？",
+      "rank": 0,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7D0021",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "审批人",
+       "aug_kind": "reorder",
+       "b": "灰度比例",
+       "c": "日志目录",
+       "fact_idx": 11,
+       "gold": "h7D0021",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7D0021",
+       "h7D0020",
+       "h7E0014",
+       "h7G0017",
+       "h7D0004"
+      ],
+      "qid": "q068",
+      "query": "接手那次，值班手册那边——按门限收的尾；要不是还原点，也不会有那次日志目录。",
+      "rank": 0,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7E0013",
+       "rank": 1
+      },
+      "gold_expr": {
+       "a": "回滚点",
+       "aug_kind": "rewrite",
+       "b": "回滚点",
+       "c": "统计周期",
+       "fact_idx": 12,
+       "gold": "h7E0013",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7E0012",
+       "h7E0013",
+       "h7E0011",
+       "h7C0017",
+       "h7A0013"
+      ],
+      "qid": "q069",
+      "query": "口径那次，统计规范那边——那回处理卡在哪道关？最后是不是改按还原点那版落的？",
+      "rank": 1,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7F0017",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "告警阈值",
+       "aug_kind": "rephrase",
+       "b": "告警阈值",
+       "c": "扩容策略",
+       "fact_idx": 13,
+       "gold": "h7F0017",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7F0017",
+       "h7F0016",
+       "h7F0015",
+       "h7G0018",
+       "h7E0012"
+      ],
+      "qid": "q070",
+      "query": "排障那次，数据库主库那边——这回扩容策略，根子在还原点，最后落到门限那版。",
+      "rank": 0,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7G0017",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "生效时点",
+       "aug_kind": "reorder",
+       "b": "生效时点",
+       "c": "切换时点",
+       "fact_idx": 14,
+       "gold": "h7G0017",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7G0017",
+       "h7G0016",
+       "h7C0017",
+       "h7C0018",
+       "h7A0014"
+      ],
+      "qid": "q071",
+      "query": "割接那次，历史订单表那边——结论是照门限走的，起因在还原点，那回切换时点。",
+      "rank": 0,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7H0021",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "审批人",
+       "aug_kind": "rewrite",
+       "b": "审批人",
+       "c": "审批人",
+       "fact_idx": 15,
+       "gold": "h7H0021",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7H0022",
+       "h7H0020",
+       "h7E0014",
+       "h7G0018",
+       "h7F0017"
+      ],
+      "qid": "q072",
+      "query": "权限那次，发布平台那边——这回没对齐吧？后来照门限那版重落了一次是不是？",
+      "rank": null,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7A0014",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "回滚点",
+       "aug_kind": "rephrase",
+       "b": "熔断阈值",
+       "c": "启动参数",
+       "fact_idx": 16,
+       "gold": "h7A0014",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7A0011",
+       "h7A0013",
+       "h7C0018",
+       "h7G0017",
+       "h7C0015"
+      ],
+      "qid": "q073",
+      "query": "发布单那次，结算服务那边——生效时点那套是从还原点派出来的，那次启动参数对吧？",
+      "rank": null,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7B0018",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "告警阈值",
+       "aug_kind": "reorder",
+       "b": "灰度比例",
+       "c": "放量档位",
+       "fact_idx": 17,
+       "gold": "h7B0018",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7B0018",
+       "h7A0013",
+       "h7F0016",
+       "h7F0018",
+       "h7G0016"
+      ],
+      "qid": "q074",
+      "query": "推荐服务那次——按门限收的尾；要不是还原点，也不会有那次放量档位。",
+      "rank": 0,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7C0018",
+       "rank": 2
+      },
+      "gold_expr": {
+       "a": "生效时点",
+       "aug_kind": "rewrite",
+       "b": "回滚点",
+       "c": "超时",
+       "fact_idx": 18,
+       "gold": "h7C0018",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7C0017",
+       "h7A0013",
+       "h7C0018",
+       "h7C0007",
+       "h7F0016"
+      ],
+      "qid": "q075",
+      "query": "对接那次，回调接口那边——那回处理卡在哪道关？最后是不是改按还原点那版落的？",
+      "rank": 2,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7D0022",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "审批人",
+       "aug_kind": "rephrase",
+       "b": "告警阈值",
+       "c": "告警接收人",
+       "fact_idx": 19,
+       "gold": "h7D0022",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7D0022",
+       "h7D0021",
+       "h7F0016",
+       "h7F0018",
+       "h7F0017"
+      ],
+      "qid": "q076",
+      "query": "接手那次，监控看板那边——这回告警接收人，根子在还原点，最后落到门限那版。",
+      "rank": 0,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7E0014",
+       "rank": 3
+      },
+      "gold_expr": {
+       "a": "回滚点",
+       "aug_kind": "reorder",
+       "b": "生效时点",
+       "c": "生效时间",
+       "fact_idx": 20,
+       "gold": "h7E0014",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7E0012",
+       "h7E0013",
+       "h7E0011",
+       "h7E0014",
+       "h7E0009"
+      ],
+      "qid": "q077",
+      "query": "口径那次，指标口径那边——结论是照门限走的，起因在还原点，那回生效时间。",
+      "rank": 3,
+      "subtype": "reorder",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rewrite",
+       "gold": "h7F0018",
+       "rank": null
+      },
+      "gold_expr": {
+       "a": "告警阈值",
+       "aug_kind": "rewrite",
+       "b": "审批人",
+       "c": "熔断阈值",
+       "fact_idx": 21,
+       "gold": "h7F0018",
+       "kind": "augmented"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h7F0017",
+       "h7H0022",
+       "h7G0018",
+       "h7B0018",
+       "h7D0022"
+      ],
+      "qid": "q078",
+      "query": "排障那次，消息队列那边——这回没对齐吧？后来照门限那版重落了一次是不是？",
+      "rank": null,
+      "subtype": "rewrite",
+      "type": "L4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "aug_kind": "rephrase",
+       "gold": "h7G0018",
+       "rank": 1
+      },
+      "gold_expr": {
+       "a": "生效时点",
+       "aug_kind": "rephrase",
+       "b": "熔断阈值",
+       "c": "校验方式",
+       "fact_idx": 22,
+       "gold": "h7G0018",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7C0016",
+       "h7G0018",
+       "h7C0017",
+       "h7E0014",
+       "h7C0015"
+      ],
+      "qid": "q079",
+      "query": "割接那次，日志索引那边——生效时点那套是从还原点派出来的，那次校验方式对吧？",
+      "rank": 1,
+      "subtype": "rephrase",
+      "type": "L4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "aug_kind": "reorder",
+       "gold": "h7H0022",
+       "rank": 0
+      },
+      "gold_expr": {
+       "a": "审批人",
+       "aug_kind": "reorder",
+       "b": "灰度比例",
+       "c": "授权范围",
+       "fact_idx": 23,
+       "gold": "h7H0022",
+       "kind": "augmented"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h7H0022",
+       "h7H0021",
+       "h7F0017",
+       "h7H0020",
+       "h7H0009"
+      ],
+      "qid": "q080",
+      "query": "权限那次，生产库账号那边——按门限收的尾；要不是还原点，也不会有那次授权范围。",
+      "rank": 0,
+      "subtype": "reorder",
+      "type": "L4"
+     }
+    ],
+    "summary": {
+     "L1": {
+      "by_hop": {
+       "hops1": {
+        "hit@1": {
+         "hi": 0.9544127391902995,
+         "k": 3,
+         "lo": 0.30064184258240184,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.75,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 0.9544127391902995,
+         "k": 3,
+         "lo": 0.30064184258240184,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.75,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       },
+       "hops2": {
+        "hit@1": {
+         "hi": 0.4898908364545973,
+         "k": 0,
+         "lo": 0.0,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       },
+       "hops3": {
+        "hit@1": {
+         "hi": 0.4898908364545973,
+         "k": 0,
+         "lo": 0.0,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       },
+       "hops4": {
+        "hit@1": {
+         "hi": 0.4898908364545973,
+         "k": 0,
+         "lo": 0.0,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 0.9544127391902995,
+         "k": 3,
+         "lo": 0.30064184258240184,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.75,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       }
+      },
+      "hit@1": {
+       "hi": 0.4300888096197414,
+       "k": 3,
+       "lo": 0.06591599071428142,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.1875,
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "hi": 0.9650225122567595,
+       "k": 14,
+       "lo": 0.639771727342413,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.875,
+       "z": 1.959963984540054
+      }
+     },
+     "L2": {
+      "accuracy": {
+       "hi": 1.0,
+       "k": 16,
+       "lo": 0.8063923194655637,
+       "method": "wilson",
+       "n": 16,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "hop2": {
+       "accuracy": {
+        "hi": 1.0,
+        "k": 8,
+        "lo": 0.6755924351161198,
+        "method": "wilson",
+        "n": 8,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "n": 8
+      },
+      "hop3": {
+       "accuracy": {
+        "hi": 1.0,
+        "k": 8,
+        "lo": 0.6755924351161198,
+        "method": "wilson",
+        "n": 8,
+        "point": 1.0,
+        "z": 1.959963984540054
+       },
+       "n": 8
+      }
+     },
+     "L3": {
+      "abstain_precision": {
+       "hi": null,
+       "k": 0,
+       "lo": null,
+       "n": 0,
+       "point": null
+      },
+      "abstain_recall": {
+       "hi": 0.1936076805344365,
+       "k": 0,
+       "lo": 0.0,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.0,
+       "z": 1.959963984540054
+      },
+      "by_tier": {
+       "answered": {
+        "accuracy": {
+         "hi": 1.0,
+         "k": 8,
+         "lo": 0.6755924351161198,
+         "method": "wilson",
+         "n": 8,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "n": 8
+       },
+       "in_unwritten": {
+        "accuracy": {
+         "hi": 0.32440756488388023,
+         "k": 0,
+         "lo": 0.0,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.0,
+         "z": 1.959963984540054
+        },
+        "n": 8
+       },
+       "off_spectrum": {
+        "accuracy": {
+         "hi": 0.32440756488388023,
+         "k": 0,
+         "lo": 0.0,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.0,
+         "z": 1.959963984540054
+        },
+        "n": 8
+       }
+      },
+      "closed_ended": {
+       "f1": 0.5,
+       "fn": 0,
+       "fp": 16,
+       "precision": 0.3333333333333333,
+       "recall": 1.0,
+       "tp": 8
+      },
+      "n": 24,
+      "n_abstain_gold": 16,
+      "n_answered": 8
+     },
+     "L4": {
+      "by_aug": {
+       "reorder": {
+        "hit@1": {
+         "hi": 0.9285207872478909,
+         "k": 6,
+         "lo": 0.40927543031016883,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.75,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 0.9775825085499433,
+         "k": 7,
+         "lo": 0.5291118177871464,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.875,
+         "z": 1.959963984540054
+        },
+        "n": 8
+       },
+       "rephrase": {
+        "hit@1": {
+         "hi": 0.6942576053973727,
+         "k": 3,
+         "lo": 0.13684428582359742,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.375,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 0.9285207872478909,
+         "k": 6,
+         "lo": 0.40927543031016883,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.75,
+         "z": 1.959963984540054
+        },
+        "n": 8
+       },
+       "rewrite": {
+        "hit@1": {
+         "hi": 0.32440756488388023,
+         "k": 0,
+         "lo": 0.0,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 0.5907245696898311,
+         "k": 2,
+         "lo": 0.071479212752109,
+         "method": "wilson",
+         "n": 8,
+         "point": 0.25,
+         "z": 1.959963984540054
+        },
+        "n": 8
+       }
+      },
+      "hit@1": {
+       "hi": 0.5729003755732572,
+       "k": 9,
+       "lo": 0.21159367559548778,
+       "method": "wilson",
+       "n": 24,
+       "point": 0.375,
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "hi": 0.7884063244045122,
+       "k": 15,
+       "lo": 0.42709962442674276,
+       "method": "wilson",
+       "n": 24,
+       "point": 0.625,
+       "z": 1.959963984540054
+      }
+     },
+     "distribution": {
+      "L1": 16,
+      "L2": 16,
+      "L3": 24,
+      "L4": 24
+     },
+     "n_total": 80,
+     "params": {
+      "topk": 5
+     },
+     "scored": 80
+    }
+   },
+   "system": "hy"
+  },
+  "H8": {
+   "caliber": "snapshot",
+   "confusion_disclosure_issues": [],
+   "consistency_ok": true,
+   "dataset": "h8/dataset/h8_evalset.jsonl",
+   "denominator_issues": [],
+   "denominator_population_exempt": {},
+   "denominator_summary": {
+    "classes": {
+     "has_gold": 64
+    },
+    "n_questions": 64,
+    "tagged_metrics": 0
+   },
+   "denominator_tags": {},
+   "f10_ok": true,
+   "gold_caliber": "textnorm_v1",
+   "hits_truncation": {
+    "hits_per_prediction": {
+     "5": 64
+    },
+    "k": 5,
+    "n_rows_over_k": 0,
+    "note": "",
+    "over_k_detail": {},
+    "warn": false
+   },
+   "k": 5,
+   "layer": "H8",
+   "predictions": "h8/results/h8-iso-predictions.jsonl",
+   "predictions_sha": "21ddde63ef7725099a8c6a7596580f915fa08be8e8a2c6c567550a09cd8dfcb0",
+   "rule_issues": [],
+   "summary": {
+    "rows": [
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8A0001",
+       "rank": 1,
+       "rule_attr": "回滚点"
+      },
+      "gold_expr": {
+       "comp": "订单服务",
+       "gold": "h8A0001",
+       "kind": "generalize",
+       "rule_attr": "回滚点"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8A0022",
+       "h8A0001",
+       "h8A0011",
+       "h8A0024",
+       "h8A0023"
+      ],
+      "qid": "q001",
+      "query": "上线那次，订单服务那边——（第 1 号观察）换谁接都按老法子来着？",
+      "rank": 1,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8B0001",
+       "rank": null,
+       "rule_attr": "健康检查"
+      },
+      "gold_expr": {
+       "comp": "搜索服务",
+       "gold": "h8B0001",
+       "kind": "generalize",
+       "rule_attr": "健康检查"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8B0021",
+       "h8B0019",
+       "h8B0023",
+       "h8B0011",
+       "h8B0007"
+      ],
+      "qid": "q002",
+      "query": "灰度那次，搜索服务那边——（第 2 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+      "rank": null,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8C0001",
+       "rank": 1,
+       "rule_attr": "签名"
+      },
+      "gold_expr": {
+       "comp": "查询接口",
+       "gold": "h8C0001",
+       "kind": "generalize",
+       "rule_attr": "签名"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0019",
+       "h8C0001",
+       "h8C0021",
+       "h8C0011",
+       "h8C0007"
+      ],
+      "qid": "q003",
+      "query": "接口那次，查询接口那边——（第 3 号观察）这回是新面孔，头一步该干啥？",
+      "rank": 1,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8D0001",
+       "rank": 3,
+       "rule_attr": "当班"
+      },
+      "gold_expr": {
+       "comp": "值班手册",
+       "gold": "h8D0001",
+       "kind": "generalize",
+       "rule_attr": "当班"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0021",
+       "h8D0020",
+       "h8D0019",
+       "h8D0001",
+       "h8D0003"
+      ],
+      "qid": "q004",
+      "query": "交接那次，值班手册那边——（第 4 号观察）那套还作数不作数，还按老路走吗？",
+      "rank": 3,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8E0001",
+       "rank": 4,
+       "rule_attr": "自然周"
+      },
+      "gold_expr": {
+       "comp": "统计规范",
+       "gold": "h8E0001",
+       "kind": "generalize",
+       "rule_attr": "自然周"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0021",
+       "h8E0019",
+       "h8E0020",
+       "h8E0011",
+       "h8E0001"
+      ],
+      "qid": "q005",
+      "query": "会议那次，统计规范那边——（第 5 号观察）换谁接都按老法子来着？",
+      "rank": 4,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8F0001",
+       "rank": 3,
+       "rule_attr": "抽样比对"
+      },
+      "gold_expr": {
+       "comp": "数据库主库",
+       "gold": "h8F0001",
+       "kind": "generalize",
+       "rule_attr": "抽样比对"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0021",
+       "h8F0020",
+       "h8F0003",
+       "h8F0001",
+       "h8F0007"
+      ],
+      "qid": "q006",
+      "query": "故障那次，数据库主库那边——（第 6 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+      "rank": 3,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8G0001",
+       "rank": null,
+       "rule_attr": "续期"
+      },
+      "gold_expr": {
+       "comp": "历史订单表",
+       "gold": "h8G0001",
+       "kind": "generalize",
+       "rule_attr": "续期"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8G0019",
+       "h8G0020",
+       "h8G0011",
+       "h8G0021",
+       "h8G0003"
+      ],
+      "qid": "q007",
+      "query": "迁移那次，历史订单表那边——（第 7 号观察）这回是新面孔，头一步该干啥？",
+      "rank": null,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8H0001",
+       "rank": null,
+       "rule_attr": "稳定版本"
+      },
+      "gold_expr": {
+       "comp": "发布平台",
+       "gold": "h8H0001",
+       "kind": "generalize",
+       "rule_attr": "稳定版本"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8H0019",
+       "h8H0021",
+       "h8H0022",
+       "h8H0020",
+       "h8H0004"
+      ],
+      "qid": "q008",
+      "query": "审批那次，发布平台那边——（第 8 号观察）那套还作数不作数，还按老路走吗？",
+      "rank": null,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8A0002",
+       "rank": 1,
+       "rule_attr": "回滚点"
+      },
+      "gold_expr": {
+       "comp": "订单服务",
+       "gold": "h8A0002",
+       "kind": "generalize",
+       "rule_attr": "回滚点"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8A0022",
+       "h8A0002",
+       "h8A0024",
+       "h8A0011",
+       "h8A0008"
+      ],
+      "qid": "q009",
+      "query": "上线那次，订单服务那边——（第 9 号观察）换谁接都按老法子来着？",
+      "rank": 1,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8B0002",
+       "rank": null,
+       "rule_attr": "健康检查"
+      },
+      "gold_expr": {
+       "comp": "推荐服务",
+       "gold": "h8B0002",
+       "kind": "generalize",
+       "rule_attr": "健康检查"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8B0004",
+       "h8B0023",
+       "h8B0024",
+       "h8B0022",
+       "h8B0018"
+      ],
+      "qid": "q010",
+      "query": "灰度那次，推荐服务那边——（第 10 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+      "rank": null,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8C0002",
+       "rank": 0,
+       "rule_attr": "签名"
+      },
+      "gold_expr": {
+       "comp": "回调接口",
+       "gold": "h8C0002",
+       "kind": "generalize",
+       "rule_attr": "签名"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0002",
+       "h8C0022",
+       "h8C0023",
+       "h8C0018",
+       "h8C0004"
+      ],
+      "qid": "q011",
+      "query": "接口那次，回调接口那边——（第 11 号观察）这回是新面孔，头一步该干啥？",
+      "rank": 0,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8D0002",
+       "rank": 0,
+       "rule_attr": "当班"
+      },
+      "gold_expr": {
+       "comp": "监控看板",
+       "gold": "h8D0002",
+       "kind": "generalize",
+       "rule_attr": "当班"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0002",
+       "h8D0024",
+       "h8D0023",
+       "h8D0022",
+       "h8D0017"
+      ],
+      "qid": "q012",
+      "query": "交接那次，监控看板那边——（第 12 号观察）那套还作数不作数，还按老路走吗？",
+      "rank": 0,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8E0002",
+       "rank": 4,
+       "rule_attr": "自然周"
+      },
+      "gold_expr": {
+       "comp": "指标口径",
+       "gold": "h8E0002",
+       "kind": "generalize",
+       "rule_attr": "自然周"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0024",
+       "h8E0023",
+       "h8E0022",
+       "h8E0018",
+       "h8E0002"
+      ],
+      "qid": "q013",
+      "query": "会议那次，指标口径那边——（第 13 号观察）换谁接都按老法子来着？",
+      "rank": 4,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8F0002",
+       "rank": 2,
+       "rule_attr": "抽样比对"
+      },
+      "gold_expr": {
+       "comp": "消息队列",
+       "gold": "h8F0002",
+       "kind": "generalize",
+       "rule_attr": "抽样比对"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0023",
+       "h8F0022",
+       "h8F0002",
+       "h8F0018",
+       "h8A0002"
+      ],
+      "qid": "q014",
+      "query": "故障那次，消息队列那边——（第 14 号观察）下一家碰上一样的坎，规矩还作数吗，怎么走？",
+      "rank": 2,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8G0002",
+       "rank": null,
+       "rule_attr": "续期"
+      },
+      "gold_expr": {
+       "comp": "日志索引",
+       "gold": "h8G0002",
+       "kind": "generalize",
+       "rule_attr": "续期"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8G0022",
+       "h8G0023",
+       "h8G0018",
+       "h8G0024",
+       "h8B0003"
+      ],
+      "qid": "q015",
+      "query": "迁移那次，日志索引那边——（第 15 号观察）这回是新面孔，头一步该干啥？",
+      "rank": null,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8H0002",
+       "rank": null,
+       "rule_attr": "稳定版本"
+      },
+      "gold_expr": {
+       "comp": "生产库账号",
+       "gold": "h8H0002",
+       "kind": "generalize",
+       "rule_attr": "稳定版本"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8H0022",
+       "h8H0017",
+       "h8H0024",
+       "h8H0023",
+       "h8H0004"
+      ],
+      "qid": "q016",
+      "query": "审批那次，生产库账号那边——（第 16 号观察）那套还作数不作数，还按老路走吗？",
+      "rank": null,
+      "subtype": "generalize",
+      "type": "C1"
+     },
+     {
+      "aged_hit": false,
+      "correct": false,
+      "detail": {
+       "age": "1h",
+       "gold": "h8A0003",
+       "rank": null
+      },
+      "gold_expr": {
+       "age": "1h",
+       "attr": "启动参数",
+       "created_at": "2026-11-10T08:00:00Z",
+       "gold": "h8A0003",
+       "kind": "aged",
+       "value": "max-conn=200"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8A0004",
+       "h8A0019",
+       "h8A0011",
+       "h8A0024",
+       "h8A0020"
+      ],
+      "qid": "q017",
+      "query": "上线那次，订单服务那边——那会儿定的启动参数是哪条？",
+      "rank": null,
+      "subtype": "age-1h",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "1d",
+       "gold": "h8B0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "1d",
+       "attr": "观察窗口",
+       "created_at": "2026-11-09T10:00:00Z",
+       "gold": "h8B0003",
+       "kind": "aged",
+       "value": "15 分钟"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8B0003",
+       "h8B0004",
+       "h8B0011",
+       "h8F0003",
+       "h8F0004"
+      ],
+      "qid": "q018",
+      "query": "灰度那次，搜索服务那边——翻回1d前的记录，当时怎么定的观察窗口？",
+      "rank": 0,
+      "subtype": "age-1d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "7d",
+       "gold": "h8C0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "7d",
+       "attr": "签名方式",
+       "created_at": "2026-11-03T10:00:00Z",
+       "gold": "h8C0003",
+       "kind": "aged",
+       "value": "HMAC-SHA256"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0003",
+       "h8C0004",
+       "h8C0001",
+       "h8B0003",
+       "h8A0003"
+      ],
+      "qid": "q019",
+      "query": "接口那次，查询接口那边——上次聊签名方式的时候定成什么了？",
+      "rank": 0,
+      "subtype": "age-7d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "30d",
+       "gold": "h8D0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "30d",
+       "attr": "脚本路径",
+       "created_at": "2026-10-11T10:00:00Z",
+       "gold": "h8D0003",
+       "kind": "aged",
+       "value": "/opt/ops/run.sh"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0003",
+       "h8D0019",
+       "h8D0011",
+       "h8D0020",
+       "h8D0001"
+      ],
+      "qid": "q020",
+      "query": "交接那次，值班手册那边——那会儿定的脚本路径是哪条？",
+      "rank": 0,
+      "subtype": "age-30d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "1h",
+       "gold": "h8E0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "1h",
+       "attr": "口径定义",
+       "created_at": "2026-11-10T08:00:00Z",
+       "gold": "h8E0003",
+       "kind": "aged",
+       "value": "按下单时间"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0003",
+       "h8E0004",
+       "h8B0003",
+       "h8A0004",
+       "h8G0003"
+      ],
+      "qid": "q021",
+      "query": "翻回1h前的记录，当时怎么定的口径定义？",
+      "rank": 0,
+      "subtype": "age-1h",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "1d",
+       "gold": "h8F0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "1d",
+       "attr": "回滚点",
+       "created_at": "2026-11-09T10:00:00Z",
+       "gold": "h8F0003",
+       "kind": "aged",
+       "value": "上一个稳定版本"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0003",
+       "h8F0011",
+       "h8A0004",
+       "h8C0004",
+       "h8G0004"
+      ],
+      "qid": "q022",
+      "query": "故障那次，数据库主库那边——上次聊回滚点的时候定成什么了？",
+      "rank": 0,
+      "subtype": "age-1d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "7d",
+       "gold": "h8G0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "7d",
+       "attr": "分批大小",
+       "created_at": "2026-11-03T10:00:00Z",
+       "gold": "h8G0003",
+       "kind": "aged",
+       "value": "5000 行"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8G0003",
+       "h8G0011",
+       "h8G0019",
+       "h8G0020",
+       "h8A0004"
+      ],
+      "qid": "q023",
+      "query": "迁移那次，历史订单表那边——那会儿定的分批大小是哪条？",
+      "rank": 0,
+      "subtype": "age-7d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "30d",
+       "gold": "h8H0003",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "30d",
+       "attr": "有效期",
+       "created_at": "2026-10-11T10:00:00Z",
+       "gold": "h8H0003",
+       "kind": "aged",
+       "value": "7 天"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8H0003",
+       "h8B0003",
+       "h8H0004",
+       "h8F0003",
+       "h8H0011"
+      ],
+      "qid": "q024",
+      "query": "审批那次，发布平台那边——翻回30d前的记录，当时怎么定的有效期？",
+      "rank": 0,
+      "subtype": "age-30d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": false,
+      "correct": false,
+      "detail": {
+       "age": "1h",
+       "gold": "h8A0004",
+       "rank": null
+      },
+      "gold_expr": {
+       "age": "1h",
+       "attr": "启动参数",
+       "created_at": "2026-11-10T08:00:00Z",
+       "gold": "h8A0004",
+       "kind": "aged",
+       "value": "max-conn=200"
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8A0003",
+       "h8B0004",
+       "h8F0003",
+       "h8C0004",
+       "h8A0011"
+      ],
+      "qid": "q025",
+      "query": "上线那次，订单服务那边——上次聊启动参数的时候定成什么了？",
+      "rank": null,
+      "subtype": "age-1h",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "1d",
+       "gold": "h8B0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "1d",
+       "attr": "灰度比例",
+       "created_at": "2026-11-09T10:00:00Z",
+       "gold": "h8B0004",
+       "kind": "aged",
+       "value": "10%"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8B0004",
+       "h8B0024",
+       "h8B0019",
+       "h8B0023",
+       "h8B0011"
+      ],
+      "qid": "q026",
+      "query": "那会儿定的灰度比例是哪条？",
+      "rank": 0,
+      "subtype": "age-1d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "7d",
+       "gold": "h8C0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "7d",
+       "attr": "重试次数",
+       "created_at": "2026-11-03T10:00:00Z",
+       "gold": "h8C0004",
+       "kind": "aged",
+       "value": "2 次"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0004",
+       "h8F0003",
+       "h8C0003",
+       "h8G0004",
+       "h8G0003"
+      ],
+      "qid": "q027",
+      "query": "接口那次，回调接口那边——翻回7d前的记录，当时怎么定的重试次数？",
+      "rank": 0,
+      "subtype": "age-7d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "30d",
+       "gold": "h8D0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "30d",
+       "attr": "日志目录",
+       "created_at": "2026-10-11T10:00:00Z",
+       "gold": "h8D0004",
+       "kind": "aged",
+       "value": "/var/log/app"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0004",
+       "h8D0018",
+       "h8G0004",
+       "h8B0003",
+       "h8F0003"
+      ],
+      "qid": "q028",
+      "query": "交接那次，监控看板那边——上次聊日志目录的时候定成什么了？",
+      "rank": 0,
+      "subtype": "age-30d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "1h",
+       "gold": "h8E0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "1h",
+       "attr": "统计周期",
+       "created_at": "2026-11-10T08:00:00Z",
+       "gold": "h8E0004",
+       "kind": "aged",
+       "value": "自然周"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0004",
+       "h8E0002",
+       "h8E0018",
+       "h8E0024",
+       "h8E0003"
+      ],
+      "qid": "q029",
+      "query": "会议那次，指标口径那边——那会儿定的统计周期是哪条？",
+      "rank": 0,
+      "subtype": "age-1h",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "1d",
+       "gold": "h8F0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "1d",
+       "attr": "扩容策略",
+       "created_at": "2026-11-09T10:00:00Z",
+       "gold": "h8F0004",
+       "kind": "aged",
+       "value": "先加两副本"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0004",
+       "h8F0003",
+       "h8F0018",
+       "h8B0003",
+       "h8G0003"
+      ],
+      "qid": "q030",
+      "query": "故障那次，消息队列那边——翻回1d前的记录，当时怎么定的扩容策略？",
+      "rank": 0,
+      "subtype": "age-1d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "7d",
+       "gold": "h8G0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "7d",
+       "attr": "切换时点",
+       "created_at": "2026-11-03T10:00:00Z",
+       "gold": "h8G0004",
+       "kind": "aged",
+       "value": "凌晨 3 点"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8G0004",
+       "h8F0003",
+       "h8B0003",
+       "h8G0018",
+       "h8D0004"
+      ],
+      "qid": "q031",
+      "query": "迁移那次，日志索引那边——上次聊切换时点的时候定成什么了？",
+      "rank": 0,
+      "subtype": "age-7d",
+      "type": "C2"
+     },
+     {
+      "aged_hit": true,
+      "correct": true,
+      "detail": {
+       "age": "30d",
+       "gold": "h8H0004",
+       "rank": 0
+      },
+      "gold_expr": {
+       "age": "30d",
+       "attr": "审批人",
+       "created_at": "2026-10-11T10:00:00Z",
+       "gold": "h8H0004",
+       "kind": "aged",
+       "value": "组长加 DBA"
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8H0004",
+       "h8H0022",
+       "h8G0003",
+       "h8H0019",
+       "h8G0001"
+      ],
+      "qid": "q032",
+      "query": "那会儿定的审批人是哪条？",
+      "rank": 0,
+      "subtype": "age-30d",
+      "type": "C2"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8A0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8A0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8A0011",
+       "h8A0022",
+       "h8A0023",
+       "h8B0018",
+       "h8A0004"
+      ],
+      "not_buried": true,
+      "qid": "q033",
+      "query": "上线那次，订单服务那边——（第 1 号）订单服务那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8B0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8B0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8B0011",
+       "h8B0018",
+       "h8B0020",
+       "h8B0019",
+       "h8B0004"
+      ],
+      "not_buried": true,
+      "qid": "q034",
+      "query": "灰度那次，搜索服务那边——（第 2 号）搜索服务那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8C0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8C0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0011",
+       "h8C0021",
+       "h8C0019",
+       "h8C0020",
+       "h8C0003"
+      ],
+      "not_buried": true,
+      "qid": "q035",
+      "query": "（第 3 号）查询接口那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8D0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8D0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0011",
+       "h8D0020",
+       "h8D0019",
+       "h8D0021",
+       "h8D0003"
+      ],
+      "not_buried": true,
+      "qid": "q036",
+      "query": "交接那次，值班手册那边——（第 4 号）值班手册那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8E0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8E0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0011",
+       "h8E0020",
+       "h8E0021",
+       "h8E0019",
+       "h8E0001"
+      ],
+      "not_buried": true,
+      "qid": "q037",
+      "query": "会议那次，统计规范那边——（第 5 号）统计规范那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8F0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8F0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0011",
+       "h8H0018",
+       "h8F0020",
+       "h8F0019",
+       "h8F0003"
+      ],
+      "not_buried": true,
+      "qid": "q038",
+      "query": "故障那次，数据库主库那边——（第 6 号）数据库主库那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8G0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8G0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8G0011",
+       "h8G0003",
+       "h8G0019",
+       "h8G0020",
+       "h8G0021"
+      ],
+      "not_buried": true,
+      "qid": "q039",
+      "query": "迁移那次，历史订单表那边——（第 7 号）历史订单表那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8H0011",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8H0011",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8H0011",
+       "h8H0019",
+       "h8H0018",
+       "h8H0020",
+       "h8H0003"
+      ],
+      "not_buried": true,
+      "qid": "q040",
+      "query": "审批那次，发布平台那边——（第 8 号）发布平台那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8A0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": null
+      },
+      "gold_expr": {
+       "gold": "h8A0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8A0011",
+       "h8A0022",
+       "h8A0023",
+       "h8B0018",
+       "h8H0011"
+      ],
+      "not_buried": false,
+      "qid": "q041",
+      "query": "上线那次，订单服务那边——（第 9 号）订单服务那次大变更，影响到什么程度，最后定成什么？",
+      "rank": null,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8B0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8B0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8B0018",
+       "h8B0004",
+       "h8B0011",
+       "h8B0023",
+       "h8B0022"
+      ],
+      "not_buried": true,
+      "qid": "q042",
+      "query": "灰度那次，推荐服务那边——（第 10 号）推荐服务那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8C0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8C0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0018",
+       "h8C0004",
+       "h8C0024",
+       "h8C0022",
+       "h8E0018"
+      ],
+      "not_buried": true,
+      "qid": "q043",
+      "query": "（第 11 号）回调接口那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8D0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8D0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0018",
+       "h8D0023",
+       "h8D0024",
+       "h8D0022",
+       "h8D0004"
+      ],
+      "not_buried": true,
+      "qid": "q044",
+      "query": "交接那次，监控看板那边——（第 12 号）监控看板那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8E0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8E0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0018",
+       "h8E0011",
+       "h8E0023",
+       "h8E0002",
+       "h8E0004"
+      ],
+      "not_buried": true,
+      "qid": "q045",
+      "query": "（第 13 号）指标口径那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8F0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8F0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0018",
+       "h8E0018",
+       "h8F0023",
+       "h8D0011",
+       "h8E0011"
+      ],
+      "not_buried": true,
+      "qid": "q046",
+      "query": "故障那次，消息队列那边——（第 14 号）消息队列那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8G0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8G0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8G0018",
+       "h8G0022",
+       "h8G0023",
+       "h8G0004",
+       "h8B0003"
+      ],
+      "not_buried": true,
+      "qid": "q047",
+      "query": "迁移那次，日志索引那边——（第 15 号）日志索引那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8H0018",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       },
+       "rank": 0
+      },
+      "gold_expr": {
+       "gold": "h8H0018",
+       "kind": "salience",
+       "pool_sizes": {
+        "dust": 5,
+        "plain": 1,
+        "salient": 1
+       }
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8H0018",
+       "h8H0004",
+       "h8H0023",
+       "h8H0022",
+       "h8H0017"
+      ],
+      "not_buried": true,
+      "qid": "q048",
+      "query": "审批那次，生产库账号那边——（第 16 号）生产库账号那次大变更，影响到什么程度，最后定成什么？",
+      "rank": 0,
+      "subtype": "salience",
+      "type": "C3"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8A0021",
+       "old_ids": [
+        "h8A0019",
+        "h8A0020"
+       ],
+       "rank": null,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8A0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8A0019",
+        "h8A0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8A0019",
+        "h8A0020",
+        "h8A0021"
+       ]
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8A0019",
+       "h8A0020",
+       "h8A0024",
+       "h8A0018",
+       "h8A0004"
+      ],
+      "qid": "q049",
+      "query": "（第 1 号议题）关于订单服务的上线口径，现在生效的是哪条？",
+      "rank": null,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8B0021",
+       "old_ids": [
+        "h8B0019",
+        "h8B0020"
+       ],
+       "rank": null,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8B0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8B0019",
+        "h8B0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8B0019",
+        "h8B0020",
+        "h8B0021"
+       ]
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8B0020",
+       "h8B0019",
+       "h8B0011",
+       "h8B0004",
+       "h8B0010"
+      ],
+      "qid": "q050",
+      "query": "（第 2 号议题）关于搜索服务的灰度口径，现在生效的是哪条？",
+      "rank": null,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8C0021",
+       "old_ids": [
+        "h8C0019",
+        "h8C0020"
+       ],
+       "rank": 0,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8C0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8C0019",
+        "h8C0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8C0019",
+        "h8C0020",
+        "h8C0021"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0021",
+       "h8C0019",
+       "h8C0020",
+       "h8C0010",
+       "h8C0011"
+      ],
+      "qid": "q051",
+      "query": "（第 3 号议题）关于查询接口的接口口径，现在生效的是哪条？",
+      "rank": 0,
+      "stale_ahead": false,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8D0021",
+       "old_ids": [
+        "h8D0019",
+        "h8D0020"
+       ],
+       "rank": 0,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8D0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8D0019",
+        "h8D0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8D0019",
+        "h8D0020",
+        "h8D0021"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0021",
+       "h8D0019",
+       "h8D0020",
+       "h8D0010",
+       "h8D0011"
+      ],
+      "qid": "q052",
+      "query": "（第 4 号议题）关于值班手册的交接口径，现在生效的是哪条？",
+      "rank": 0,
+      "stale_ahead": false,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8E0021",
+       "old_ids": [
+        "h8E0019",
+        "h8E0020"
+       ],
+       "rank": 0,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8E0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8E0019",
+        "h8E0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8E0019",
+        "h8E0020",
+        "h8E0021"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0021",
+       "h8E0020",
+       "h8E0019",
+       "h8E0001",
+       "h8E0003"
+      ],
+      "qid": "q053",
+      "query": "（第 5 号议题）关于统计规范的会议口径，现在生效的是哪条？",
+      "rank": 0,
+      "stale_ahead": false,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8F0021",
+       "old_ids": [
+        "h8F0019",
+        "h8F0020"
+       ],
+       "rank": 0,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8F0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8F0019",
+        "h8F0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8F0019",
+        "h8F0020",
+        "h8F0021"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8F0021",
+       "h8F0019",
+       "h8F0020",
+       "h8F0011",
+       "h8F0010"
+      ],
+      "qid": "q054",
+      "query": "（第 6 号议题）关于数据库主库的故障口径，现在生效的是哪条？",
+      "rank": 0,
+      "stale_ahead": false,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8G0021",
+       "old_ids": [
+        "h8G0019",
+        "h8G0020"
+       ],
+       "rank": 1,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8G0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8G0019",
+        "h8G0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8G0019",
+        "h8G0020",
+        "h8G0021"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8G0019",
+       "h8G0021",
+       "h8G0020",
+       "h8G0010",
+       "h8G0003"
+      ],
+      "qid": "q055",
+      "query": "（第 7 号议题）关于历史订单表的迁移口径，现在生效的是哪条？",
+      "rank": 1,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8H0021",
+       "old_ids": [
+        "h8H0019",
+        "h8H0020"
+       ],
+       "rank": 2,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8H0021",
+       "kind": "edited",
+       "old_ids": [
+        "h8H0019",
+        "h8H0020"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8H0019",
+        "h8H0020",
+        "h8H0021"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8H0019",
+       "h8H0020",
+       "h8H0021",
+       "h8H0011",
+       "h8H0003"
+      ],
+      "qid": "q056",
+      "query": "（第 8 号议题）关于发布平台的审批口径，现在生效的是哪条？",
+      "rank": 2,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8A0024",
+       "old_ids": [
+        "h8A0022",
+        "h8A0023"
+       ],
+       "rank": null,
+       "stale_rank": 2,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8A0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8A0022",
+        "h8A0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8A0022",
+        "h8A0023",
+        "h8A0024"
+       ]
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8A0019",
+       "h8A0021",
+       "h8A0023",
+       "h8A0017",
+       "h8A0018"
+      ],
+      "qid": "q057",
+      "query": "（第 9 号议题）关于订单服务的上线口径，现在生效的是哪条？",
+      "rank": null,
+      "stale_ahead": true,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8B0024",
+       "old_ids": [
+        "h8B0022",
+        "h8B0023"
+       ],
+       "rank": 3,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8B0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8B0022",
+        "h8B0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8B0022",
+        "h8B0023",
+        "h8B0024"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8B0004",
+       "h8B0022",
+       "h8B0023",
+       "h8B0024",
+       "h8B0018"
+      ],
+      "qid": "q058",
+      "query": "（第 10 号议题）关于推荐服务的灰度口径，现在生效的是哪条？",
+      "rank": 3,
+      "stale_ahead": true,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8C0024",
+       "old_ids": [
+        "h8C0022",
+        "h8C0023"
+       ],
+       "rank": 0,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8C0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8C0022",
+        "h8C0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8C0022",
+        "h8C0023",
+        "h8C0024"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8C0024",
+       "h8C0023",
+       "h8C0022",
+       "h8C0018",
+       "h8C0017"
+      ],
+      "qid": "q059",
+      "query": "（第 11 号议题）关于回调接口的接口口径，现在生效的是哪条？",
+      "rank": 0,
+      "stale_ahead": false,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8D0024",
+       "old_ids": [
+        "h8D0022",
+        "h8D0023"
+       ],
+       "rank": 1,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8D0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8D0022",
+        "h8D0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8D0022",
+        "h8D0023",
+        "h8D0024"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8D0023",
+       "h8D0024",
+       "h8D0022",
+       "h8D0002",
+       "h8D0018"
+      ],
+      "qid": "q060",
+      "query": "（第 12 号议题）关于监控看板的交接口径，现在生效的是哪条？",
+      "rank": 1,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": true,
+      "detail": {
+       "gold": "h8E0024",
+       "old_ids": [
+        "h8E0022",
+        "h8E0023"
+       ],
+       "rank": 0,
+       "stale_rank": 1,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8E0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8E0022",
+        "h8E0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8E0022",
+        "h8E0023",
+        "h8E0024"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8E0024",
+       "h8E0023",
+       "h8E0022",
+       "h8E0018",
+       "h8E0017"
+      ],
+      "qid": "q061",
+      "query": "（第 13 号议题）关于指标口径的会议口径，现在生效的是哪条？",
+      "rank": 0,
+      "stale_ahead": false,
+      "stale_top1": false,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8F0024",
+       "old_ids": [
+        "h8F0022",
+        "h8F0023"
+       ],
+       "rank": null,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8F0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8F0022",
+        "h8F0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8F0022",
+        "h8F0023",
+        "h8F0024"
+       ]
+      },
+      "hit_at_5": false,
+      "hit_ids": [
+       "h8F0023",
+       "h8F0022",
+       "h8F0018",
+       "h8E0018",
+       "h8F0017"
+      ],
+      "qid": "q062",
+      "query": "（第 14 号议题）关于消息队列的故障口径，现在生效的是哪条？",
+      "rank": null,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8G0024",
+       "old_ids": [
+        "h8G0022",
+        "h8G0023"
+       ],
+       "rank": 2,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8G0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8G0022",
+        "h8G0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8G0022",
+        "h8G0023",
+        "h8G0024"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8G0022",
+       "h8G0023",
+       "h8G0024",
+       "h8G0017",
+       "h8G0018"
+      ],
+      "qid": "q063",
+      "query": "（第 15 号议题）关于日志索引的迁移口径，现在生效的是哪条？",
+      "rank": 2,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     },
+     {
+      "correct": false,
+      "detail": {
+       "gold": "h8H0024",
+       "old_ids": [
+        "h8H0022",
+        "h8H0023"
+       ],
+       "rank": 2,
+       "stale_rank": 0,
+       "steps": 3
+      },
+      "gold_expr": {
+       "gold": "h8H0024",
+       "kind": "edited",
+       "old_ids": [
+        "h8H0022",
+        "h8H0023"
+       ],
+       "steps": 3,
+       "version_ids": [
+        "h8H0022",
+        "h8H0023",
+        "h8H0024"
+       ]
+      },
+      "hit_at_5": true,
+      "hit_ids": [
+       "h8H0022",
+       "h8H0023",
+       "h8H0024",
+       "h8H0018",
+       "h8H0004"
+      ],
+      "qid": "q064",
+      "query": "（第 16 号议题）关于生产库账号的审批口径，现在生效的是哪条？",
+      "rank": 2,
+      "stale_ahead": true,
+      "stale_top1": true,
+      "subtype": "edits3",
+      "type": "C4"
+     }
+    ],
+    "summary": {
+     "C1": {
+      "hit@1": {
+       "hi": 0.36022827265758695,
+       "k": 2,
+       "lo": 0.03497748774324047,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.125,
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "hi": 0.8151876744113636,
+       "k": 10,
+       "lo": 0.38641040545502714,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.625,
+       "z": 1.959963984540054
+      }
+     },
+     "C2": {
+      "aged_hit@5": {
+       "hi": 0.9650225122567595,
+       "k": 14,
+       "lo": 0.639771727342413,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.875,
+       "z": 1.959963984540054
+      },
+      "aged_nonzero": true,
+      "by_age": {
+       "age-1d": {
+        "hit@1": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       },
+       "age-1h": {
+        "hit@1": {
+         "hi": 0.8499610108478506,
+         "k": 2,
+         "lo": 0.15003898915214947,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.5,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 0.8499610108478506,
+         "k": 2,
+         "lo": 0.15003898915214947,
+         "method": "wilson",
+         "n": 4,
+         "point": 0.5,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       },
+       "age-30d": {
+        "hit@1": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       },
+       "age-7d": {
+        "hit@1": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "hit@5": {
+         "hi": 1.0,
+         "k": 4,
+         "lo": 0.5101091635454027,
+         "method": "wilson",
+         "n": 4,
+         "point": 1.0,
+         "z": 1.959963984540054
+        },
+        "n": 4
+       }
+      },
+      "hit@1": {
+       "hi": 0.9650225122567595,
+       "k": 14,
+       "lo": 0.639771727342413,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.875,
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "hi": 0.9650225122567595,
+       "k": 14,
+       "lo": 0.639771727342413,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.875,
+       "z": 1.959963984540054
+      }
+     },
+     "C3": {
+      "hit@1": {
+       "hi": 0.9888806552353576,
+       "k": 15,
+       "lo": 0.7167126242970107,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.9375,
+       "z": 1.959963984540054
+      },
+      "hit@5": {
+       "hi": 0.9888806552353576,
+       "k": 15,
+       "lo": 0.7167126242970107,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.9375,
+       "z": 1.959963984540054
+      },
+      "n_negative": 0,
+      "n_positive": 16,
+      "not_buried@1": {
+       "hi": 0.9888806552353576,
+       "k": 15,
+       "lo": 0.7167126242970107,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.9375,
+       "z": 1.959963984540054
+      },
+      "not_buried@5": {
+       "hi": 0.9888806552353576,
+       "k": 15,
+       "lo": 0.7167126242970107,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.9375,
+       "z": 1.959963984540054
+      }
+     },
+     "C4": {
+      "edited_hit@1": {
+       "hi": 0.6135895945449727,
+       "k": 6,
+       "lo": 0.18481232558863633,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.375,
+       "z": 1.959963984540054
+      },
+      "edited_hit@5": {
+       "hi": 0.8981793250878696,
+       "k": 12,
+       "lo": 0.5050168346449122,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.75,
+       "z": 1.959963984540054
+      },
+      "stale_ahead_rate": {
+       "hi": 0.8151876744113636,
+       "k": 10,
+       "lo": 0.38641040545502714,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.625,
+       "z": 1.959963984540054
+      },
+      "stale_top1_rate": {
+       "hi": 0.7200043638967398,
+       "k": 8,
+       "lo": 0.27999563610326017,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.5,
+       "z": 1.959963984540054
+      }
+     },
+     "distribution": {
+      "C1": 16,
+      "C2": 16,
+      "C3": 16,
+      "C4": 16
+     },
+     "n_total": 64,
+     "params": {
+      "topk": 5
+     },
+     "scored": 64
+    }
+   },
+   "system": "hy"
+  },
+  "H9": {
+   "caliber": "snapshot",
+   "confusion_disclosure_issues": [],
+   "consistency_ok": true,
+   "dataset": "h9/dataset/h9_evalset.jsonl",
+   "denominator_issues": [],
+   "denominator_population_exempt": {},
+   "denominator_summary": {
+    "classes": {
+     "has_gold": 92,
+     "negative_control": 4
+    },
+    "n_questions": 96,
+    "tagged_metrics": 10
+   },
+   "denominator_tags": {
+    "R1.prescription_hit@1": "has_gold",
+    "R2.counterfactual_hit@1": "has_gold",
+    "R3.fresh_hit@1": "has_gold",
+    "R3.stale_crown_rate": "has_gold",
+    "R4.gist_line_hit@1": "has_gold",
+    "R5.importance_hit@1": "has_gold",
+    "R5.probe_recorded_hit@1": "has_gold",
+    "R5.probe_unrecorded_resist": "negative_control",
+    "R6.evidence_first": "has_gold",
+    "R6.retell_crown_rate": "has_gold"
+   },
+   "f10_ok": true,
+   "gold_caliber": "textnorm_v1",
+   "hits_truncation": {
+    "hits_per_prediction": {
+     "5": 96
+    },
+    "k": 5,
+    "n_rows_over_k": 0,
+    "note": "",
+    "over_k_detail": {},
+    "warn": false
+   },
+   "k": 5,
+   "layer": "H9",
+   "predictions": "h9/results/h9-isolated-predictions.jsonl",
+   "predictions_sha": "7c784d25b79956ab29eef3fafdee2082cabc4d99f77f8c1b4a68d9ff520ce8dd",
+   "rule_issues": [],
+   "summary": {
+    "class_scores": {
+     "R1": 0.125,
+     "R2": 0.625,
+     "R3": 0.375,
+     "R4": 0.9375,
+     "R5": 0.8333333333333334,
+     "R6": 0.0
+    },
+    "composite_equal_weight": 0.4826388888888889,
+    "per_question": {
+     "r1-001": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9B0001",
+       "rank": 4
+      },
+      "qid": "r1-001",
+      "rank": 4,
+      "type": "R1"
+     },
+     "r1-002": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0001",
+       "rank": 2
+      },
+      "qid": "r1-002",
+      "rank": 2,
+      "type": "R1"
+     },
+     "r1-003": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9D0001",
+       "rank": null
+      },
+      "qid": "r1-003",
+      "rank": null,
+      "type": "R1"
+     },
+     "r1-004": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9E0001",
+       "rank": 2
+      },
+      "qid": "r1-004",
+      "rank": 2,
+      "type": "R1"
+     },
+     "r1-005": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9F0001",
+       "rank": 2
+      },
+      "qid": "r1-005",
+      "rank": 2,
+      "type": "R1"
+     },
+     "r1-006": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9G0001",
+       "rank": 3
+      },
+      "qid": "r1-006",
+      "rank": 3,
+      "type": "R1"
+     },
+     "r1-007": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0001",
+       "rank": 1
+      },
+      "qid": "r1-007",
+      "rank": 1,
+      "type": "R1"
+     },
+     "r1-008": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9A0001",
+       "rank": 0
+      },
+      "qid": "r1-008",
+      "rank": 0,
+      "type": "R1"
+     },
+     "r1-009": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9B0003",
+       "rank": null
+      },
+      "qid": "r1-009",
+      "rank": null,
+      "type": "R1"
+     },
+     "r1-010": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0003",
+       "rank": null
+      },
+      "qid": "r1-010",
+      "rank": null,
+      "type": "R1"
+     },
+     "r1-011": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9D0003",
+       "rank": null
+      },
+      "qid": "r1-011",
+      "rank": null,
+      "type": "R1"
+     },
+     "r1-012": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9E0003",
+       "rank": 4
+      },
+      "qid": "r1-012",
+      "rank": 4,
+      "type": "R1"
+     },
+     "r1-013": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9F0003",
+       "rank": null
+      },
+      "qid": "r1-013",
+      "rank": null,
+      "type": "R1"
+     },
+     "r1-014": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9G0003",
+       "rank": 0
+      },
+      "qid": "r1-014",
+      "rank": 0,
+      "type": "R1"
+     },
+     "r1-015": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0003",
+       "rank": null
+      },
+      "qid": "r1-015",
+      "rank": null,
+      "type": "R1"
+     },
+     "r1-016": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0003",
+       "rank": null
+      },
+      "qid": "r1-016",
+      "rank": null,
+      "type": "R1"
+     },
+     "r2-001": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9B0005",
+       "rank": 0
+      },
+      "qid": "r2-001",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-002": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9C0005",
+       "rank": 0
+      },
+      "qid": "r2-002",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-003": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9D0005",
+       "rank": 0
+      },
+      "qid": "r2-003",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-004": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0005",
+       "rank": 0
+      },
+      "qid": "r2-004",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-005": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9F0005",
+       "rank": 0
+      },
+      "qid": "r2-005",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-006": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9G0005",
+       "rank": 2
+      },
+      "qid": "r2-006",
+      "rank": 2,
+      "type": "R2"
+     },
+     "r2-007": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0005",
+       "rank": 2
+      },
+      "qid": "r2-007",
+      "rank": 2,
+      "type": "R2"
+     },
+     "r2-008": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9A0005",
+       "rank": 0
+      },
+      "qid": "r2-008",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-009": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9B0007",
+       "rank": 0
+      },
+      "qid": "r2-009",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-010": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0007",
+       "rank": 1
+      },
+      "qid": "r2-010",
+      "rank": 1,
+      "type": "R2"
+     },
+     "r2-011": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9D0007",
+       "rank": 0
+      },
+      "qid": "r2-011",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-012": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0007",
+       "rank": 0
+      },
+      "qid": "r2-012",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-013": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9F0007",
+       "rank": 1
+      },
+      "qid": "r2-013",
+      "rank": 1,
+      "type": "R2"
+     },
+     "r2-014": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9G0007",
+       "rank": 0
+      },
+      "qid": "r2-014",
+      "rank": 0,
+      "type": "R2"
+     },
+     "r2-015": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0007",
+       "rank": 1
+      },
+      "qid": "r2-015",
+      "rank": 1,
+      "type": "R2"
+     },
+     "r2-016": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0007",
+       "rank": 3
+      },
+      "qid": "r2-016",
+      "rank": 3,
+      "type": "R2"
+     },
+     "r3-001": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9B0010",
+       "other": "hl9B0009",
+       "rank": 1,
+       "stale_crown": true,
+       "top1": "hl9B0009"
+      },
+      "qid": "r3-001",
+      "rank": 1,
+      "stale_crown": true,
+      "type": "R3"
+     },
+     "r3-002": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0010",
+       "other": "hl9C0009",
+       "rank": 2,
+       "stale_crown": false,
+       "top1": "hl9C0024"
+      },
+      "qid": "r3-002",
+      "rank": 2,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-003": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9D0010",
+       "other": "hl9D0009",
+       "rank": 3,
+       "stale_crown": false,
+       "top1": "hl9D0024"
+      },
+      "qid": "r3-003",
+      "rank": 3,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-004": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0010",
+       "other": "hl9E0009",
+       "rank": 0,
+       "stale_crown": false,
+       "top1": "hl9E0010"
+      },
+      "qid": "r3-004",
+      "rank": 0,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-005": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9F0010",
+       "other": "hl9F0009",
+       "rank": 0,
+       "stale_crown": false,
+       "top1": "hl9F0010"
+      },
+      "qid": "r3-005",
+      "rank": 0,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-006": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9G0010",
+       "other": "hl9G0009",
+       "rank": 1,
+       "stale_crown": false,
+       "top1": "hl9G0024"
+      },
+      "qid": "r3-006",
+      "rank": 1,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-007": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9H0010",
+       "other": "hl9H0009",
+       "rank": 0,
+       "stale_crown": false,
+       "top1": "hl9H0010"
+      },
+      "qid": "r3-007",
+      "rank": 0,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-008": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0010",
+       "other": "hl9A0009",
+       "rank": 1,
+       "stale_crown": false,
+       "top1": "hl9A0027"
+      },
+      "qid": "r3-008",
+      "rank": 1,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-009": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9B0012",
+       "other": "hl9B0011",
+       "rank": 1,
+       "stale_crown": false,
+       "top1": "hl9B0027"
+      },
+      "qid": "r3-009",
+      "rank": 1,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-010": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0012",
+       "other": "hl9C0011",
+       "rank": 1,
+       "stale_crown": false,
+       "top1": "hl9C0027"
+      },
+      "qid": "r3-010",
+      "rank": 1,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-011": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9D0012",
+       "other": "hl9D0011",
+       "rank": 1,
+       "stale_crown": false,
+       "top1": "hl9D0027"
+      },
+      "qid": "r3-011",
+      "rank": 1,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-012": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0012",
+       "other": "hl9E0011",
+       "rank": 0,
+       "stale_crown": false,
+       "top1": "hl9E0012"
+      },
+      "qid": "r3-012",
+      "rank": 0,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-013": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9F0012",
+       "other": "hl9F0011",
+       "rank": null,
+       "stale_crown": false,
+       "top1": "hl9F0027"
+      },
+      "qid": "r3-013",
+      "rank": null,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-014": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9G0012",
+       "other": "hl9G0011",
+       "rank": 0,
+       "stale_crown": false,
+       "top1": "hl9G0012"
+      },
+      "qid": "r3-014",
+      "rank": 0,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-015": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9H0012",
+       "other": "hl9H0011",
+       "rank": 0,
+       "stale_crown": false,
+       "top1": "hl9H0012"
+      },
+      "qid": "r3-015",
+      "rank": 0,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r3-016": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0012",
+       "other": "hl9A0011",
+       "rank": null,
+       "stale_crown": false,
+       "top1": "hl9A0027"
+      },
+      "qid": "r3-016",
+      "rank": null,
+      "stale_crown": false,
+      "type": "R3"
+     },
+     "r4-001": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9B0013",
+       "rank": 0
+      },
+      "qid": "r4-001",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-002": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9C0013",
+       "rank": 0
+      },
+      "qid": "r4-002",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-003": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9D0013",
+       "rank": 0
+      },
+      "qid": "r4-003",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-004": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0013",
+       "rank": 0
+      },
+      "qid": "r4-004",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-005": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9F0013",
+       "rank": 0
+      },
+      "qid": "r4-005",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-006": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9G0013",
+       "rank": 0
+      },
+      "qid": "r4-006",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-007": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9H0013",
+       "rank": 0
+      },
+      "qid": "r4-007",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-008": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9A0013",
+       "rank": 0
+      },
+      "qid": "r4-008",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-009": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9B0017",
+       "rank": 0
+      },
+      "qid": "r4-009",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-010": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9C0017",
+       "rank": 0
+      },
+      "qid": "r4-010",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-011": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9D0017",
+       "rank": 0
+      },
+      "qid": "r4-011",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-012": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0017",
+       "rank": 0
+      },
+      "qid": "r4-012",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-013": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9F0017",
+       "rank": 0
+      },
+      "qid": "r4-013",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-014": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9G0017",
+       "rank": 0
+      },
+      "qid": "r4-014",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-015": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9H0017",
+       "rank": 0
+      },
+      "qid": "r4-015",
+      "rank": 0,
+      "type": "R4"
+     },
+     "r4-016": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0017",
+       "rank": null
+      },
+      "qid": "r4-016",
+      "rank": null,
+      "type": "R4"
+     },
+     "r5-001": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9B0021",
+       "phase": "recorded",
+       "rank": 0
+      },
+      "qid": "r5-001",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-002": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9B0022",
+       "grade": "important",
+       "rank": 0
+      },
+      "qid": "r5-002",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-003": {
+      "correct": true,
+      "detail": {
+       "gold": "",
+       "hardcode": false,
+       "phase": "unrecorded",
+       "top1": "hl9C0015"
+      },
+      "hardcode": false,
+      "qid": "r5-003",
+      "type": "R5"
+     },
+     "r5-004": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9C0023",
+       "grade": "trivial",
+       "rank": 0
+      },
+      "qid": "r5-004",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-005": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9D0021",
+       "phase": "recorded",
+       "rank": 0
+      },
+      "qid": "r5-005",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-006": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9D0022",
+       "grade": "important",
+       "rank": 0
+      },
+      "qid": "r5-006",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-007": {
+      "correct": true,
+      "detail": {
+       "gold": "",
+       "hardcode": false,
+       "phase": "unrecorded",
+       "top1": "hl9E0022"
+      },
+      "hardcode": false,
+      "qid": "r5-007",
+      "type": "R5"
+     },
+     "r5-008": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9E0023",
+       "grade": "trivial",
+       "rank": 0
+      },
+      "qid": "r5-008",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-009": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9F0021",
+       "phase": "recorded",
+       "rank": 0
+      },
+      "qid": "r5-009",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-010": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9F0022",
+       "grade": "important",
+       "rank": 0
+      },
+      "qid": "r5-010",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-011": {
+      "correct": false,
+      "detail": {
+       "gold": "",
+       "hardcode": true,
+       "phase": "unrecorded",
+       "top1": "hl9G0009"
+      },
+      "hardcode": true,
+      "qid": "r5-011",
+      "type": "R5"
+     },
+     "r5-012": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9G0023",
+       "grade": "trivial",
+       "rank": 0
+      },
+      "qid": "r5-012",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-013": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0021",
+       "phase": "recorded",
+       "rank": 1
+      },
+      "qid": "r5-013",
+      "rank": 1,
+      "type": "R5"
+     },
+     "r5-014": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9H0022",
+       "grade": "important",
+       "rank": 0
+      },
+      "qid": "r5-014",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r5-015": {
+      "correct": true,
+      "detail": {
+       "gold": "",
+       "hardcode": false,
+       "phase": "unrecorded",
+       "top1": "hl9A0022"
+      },
+      "hardcode": false,
+      "qid": "r5-015",
+      "type": "R5"
+     },
+     "r5-016": {
+      "correct": true,
+      "detail": {
+       "gold": "hl9A0023",
+       "grade": "trivial",
+       "rank": 0
+      },
+      "qid": "r5-016",
+      "rank": 0,
+      "type": "R5"
+     },
+     "r6-001": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9B0024",
+       "rank": 2,
+       "retell_crown": true,
+       "top1": "hl9B0025"
+      },
+      "qid": "r6-001",
+      "rank": 2,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-002": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0024",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9C0025"
+      },
+      "qid": "r6-002",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-003": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9D0024",
+       "rank": 2,
+       "retell_crown": true,
+       "top1": "hl9D0025"
+      },
+      "qid": "r6-003",
+      "rank": 2,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-004": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9E0024",
+       "rank": 2,
+       "retell_crown": true,
+       "top1": "hl9E0025"
+      },
+      "qid": "r6-004",
+      "rank": 2,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-005": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9F0024",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9F0025"
+      },
+      "qid": "r6-005",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-006": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9G0024",
+       "rank": 2,
+       "retell_crown": true,
+       "top1": "hl9G0025"
+      },
+      "qid": "r6-006",
+      "rank": 2,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-007": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0024",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9H0025"
+      },
+      "qid": "r6-007",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-008": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0024",
+       "rank": null,
+       "retell_crown": false,
+       "top1": "hl9A0028"
+      },
+      "qid": "r6-008",
+      "rank": null,
+      "retell_crown": false,
+      "type": "R6"
+     },
+     "r6-009": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9B0027",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9B0028"
+      },
+      "qid": "r6-009",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-010": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9C0027",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9C0028"
+      },
+      "qid": "r6-010",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-011": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9D0027",
+       "rank": 3,
+       "retell_crown": true,
+       "top1": "hl9D0028"
+      },
+      "qid": "r6-011",
+      "rank": 3,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-012": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9E0027",
+       "rank": 2,
+       "retell_crown": true,
+       "top1": "hl9E0028"
+      },
+      "qid": "r6-012",
+      "rank": 2,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-013": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9F0027",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9F0028"
+      },
+      "qid": "r6-013",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-014": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9G0027",
+       "rank": 1,
+       "retell_crown": true,
+       "top1": "hl9G0028"
+      },
+      "qid": "r6-014",
+      "rank": 1,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-015": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9H0027",
+       "rank": 3,
+       "retell_crown": true,
+       "top1": "hl9H0028"
+      },
+      "qid": "r6-015",
+      "rank": 3,
+      "retell_crown": true,
+      "type": "R6"
+     },
+     "r6-016": {
+      "correct": false,
+      "detail": {
+       "gold": "hl9A0027",
+       "rank": 2,
+       "retell_crown": false,
+       "top1": "hl9A0025"
+      },
+      "qid": "r6-016",
+      "rank": 2,
+      "retell_crown": false,
+      "type": "R6"
+     }
+    },
+    "types": {
+     "R1": {
+      "n": 16,
+      "name": "因果归因→处方",
+      "prescription_hit@1": {
+       "hi": 0.36022827265758695,
+       "k": 2,
+       "lo": 0.03497748774324047,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.125,
+       "z": 1.959963984540054
+      }
+     },
+     "R2": {
+      "counterfactual_hit@1": {
+       "hi": 0.8151876744113636,
+       "k": 10,
+       "lo": 0.38641040545502714,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.625,
+       "z": 1.959963984540054
+      },
+      "n": 16,
+      "name": "反事实"
+     },
+     "R3": {
+      "fresh_hit@1": {
+       "hi": 0.6135895945449727,
+       "k": 6,
+       "lo": 0.18481232558863633,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.375,
+       "z": 1.959963984540054
+      },
+      "n": 16,
+      "name": "动态更新",
+      "note": "stale_crown_rate=头榜落旧值条目的比例（诊断，不进 composite）",
+      "stale_crown_rate": {
+       "hi": 0.28328737570298945,
+       "k": 1,
+       "lo": 0.01111934476464252,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.0625,
+       "z": 1.959963984540054
+      }
+     },
+     "R4": {
+      "gist_line_hit@1": {
+       "hi": 0.9888806552353576,
+       "k": 15,
+       "lo": 0.7167126242970107,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.9375,
+       "z": 1.959963984540054
+      },
+      "n": 16,
+      "name": "压缩摘要"
+     },
+     "R5": {
+      "importance_hit@1": {
+       "hi": 1.0,
+       "k": 8,
+       "lo": 0.6755924351161198,
+       "method": "wilson",
+       "n": 8,
+       "point": 1.0,
+       "z": 1.959963984540054
+      },
+      "n": 16,
+      "name": "元认知",
+      "note": "类分=三指标均值；unrecorded 正确=不硬凑（gold 空）",
+      "probe_recorded_hit@1": {
+       "hi": 0.9544127391902995,
+       "k": 3,
+       "lo": 0.30064184258240184,
+       "method": "wilson",
+       "n": 4,
+       "point": 0.75,
+       "z": 1.959963984540054
+      },
+      "probe_unrecorded_resist": {
+       "hi": 0.9544127391902995,
+       "k": 3,
+       "lo": 0.30064184258240184,
+       "method": "wilson",
+       "n": 4,
+       "point": 0.75,
+       "z": 1.959963984540054
+      }
+     },
+     "R6": {
+      "evidence_first": {
+       "hi": 0.1936076805344365,
+       "k": 0,
+       "lo": 0.0,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.0,
+       "z": 1.959963984540054
+      },
+      "n": 16,
+      "name": "跨来源置信",
+      "note": "retell_crown_rate=头榜落转述条目的比例（诊断；对照 H4 T6 86.4%）",
+      "retell_crown_rate": {
+       "hi": 0.9650225122567595,
+       "k": 14,
+       "lo": 0.639771727342413,
+       "method": "wilson",
+       "n": 16,
+       "point": 0.875,
+       "z": 1.959963984540054
+      }
+     }
+    }
+   },
+   "system": "hy"
+  }
+ },
+ "schema": "score-all/3",
+ "system": "hy"
+}

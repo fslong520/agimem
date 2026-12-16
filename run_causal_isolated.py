@@ -48,10 +48,23 @@ def title_to_id(title: str) -> str:
     return cand if cand.startswith("snt") else ""
 
 
+NEWBIN_RSRS = os.path.join(HERE, "newbin", "rsrs")
+
+
+def _to_newbin(args: list, env: dict) -> list:
+    """task-38 新二进制闸：隔离库（env 带 RSRS_DATA_DIR）一律走本机新编 rsrs。
+    PATH 前置会被 supervise 子进程剥离（cli/src/autostart/supervise.rs:90），
+    故对父进程调用直接换绝对路径。"""
+    if args and args[0] == "rsrs" and env.get("RSRS_DATA_DIR") \
+            and os.path.isfile(NEWBIN_RSRS):
+        return [NEWBIN_RSRS] + list(args[1:])
+    return args
+
+
 def run_full_recall(st: il.IsolatedStore, query: str, limit: int) -> Dict[str, Any]:
     """完整 JSON（不带 --titles）：这是核实 superseded_by 是否下发的唯一途径。"""
-    p = il.run(["rsrs", "recall", query, "--limit", str(limit), "--json"],
-               st.env, timeout=600, check=False)
+    p = il.run(_to_newbin(["rsrs", "recall", query, "--limit", str(limit), "--json"],
+                          st.env), st.env, timeout=600, check=False)
     d = il.parse_env(p.stdout) or {}
     details = d.get("details") or []
     hits: List[Dict[str, Any]] = []

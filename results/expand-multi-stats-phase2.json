@@ -1,0 +1,157 @@
+{
+ "schema": "agimem-expand-multi-phase2/1",
+ "seeds": [
+  20261110,
+  20261111,
+  20261112
+ ],
+ "layers": [
+  {
+   "layer": "H4",
+   "before": 132,
+   "after": 396,
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 132,
+     "tree": "tricky/data/tricky_tree_multi_seed20261110.json",
+     "nodes": 748
+    },
+    {
+     "seed": 20261111,
+     "n": 132,
+     "tree": "tricky/data/tricky_tree_multi_seed20261111.json",
+     "nodes": 748
+    },
+    {
+     "seed": 20261112,
+     "n": 132,
+     "tree": "tricky/data/tricky_tree_multi_seed20261112.json",
+     "nodes": 748
+    }
+   ],
+   "file": "tricky/dataset/tricky_evalset_multi.jsonl",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "gold_checked": 396,
+   "errors": [],
+   "ok": true
+  },
+  {
+   "layer": "H3",
+   "before": 60,
+   "after": 180,
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 60,
+     "plan": "human_memory/data/h3_v2_plan_multi_seed20261110.json"
+    },
+    {
+     "seed": 20261111,
+     "n": 60,
+     "plan": "human_memory/data/h3_v2_plan_multi_seed20261111.json"
+    },
+    {
+     "seed": 20261112,
+     "n": 60,
+     "plan": "human_memory/data/h3_v2_plan_multi_seed20261112.json"
+    }
+   ],
+   "file": "human_memory/data/h3_v2_multi.jsonl",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "gold_checked": 180,
+   "errors": [],
+   "ok": true
+  },
+  {
+   "layer": "H10",
+   "before": 96,
+   "after": 288,
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 96,
+     "tree": "h10/data/h10_tree_multi_seed20261110.json"
+    },
+    {
+     "seed": 20261111,
+     "n": 96,
+     "tree": "h10/data/h10_tree_multi_seed20261111.json"
+    },
+    {
+     "seed": 20261112,
+     "n": 96,
+     "tree": "h10/data/h10_tree_multi_seed20261112.json"
+    }
+   ],
+   "file": "h10/dataset/h10_evalset_multi.jsonl",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "gold_checked": 288,
+   "errors": [],
+   "ok": true
+  },
+  {
+   "layer": "H11",
+   "before": 30,
+   "after": 90,
+   "per_seed": [
+    {
+     "seed": 20261110,
+     "n": 30,
+     "tree": "h11/data/h11_tree_multi_seed20261110.json"
+    },
+    {
+     "seed": 20261111,
+     "n": 30,
+     "tree": "h11/data/h11_tree_multi_seed20261111.json"
+    },
+    {
+     "seed": 20261112,
+     "n": 30,
+     "tree": "h11/data/h11_tree_multi_seed20261112.json"
+    }
+   ],
+   "file": "h11/dataset/h11_evalset_multi.jsonl",
+   "seeds": [
+    20261110,
+    20261111,
+    20261112
+   ],
+   "gold_checked": 90,
+   "errors": [],
+   "ok": true
+  }
+ ],
+ "h1_skipped": {
+  "layer": "H1",
+  "reason": "LoCoMo 为真实对话数据集（locomo10.json conv-0，199 题），非合成语料，无法用 seed 合成新题；按任务书如实跳过，不伪造题",
+  "before": 199,
+  "after": 199
+ },
+ "old_files_md5_unchanged": true,
+ "old_files_md5": {
+  "tricky/dataset/tricky_evalset.jsonl": "618aaabdc1eb8295ffb082f0011a4865",
+  "tricky/dataset/tricky_evalset_v2.jsonl": "09f78e1f496125a563991c4a62c63830",
+  "tricky/data/tricky_tree.json": "4568949432f644b01938ecfcf70ce90e",
+  "tricky/data/tricky_tree_v2.json": "a76b77ef95b98a3c0b1e2cdee7457232",
+  "human_memory/data/h3_v2_dataset.jsonl": "7e205fe65f65cf7b7fc32b1443a082b8",
+  "human_memory/data/h3_v2_plan.json": "a8330aa4916d545395f747962ee6a8be",
+  "h10/dataset/h10_evalset.jsonl": "acdbb5bdd8c41a0a769614dff596e404",
+  "h11/dataset/h11_evalset.jsonl": "ed4beb3718d24f94c941d6b3aa53a8c4",
+  "h10/data/h10_tree.json": "ee2dace512c007af4e792754e15bb009",
+  "h11/data/h11_tree.json": "bf4f2db45a5524f9c2b14a67e633cd2e"
+ },
+ "note": "只建题库；不改 runner/EVALUATION、不重跑出分、不覆盖旧版 evalset"
+}

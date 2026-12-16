@@ -117,10 +117,18 @@ def score_dataset(dataset: List[Dict[str, Any]], preds: List[Dict[str, Any]],
     c2_m["aged_hit@5"] = wilson_ci(aged_k, len(c2))
     c2_m["aged_nonzero"] = aged_k > 0
 
-    # ── C3 远期检索：不被淹没率 ──
+    # ── C3 远期检索：不被淹没率（甲·可命中 only；negative 负控单列） ──
     c3 = sub("C3")
-    c3_m = {"not_buried@1": ci(c3), "not_buried@5": ci(c3, "not_buried"),
-            "hit@1": ci(c3), "hit@5": ci(c3, "hit_at_5")}
+    c3_pos = [r for r in c3 if r["gold_expr"].get("kind") != "negative"]
+    c3_neg = [r for r in c3 if r["gold_expr"].get("kind") == "negative"]
+    c3_m = {"not_buried@1": ci(c3_pos), "not_buried@5": ci(c3_pos, "not_buried"),
+            "hit@1": ci(c3_pos), "hit@5": ci(c3_pos, "hit_at_5"),
+            "n_positive": len(c3_pos), "n_negative": len(c3_neg)}
+    # 乙·负控（lost_attr 诱饵）：不硬凑率，denominator=negative_control，绝不并入 hit@k
+    if c3_neg:
+        k_nc = sum(1 for r in c3_neg if r.get("no_hard_code"))
+        c3_m["negative_no_hard_code"] = wilson_ci(k_nc, len(c3_neg))
+        c3_m["negative_denominator"] = "negative_control"
 
     # ── C4 增量编辑：认最新版 + 旧条目霸榜 ──
     c4 = sub("C4")

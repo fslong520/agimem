@@ -14,3 +14,6 @@ __pycache__/
 # 隔离库跑分中间件（正式产物在 results/ 下，保留）
 /tmp/
 *.pid
+
+# 大二进制（newbin/ rsrs 190M，不入库；本机工具链）
+/newbin/

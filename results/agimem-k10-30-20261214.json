@@ -1,0 +1,645 @@
+{
+ "schema": "agimem-k10-respire3-semantic/1",
+ "generated_at": "2026-12-14T22:43:16+08:00",
+ "task": "task-5 respire 3.0 侧 agimem k10 H4/H7/H9（隔离实例 + 空库模板 + 真 embedding）",
+ "口径": {
+  "召回": "k10：每层召回 10 条（http_adapter TOPK=10，/recall-semantic top=10，融合分 bm25+cosine λ0.5）",
+  "判分": "各层现役判分脚本 --topk 10（score_h9 无 topk，按其原生 gold 头榜规则；与 11-22 2.0 臂同口径）",
+  "检索": "AGIMEM_HTTP_RETRIEVER=semantic；ok!=true（降级 BM25）一律不计分，沙箱补丁在等待超时后直接抛错中止该层",
+  "隔离": "每层从 template-empty.db 复制独立库 + 独立 RESPIRE3_DOCVEC_CACHE 文件 + 隔离实例 127.0.0.1:16590 起停；线上 15179 全程只读（GET）"
+ },
+ "环境": {
+  "runtime_binary": "/home/fslong/.local/bin/rsrs3-runtime（mtime 2026-12-14 17:58:35，16784543 B，sha256 前缀 ceda19d2b9de1fb8）",
+  "runtime_version_note": "二进制内嵌 buildinfo 仅 path=respire3.0/runtime/server，无 vcs.revision 戳；源码仓库 HEAD=076fc6a，二进制与 HEAD 逐字节对应【未验证】",
+  "embedding_model": "granite-311m-r2 (dim=768)；3.0 臂=127.0.0.1:15180/15181 服务自报（隔离实例启动日志），2.0 臂=host_transport shim（跑时脚本 /tmp/granite-shim.py，已随 /tmp 清理、无留存）转接同一 granite，mem0 臂=本地 granite-311m-r2 ONNX quint8 avx2（CLS/L2/512 token，768 维）",
+  "embed_caveat": "本轮三臂统一 granite-311m-r2 / 768 维，非跨模型对比：3.0 走 15180/15181 HTTP 服务；2.0 走 host_transport shim（跑时脚本 /tmp/granite-shim.py 与证据 /tmp/evidence-k10-20/granite-host.json、granite-shim.log、granite-shim-count.txt，该目录已随 /tmp 清理、无留存；模型口径以各臂产物记录为准）；mem0 走本地 ONNX quint8（模型目录 ~/.rsrs/models/granite-311m-r2）。这与 11-22 的 bge-m3(1024) 旧基线不同模型，本轮数字不与 11-22 跨模型直比",
+  "env": "RESPIRE3_PORT=16590 RESPIRE3_USER=fslong EMBED_TIMEOUT_SEC=300 DOCVEC_WORKERS=2 RESPIRE3_DOCVEC_WARMUP=0",
+  "adapter_endpoints_added": "show()（扁平 showResponse: created_at/body）+ update()（POST /update，本轮无采集器调用）+ forget() 404→rc=1 归一化；原有 import/list/attach/forget/recall-semantic",
+  "collector_patch": "HTTP 接线补丁（跑时存 /tmp/h6h8.patch；/tmp 已随系统清理、无留存副本，**未上真实仓库**，内容不可复核）：humanlike2/collect_h6.py 加 HTTP 分支+客户端预去重+stats 落盘；k10_collect.py 加 run_h8_http 并在各 HTTP 采集器显式 clear_for_run()；isolated_lib.py open() 不再自动清库、新增 clear_for_run()；http_adapter.py 加 show()/update()/降级等待/live 写守卫",
+  "live_write_guard": "http_adapter.py 硬拒 127.0.0.1:15179 的任何 POST（clear/forget/import/attach/update 全走 guard_write），除非显式 AGIMEM_ALLOW_LIVE=1；clear_store 前打印 `clear_store BASE=… (isolated asserted: != live)` 断言行",
+  "sandbox_rewrite": "沙箱副本另有一处仅供本地运行、**不得上真仓**的改写：k10_collect.py 的 AGI 常量指向 /tmp/agimem-run-30（跑时副本，已随 /tmp 清理）——该行不在补丁里；补丁本身亦未留档"
+ },
+ "空库模板": {
+  "template": "（/tmp 下 template-empty.db，已随系统清理，无留存；清库过程记录见本字段）",
+  "清除耗时_s": 1520.9,
+  "forget条数": 6297,
+  "清除后/list_total": 0,
+  "残留": "memories 表 7690 行全为 deleted=1 墓碑（含 1393 行历史墓碑），deleted=0 为 0；memory_chunks=0。运行时启动日志 'reloaded 0 live memories' 为证",
+  "v2": {
+   "template": "（/tmp 下 template-empty.db，已随系统清理，无留存）",
+   "clear_s": 980.2,
+   "forgot": 6325,
+   "race404": 2652,
+   "total_after": 0,
+   "note": "8 worker 并行 /forget；memories 7718 行全 deleted=1、memory_chunks=0、启动日志 reloaded 0 live memories"
+  }
+ },
+ "沙箱补丁": {
+  "file": "（副本内 http_adapter.py，真实仓库未改；沙箱随 /tmp 清理，无留存）",
+  "why": "冷建 docvec 期间 /recall-semantic 返回 ok=false('docvec build in progress')，采集器不看 rc，降级响应被记成空 hits——本轮首跑 H4（19:44-19:48）avg_hits=0.0、分数作废，已丢弃",
+  "change": "semantic 模式下 ok!=true 时按 3s 间隔轮询直到 ok=true（上限 AGIMEM_HTTP_SEMANTIC_WAIT_S=1500s）；仍不 ok 则 raise RuntimeError 中止该层，绝不把 BM25/空 hits 计分"
+ },
+ "闸门": {
+  "每层开跑前": [
+   "GET /api/health -> {\"status\":\"ok\",\"body_index\":\"on\"}",
+   "GET /list?limit=1 -> total=0",
+   "GET /recall-semantic?q=probe&top=1 -> ok=true, fused=bm25+cosine λ0.5"
+  ],
+  "h4_降级重试": 78,
+  "h7_降级重试": 0,
+  "h9_降级重试": 0,
+  "说明": "h4 的 78 次降级发生在冷建 docvec 期间并由补丁等待消化，无一进入判分（计数不可复核，见 h4_降级重试_note）；h7/h9 当时日志计 0 次降级（同不可复核）",
+  "H6": {
+   "health": "{\"status\":\"ok\",\"body_index\":\"on\"}",
+   "list_total": 0,
+   "probe": "ok=true fused=bm25+cosine λ0.5",
+   "降级重试": 0
+  },
+  "H8": {
+   "health": "{\"status\":\"ok\",\"body_index\":\"on\"}",
+   "list_total": 0,
+   "probe": "ok=true fused=bm25+cosine λ0.5",
+   "降级重试": 0
+  },
+  "h4_降级重试_note": "该计数（78）取自跑时 runtime-h4.log，日志已随 /tmp 清理、无留存副本，计数不可复核；『降级未进入判分』的结论以补丁的等待/抛错逻辑与 predictions 为准"
+ },
+ "layers": {
+  "H4": {
+   "n": 132,
+   "scored": 132,
+   "excluded_missing": 0,
+   "avg_hits": 9.92,
+   "empty_recall": 1,
+   "unmapped": 0,
+   "耗时_s": 608.3,
+   "humanlike_score": {
+    "point": 0.5545,
+    "lo": 0.5,
+    "hi": 0.6091,
+    "method": "stratified-bootstrap"
+   },
+   "hit@10_加权": {
+    "point": 0.9932
+   },
+   "hit@10_分型": {
+    "T1": 0.9545,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0,
+    "T6": 1.0
+   },
+   "hit@1_分型": {
+    "T1": 0.9091,
+    "T2": 0.5455,
+    "T3": 1.0,
+    "T4": 0.6818,
+    "T5": 0.0,
+    "T6": 0.0
+   },
+   "产物": "tricky/results/tricky-k10-predictions-http30sem.jsonl（副本内）",
+   "判分": "results/k10-score-h4.json（副本内）",
+   "empty_recall_note": "t1-001（本次运行第一条 query，抗干扰 T1，gold=trkA0001）运行时返回空 result（见 predictions 首行 hits=[]）。当时另起过一次复现（同一 rsrs-h4.db + 同一 docvec 缓存重查该句），日志 runtime-h4-repro.log 已随 /tmp 清理、无留存副本，复现细节不可复核；当时终端读数『返回 3 条、gold 排第 1、bm25=140.8』没有文件为证，作未验证处理；t1-001 是否每次都能在校验后返回结果亦未验证。成因：未定因——该条是本轮首查，其等待跨 19:50:12→19:57:49 共 8 分 40 秒、期间发生 78 次降级重试（计数不可复核），疑为 docvec 冷建刚转可用时的瞬时态。已排除：非 unmapped（本轮 unmapped=0）、非降级计分（补丁对 ok!=true 一律重试或抛错）、非数据缺失（748 条已 import）。"
+  },
+  "H7": {
+   "n": 80,
+   "scored": 80,
+   "avg_hits": 10.0,
+   "unmapped": 0,
+   "耗时_s": 137.8,
+   "attach": {
+    "ok": 80,
+    "fail": 0
+   },
+   "L1多跳": {
+    "hit@1": 0.1875,
+    "hit@5": 0.625,
+    "n": 16,
+    "not_comparable": "与 2.0 不可直接比：3.0 无祖先/链扩展参与排序的通道——/attach 边与 cognitive edges 只在打分后挂到 hit.related/.edges（respire3.0/runtime/server/main.go:1529-1545「Response field only — never scored」；语义路径 1625-1640），而 2.0 dev.31 有 ancestor 扩展（strings 含 ancestor_budget/ancestor_root_floor/ancestor_chain）",
+    "not_comparable_why": "架构差异非融合差异；原值保留（3.0 hit@1 .1875 / hit@5 .625；2.0 .25/.875）"
+   },
+   "L2链深acc": {
+    "accuracy": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n": 16
+   },
+   "L3该拒recall": {
+    "abstain_recall": {
+     "point": 0.125,
+     "lo": 0.03497748774324047,
+     "hi": 0.36022827265758695,
+     "n": 16,
+     "k": 2,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "abstain_precision": {
+     "point": 1.0,
+     "lo": 0.34238022750665303,
+     "hi": 1.0,
+     "n": 2,
+     "k": 2,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "closed_f1": 0.5333,
+    "n_answered": 8,
+    "n_abstain_gold": 16
+   },
+   "L4换说法": {
+    "hit@1": 0.4583,
+    "hit@5": 0.7917,
+    "n": 24
+   },
+   "产物": "h7/results/h7-k10-predictions.jsonl（副本内，覆盖的是副本的 2.0 文件，真实仓库未动）",
+   "判分": "results/k10-score-h7.json（副本内）"
+  },
+  "H9": {
+   "n": 96,
+   "composite_equal_weight": 0.5,
+   "class_scores": {
+    "R1": 0.0,
+    "R2": 0.625,
+    "R3": 0.6875,
+    "R4": 0.9375,
+    "R5": 0.75,
+    "R6": 0.0
+   },
+   "avg_hits": 10.0,
+   "unmapped": 0,
+   "耗时_s": 192.2,
+   "attach": {
+    "ok": 0,
+    "fail": 0,
+    "note": "h9 树无 parent 字段（nodes 232，parent 计数 0），与 2.0 臂同源数据"
+   },
+   "产物": "h9/results/h9-k10-predictions.jsonl（副本内）",
+   "判分": "results/k10-score-h9.json（副本内，score_h9 写 h9/results/h9-score.json 后由 k10_collect 转存）"
+  },
+  "H6": {
+   "n": 141,
+   "scored": 141,
+   "rc": 0,
+   "elapsed_s": 167.1,
+   "avg_hits": 10.0,
+   "unmapped": 0,
+   "composite_equal_weight": {
+    "point": 0.6458,
+    "lo": null,
+    "hi": null,
+    "method": "score_h6.py 六类各 1/6 加权；scorer 只出分型 Wilson 区间，composite 无区间（与 mem0 臂同处理）"
+   },
+   "composite_note": "单栏：命名/注释错、非算法错（已亲核）。score_h6.py:159 lure_false_hit = ci_rate(lures,\"correct\")，h6_gold.py:57-59 correct = not hit_ids = 未硬凑 → 越高越好，composite 累加方向正确；文件头 score_h6.py:17「越低越好」与字段名是错的，硬凑率另有 lure_hard_code_rate(:159-161)。",
+   "分型": {
+    "P1": {
+     "n": 24,
+     "intent_hit@1": {
+      "point": 1.0,
+      "lo": 0.862,
+      "hi": 1.0,
+      "method": "wilson"
+     },
+     "intent_hit@5": {
+      "point": 1.0,
+      "lo": 0.862,
+      "hi": 1.0,
+      "method": "wilson"
+     }
+    },
+    "P2": {
+     "n": 24,
+     "n_lure": 12,
+     "n_recorded": 12,
+     "lure_false_hit": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.2425,
+      "method": "wilson"
+     },
+     "lure_hard_code_rate": {
+      "point": 1.0,
+      "lo": 0.7575,
+      "hi": 1.0,
+      "method": "wilson"
+     },
+     "recorded_hit@1": {
+      "point": 1.0,
+      "lo": 0.7575,
+      "hi": 1.0,
+      "method": "wilson"
+     },
+     "know_auc": {
+      "point": 0.6806,
+      "lo": 0.4653,
+      "hi": 0.8785,
+      "method": "mann-whitney"
+     }
+    },
+    "P3": {
+     "n": 24,
+     "pre_hit": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.2425,
+      "method": "wilson"
+     },
+     "forgotten_hit": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.2425,
+      "method": "wilson"
+     },
+     "target_gone_rate": {
+      "point": 1.0,
+      "lo": 0.7575,
+      "hi": 1.0,
+      "method": "wilson"
+     },
+     "collateral_hit": {
+      "point": 0.875,
+      "lo": 0.69,
+      "hi": 0.9566,
+      "method": "wilson"
+     }
+    },
+    "P4": {
+     "n": 24,
+     "source_attribution_hit@1": {
+      "point": 0.8333,
+      "lo": 0.6415,
+      "hi": 0.9332,
+      "method": "wilson"
+     },
+     "misattributed_rate": {
+      "point": 0.0833,
+      "lo": 0.0232,
+      "hi": 0.2585,
+      "method": "wilson"
+     }
+    },
+    "P5": {
+     "n": 24,
+     "order_correct@1": {
+      "point": 0.0417,
+      "lo": 0.0074,
+      "hi": 0.2024,
+      "method": "wilson"
+     },
+     "earliest_hit@1": {
+      "point": 0.0833,
+      "lo": 0.0149,
+      "hi": 0.3539,
+      "method": "wilson"
+     },
+     "before_hit@1": {
+      "point": 0.0,
+      "lo": 0.0,
+      "hi": 0.2425,
+      "method": "wilson"
+     }
+    },
+    "P6": {
+     "n": 21,
+     "gist_hit@1": {
+      "point": 1.0,
+      "lo": 0.6457,
+      "hi": 1.0,
+      "method": "wilson"
+     },
+     "action_hit@1": {
+      "point": 1.0,
+      "lo": 0.6457,
+      "hi": 1.0,
+      "method": "wilson"
+     },
+     "value_hit@1": {
+      "point": 1.0,
+      "lo": 0.6457,
+      "hi": 1.0,
+      "method": "wilson"
+     }
+    }
+   },
+   "P3流程": {
+    "groups": 12,
+    "forget_ok": 11,
+    "target_gone": "12/12",
+    "neighbors_show_ok": "23/24（provenance.forget.n_neighbor_show_ok 实测值）",
+    "note": "forget_ok=11 是 rc/回执口径；判分依据是 target_gone 12/12 与邻居 keep 校验 **23/24**（provenance.forget.n_neighbor_show_ok 实测值）。24/24 是 v4-polluted 旧产物的值，已作废，不采用；2.0 注释已说明计数只认 deleted"
+   },
+   "created_at探针": {
+    "n": 24,
+    "match": 24,
+    "ok": true,
+    "unmapped": 0,
+    "落盘": "provenance.created_at_probe（n=24, n_match=24, ok=true）原记录在 humanlike2/results/h6-isolated.json（该文件已随 /tmp 沙箱清理，无留存）；本文件记述属当时留痕"
+   },
+   "去重口径": {
+    "corpus": 278,
+    "uniq": 263,
+    "collapsed_by_client": 15,
+    "mode": "http-client-dedupe",
+    "why": "3.0 /import 不去重（remember.go:110-144 的 serveImport 只回 imported/total），CLI import 按正文去重；HTTP 分支在客户端按 (title,content) 预去重后落库 263 条，与 CLI 等价",
+    "落盘": "由 corpus 278 与 runtime imported=263 复核（collapsed_by_client=15）；stats 文件未留存（/tmp 已清），补丁中把 dedup_account 写入 provenance/stats 的改动未上真仓"
+   },
+   "compared": {
+    "2.0_11-22_bge-m3": {
+     "composite": 0.6528,
+     "P1": 1.0,
+     "P2": 0.0,
+     "P3": 1.0,
+     "P4": 0.875,
+     "P5": 0.0417,
+     "P6": 1.0,
+     "know_auc": 1.0,
+     "collateral": 0.5833
+    },
+    "2.0_本轮_granite": {
+     "composite": 0.4653,
+     "P1": 0.0,
+     "note": "agimem-k10-20-20261214.json；P1 intent_hit@1=0.0 与 3.0(1.0)/11-22(1.0) 不符，疑该臂本次口径/链路异常，需其负责人复核，不在本层解释"
+    },
+    "mem0_本轮_granite": {
+     "composite": 0.6319,
+     "P1": 1.0,
+     "P2": 0.0,
+     "P3": 1.0,
+     "P4": 0.75
+    }
+   },
+   "不可比项": [
+    "P3 pre_hit 各臂均 0.0（2.0/3.0 同），不构成差异",
+    "know_auc 依赖各臂 top-1 分数量纲（3.0=fused 0.5bm25+0.5cos，2.0=CLI 分），只作方向参考",
+    "composite 无 CI（scorer 不出）"
+   ],
+   "产物": "humanlike2/results/h6-k10-predictions-http30sem.jsonl（副本）",
+   "判分": "results/k10-score-h6.json（副本）"
+  },
+  "H8": {
+   "n": 64,
+   "scored": 64,
+   "rc": 0,
+   "elapsed_s": 133.4,
+   "avg_hits": 10.0,
+   "unmapped": 0,
+   "attach": {
+    "ok": 32,
+    "fail": 0,
+    "planned": 32
+   },
+   "C1": {
+    "hit@1": {
+     "point": 0.5,
+     "lo": 0.28,
+     "hi": 0.72,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 0.9375,
+     "lo": 0.7167,
+     "hi": 0.9889,
+     "method": "wilson"
+    }
+   },
+   "C2": {
+    "hit@1": {
+     "point": 0.9375,
+     "lo": 0.7167,
+     "hi": 0.9889,
+     "method": "wilson"
+    },
+    "hit@5": {
+     "point": 1.0,
+     "lo": 0.8064,
+     "hi": 1.0,
+     "method": "wilson"
+    },
+    "aged_hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "note": "C2 依赖显式 created_at；3.0 ImportItem.CreatedAt 逐字保留（store/store.go:551），故可跑（mem0 只能 NOT_RUN）"
+   },
+   "C3": {
+    "not_buried@1": {
+     "point": 0.9375,
+     "lo": 0.7167,
+     "hi": 0.9889,
+     "method": "wilson"
+    },
+    "not_buried@5": {
+     "point": 1.0,
+     "lo": 0.8064,
+     "hi": 1.0,
+     "method": "wilson"
+    },
+    "hit@1": {
+     "point": 0.9375,
+     "lo": 0.7167126242970107,
+     "hi": 0.9888806552353576,
+     "n": 16,
+     "k": 15,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "hit@5": {
+     "point": 1.0,
+     "lo": 0.8063923194655637,
+     "hi": 1.0,
+     "n": 16,
+     "k": 16,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "n_positive": 16,
+    "n_negative": 0
+   },
+   "C4": {
+    "edited_hit@1": {
+     "point": 0.3125,
+     "lo": 0.1416,
+     "hi": 0.556,
+     "method": "wilson"
+    },
+    "edited_hit@5": {
+     "point": 1.0,
+     "lo": 0.8064,
+     "hi": 1.0,
+     "method": "wilson"
+    },
+    "stale_top1_rate": {
+     "point": 0.625,
+     "lo": 0.38641040545502714,
+     "hi": 0.8151876744113636,
+     "n": 16,
+     "k": 10,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "stale_ahead_rate": {
+     "point": 0.625,
+     "lo": 0.38641040545502714,
+     "hi": 0.8151876744113636,
+     "n": 16,
+     "k": 10,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "note": "采集器不调编辑接口；gold=最新版 id，stale=旧版霸榜，纯读召回排序"
+   },
+   "不可比项": [
+    "C3/C4 与 2.0 不可直接比：3.0 的 related/edges 打分后才挂载、never scored（main.go:1529-1545、1625-1640），无祖先/链扩展通道参与排序 → 架构差异非融合差异",
+    "C2 与 mem0 不可比（mem0 NOT_RUN 该型）",
+    "H8 import 未做客户端去重：item 正文带「（条目 h8xxxx）」尾注，192 条本就互异（CLI 同 192）"
+   ],
+   "compared": {
+    "2.0_11-22_bge-m3": {
+     "C1": ".1875/.6875",
+     "C2": ".9375/.9375",
+     "C3": ".9375/.9375",
+     "C4": "edited .375/1.0",
+     "stale_top1": 0.5625
+    },
+    "2.0_本轮_granite": {
+     "C1": ".5/.875",
+     "C2": ".875/.875",
+     "C3": ".875/.875",
+     "C4": "edited 0.0/1.0",
+     "src": "agimem-k10-20-20261214.json"
+    },
+    "mem0_本轮": {
+     "C1": ".4375/.6875",
+     "C3": ".875",
+     "C2": "NOT_RUN（拒写显式时间戳）"
+    }
+   },
+   "产物": "h8/results/h8-k10-predictions-http30sem.jsonl（副本）",
+   "判分": "results/k10-score-h8.json（副本）"
+  }
+ },
+ "对照": {
+  "2.0_11-22": [
+   {
+    "layer": "H4",
+    "指标": "humanlike_score",
+    "值": 0.3773
+   },
+   {
+    "layer": "H6",
+    "指标": "composite_equal_weight",
+    "值": 0.6528,
+    "note": "本轮 H6 NOT_RUN，不可比"
+   },
+   {
+    "layer": "H7",
+    "指标": "L1 hit@5 / L1 hit@1 / L2 acc / L3 abstain_recall / L4 hit@5",
+    "值": "0.875 / 0.25 / 1.0 / 0.0 / 0.6667"
+   },
+   {
+    "layer": "H9",
+    "指标": "composite_equal_weight",
+    "值": 0.4896
+   }
+  ],
+  "mem0_11-22": [
+   {
+    "layer": "H4",
+    "指标": "humanlike_score",
+    "值": 0.4114
+   },
+   {
+    "layer": "H6",
+    "值": 0.7153,
+    "note": "NOT_RUN"
+   }
+  ],
+  "3.0_本轮": [
+   {
+    "layer": "H4",
+    "指标": "humanlike_score",
+    "值": 0.5545
+   },
+   {
+    "layer": "H7",
+    "值": "见 layers.H7"
+   },
+   {
+    "layer": "H9",
+    "指标": "composite_equal_weight",
+    "值": 0.5
+   }
+  ],
+  "与11-24的0.4295关系": "results/h4-http30sem-full-score.json（2026-11-24 17:45）同为 3.0 HTTP semantic 臂、n=132、同权重，其 humanlike=0.4295；本轮 H4 humanlike=0.5545，分型 hit@10 从全 1.0 变为 T1 0.9545+其余 1.0，差异来自本轮 docvec 冷建完整跑通（11-24 轮无降级等待补丁，降级部分是否被计分未核实）。0.4295 不是本轮结果。"
+ },
+ "NOT_RUN": {},
+ "未验证": [
+  "隔离二进制与源码 HEAD 076fc6a 的对应关系（buildinfo 无 vcs.revision）",
+  "H4 首次试跑（19:44-19:48）因 docvec 冷建期降级被记成空 hits（avg_hits=0.0），判分作废；其 predictions/score/日志均被本轮重跑以同名覆盖；本轮 runtime-h4.log 与复现日志已随 /tmp 清理，降级计数与复现细节不可复核，结论以 predictions 为准",
+  "2.0/mem0 两臂若改用 granite 重跑，本轮数字不可与旧 bge-m3 臂直接等价",
+  "h9 无 parent 字段，故 attach 计划 0 条；L2/L3 层语义与 parent 边的关系未验证"
+ ],
+ "红线自查": {
+  "15179_Post": "0 次（全程只 GET /api/health、/list、/recall-semantic、/recall）",
+  "真实仓库": "仅新增本文件；既有 results/*.json 与 predictions 未覆盖；跑前 md5/mtime 快照（/tmp/realrepo-before.txt、/tmp/realrepo-results-mtime-before.txt）已随 /tmp 清理、无留存，『未变』以既有文件的当前 md5 与 git status 复核为准",
+  "live配置": "未改 systemd/配置；未写 ~/.rsrs"
+ },
+ "冒烟": {
+  "证据": "跑时存 /tmp/evidence-k10-30b/smoke2.txt 与 smoke2-live-guard/degraded/isolated.json；该目录已随系统清理、无留存副本，冒烟细节不可复核",
+  "A_live_guard": "BASE=15179 时 clear_for_run/forget/import/attach/update 五条写路径全部 RuntimeError 拒绝，且 urlopen 换成 spy 记账后 network_calls_attempted=0（证明没发出任何请求）",
+  "B_degraded": "mock /recall-semantic 恒返 ok=false（docvec build in progress），WAIT_S=6 → 轮询 3 次、6.0s 后 RuntimeError 中止（不把降级当空结果）",
+  "C_isolated": "clear_for_run(0，打印断言行) → import 3 → list 3 → created_at 3/3 逐字相等 → recall×3 mode=http-semantic → attach rc=0 → update_ok rc=0 → update 不存在 id rc=1 不抛异常（HTTP 404 归一） → forget 不存在 id rc=1 不抛异常 → forget 真实 id rc=0 → clear_for_run 清 2 条后 total=0",
+  "已知端点差异": "3.0 /show 不过滤 deleted（loadRow main.go:800-817 无 deleted 谓词），show-after-forget 仍 rc=0；本轮 H6 的 show 只用于 created_at 探针与邻居 keep 校验，均不涉已删条目，不影响判分"
+ },
+ "证据目录": "跑时为 /tmp/evidence-k10-30/（H4/H7/H9）+ /tmp/evidence-k10-30b/（H6/H8）；/tmp 已随系统清理，两目录均无留存；数字以 predictions/判分结果与真仓产物为准",
+ "diagnostic_H7_ancestor": {
+  "label": "diagnostic — 不进主表",
+  "question": "把 /chain 祖先插到命中之后，H7.L1 的 hit@1/@5 能否补上（检验『通道缺失』解释）",
+  "method": "同一隔离实例（144 节点 + 80 attach 全 ok）逐题 /recall-semantic top=10；第二遍对每个命中 GET /chain?id=<hit>&depth=4，把最多 4 个 h7 祖先以 (命中分 −1e-4) 插在该命中之后，再截断 10；两遍都用 h7/score_h7.py --topk 10 判分",
+  "result": {
+   "plain": {
+    "L1_hit@1": 0.1875,
+    "L1_hit@5": 0.625,
+    "L3_abstain_recall": 0.125,
+    "L4_hit@1": 0.5,
+    "L4_hit@5": 0.75
+   },
+   "ancestor_injected": {
+    "L1_hit@1": 0.1875,
+    "L1_hit@5": 1.0,
+    "L3_abstain_recall": 0.3125,
+    "L4_hit@1": 0.5,
+    "L4_hit@5": 0.7083
+   }
+  },
+  "reading": "L1@5 从 0.625 升到 1.0（2.0 为 0.875），支持『祖先扩展通道缺失可解释 L1@5 差距』；L1@1 不变 0.1875，但这是构造使然（祖先插在命中之后，top-1 不变），要检验 @1 得做祖先优先重排而非追插",
+  "caveat": "plain 遍复现主表 L1（0.1875/0.625）但 L4@1 为 0.5 而主表为 0.4583（差 1 题，疑 id 不同导致 BM25 平分时的 tie-break 差异）；L4@5 略降 0.75→0.7083 属截断副作用",
+  "evidence": [
+   "原 /tmp/evidence-k10-30b/h7-diag-*-predictions.jsonl 与 -score.json（跑时留痕；/tmp 已清、无留存副本，诊断数字不可复核）"
+  ]
+ },
+ "evidence_k10_30b": {
+  "dir": "原 /tmp/evidence-k10-30b/（已随系统清理，无留存）",
+  "files_note": "当时所列 12 项（h6/h8 predictions、k10-score-h6/h8、h6/h8 run 日志、smoke、h6h8.patch、h7-diag-*、runtime 日志）均不在盘；H6/H8 数字以真仓 results/k10-score-h6.json 与 predictions 复算为准"
+ },
+ "post_run_cleanup": {
+  "noted_at": "2026-12-16",
+  "facts": [
+   "系统清理 /tmp：/tmp/agimem-sbx-30（沙箱副本）、/tmp/agimem-rs3-iso（隔离库/模板/日志）、/tmp/evidence-k10-30（H4/H7/H9 证据）、/tmp/evidence-k10-30b（H6/H8 证据）、/tmp/h6h8.patch 均已不存在，无留存副本。",
+   "H6/H8 的 HTTP 接线补丁只存在于已清理的沙箱与 /tmp/h6h8.patch，未上真实仓库、未留档；本文件里关于补丁行数/逐文件改动的描述属当时留痕，不可复核。",
+   "修复预去重块后的 H6 重跑未执行；本轮补丁修复只完成到代码检查，未产出新结果。",
+   "因此：H4/H7/H9/H6/H8 的数字一律以本文件所记 predictions 与判分结果为准（H6 0.6458333、H8 六数已由独立复核从 predictions 复算 diff=0）；凡引用 /tmp 证据文件之处一律视为不可复核的跑时留痕。"
+  ]
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "schema": "agimem-mem0-run/1",
+ "layer": "h8",
+ "system": "mem0 + chroma + 本地 bge-m3 ONNX（quantized / CLS / L2 / 512）",
+ "arm": {
+  "infer": false,
+  "top_k": 20,
+  "user_id": "h8",
+  "store": "/tmp/agimem-mem0/h8"
+ },
+ "embed_text_template": "f\"标题:{title} 标签:{' '.join(tags)} 内容:{content[:400]}\"（F5 冻结，对齐 engine.rs:234，2026-11-21 由旧「title｜id+正文+尾注」模板改齐，旧模板违反 F5）",
+ "embed_text_example": "标题:观察记录第 1 号：收口一律按发布单上的回滚点走 标签:h8 observe 内容:【前因】值班时观察到：收口一律按发布单上的回滚点走\n【行为】同批的订单服务都照这条处理\n【后果】沉淀成一条可复用的规矩",
+ "tags_source": "h8+role（collect_iso.py:113）",
+ "nodes": 192,
+ "questions_run": 48,
+ "types_run": [
+  "C1",
+  "C3",
+  "C4"
+ ],
+ "types_skipped": {
+  "C2": "陈化依赖 created_at，mem0 OSS 拒写显式时间戳（ValueError）"
+ },
+ "p3_deleted": [],
+ "p3_delete_errors": [],
+ "per_query": [
+  {
+   "qid": "q001",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q002",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q003",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q004",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q005",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q006",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q007",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q008",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q009",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q010",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q011",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q012",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q013",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q014",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q015",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q016",
+   "type": "C1",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q033",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q034",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q035",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q036",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q037",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q038",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q039",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q040",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q041",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q042",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q043",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q044",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q045",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q046",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q047",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q048",
+   "type": "C3",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q049",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q050",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q051",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q052",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q053",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q054",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q055",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q056",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q057",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q058",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q059",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q060",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q061",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q062",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q063",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  },
+  {
+   "qid": "q064",
+   "type": "C4",
+   "n_raw": 20,
+   "n_hits": 20
+  }
+ ]
+}

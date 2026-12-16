@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import sys
 import time
 from typing import Any, Dict, List, Optional
@@ -36,6 +37,63 @@ TREE = os.path.join(HERE, "data", "tree.json")
 DATASET = os.path.join(HERE, "dataset", "causal_evalset.jsonl")
 RESDIR = os.path.join(HERE, "results")
 M3 = getattr(il, "M3_DEFAULT", os.path.expanduser("~/.rsrs/models/bge-m3"))
+NEWRT = os.path.join(HERE, "newbin", "rsrs-runtime")  # task-40：正确源 respire-runtime 编的 dev.17
+
+
+def replace_runtime_in_tree(iso: str) -> dict:
+    """把隔离树 bin/runtime/<ver>/rsrs-runtime 换成新编产物，并同步 runtime.json /
+    core-runtime.json 哈希清单（照 h8/results/collect_iso.py::replace_runtime，
+    原地改写既有裸名文件、不增删 inventory 条目）。keygen 前执行，journal 记新 sha。"""
+    import hashlib
+
+    def sha(path):
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for blk in iter(lambda: f.read(1 << 20), b""):
+                h.update(blk)
+        return h.hexdigest()
+
+    assert os.path.isfile(NEWRT), f"缺新 rsrs-runtime：{NEWRT}"
+    man_path = os.path.join(iso, "bin", "runtime.json")
+    man = json.load(open(man_path, encoding="utf-8"))
+    ver = man["version"]
+    vdir = os.path.join(iso, "bin", "runtime", ver)
+    bin_name = json.loads(man["release"]["metadata_json"])["binary_file"]
+    bare = os.path.join(vdir, "rsrs-runtime")
+    triple_path = os.path.join(vdir, bin_name)
+    if os.path.isfile(triple_path) and os.path.abspath(triple_path) != os.path.abspath(bare):
+        os.remove(triple_path)
+    if not os.path.isfile(bare):
+        shutil.copyfile(triple_path if os.path.isfile(triple_path) else NEWRT, bare)
+    shutil.copyfile(NEWRT, bare)
+    os.chmod(bare, 0o755)
+    new_sha = sha(bare)
+    meta = json.loads(man["release"]["metadata_json"])
+    meta["binary_sha256"] = new_sha
+    core_path = os.path.join(vdir, "core-runtime.json")
+    core = json.load(open(core_path, encoding="utf-8"))
+    for entry in core.get("files") or []:
+        if entry.get("path") in (bin_name, "rsrs-runtime"):
+            entry["sha256"] = new_sha
+            entry["size"] = os.path.getsize(bare)
+    with open(core_path, "w", encoding="utf-8") as f:
+        json.dump(core, f, ensure_ascii=False, separators=(",", ":"))
+    core_sha = sha(core_path)
+    for entry in meta.get("files") or []:
+        if entry.get("path") == bin_name:
+            entry["sha256"] = new_sha
+            entry["size"] = os.path.getsize(bare)
+        elif entry.get("path") == "core-runtime.json":
+            entry["sha256"] = core_sha
+            entry["size"] = os.path.getsize(core_path)
+    mj = json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
+    man["release"]["metadata_json"] = mj
+    man["release"]["metadata_sha256"] = hashlib.sha256(mj.encode("utf-8")).hexdigest()
+    man["sha256"] = new_sha
+    with open(man_path, "w", encoding="utf-8") as f:
+        json.dump(man, f, ensure_ascii=False, separators=(",", ":"))
+    return {"runtime_version": ver, "new_bin_sha": new_sha, "new_core_sha": core_sha,
+            "runtime_bin": bare}
 
 
 def load_jsonl(path: str) -> List[Dict[str, Any]]:
@@ -122,6 +180,8 @@ def main() -> int:
     ap.add_argument("--dataset", default=DATASET, help="缺省 dataset/causal_evalset.jsonl（122 题）")
     ap.add_argument("--out", default=os.path.join(RESDIR, "causal-edged-predictions.jsonl"))
     ap.add_argument("--receipt", default=os.path.join(RESDIR, "causal-edge-build.json"))
+    ap.add_argument("--newrt", action="store_true",
+                    help="task-40：copytree 后用 newbin/rsrs-runtime 覆盖隔离树 runtime（验 proc exe sha）")
     args = ap.parse_args()
 
     tree = json.load(open(args.tree, encoding="utf-8"))
@@ -130,7 +190,29 @@ def main() -> int:
     cases = load_jsonl(args.dataset)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
 
-    st = il.IsolatedStore(args.root, args.tag, args.port, M3).open()
+    st = il.IsolatedStore(args.root, args.tag, args.port, M3)
+    # open() 内会 copytree 主库 bin 树再 keygen——覆盖必须发生在 keygen 之前，
+    # 但 copytree 在 open 里；故先手动铺树+覆盖，再走 open 的幂等逻辑。
+    # 实测：open() 会 rmtree 重建，所以这里改为「先 open（旧 runtime keygen）再覆盖」
+    # 不行（journal 记旧 sha、start 校验 image changed）。正确顺序=先铺树覆盖、
+    # 再让 open 复用（open 的 rmtree 会把覆盖冲掉）——因此本闸在 open 前预铺。
+    if args.newrt:
+        if os.path.isdir(st.dir):
+            shutil.rmtree(st.dir)
+        os.makedirs(st.dir, exist_ok=True)
+        shutil.copytree(os.path.expanduser("~/.rsrs/bin"),
+                        os.path.join(st.dir, "bin"), dirs_exist_ok=True)
+        for leftover in ("runtime.json.bak-dev24-20261118-235411",):
+            lp = os.path.join(st.dir, "bin", leftover)
+            if os.path.exists(lp):
+                os.remove(lp)
+        shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+                        os.path.join(st.dir, "models", "bge-m3"), dirs_exist_ok=True)
+        rt = replace_runtime_in_tree(st.dir)
+        print(f"[tree] newrt 覆盖 {rt}", flush=True)
+    if args.newrt:
+        st.reuse_tree = True
+    st = st.open()
     t0 = time.time()
     print(f"[tree] store={st.dir} port={st.port} nodes={len(nodes)}", flush=True)
 

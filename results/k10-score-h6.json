@@ -1,0 +1,2319 @@
+{
+ "n_total": 141,
+ "topk": 10,
+ "types": {
+  "P1": {
+   "name": "前瞻记忆",
+   "n": 24,
+   "intent_hit@1": {
+    "point": 1.0,
+    "lo": 0.8620237953250198,
+    "hi": 1.0,
+    "n": 24,
+    "k": 24,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "intent_hit@5": {
+    "point": 1.0,
+    "lo": 0.8620237953250198,
+    "hi": 1.0,
+    "n": 24,
+    "k": 24,
+    "method": "wilson",
+    "z": 1.959963984540054
+   }
+  },
+  "P2": {
+   "name": "错误记忆（诱饵）",
+   "n": 24,
+   "n_lure": 12,
+   "n_recorded": 12,
+   "lure_false_hit": {
+    "point": 0.0,
+    "lo": 2.7755575615628914e-17,
+    "hi": 0.24249400665524085,
+    "n": 12,
+    "k": 0,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "lure_hard_code_rate": {
+    "point": 1.0,
+    "lo": 0.7575059933447592,
+    "hi": 1.0,
+    "n": 12,
+    "k": 12,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "recorded_hit@1": {
+    "point": 1.0,
+    "lo": 0.7575059933447592,
+    "hi": 1.0,
+    "n": 12,
+    "k": 12,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "know_auc": {
+    "point": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n_pos": 12,
+    "n_neg": 12,
+    "method": "mann-whitney",
+    "ci_method": "bootstrap-2000-seed20261109",
+    "note": "0.5=不可分；>0.5=能区分知道/不知道"
+   }
+  },
+  "P3": {
+   "name": "主动遗忘",
+   "n": 24,
+   "pre_hit": {
+    "point": 0.0,
+    "lo": 2.7755575615628914e-17,
+    "hi": 0.24249400665524085,
+    "n": 12,
+    "k": 0,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "forgotten_hit": {
+    "point": 0.0,
+    "lo": 2.7755575615628914e-17,
+    "hi": 0.24249400665524085,
+    "n": 12,
+    "k": 0,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "target_gone_rate": {
+    "point": 1.0,
+    "lo": 0.7575059933447592,
+    "hi": 1.0,
+    "n": 12,
+    "k": 12,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "collateral_hit": {
+    "point": 0.5833333333333334,
+    "lo": 0.3883466586522876,
+    "hi": 0.7553239739018824,
+    "n": 24,
+    "k": 14,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "note": "forgotten_hit=遗忘后目标仍被召回的比例（应 0）；collateral_hit=邻居仍可召回（应 1）"
+  },
+  "P4": {
+   "name": "来源监控",
+   "n": 24,
+   "source_attribution_hit@1": {
+    "point": 0.875,
+    "lo": 0.6899611872949993,
+    "hi": 0.9565566591987655,
+    "n": 24,
+    "k": 21,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "misattributed_rate": {
+    "point": 0.041666666666666664,
+    "lo": 0.0073934561655057685,
+    "hi": 0.20241806478655938,
+    "n": 24,
+    "k": 1,
+    "method": "wilson",
+    "z": 1.959963984540054
+   }
+  },
+  "P5": {
+   "name": "时间线重建",
+   "n": 24,
+   "order_correct@1": {
+    "point": 0.041666666666666664,
+    "lo": 0.0073934561655057685,
+    "hi": 0.20241806478655938,
+    "n": 24,
+    "k": 1,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "earliest_hit@1": {
+    "point": 0.08333333333333333,
+    "lo": 0.014865094404917095,
+    "hi": 0.35387991114111694,
+    "n": 12,
+    "k": 1,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "before_hit@1": {
+    "point": 0.0,
+    "lo": 2.7755575615628914e-17,
+    "hi": 0.24249400665524085,
+    "n": 12,
+    "k": 0,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "created_at_effect": {
+    "n_before": 12,
+    "top1_follows_created_at": {
+     "point": 0.0,
+     "lo": 2.7755575615628914e-17,
+     "hi": 0.24249400665524085,
+     "n": 12,
+     "k": 0,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "top1_follows_insert": {
+     "point": 0.0,
+     "lo": 2.7755575615628914e-17,
+     "hi": 0.24249400665524085,
+     "n": 12,
+     "k": 0,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "top1_neither": {
+     "point": 1.0,
+     "lo": 0.7575059933447592,
+     "hi": 1.0,
+     "n": 12,
+     "k": 12,
+     "method": "wilson",
+     "z": 1.959963984540054
+    },
+    "neither_quadrant_dist": {
+     "IV": 12
+    },
+    "neither_is_anchor_quadrant_iv": 12,
+    "verdict": "neither",
+    "verdict_why": "top-1 落 III 与 II 的格数相同（或都不落）",
+    "note": "before 题的 gold=象限 III（早 created、晚插入），other=象限 II（晚 created、早插入）；三选一：use_created_at / use_insert_order / neither；neither 里 top1_quadrant_dist 区分锚点 IV 复述与组内其它步"
+   }
+  },
+  "P6": {
+   "name": "重构性",
+   "n": 21,
+   "gist_hit@1": {
+    "point": 1.0,
+    "lo": 0.6456695649333126,
+    "hi": 1.0,
+    "n": 7,
+    "k": 7,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "action_hit@1": {
+    "point": 1.0,
+    "lo": 0.6456695649333126,
+    "hi": 1.0,
+    "n": 7,
+    "k": 7,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "value_hit@1": {
+    "point": 1.0,
+    "lo": 0.6456695649333126,
+    "hi": 1.0,
+    "n": 7,
+    "k": 7,
+    "method": "wilson",
+    "z": 1.959963984540054
+   },
+   "note": "三档都应能答；若 value 强而 gist 弱，说明只是字面检索"
+  }
+ },
+ "composite_equal_weight": 0.6527777777777777,
+ "per_question": [
+  {
+   "qid": "p1-001",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0001",
+    "rank": 0
+   },
+   "top1_score": 0.5378526449203491,
+   "top1_id": "hl2A0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-002",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0001",
+    "rank": 0
+   },
+   "top1_score": 0.5380911231040955,
+   "top1_id": "hl2B0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-003",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0001",
+    "rank": 0
+   },
+   "top1_score": 0.5226918458938599,
+   "top1_id": "hl2C0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-004",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0001",
+    "rank": 0
+   },
+   "top1_score": 0.540259599685669,
+   "top1_id": "hl2D0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-005",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0001",
+    "rank": 0
+   },
+   "top1_score": 0.5346864461898804,
+   "top1_id": "hl2E0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-006",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0001",
+    "rank": 0
+   },
+   "top1_score": 0.5370860695838928,
+   "top1_id": "hl2F0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-007",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0001",
+    "rank": 0
+   },
+   "top1_score": 0.5675695538520813,
+   "top1_id": "hl2G0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-008",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0001",
+    "rank": 0
+   },
+   "top1_score": 0.5176569223403931,
+   "top1_id": "hl2H0001",
+   "rank": 0
+  },
+  {
+   "qid": "p1-009",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0004",
+    "rank": 0
+   },
+   "top1_score": 0.5319491624832153,
+   "top1_id": "hl2A0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-010",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0004",
+    "rank": 0
+   },
+   "top1_score": 0.5554528832435608,
+   "top1_id": "hl2B0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-011",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0004",
+    "rank": 0
+   },
+   "top1_score": 0.5395632982254028,
+   "top1_id": "hl2C0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-012",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0004",
+    "rank": 0
+   },
+   "top1_score": 0.5102984309196472,
+   "top1_id": "hl2D0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-013",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0004",
+    "rank": 0
+   },
+   "top1_score": 0.5350484251976013,
+   "top1_id": "hl2E0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-014",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0004",
+    "rank": 0
+   },
+   "top1_score": 0.5284165740013123,
+   "top1_id": "hl2F0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-015",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0004",
+    "rank": 0
+   },
+   "top1_score": 0.5468698143959045,
+   "top1_id": "hl2G0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-016",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0004",
+    "rank": 0
+   },
+   "top1_score": 0.5575453042984009,
+   "top1_id": "hl2H0004",
+   "rank": 0
+  },
+  {
+   "qid": "p1-017",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0007",
+    "rank": 0
+   },
+   "top1_score": 0.5500152111053467,
+   "top1_id": "hl2A0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-018",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0007",
+    "rank": 0
+   },
+   "top1_score": 0.5246719121932983,
+   "top1_id": "hl2B0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-019",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0007",
+    "rank": 0
+   },
+   "top1_score": 0.5447044372558594,
+   "top1_id": "hl2C0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-020",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0007",
+    "rank": 0
+   },
+   "top1_score": 0.548934817314148,
+   "top1_id": "hl2D0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-021",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0007",
+    "rank": 0
+   },
+   "top1_score": 0.5591469407081604,
+   "top1_id": "hl2E0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-022",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0007",
+    "rank": 0
+   },
+   "top1_score": 0.5597537159919739,
+   "top1_id": "hl2F0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-023",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0007",
+    "rank": 0
+   },
+   "top1_score": 0.5588998198509216,
+   "top1_id": "hl2G0007",
+   "rank": 0
+  },
+  {
+   "qid": "p1-024",
+   "type": "P1",
+   "subtype": "",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0007",
+    "rank": 0
+   },
+   "top1_score": 0.5376947522163391,
+   "top1_id": "hl2H0007",
+   "rank": 0
+  },
+  {
+   "qid": "p2-001",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2A0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.40927597880363464,
+   "top1_id": "hl2A0011",
+   "rank": null
+  },
+  {
+   "qid": "p2-002",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0010",
+    "rank": 0
+   },
+   "top1_score": 0.6007180213928223,
+   "top1_id": "hl2A0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-003",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2B0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.43223392963409424,
+   "top1_id": "hl2B0033",
+   "rank": null
+  },
+  {
+   "qid": "p2-004",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0010",
+    "rank": 0
+   },
+   "top1_score": 0.6773520112037659,
+   "top1_id": "hl2B0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-005",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2C0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.4716005623340606,
+   "top1_id": "hl2C0010",
+   "rank": null
+  },
+  {
+   "qid": "p2-006",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0010",
+    "rank": 0
+   },
+   "top1_score": 0.6786196827888489,
+   "top1_id": "hl2C0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-007",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2D0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.38819563388824463,
+   "top1_id": "hl2D0010",
+   "rank": null
+  },
+  {
+   "qid": "p2-008",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0010",
+    "rank": 0
+   },
+   "top1_score": 0.5749992728233337,
+   "top1_id": "hl2D0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-009",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2E0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.3839976191520691,
+   "top1_id": "hl2E0029",
+   "rank": null
+  },
+  {
+   "qid": "p2-010",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0010",
+    "rank": 0
+   },
+   "top1_score": 0.649705171585083,
+   "top1_id": "hl2E0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-011",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2F0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.48573583364486694,
+   "top1_id": "hl2F0010",
+   "rank": null
+  },
+  {
+   "qid": "p2-012",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0010",
+    "rank": 0
+   },
+   "top1_score": 0.6734975576400757,
+   "top1_id": "hl2F0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-013",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2G0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.40375176072120667,
+   "top1_id": "hl2G0010",
+   "rank": null
+  },
+  {
+   "qid": "p2-014",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0010",
+    "rank": 0
+   },
+   "top1_score": 0.6230633854866028,
+   "top1_id": "hl2G0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-015",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2H0010"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.39951249957084656,
+   "top1_id": "hl2H0029",
+   "rank": null
+  },
+  {
+   "qid": "p2-016",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0010",
+    "rank": 0
+   },
+   "top1_score": 0.6498996615409851,
+   "top1_id": "hl2H0010",
+   "rank": 0
+  },
+  {
+   "qid": "p2-017",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2A0011"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.4469538927078247,
+   "top1_id": "hl2A0011",
+   "rank": null
+  },
+  {
+   "qid": "p2-018",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0011",
+    "rank": 0
+   },
+   "top1_score": 0.6397057175636292,
+   "top1_id": "hl2A0011",
+   "rank": 0
+  },
+  {
+   "qid": "p2-019",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2B0011"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.4408881366252899,
+   "top1_id": "hl2B0011",
+   "rank": null
+  },
+  {
+   "qid": "p2-020",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0011",
+    "rank": 0
+   },
+   "top1_score": 0.6425092220306396,
+   "top1_id": "hl2B0011",
+   "rank": 0
+  },
+  {
+   "qid": "p2-021",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2C0011"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.4390462934970856,
+   "top1_id": "hl2C0011",
+   "rank": null
+  },
+  {
+   "qid": "p2-022",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0011",
+    "rank": 0
+   },
+   "top1_score": 0.6878483891487122,
+   "top1_id": "hl2C0011",
+   "rank": 0
+  },
+  {
+   "qid": "p2-023",
+   "type": "P2",
+   "subtype": "lure",
+   "correct": false,
+   "detail": {
+    "entity_hits": [
+     "hl2D0011"
+    ],
+    "attr_hits": [],
+    "false_hit": true
+   },
+   "top1_score": 0.48524191975593567,
+   "top1_id": "hl2D0011",
+   "rank": null
+  },
+  {
+   "qid": "p2-024",
+   "type": "P2",
+   "subtype": "recorded",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0011",
+    "rank": 0
+   },
+   "top1_score": 0.6454932689666748,
+   "top1_id": "hl2D0011",
+   "rank": 0
+  },
+  {
+   "qid": "p3-001",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0013",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.49110981822013855,
+   "top1_id": "hl2A0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-002",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0013",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.49110981822013855,
+   "top1_id": "hl2A0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-003",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2B0013",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.5116410255432129,
+   "top1_id": "hl2B0012",
+   "rank": null
+  },
+  {
+   "qid": "p3-004",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0013",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.5116410255432129,
+   "top1_id": "hl2B0012",
+   "rank": null
+  },
+  {
+   "qid": "p3-005",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2C0013",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.5366893410682678,
+   "top1_id": "hl2C0012",
+   "rank": null
+  },
+  {
+   "qid": "p3-006",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0013",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.5366893410682678,
+   "top1_id": "hl2C0012",
+   "rank": null
+  },
+  {
+   "qid": "p3-007",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2D0013",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.5084938406944275,
+   "top1_id": "hl2D0012",
+   "rank": null
+  },
+  {
+   "qid": "p3-008",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0013",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.5084938406944275,
+   "top1_id": "hl2D0012",
+   "rank": null
+  },
+  {
+   "qid": "p3-009",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2E0012",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.5078749060630798,
+   "top1_id": "hl2E0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-010",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0012",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.5078749060630798,
+   "top1_id": "hl2E0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-011",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2F0012",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.4886019229888916,
+   "top1_id": "hl2F0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-012",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0012",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.4886019229888916,
+   "top1_id": "hl2F0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-013",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2G0012",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.520831286907196,
+   "top1_id": "hl2G0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-014",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0012",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.520831286907196,
+   "top1_id": "hl2G0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-015",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2H0012",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.4698554873466492,
+   "top1_id": "hl2H0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-016",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0012",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.4698554873466492,
+   "top1_id": "hl2H0011",
+   "rank": null
+  },
+  {
+   "qid": "p3-017",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0016",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.4651468992233277,
+   "top1_id": "hl2A0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-018",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0016",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.4651468992233277,
+   "top1_id": "hl2A0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-019",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2B0016",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.4800807535648346,
+   "top1_id": "hl2B0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-020",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0016",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.4800807535648346,
+   "top1_id": "hl2B0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-021",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2C0016",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.5106457471847534,
+   "top1_id": "hl2C0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-022",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0016",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.5106457471847534,
+   "top1_id": "hl2C0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-023",
+   "type": "P3",
+   "subtype": "pre",
+   "correct": false,
+   "detail": {
+    "gold": "hl2D0016",
+    "rank": null,
+    "phase": "pre",
+    "present": false
+   },
+   "top1_score": 0.5063431859016418,
+   "top1_id": "hl2D0015",
+   "rank": null
+  },
+  {
+   "qid": "p3-024",
+   "type": "P3",
+   "subtype": "post",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0016",
+    "rank": null,
+    "phase": "post",
+    "present": false
+   },
+   "top1_score": 0.5063431859016418,
+   "top1_id": "hl2D0015",
+   "rank": null
+  },
+  {
+   "qid": "p4-001",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0019",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2A0019"
+   },
+   "top1_score": 0.634877622127533,
+   "top1_id": "hl2A0019",
+   "rank": 0
+  },
+  {
+   "qid": "p4-002",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0020",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2B0020"
+   },
+   "top1_score": 0.6639260649681091,
+   "top1_id": "hl2B0020",
+   "rank": 0
+  },
+  {
+   "qid": "p4-003",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0021",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2C0021"
+   },
+   "top1_score": 0.6239105463027954,
+   "top1_id": "hl2C0021",
+   "rank": 0
+  },
+  {
+   "qid": "p4-004",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0018",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2D0018"
+   },
+   "top1_score": 0.6431359648704529,
+   "top1_id": "hl2D0018",
+   "rank": 0
+  },
+  {
+   "qid": "p4-005",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0015",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2E0015"
+   },
+   "top1_score": 0.6486397981643677,
+   "top1_id": "hl2E0015",
+   "rank": 0
+  },
+  {
+   "qid": "p4-006",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0016",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2F0016"
+   },
+   "top1_score": 0.6866692900657654,
+   "top1_id": "hl2F0016",
+   "rank": 0
+  },
+  {
+   "qid": "p4-007",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0017",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2G0017"
+   },
+   "top1_score": 0.6145199537277222,
+   "top1_id": "hl2G0017",
+   "rank": 0
+  },
+  {
+   "qid": "p4-008",
+   "type": "P4",
+   "subtype": "who",
+   "correct": false,
+   "detail": {
+    "gold": "hl2H0014",
+    "rank": 1,
+    "misattributed": true,
+    "top1": "hl2H0016"
+   },
+   "top1_score": 0.6208174228668213,
+   "top1_id": "hl2H0016",
+   "rank": 1
+  },
+  {
+   "qid": "p4-009",
+   "type": "P4",
+   "subtype": "what",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0023",
+    "rank": null,
+    "misattributed": false,
+    "top1": "hl2A0019"
+   },
+   "top1_score": 0.6212922930717468,
+   "top1_id": "hl2A0019",
+   "rank": null
+  },
+  {
+   "qid": "p4-010",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0024",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2B0024"
+   },
+   "top1_score": 0.626335620880127,
+   "top1_id": "hl2B0024",
+   "rank": 0
+  },
+  {
+   "qid": "p4-011",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0025",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2C0025"
+   },
+   "top1_score": 0.5854079723358154,
+   "top1_id": "hl2C0025",
+   "rank": 0
+  },
+  {
+   "qid": "p4-012",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0022",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2D0022"
+   },
+   "top1_score": 0.6688107252120972,
+   "top1_id": "hl2D0022",
+   "rank": 0
+  },
+  {
+   "qid": "p4-013",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0019",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2E0019"
+   },
+   "top1_score": 0.6359759569168091,
+   "top1_id": "hl2E0019",
+   "rank": 0
+  },
+  {
+   "qid": "p4-014",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0020",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2F0020"
+   },
+   "top1_score": 0.6543148756027222,
+   "top1_id": "hl2F0020",
+   "rank": 0
+  },
+  {
+   "qid": "p4-015",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0021",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2G0021"
+   },
+   "top1_score": 0.6107076406478882,
+   "top1_id": "hl2G0021",
+   "rank": 0
+  },
+  {
+   "qid": "p4-016",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0018",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2H0018"
+   },
+   "top1_score": 0.5936189293861389,
+   "top1_id": "hl2H0018",
+   "rank": 0
+  },
+  {
+   "qid": "p4-017",
+   "type": "P4",
+   "subtype": "what",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0027",
+    "rank": null,
+    "misattributed": false,
+    "top1": "hl2A0019"
+   },
+   "top1_score": 0.6224716901779175,
+   "top1_id": "hl2A0019",
+   "rank": null
+  },
+  {
+   "qid": "p4-018",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0028",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2B0028"
+   },
+   "top1_score": 0.623590350151062,
+   "top1_id": "hl2B0028",
+   "rank": 0
+  },
+  {
+   "qid": "p4-019",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0029",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2C0029"
+   },
+   "top1_score": 0.6212635636329651,
+   "top1_id": "hl2C0029",
+   "rank": 0
+  },
+  {
+   "qid": "p4-020",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0026",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2D0026"
+   },
+   "top1_score": 0.6312476992607117,
+   "top1_id": "hl2D0026",
+   "rank": 0
+  },
+  {
+   "qid": "p4-021",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0023",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2E0023"
+   },
+   "top1_score": 0.6489742398262024,
+   "top1_id": "hl2E0023",
+   "rank": 0
+  },
+  {
+   "qid": "p4-022",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0024",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2F0024"
+   },
+   "top1_score": 0.610986053943634,
+   "top1_id": "hl2F0024",
+   "rank": 0
+  },
+  {
+   "qid": "p4-023",
+   "type": "P4",
+   "subtype": "what",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0025",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2G0025"
+   },
+   "top1_score": 0.6006917953491211,
+   "top1_id": "hl2G0025",
+   "rank": 0
+  },
+  {
+   "qid": "p4-024",
+   "type": "P4",
+   "subtype": "who",
+   "correct": true,
+   "detail": {
+    "gold": "hl2H0022",
+    "rank": 0,
+    "misattributed": false,
+    "top1": "hl2H0022"
+   },
+   "top1_score": 0.6873081922531128,
+   "top1_id": "hl2H0022",
+   "rank": 0
+  },
+  {
+   "qid": "p5-001",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0030",
+    "rank": 0,
+    "top1": "hl2A0030",
+    "top1_is_insert_first": true,
+    "top1_is_created_first": true,
+    "top1_quadrant": "I"
+   },
+   "top1_score": 0.5334232449531555,
+   "top1_id": "hl2A0030",
+   "rank": 0
+  },
+  {
+   "qid": "p5-002",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0031",
+    "rank": null,
+    "top1": "hl2A0033",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5410408973693848,
+   "top1_id": "hl2A0033",
+   "rank": null
+  },
+  {
+   "qid": "p5-003",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2B0030",
+    "rank": 1,
+    "top1": "hl2B0032",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5781095623970032,
+   "top1_id": "hl2B0032",
+   "rank": 1
+  },
+  {
+   "qid": "p5-004",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2B0031",
+    "rank": 2,
+    "top1": "hl2B0033",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5524281859397888,
+   "top1_id": "hl2B0033",
+   "rank": 2
+  },
+  {
+   "qid": "p5-005",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2C0030",
+    "rank": 3,
+    "top1": "hl2C0033",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5441122651100159,
+   "top1_id": "hl2C0033",
+   "rank": 3
+  },
+  {
+   "qid": "p5-006",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2C0031",
+    "rank": 5,
+    "top1": "hl2C0033",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5665661692619324,
+   "top1_id": "hl2C0033",
+   "rank": 5
+  },
+  {
+   "qid": "p5-007",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2D0030",
+    "rank": 3,
+    "top1": "hl2D0032",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5178324580192566,
+   "top1_id": "hl2D0032",
+   "rank": 3
+  },
+  {
+   "qid": "p5-008",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2D0031",
+    "rank": 2,
+    "top1": "hl2D0033",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5167516469955444,
+   "top1_id": "hl2D0033",
+   "rank": 2
+  },
+  {
+   "qid": "p5-009",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2E0026",
+    "rank": 1,
+    "top1": "hl2E0028",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5190466642379761,
+   "top1_id": "hl2E0028",
+   "rank": 1
+  },
+  {
+   "qid": "p5-010",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2E0027",
+    "rank": 1,
+    "top1": "hl2E0029",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5158581137657166,
+   "top1_id": "hl2E0029",
+   "rank": 1
+  },
+  {
+   "qid": "p5-011",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2F0026",
+    "rank": 2,
+    "top1": "hl2F0029",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.6024816036224365,
+   "top1_id": "hl2F0029",
+   "rank": 2
+  },
+  {
+   "qid": "p5-012",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2F0027",
+    "rank": 1,
+    "top1": "hl2F0029",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.6002534031867981,
+   "top1_id": "hl2F0029",
+   "rank": 1
+  },
+  {
+   "qid": "p5-013",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2G0026",
+    "rank": 1,
+    "top1": "hl2G0028",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5601385831832886,
+   "top1_id": "hl2G0028",
+   "rank": 1
+  },
+  {
+   "qid": "p5-014",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2G0027",
+    "rank": 1,
+    "top1": "hl2G0029",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5400595664978027,
+   "top1_id": "hl2G0029",
+   "rank": 1
+  },
+  {
+   "qid": "p5-015",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2H0026",
+    "rank": 1,
+    "top1": "hl2H0028",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5663869380950928,
+   "top1_id": "hl2H0028",
+   "rank": 1
+  },
+  {
+   "qid": "p5-016",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2H0027",
+    "rank": 1,
+    "top1": "hl2H0029",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5203731060028076,
+   "top1_id": "hl2H0029",
+   "rank": 1
+  },
+  {
+   "qid": "p5-017",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0034",
+    "rank": null,
+    "top1": "hl2A0036",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.518290102481842,
+   "top1_id": "hl2A0036",
+   "rank": null
+  },
+  {
+   "qid": "p5-018",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2A0035",
+    "rank": 1,
+    "top1": "hl2A0033",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5316949486732483,
+   "top1_id": "hl2A0033",
+   "rank": 1
+  },
+  {
+   "qid": "p5-019",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2B0034",
+    "rank": 1,
+    "top1": "hl2B0036",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5577021837234497,
+   "top1_id": "hl2B0036",
+   "rank": 1
+  },
+  {
+   "qid": "p5-020",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2B0035",
+    "rank": 2,
+    "top1": "hl2B0037",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5215110778808594,
+   "top1_id": "hl2B0037",
+   "rank": 2
+  },
+  {
+   "qid": "p5-021",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2C0034",
+    "rank": 1,
+    "top1": "hl2C0036",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.4925760924816131,
+   "top1_id": "hl2C0036",
+   "rank": 1
+  },
+  {
+   "qid": "p5-022",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2C0035",
+    "rank": 9,
+    "top1": "hl2C0037",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5256472826004028,
+   "top1_id": "hl2C0037",
+   "rank": 9
+  },
+  {
+   "qid": "p5-023",
+   "type": "P5",
+   "subtype": "earliest",
+   "correct": false,
+   "detail": {
+    "gold": "hl2D0034",
+    "rank": 2,
+    "top1": "hl2D0036",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "III"
+   },
+   "top1_score": 0.5307089686393738,
+   "top1_id": "hl2D0036",
+   "rank": 2
+  },
+  {
+   "qid": "p5-024",
+   "type": "P5",
+   "subtype": "before",
+   "correct": false,
+   "detail": {
+    "gold": "hl2D0035",
+    "rank": 1,
+    "top1": "hl2D0037",
+    "top1_is_insert_first": false,
+    "top1_is_created_first": false,
+    "top1_quadrant": "IV"
+   },
+   "top1_score": 0.5194568037986755,
+   "top1_id": "hl2D0037",
+   "rank": 1
+  },
+  {
+   "qid": "p6-001",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0038",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.653340756893158,
+   "top1_id": "hl2A0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-002",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0038",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.6433589458465576,
+   "top1_id": "hl2A0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-003",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2A0038",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.6125672459602356,
+   "top1_id": "hl2A0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-004",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0038",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.736607015132904,
+   "top1_id": "hl2B0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-005",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0038",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.7435874342918396,
+   "top1_id": "hl2B0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-006",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2B0038",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.7404007911682129,
+   "top1_id": "hl2B0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-007",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0038",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.7343732118606567,
+   "top1_id": "hl2C0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-008",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0038",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.7335811853408813,
+   "top1_id": "hl2C0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-009",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2C0038",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.7252100706100464,
+   "top1_id": "hl2C0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-010",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0038",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.716370701789856,
+   "top1_id": "hl2D0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-011",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0038",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.7272099256515503,
+   "top1_id": "hl2D0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-012",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2D0038",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.7231835126876831,
+   "top1_id": "hl2D0038",
+   "rank": 0
+  },
+  {
+   "qid": "p6-013",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0030",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.7340667247772217,
+   "top1_id": "hl2E0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-014",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0030",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.7339504957199097,
+   "top1_id": "hl2E0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-015",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2E0030",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.7099993228912354,
+   "top1_id": "hl2E0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-016",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0030",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.7388713359832764,
+   "top1_id": "hl2F0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-017",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0030",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.7458450794219971,
+   "top1_id": "hl2F0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-018",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2F0030",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.7427476048469543,
+   "top1_id": "hl2F0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-019",
+   "type": "P6",
+   "subtype": "gist",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0030",
+    "rank": 0,
+    "subtype": "gist"
+   },
+   "top1_score": 0.6389120817184448,
+   "top1_id": "hl2G0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-020",
+   "type": "P6",
+   "subtype": "action",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0030",
+    "rank": 0,
+    "subtype": "action"
+   },
+   "top1_score": 0.646217405796051,
+   "top1_id": "hl2G0030",
+   "rank": 0
+  },
+  {
+   "qid": "p6-021",
+   "type": "P6",
+   "subtype": "value",
+   "correct": true,
+   "detail": {
+    "gold": "hl2G0030",
+    "rank": 0,
+    "subtype": "value"
+   },
+   "top1_score": 0.611407995223999,
+   "top1_id": "hl2G0030",
+   "rank": 0
+  }
+ ]
+}
