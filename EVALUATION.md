@@ -111,7 +111,7 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 3. 结论相反也不矛盾。一个系统可以召回很强（M1 高）而类人度很低（H6 低），这正是本套件要暴露的东西。
    在四档框架下这三条依然成立，且被进一步吸收：**M 与 H1 检索类数字整体降为 Diagnostic**，不再与类人分并列争高低。
 
-**特别声明：H4 的 0.343 只是「层内加权分」。** 它是 H4 六个刁钻类型的加权平均（权重 T1 0.15 / T2 0.20 / T3 0.20 / T4 0.15 / T5 0.15 / T6 0.15，见 `tricky/score_tricky.py:46` 与产物 `weights` 字段），**不是**跨层总分，**不能**与其他层的数字相加、平均或排名。H6、H9 的层内等权分同理。
+**特别声明：H4 的 0.343 只是「层内加权分」。** 它是 H4 六个刁钻类型的加权平均（权重 T1 0.15 / T2 0.20 / T3 0.20 / T4 0.15 / T5 0.15 / T6 0.15，见 `tricky/score_tricky.py` 的 `WEIGHTS` 常量与产物 `weights` 字段），**不是**跨层总分，**不能**与其他层的数字相加、平均或排名。H6、H9 的层内等权分同理。
 
 ### 2.4 run_id 与 status 体例（2026-11-12 增补）
 
@@ -198,13 +198,13 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 | 5 | 认较新（recency） | H3 | 成对同文异时，gold=较晚；`score_h3_v2.py:59,93-121` | 高＝更晚、更可靠的说法能压过旧的 | 0.9000 / 0.5000 / null |
 | 6 | 纠错（correction） | H3 | 同上，指错后的新版对旧版 | 高＝被指出错误后能更新记忆 | 0.9500 / 0.5000 / null |
 | 7 | 重复压过单次（repeat） | H3 | 重复写 3 次 vs 只写 1 次谁排前 | 高＝反复出现的事记得更牢 | 0.9500 / 1.0000 / null |
-| 8 | 类人度等权（T1–T6） | H4 | 六型加权 `score_tricky.py:235,349`（bootstrap CI） | 高＝真实工作场景里能应付刁钻、反直觉的处境 | 0.3432 / 0.4114 / null |
-| 9 | 抗干扰 T1 hit@5 | H4 | 主指标 hit@k；`score_tricky.py:316-330` | 高＝干扰信息在场仍找得到目标 | 0.9545 / 1.0000 / null |
-| 10 | 同名异事 T2 hit@1 | H4 | 首选必须对（hit@1）；`MAIN_METRIC_HIT1` `:55,321-325` | 高＝分得清「同名不同事」 | 0.0455 / 0.0909 / null |
+| 8 | 类人度等权（T1–T6） | H4 | 六型加权：`score()` 内 `composite = bootstrap_ci(per_type_hits)`（bootstrap CI） | 高＝真实工作场景里能应付刁钻、反直觉的处境 | 0.3432 / 0.4114 / null |
+| 9 | 抗干扰 T1 hit@5 | H4 | 主指标 hit@k：`score()` 的 `hit_at_k` 分支（`else` 分支，非 MAIN_METRIC_HIT1/T6） | 高＝干扰信息在场仍找得到目标 | 0.9545 / 1.0000 / null |
+| 10 | 同名异事 T2 hit@1 | H4 | 首选必须对（hit@1）；`MAIN_METRIC_HIT1` 常量与 `score()` 的 `elif t in MAIN_METRIC_HIT1` 分支 | 高＝分得清「同名不同事」 | 0.0455 / 0.0909 / null |
 | 11 | 隐含约束 T3 hit@1 | H4 | 同上 | 高＝能推理出没明说的约束条件 | 0.6818 / 0.7727 / null |
 | 12 | 旧结论失效 T4 hit@1 | H4 | 同上（真写边后 0.273 见 tests/34 §十四） | 高＝旧结论被推翻后不再拿出来用 | 0.0455 / 0.1818 / null |
 | 13 | 跨时间一致 T5 hit@1 | H4 | 同上 | 高＝不同时间的同一件事能对上号 | 0.2273 / 0.4091 / null |
-| 14 | 证据优先 T6 | H4 | 实测排名严格优于全部转述；`score_tricky.py:296-304` | 高＝有依据时先说依据 | 0.0909 ⁰ / 0.0000 ⁰ / null |
+| 14 | 证据优先 T6 | H4 | 实测排名严格优于全部转述：`score()` 的 `evidence_first = m_rank is not None and all(...)` 判据 | 高＝有依据时先说依据 | 0.0909 ⁰ / 0.0000 ⁰ / null |
 | 15 | 六类等权 | H6 | 六型主指标各 1/6；`score_h6.py:42,261-272` | 高＝六道分水岭全过 | 0.6597 / 0.6667 / null |
 | 16 | 前瞻 P1 | H6 | 意图条目 top-1；`score_h6.py:141-147` | 高＝记得「将来要做某事」 | 1.0000 / 0.9583 / null |
 | 17 | 未硬凑（`lure_false_hit`，**字段名反向**） | H6 | 诱饵题**没**把该实体端出来的比例 `ci_rate(lures,"correct")`；`score_h6.py:149-164`。其补为 `lure_hard_code_rate`（端出比例） | 高＝没记的事不硬编一个答案。**实测 0.0000：12/12 全硬凑**（T105 勘误，原填 1.0000 系误取补值） | 0.0000 / 0.0000 / null |
@@ -438,7 +438,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
    正确的三个数是 **141 / 117 / 129(仅历史对照，作废)**。
 4. **H4 不是负控（此处曾把两套分母混为一谈，已纠正）**：逐题读 `tricky/dataset/tricky_evalset.jsonl`，
    **132 题全部带 `expect`（空 gold 题数 = 0）**，`type` 分布为 T1–T6 **各 22 题**；
-   `tricky/score_tricky.py:10-15` 写明 T1–T5 一律「gold 命中 top-k」、T6 是「实测记录必须先于转述记录出现在 top-k」，
+   `tricky/score_tricky.py` 模块 docstring「判分口径」段写明 T1–T5 一律「gold 命中 top-k」、T6 是「实测记录必须先于转述记录出现在 top-k」，
    即 T4/T5 与 T1–T3 同属命中类（gold 落在取代链链尾），T6 是**同一 gold 上的排序判据**（有正解、可命中）。
    故 **H4 的 `hit@5` 分母是 132，不是 66**；`textnorm_delta.json` 的 `H4/*  n=132` 与此一致
    （0.878788×132 = 116 整、0.946970×132 = 125 整）。
@@ -517,7 +517,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 通用约定：
 
 - **hit@k**：「排名第 0..k−1 位里出现 gold」记 1，否则 0；对 n 题取平均。id 匹配一律**前缀双向匹配**（合成 id 与真库 UUID 的映射见 §十）。
-- **Wilson**：`wilson_ci(k, n, z=1.959963984540054)`，各 `score_*.py` 内各有一份同名实现（`score.py:43`、`tricky/score_tricky.py:62`、`humanlike2/score_h6.py:45`、`h7/score_h7.py:42`、`h8/score_h8.py:40`、`h9/score_h9.py:36`、`machine/run_machine.py:123`）。**唯一例外是 H4**：它用分层 bootstrap（`tricky/score_tricky.py:80 bootstrap_ci()`，reps=2000、seed=20261109），产物里 `method` 字段写的是 `stratified-bootstrap`，不是 Wilson。
+- **Wilson**：`wilson_ci(k, n, z=1.959963984540054)`，各 `score_*.py` 内各有一份同名实现（`score.py` 的 `wilson_ci()`、`tricky/score_tricky.py` 的 `wilson_ci()`、`humanlike2/score_h6.py` 的 `wilson_ci()`、`h7/score_h7.py`、`h8/score_h8.py`、`h9/score_h9.py`、`machine/run_machine.py`）。**唯一例外是 H4**：它用分层 bootstrap（`tricky/score_tricky.py` 的 `bootstrap_ci()`，reps=2000、seed=20261109），产物里 `method` 字段写的是 `stratified-bootstrap`，不是 Wilson。
 - 「能读成」= 该数字支持下的事实；「不能读成」= 常见误读。
 
 ### M1 召回（Diagnostic·辅助）（`machine/run_machine.py:171 m1_from_raw()`）
@@ -599,17 +599,17 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 出处：`results/human-dimension-v2.json` `.arms.*.metrics`；限定条件见 `.controls_note`。
 
-### H4 刁钻工作场景（Core）（`tricky/score_tricky.py:235 score()`）
+### H4 刁钻工作场景（Core）（`tricky/score_tricky.py` 的 `score()`）
 
 > **2026-12-17 题面改写 superseded 注（本表顶部）**：本节 132 题表内的合成臂数字来自**旧题面**（改写前 121/132 词面可达、语义必需 0），其词面基线产物 `tricky-isolated-delta.json` 的 `arm_b 0.2045 / delta +0.1386` 已随题面改写失效；新题面词面基线见 `tricky/results/synthetic-arms.json`（`lexical.humanlike_score.point = 0.1773`、`lexical.per_type.T1 = 0.818`，`tricky-isolated-delta.json` 尚未按新题面重算）。旧题面数字为历史证据，**不得与新题面结果并列比较**；主分 `humanlike_score 0.3432` 等亦为旧题面口径。
 
 | 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
-| 类人度（层内加权） | 六型主指标加权平均：`composite = bootstrap_ci(per_type_hits)`（`:349`）；权重 `WEIGHTS`（T1 .15 / T2 .20 / T3 .20 / T4 .15 / T5 .15 / T6 .15） | 132 | **0.3432** [0.2864, 0.3955]，stratified-bootstrap reps=2000 seed=20261109 | H4 层内综合表现 | **只是层内加权分**，不是全局分、不能跨层排名 |
-| T1 抗干扰 | 主指标 = `hit@k`（`:316-330` 分支判断），另报同主题干扰占 top-k 的比例 `distractor_rate`（`:272-274`） | 22 | hit@k 0.9545；干扰率 0.000 | 强约束题能选对 | 干扰率 0 不等于「能抗干扰」——本题型干扰与真约束措辞差异大 |
-| T2 同名异事 / T3 隐含约束 / T4 旧结论失效 / T5 跨时间一致 | 四型主指标一律 **`hit@1`**（`MAIN_METRIC_HIT1`，`:55`、`:321-325`）——必须**首选就对**，「挤进 top-k」不算 | 各 22 | T2 0.0455；T3 0.6818；T4 0.0455；T5 0.2273 | 首答能力 | T2/T4 的 0.045 意味着「碰巧进前 5」也不算分，**不要**拿它们的 hit@k（0.4545 / 1.000）当能力 |
-| T6 证据优先 | claim 组内实测 vs 转述，实测排名严格优于所有转述才记 1（`:296-304`）；另报 `hearsay_quotes_top1` = 转述占 top-1 比例（`:346-348`） | 22 | evidence_first **0.0909**（2/22）；**转述霸榜 0.8636** | 系统**不区分证据等级**，谁字面像就用谁 | 0.0909 是能力缺口，不是判分口径问题（判据已对 claim 组内逐条取 rank） |
-| 与字面基线的差 | `paired_delta()` + `bootstrap_ci()`：同一批题上「真实 arm − 合成 lexical arm」的分层配对 bootstrap（`:515-560`） | 132 | **旧题面 0.2045（superseded，见本节顶部注）**；新题面见 `tricky/results/synthetic-arms.json` **0.1773**（`tricky-isolated-delta.json` 尚未按新题面重算，故 delta CI 仍为旧题面值 [0.0682, 0.2045]） | 相对纯字面检索确实有增量 | 增量按旧题面为 +0.14，新题面口径未重算前**不得**引用 delta；T1 上真实 arm **低于**字面臂（0.9545 vs 1.0，delta −0.045，旧题面） |
+| 类人度（层内加权） | 六型主指标加权平均：`score()` 内 `composite = bootstrap_ci(per_type_hits)`；权重 `WEIGHTS`（T1 .15 / T2 .20 / T3 .20 / T4 .15 / T5 .15 / T6 .15） | 132 | **0.3432** [0.2864, 0.3955]，stratified-bootstrap reps=2000 seed=20261109 | H4 层内综合表现 | **只是层内加权分**，不是全局分、不能跨层排名 |
+| T1 抗干扰 | 主指标 = `hit@k`（`score()` 的 `hit_at_k` else 分支），另报同主题干扰占 top-k 的比例 `distractor_rate`（`score()` 内 `row["distractor_rate"] = (occupied / len(top))`） | 22 | hit@k 0.9545；干扰率 0.000 | 强约束题能选对 | 干扰率 0 不等于「能抗干扰」——本题型干扰与真约束措辞差异大 |
+| T2 同名异事 / T3 隐含约束 / T4 旧结论失效 / T5 跨时间一致 | 四型主指标一律 **`hit@1`**（`MAIN_METRIC_HIT1` 常量 + `score()` 的 `elif t in MAIN_METRIC_HIT1` 分支）——必须**首选就对**，「挤进 top-k」不算 | 各 22 | T2 0.0455；T3 0.6818；T4 0.0455；T5 0.2273 | 首答能力 | T2/T4 的 0.045 意味着「碰巧进前 5」也不算分，**不要**拿它们的 hit@k（0.4545 / 1.000）当能力 |
+| T6 证据优先 | claim 组内实测 vs 转述，实测排名严格优于所有转述才记 1（`score()` 的 `evidence_first = m_rank is not None and all(m_rank < h for h in h_ranks)`）；另报 `hearsay_quotes_top1` = 转述占 top-1 比例（`score()` 内 `per_type[t]["hearsay_quotes_top1"] = sum(...)`） | 22 | evidence_first **0.0909**（2/22）；**转述霸榜 0.8636** | 系统**不区分证据等级**，谁字面像就用谁 | 0.0909 是能力缺口，不是判分口径问题（判据已对 claim 组内逐条取 rank） |
+| 与字面基线的差 | `paired_delta()` + `bootstrap_ci()`：同一批题上「真实 arm − 合成 lexical arm」的分层配对 bootstrap（`tricky/score_tricky.py` 的 `paired_delta()`） | 132 | **旧题面 0.2045（superseded，见本节顶部注）**；新题面见 `tricky/results/synthetic-arms.json` **0.1773**（`tricky-isolated-delta.json` 尚未按新题面重算，故 delta CI 仍为旧题面值 [0.0682, 0.2045]） | 相对纯字面检索确实有增量 | 增量按旧题面为 +0.14，新题面口径未重算前**不得**引用 delta；T1 上真实 arm **低于**字面臂（0.9545 vs 1.0，delta −0.045，旧题面） |
 | 264 扩集 | 同 `score()`，换成 264 题库 | 264 | **0.3386** | 扩集后层内加权分基本稳定（0.343 → 0.339） | 两个数字**不同题库**，不可互相替代引用 |
 
 出处：`tricky/results/tricky-isolated-panel.json`（`.summary.humanlike_score`、`.per_type`）、`tricky/results/tricky-264-isolated.json`、`tricky/results/tricky-isolated-delta.json`。

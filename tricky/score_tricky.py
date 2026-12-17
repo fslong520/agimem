@@ -243,8 +243,10 @@ def score(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
     axis_by_qid = {p["qid"]: p for p in axis["per_question"]}
     # 词面轴必须覆盖数据集全部题，否则下面的 .get() 会静默回退成 None，
     # 让缺题在产物里表现为「无词面分」而非报错。
-    assert len(axis_by_qid) == len(dataset), (
-        f"classify 覆盖 {len(axis_by_qid)} 题，dataset 有 {len(dataset)} 题")
+    # 用 raise 而非 assert：python -O 会剥离 assert，覆盖检查不能被优化掉。
+    if len(axis_by_qid) != len(dataset):
+        raise AssertionError(
+            f"classify 覆盖 {len(axis_by_qid)} 题，dataset 有 {len(dataset)} 题")
 
     for q in dataset:
         qid = q["qid"]
