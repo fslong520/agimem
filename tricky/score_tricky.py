@@ -193,7 +193,9 @@ def _row_main_value(r: Dict[str, Any]) -> float:
 def semantic_axis_summary(rows: List[Dict[str, Any]], axis: Dict[str, Any]) -> Dict[str, Any]:
     """补充轴「语义必需子集」：不改主分，只把该子集的命中率/加权分并列报出。
 
-    分类由 lexical_baseline.classify() 按题面与树确定性算出（与臂 predictions 无关）：
+    分类由 lexical_baseline.classify() 按题面与树算出（与臂 predictions 无关），
+    但**依赖 classify 的 k**（词面 top-k）：k 不同则「语义必需 n」不同（k=1→24、
+    k=5→24/8 分型、k=10→23/0），故本轴数字只在与 params.k 一致时可比。
     semantic_required = 纯词面 BM25 字符-bigram top-k 不中 gold，且题面-gold bigram 重合
     度 < overlap_max。子集加权分沿用 WEIGHTS，按子集内出现的类型重新归一。
     """
@@ -214,7 +216,8 @@ def semantic_axis_summary(rows: List[Dict[str, Any]], axis: Dict[str, Any]) -> D
     weighted = (sum(WEIGHTS[t] * per_type[t]["main_score"] for t in per_type) / wsum) if wsum else None
     n = len(subset)
     return {
-        "note": "补充轴，不改主分口径；classification 只依赖 dataset+tree，与臂 predictions 无关",
+        "note": ("补充轴，不改主分口径；classification 与臂 predictions 无关，"
+                 "但依赖 classify 的 k（见 params.k）——k 不同语义必需 n 不同"),
         "baseline": axis.get("baseline"),
         "params": axis.get("params"),
         "counts": axis.get("counts"),
@@ -238,6 +241,10 @@ def score(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
     missing: List[str] = []
     axis = lb.classify(dataset, tree, k=topk)
     axis_by_qid = {p["qid"]: p for p in axis["per_question"]}
+    # 词面轴必须覆盖数据集全部题，否则下面的 .get() 会静默回退成 None，
+    # 让缺题在产物里表现为「无词面分」而非报错。
+    assert len(axis_by_qid) == len(dataset), (
+        f"classify 覆盖 {len(axis_by_qid)} 题，dataset 有 {len(dataset)} 题")
 
     for q in dataset:
         qid = q["qid"]

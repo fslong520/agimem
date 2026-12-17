@@ -246,7 +246,7 @@ def main() -> int:
     s = m["summary"]
     sa = s.get("semantic_axis")
     check("semantic_axis 存在", isinstance(sa, dict), True)
-    check("分类与独立重算一致（qids）", sa["semantic_required_qids"], ax["semantic_required_qids"])
+    check("分类自洽（同 classify 重算 qids）", sa["semantic_required_qids"], ax["semantic_required_qids"])
     check("语义必需子集题数 = 每类前 N 题", sa["subset"]["n"],
           min(gt.SEMANTIC_PER_TYPE, 22) * len(tg.ALL_TYPES))
     check("题面-gold bigram 重合 < overlap_max（semantic_required 守门）",
