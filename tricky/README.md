@@ -33,7 +33,8 @@
   【前因】【行为】【后果】；`superseded_by`/`source`/`evidence_grade`/`same_name_group`/`implicit`
   等字段由生成器种入（T4/T5 取代边为**oracle 口径**，与主链一致）。
 - 题集：`dataset/tricky_evalset.jsonl`，**132 题 = 6 类 × 22 题**（每类 ≥20），场景分布 16–17 题。
-- 确定性：`python3 gen_tricky.py --verify` 重生成逐字段比对，digest `410a13b7c828dd5d`。
+- 确定性：`python3 gen_tricky.py --verify` 重生成逐字段比对，digest `b4b70890949abd77`（2026-12-17 task C 题面改写后；改写前旧 digest `410a13b7c828dd5d`）。
+- **2026-12-17 task C 题面语义改写**：每类前 4 题（`t*-001..004`，共 24/132）由 `gen_tricky.SEMANTIC_RULES` 确定性同义/转述/指代改写题面（`semantic_paraphrase()`），保留场景白名单标志词、数字/版本事实锚点与 `gold_expr`/`expect`/树节点不变；总数仍 132 = 6×22。改写前 `data/tricky_tree.json` 与旧题面已入库的历史结果保留为证据，但**旧 H4 数字对应的题面已 superseded，不能与新题面结果并列比较**（需用新题集重跑后另立）。
 - 单题权重 1/132 ≈ 0.76pp。
 
 ## 四、判分口径（search-only，零 LLM）
@@ -60,6 +61,15 @@
 分数越高 = 越像人：不被同名与噪音骗、能提取没人写下的规矩、会随事实更新结论、保留时间线、
 优先信实测。**单类比例用 Wilson 95% CI；总分用分层 bootstrap（同型内重采样，reps=2000，
 seed=20261109）**，避免 22 题小样本点估计被误读。
+
+### 补充轴：语义必需子集（2026-12-17 task C，**不改主分**）
+
+- **纯词面基线**（`lexical_baseline.py`，确定性 BM25 字符-bigram，k=5，零 LLM/随机；同 `tg.id_match` gold 判据）逐题分类：
+  - `semantic_required` = 词面 top-5 **不中** gold，且题面-gold 节点文本 bigram 重合度 `< 0.20`（`OVERLAP_MAX`）；
+  - `lexical` = 词面 top-5 中 gold（词面可达）；其余 `lexical_miss_high_overlap` = 词面不中但重合高。
+- **当前题集实测**（`python3 lexical_baseline.py`，产物 `results/lexical-baseline.json`）：词面可达 **100/132（75.8%）**，语义必需 **24/132**（即每类前 4 题，qids `t*-001..004`），词面不中但高重合 8；改写前词面可达 121/132（91.7%）、语义必需 0（旧记录）。
+- `score_tricky.py` 的 `summary.semantic_axis` 与逐题行（`lexical_rank`/`lexical_hit_at_k`/`gold_overlap`/`semantic_category`/`semantic_required`）只**并列报告**该子集：subsets 的 `hit@k`/`hit@1`/按六型权重对子集内类型重新归一的 `weighted_main_score`，以及全题集词面可达计数；**主分 `humanlike_score` 与 per_type 主指标不变**，不重算或替代主分。子集命中率依赖臂 predictions，需新题面重跑后才有数。
+- 复算：`python3 lexical_baseline.py --out results/lexical-baseline.json`；`python3 score_tricky.py --predictions <臂>.jsonl --panel <panel.md>` 会在 summary/JSON/文本与面板里带出该轴；`selftest_tricky.py` 第 9b 节断言分类、子集加权分与主分口径不被改动。
 
 ## 五、隔离库真跑（RSRS_DATA_DIR 法，可复用）
 
@@ -121,7 +131,8 @@ cd tricky
 python3 gen_tricky.py                 # 生成树 + 132 题（含铁律守门、gold 机械复算、脱敏自检）
 python3 gen_tricky.py --verify        # 确定性证明：重生成与落盘一致
 python3 score_tricky.py --verify-only # gold 机械复现对账
-python3 selftest_tricky.py            # 56 条断言：生成→gold→判分→CI→总分
+python3 selftest_tricky.py            # 生成→gold→判分→CI→总分（含语义必需子集轴 9b）
+python3 lexical_baseline.py --out results/lexical-baseline.json  # 纯词面基线逐题分类（补充轴）
 python3 score_tricky.py --predictions fixtures/lexical.jsonl \
     --panel results/panel-synthetic-lexical.md --baseline-dir fixtures    # 合成词面臂
 python3 collect_tricky.py             # 只读真库采集（脱敏写盘）
@@ -132,6 +143,8 @@ python3 score_tricky.py --predictions results/real-predictions.jsonl \
 脚本只用标准库 + 本目录模块；**不写真库、不启停 runtime、不接 LLM**。
 
 ## 七、当前数字（2026-11-09，均为非能力分，见口径声明）
+
+> **2026-12-17 task C 标注（superseded/口径变化）**：下表是**旧题面**（改写前）的产物（`results/panel-*` 等历史证据保留不删；`fixtures/` 与 `results/synthetic-arms.json` 已由 selftest 按新题面重生成）；题面已在 task C 改写 24/132 题并新增语义必需子集补充轴，**旧数字不能与新题面口径混引**，需用新题集重跑后另出新表。下表仅作历史对照。
 
 | 臂 | 类人度总分 | 95% CI | 说明 |
 |---|---|---|---|
@@ -167,7 +180,8 @@ python3 score_tricky.py --predictions results/real-predictions.jsonl \
 | `scenarios.py` | 八场景白名单 + 词库 + 六类刁钻模板（含组件别名表） |
 | `tricky_gold.py` | gold 机械推导唯一实现（六类）+ `id_match`/`chain_of` 工具 |
 | `gen_tricky.py` | 确定性 seed 生成树与题集；铁律守门；`--verify` |
-| `score_tricky.py` | 六类主指标 + Wilson CI + 类人度总分（bootstrap）+ 面板/JSON |
-| `selftest_tricky.py` | 生成→gold→判分→CI 全链路断言（56 条） |
+| `score_tricky.py` | 六类主指标 + Wilson CI + 类人度总分（bootstrap）+ 语义必需子集补充轴（不改主分）+ 面板/JSON |
+| `lexical_baseline.py` | 纯词面 BM25 字符-bigram 基线：逐题判词面可达/语义必需（供补充轴） |
+| `selftest_tricky.py` | 生成→gold→判分→CI 全链路断言（含 task C 语义子集轴） |
 | `collect_tricky.py` | 真库只读采集，id 脱敏为 `e`+7 位 |
 | `data/`、`dataset/`、`fixtures/`、`results/` | 树、题集、合成臂、数字与面板 |

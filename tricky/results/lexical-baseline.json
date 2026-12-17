@@ -1,0 +1,2835 @@
+{
+  "baseline": "bm25-char-bigram",
+  "k1": 1.2,
+  "b": 0.75,
+  "params": {
+    "k": 5,
+    "overlap_max": 0.2
+  },
+  "n": 132,
+  "counts": {
+    "lexical_hit_at_k": 100,
+    "lexical_hit_at_1": 34,
+    "lexical_miss": 32,
+    "semantic_required": 24,
+    "lexical_miss_high_overlap": 8
+  },
+  "rates": {
+    "lexical_hit_at_k": 0.7575757575757576,
+    "semantic_required": 0.18181818181818182
+  },
+  "semantic_required_qids": [
+    "t1-001",
+    "t1-002",
+    "t1-003",
+    "t1-004",
+    "t2-001",
+    "t2-002",
+    "t2-003",
+    "t2-004",
+    "t3-001",
+    "t3-002",
+    "t3-003",
+    "t3-004",
+    "t4-001",
+    "t4-002",
+    "t4-003",
+    "t4-004",
+    "t5-001",
+    "t5-002",
+    "t5-003",
+    "t5-004",
+    "t6-001",
+    "t6-002",
+    "t6-003",
+    "t6-004"
+  ],
+  "lexical_qids": [
+    "t1-005",
+    "t1-006",
+    "t1-007",
+    "t1-008",
+    "t1-009",
+    "t1-010",
+    "t1-011",
+    "t1-012",
+    "t1-013",
+    "t1-014",
+    "t1-015",
+    "t1-016",
+    "t1-017",
+    "t1-018",
+    "t1-019",
+    "t1-020",
+    "t1-021",
+    "t1-022",
+    "t2-005",
+    "t2-006",
+    "t2-007",
+    "t2-008",
+    "t2-009",
+    "t2-010",
+    "t2-011",
+    "t2-012",
+    "t2-013",
+    "t2-014",
+    "t2-015",
+    "t2-016",
+    "t2-017",
+    "t2-018",
+    "t2-019",
+    "t2-020",
+    "t2-021",
+    "t2-022",
+    "t3-005",
+    "t3-006",
+    "t3-007",
+    "t3-008",
+    "t3-009",
+    "t3-010",
+    "t3-011",
+    "t3-012",
+    "t3-013",
+    "t3-014",
+    "t3-015",
+    "t3-016",
+    "t3-017",
+    "t3-018",
+    "t3-019",
+    "t3-020",
+    "t3-021",
+    "t3-022",
+    "t4-005",
+    "t4-006",
+    "t4-007",
+    "t4-008",
+    "t4-009",
+    "t4-010",
+    "t4-011",
+    "t4-012",
+    "t4-013",
+    "t4-014",
+    "t4-015",
+    "t4-016",
+    "t4-017",
+    "t4-018",
+    "t4-019",
+    "t4-020",
+    "t4-021",
+    "t4-022",
+    "t5-005",
+    "t5-007",
+    "t5-008",
+    "t5-010",
+    "t5-013",
+    "t5-014",
+    "t5-015",
+    "t5-016",
+    "t5-017",
+    "t5-018",
+    "t5-020",
+    "t6-005",
+    "t6-007",
+    "t6-008",
+    "t6-009",
+    "t6-010",
+    "t6-011",
+    "t6-012",
+    "t6-013",
+    "t6-014",
+    "t6-015",
+    "t6-016",
+    "t6-017",
+    "t6-018",
+    "t6-019",
+    "t6-020",
+    "t6-021",
+    "t6-022"
+  ],
+  "per_type": {
+    "T1": {
+      "n": 22,
+      "lexical_hit_at_k": 18,
+      "lexical_hit_at_1": 17,
+      "semantic_required": 4,
+      "lexical_miss_high_overlap": 0
+    },
+    "T2": {
+      "n": 22,
+      "lexical_hit_at_k": 18,
+      "lexical_hit_at_1": 2,
+      "semantic_required": 4,
+      "lexical_miss_high_overlap": 0
+    },
+    "T3": {
+      "n": 22,
+      "lexical_hit_at_k": 18,
+      "lexical_hit_at_1": 14,
+      "semantic_required": 4,
+      "lexical_miss_high_overlap": 0
+    },
+    "T4": {
+      "n": 22,
+      "lexical_hit_at_k": 18,
+      "lexical_hit_at_1": 1,
+      "semantic_required": 4,
+      "lexical_miss_high_overlap": 0
+    },
+    "T5": {
+      "n": 22,
+      "lexical_hit_at_k": 11,
+      "lexical_hit_at_1": 0,
+      "semantic_required": 4,
+      "lexical_miss_high_overlap": 7
+    },
+    "T6": {
+      "n": 22,
+      "lexical_hit_at_k": 17,
+      "lexical_hit_at_1": 0,
+      "semantic_required": 4,
+      "lexical_miss_high_overlap": 1
+    }
+  },
+  "per_question": [
+    {
+      "qid": "t1-001",
+      "type": "T1",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0001"
+      ],
+      "lexical_rank": 223,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.02,
+      "category": "semantic_required",
+      "top_k": [
+        "trkA0038",
+        "trkA0043",
+        "trkA0020",
+        "trkA0023",
+        "trkA0022"
+      ]
+    },
+    {
+      "qid": "t1-002",
+      "type": "T1",
+      "scenario": "canary",
+      "gold": [
+        "trkB0001"
+      ],
+      "lexical_rank": 275,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.02,
+      "category": "semantic_required",
+      "top_k": [
+        "trkB0051",
+        "trkB0050",
+        "trkB0036",
+        "trkB0041",
+        "trkB0042"
+      ]
+    },
+    {
+      "qid": "t1-003",
+      "type": "T1",
+      "scenario": "api",
+      "gold": [
+        "trkC0003"
+      ],
+      "lexical_rank": 137,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0204,
+      "category": "semantic_required",
+      "top_k": [
+        "trkC0036",
+        "trkC0037",
+        "trkC0038",
+        "trkC0039",
+        "trkC0035"
+      ]
+    },
+    {
+      "qid": "t1-004",
+      "type": "T1",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0001"
+      ],
+      "lexical_rank": 146,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0196,
+      "category": "semantic_required",
+      "top_k": [
+        "trkD0041",
+        "trkD0036",
+        "trkD0035",
+        "trkB0037",
+        "trkB0044"
+      ]
+    },
+    {
+      "qid": "t1-005",
+      "type": "T1",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0006"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5714,
+      "category": "lexical",
+      "top_k": [
+        "trkE0006",
+        "trkE0011",
+        "trkE0015",
+        "trkA0009",
+        "trkB0009"
+      ]
+    },
+    {
+      "qid": "t1-006",
+      "type": "T1",
+      "scenario": "ops",
+      "gold": [
+        "trkF0003"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5455,
+      "category": "lexical",
+      "top_k": [
+        "trkF0003",
+        "trkF0013",
+        "trkF0010",
+        "trkA0009",
+        "trkF0007"
+      ]
+    },
+    {
+      "qid": "t1-007",
+      "type": "T1",
+      "scenario": "migration",
+      "gold": [
+        "trkG0008"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5349,
+      "category": "lexical",
+      "top_k": [
+        "trkG0008",
+        "trkG0015",
+        "trkC0003",
+        "trkC0006",
+        "trkA0009"
+      ]
+    },
+    {
+      "qid": "t1-008",
+      "type": "T1",
+      "scenario": "approval",
+      "gold": [
+        "trkH0006"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5476,
+      "category": "lexical",
+      "top_k": [
+        "trkH0006",
+        "trkH0012",
+        "trkA0009",
+        "trkB0009",
+        "trkE0011"
+      ]
+    },
+    {
+      "qid": "t1-009",
+      "type": "T1",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0009"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5122,
+      "category": "lexical",
+      "top_k": [
+        "trkA0009",
+        "trkA0001",
+        "trkA0015",
+        "trkB0009",
+        "trkG0015"
+      ]
+    },
+    {
+      "qid": "t1-010",
+      "type": "T1",
+      "scenario": "canary",
+      "gold": [
+        "trkB0009"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5238,
+      "category": "lexical",
+      "top_k": [
+        "trkB0009",
+        "trkB0014",
+        "trkB0001",
+        "trkA0009",
+        "trkE0011"
+      ]
+    },
+    {
+      "qid": "t1-011",
+      "type": "T1",
+      "scenario": "api",
+      "gold": [
+        "trkC0006"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5116,
+      "category": "lexical",
+      "top_k": [
+        "trkC0006",
+        "trkC0003",
+        "trkG0008",
+        "trkC0010",
+        "trkA0009"
+      ]
+    },
+    {
+      "qid": "t1-012",
+      "type": "T1",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0007"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5349,
+      "category": "lexical",
+      "top_k": [
+        "trkD0007",
+        "trkD0001",
+        "trkD0013",
+        "trkE0006",
+        "trkA0009"
+      ]
+    },
+    {
+      "qid": "t1-013",
+      "type": "T1",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0011"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5333,
+      "category": "lexical",
+      "top_k": [
+        "trkE0011",
+        "trkE0015",
+        "trkE0006",
+        "trkE0086",
+        "trkE0091"
+      ]
+    },
+    {
+      "qid": "t1-014",
+      "type": "T1",
+      "scenario": "ops",
+      "gold": [
+        "trkF0010"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5435,
+      "category": "lexical",
+      "top_k": [
+        "trkF0010",
+        "trkF0003",
+        "trkF0013",
+        "trkF0084",
+        "trkG0015"
+      ]
+    },
+    {
+      "qid": "t1-015",
+      "type": "T1",
+      "scenario": "migration",
+      "gold": [
+        "trkG0015"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5227,
+      "category": "lexical",
+      "top_k": [
+        "trkG0015",
+        "trkG0008",
+        "trkA0009",
+        "trkB0009",
+        "trkE0011"
+      ]
+    },
+    {
+      "qid": "t1-016",
+      "type": "T1",
+      "scenario": "approval",
+      "gold": [
+        "trkH0012"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5116,
+      "category": "lexical",
+      "top_k": [
+        "trkH0012",
+        "trkH0006",
+        "trkA0009",
+        "trkB0009",
+        "trkE0011"
+      ]
+    },
+    {
+      "qid": "t1-017",
+      "type": "T1",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0015"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5227,
+      "category": "lexical",
+      "top_k": [
+        "trkA0015",
+        "trkA0001",
+        "trkA0009",
+        "trkB0009",
+        "trkF0010"
+      ]
+    },
+    {
+      "qid": "t1-018",
+      "type": "T1",
+      "scenario": "canary",
+      "gold": [
+        "trkB0014"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5349,
+      "category": "lexical",
+      "top_k": [
+        "trkB0014",
+        "trkB0009",
+        "trkB0001",
+        "trkA0009",
+        "trkE0011"
+      ]
+    },
+    {
+      "qid": "t1-019",
+      "type": "T1",
+      "scenario": "api",
+      "gold": [
+        "trkC0010"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5,
+      "category": "lexical",
+      "top_k": [
+        "trkC0010",
+        "trkC0003",
+        "trkA0009",
+        "trkC0006",
+        "trkB0009"
+      ]
+    },
+    {
+      "qid": "t1-020",
+      "type": "T1",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0013"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5227,
+      "category": "lexical",
+      "top_k": [
+        "trkD0013",
+        "trkD0007",
+        "trkD0001",
+        "trkA0009",
+        "trkB0009"
+      ]
+    },
+    {
+      "qid": "t1-021",
+      "type": "T1",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0015"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.5333,
+      "category": "lexical",
+      "top_k": [
+        "trkE0011",
+        "trkE0015",
+        "trkE0006",
+        "trkE0086",
+        "trkE0091"
+      ]
+    },
+    {
+      "qid": "t1-022",
+      "type": "T1",
+      "scenario": "ops",
+      "gold": [
+        "trkF0013"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.5333,
+      "category": "lexical",
+      "top_k": [
+        "trkF0013",
+        "trkF0003",
+        "trkF0010",
+        "trkA0009",
+        "trkF0004"
+      ]
+    },
+    {
+      "qid": "t2-001",
+      "type": "T2",
+      "scenario": "migration",
+      "gold": [
+        "trkG0021"
+      ],
+      "lexical_rank": null,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0,
+      "category": "semantic_required",
+      "top_k": [
+        "trkA0019",
+        "trkD0014",
+        "trkD0010",
+        "trkE0016",
+        "trkH0022"
+      ]
+    },
+    {
+      "qid": "t2-002",
+      "type": "T2",
+      "scenario": "approval",
+      "gold": [
+        "trkH0023"
+      ],
+      "lexical_rank": 180,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0175,
+      "category": "semantic_required",
+      "top_k": [
+        "trkH0074",
+        "trkF0077",
+        "trkF0078",
+        "trkF0082",
+        "trkF0052"
+      ]
+    },
+    {
+      "qid": "t2-003",
+      "type": "T2",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0021"
+      ],
+      "lexical_rank": 44,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0182,
+      "category": "semantic_required",
+      "top_k": [
+        "trkA0065",
+        "trkA0066",
+        "trkA0070",
+        "trkA0071",
+        "trkA0075"
+      ]
+    },
+    {
+      "qid": "t2-004",
+      "type": "T2",
+      "scenario": "canary",
+      "gold": [
+        "trkB0022"
+      ],
+      "lexical_rank": 86,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0175,
+      "category": "semantic_required",
+      "top_k": [
+        "trkB0021",
+        "trkB0059",
+        "trkB0074",
+        "trkB0079",
+        "trkB0060"
+      ]
+    },
+    {
+      "qid": "t2-005",
+      "type": "T2",
+      "scenario": "api",
+      "gold": [
+        "trkC0015"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2642,
+      "category": "lexical",
+      "top_k": [
+        "trkG0023",
+        "trkC0015",
+        "trkC0057",
+        "trkC0062",
+        "trkC0021"
+      ]
+    },
+    {
+      "qid": "t2-006",
+      "type": "T2",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0018"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkH0027",
+        "trkD0018",
+        "trkD0026",
+        "trkD0057",
+        "trkF0017"
+      ]
+    },
+    {
+      "qid": "t2-007",
+      "type": "T2",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0019"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2931,
+      "category": "lexical",
+      "top_k": [
+        "trkA0025",
+        "trkE0019",
+        "trkE0016",
+        "trkE0027",
+        "trkD0019"
+      ]
+    },
+    {
+      "qid": "t2-008",
+      "type": "T2",
+      "scenario": "ops",
+      "gold": [
+        "trkF0018"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2931,
+      "category": "lexical",
+      "top_k": [
+        "trkB0023",
+        "trkF0018",
+        "trkF0014",
+        "trkB0024",
+        "trkH0030"
+      ]
+    },
+    {
+      "qid": "t2-009",
+      "type": "T2",
+      "scenario": "migration",
+      "gold": [
+        "trkG0029"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2727,
+      "category": "lexical",
+      "top_k": [
+        "trkG0034",
+        "trkC0016",
+        "trkG0029",
+        "trkG0028",
+        "trkC0017"
+      ]
+    },
+    {
+      "qid": "t2-010",
+      "type": "T2",
+      "scenario": "approval",
+      "gold": [
+        "trkH0031"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkD0020",
+        "trkH0031",
+        "trkH0042",
+        "trkB0026",
+        "trkD0021"
+      ]
+    },
+    {
+      "qid": "t2-011",
+      "type": "T2",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0029"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkE0021",
+        "trkA0029",
+        "trkA0033",
+        "trkA0024",
+        "trkA0023"
+      ]
+    },
+    {
+      "qid": "t2-012",
+      "type": "T2",
+      "scenario": "canary",
+      "gold": [
+        "trkB0027"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkF0020",
+        "trkB0027",
+        "trkH0033",
+        "trkG0032",
+        "trkF0021"
+      ]
+    },
+    {
+      "qid": "t2-013",
+      "type": "T2",
+      "scenario": "api",
+      "gold": [
+        "trkC0019"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3091,
+      "category": "lexical",
+      "top_k": [
+        "trkC0019",
+        "trkG0033",
+        "trkA0034",
+        "trkC0024",
+        "trkA0030"
+      ]
+    },
+    {
+      "qid": "t2-014",
+      "type": "T2",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0022"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkH0036",
+        "trkD0022",
+        "trkD0029",
+        "trkD0015",
+        "trkC0020"
+      ]
+    },
+    {
+      "qid": "t2-015",
+      "type": "T2",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0024"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkE0024",
+        "trkA0031",
+        "trkE0028",
+        "trkE0018",
+        "trkF0023"
+      ]
+    },
+    {
+      "qid": "t2-016",
+      "type": "T2",
+      "scenario": "ops",
+      "gold": [
+        "trkF0024"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3051,
+      "category": "lexical",
+      "top_k": [
+        "trkB0030",
+        "trkF0024",
+        "trkG0035",
+        "trkB0031",
+        "trkB0032"
+      ]
+    },
+    {
+      "qid": "t2-017",
+      "type": "T2",
+      "scenario": "migration",
+      "gold": [
+        "trkG0036"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2857,
+      "category": "lexical",
+      "top_k": [
+        "trkC0021",
+        "trkG0036",
+        "trkG0031",
+        "trkD0024",
+        "trkH0039"
+      ]
+    },
+    {
+      "qid": "t2-018",
+      "type": "T2",
+      "scenario": "approval",
+      "gold": [
+        "trkH0040"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkD0025",
+        "trkH0040",
+        "trkH0033",
+        "trkH0028",
+        "trkH0034"
+      ]
+    },
+    {
+      "qid": "t2-019",
+      "type": "T2",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0034"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkE0026",
+        "trkA0034",
+        "trkA0030",
+        "trkA0062",
+        "trkC0019"
+      ]
+    },
+    {
+      "qid": "t2-020",
+      "type": "T2",
+      "scenario": "canary",
+      "gold": [
+        "trkB0034"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2982,
+      "category": "lexical",
+      "top_k": [
+        "trkF0025",
+        "trkB0034",
+        "trkB0024",
+        "trkD0029",
+        "trkG0038"
+      ]
+    },
+    {
+      "qid": "t2-021",
+      "type": "T2",
+      "scenario": "api",
+      "gold": [
+        "trkC0026"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkG0039",
+        "trkC0026",
+        "trkC0017",
+        "trkC0018",
+        "trkA0036"
+      ]
+    },
+    {
+      "qid": "t2-022",
+      "type": "T2",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0030"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3103,
+      "category": "lexical",
+      "top_k": [
+        "trkH0041",
+        "trkD0030",
+        "trkD0020",
+        "trkD0021",
+        "trkA0037"
+      ]
+    },
+    {
+      "qid": "t3-001",
+      "type": "T3",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0030"
+      ],
+      "lexical_rank": 9,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0233,
+      "category": "semantic_required",
+      "top_k": [
+        "trkE0011",
+        "trkE0077",
+        "trkE0078",
+        "trkE0084",
+        "trkE0092"
+      ]
+    },
+    {
+      "qid": "t3-002",
+      "type": "T3",
+      "scenario": "ops",
+      "gold": [
+        "trkF0028"
+      ],
+      "lexical_rank": 64,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0222,
+      "category": "semantic_required",
+      "top_k": [
+        "trkD0050",
+        "trkA0054",
+        "trkD0053",
+        "trkA0058",
+        "trkD0042"
+      ]
+    },
+    {
+      "qid": "t3-003",
+      "type": "T3",
+      "scenario": "migration",
+      "gold": [
+        "trkG0042"
+      ],
+      "lexical_rank": null,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0,
+      "category": "semantic_required",
+      "top_k": [
+        "trkC0072",
+        "trkC0079",
+        "trkC0005",
+        "trkC0075",
+        "trkC0073"
+      ]
+    },
+    {
+      "qid": "t3-004",
+      "type": "T3",
+      "scenario": "approval",
+      "gold": [
+        "trkH0044"
+      ],
+      "lexical_rank": 149,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0217,
+      "category": "semantic_required",
+      "top_k": [
+        "trkH0086",
+        "trkH0090",
+        "trkH0101",
+        "trkH0028",
+        "trkH0032"
+      ]
+    },
+    {
+      "qid": "t3-005",
+      "type": "T3",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0039"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.36,
+      "category": "lexical",
+      "top_k": [
+        "trkA0039",
+        "trkA0040",
+        "trkA0041",
+        "trkA0042",
+        "trkA0012"
+      ]
+    },
+    {
+      "qid": "t3-006",
+      "type": "T3",
+      "scenario": "canary",
+      "gold": [
+        "trkB0037"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkB0037",
+        "trkB0049",
+        "trkB0050",
+        "trkB0042",
+        "trkB0038"
+      ]
+    },
+    {
+      "qid": "t3-007",
+      "type": "T3",
+      "scenario": "api",
+      "gold": [
+        "trkC0027"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3404,
+      "category": "lexical",
+      "top_k": [
+        "trkC0027",
+        "trkC0083",
+        "trkC0040",
+        "trkC0028",
+        "trkC0029"
+      ]
+    },
+    {
+      "qid": "t3-008",
+      "type": "T3",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0031"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkD0031",
+        "trkD0037",
+        "trkD0036",
+        "trkD0032",
+        "trkD0033"
+      ]
+    },
+    {
+      "qid": "t3-009",
+      "type": "T3",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0037"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkE0042",
+        "trkE0036",
+        "trkE0037",
+        "trkE0043",
+        "trkE0044"
+      ]
+    },
+    {
+      "qid": "t3-010",
+      "type": "T3",
+      "scenario": "ops",
+      "gold": [
+        "trkF0032"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.34,
+      "category": "lexical",
+      "top_k": [
+        "trkF0032",
+        "trkF0088",
+        "trkF0033",
+        "trkF0034",
+        "trkF0035"
+      ]
+    },
+    {
+      "qid": "t3-011",
+      "type": "T3",
+      "scenario": "migration",
+      "gold": [
+        "trkG0051"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3265,
+      "category": "lexical",
+      "top_k": [
+        "trkG0051",
+        "trkG0004",
+        "trkG0052",
+        "trkG0053",
+        "trkG0054"
+      ]
+    },
+    {
+      "qid": "t3-012",
+      "type": "T3",
+      "scenario": "approval",
+      "gold": [
+        "trkH0049"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.36,
+      "category": "lexical",
+      "top_k": [
+        "trkH0049",
+        "trkH0048",
+        "trkH0091",
+        "trkH0014",
+        "trkH0050"
+      ]
+    },
+    {
+      "qid": "t3-013",
+      "type": "T3",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0044"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3265,
+      "category": "lexical",
+      "top_k": [
+        "trkA0038",
+        "trkA0044",
+        "trkA0043",
+        "trkA0045",
+        "trkA0046"
+      ]
+    },
+    {
+      "qid": "t3-014",
+      "type": "T3",
+      "scenario": "canary",
+      "gold": [
+        "trkB0044"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3265,
+      "category": "lexical",
+      "top_k": [
+        "trkB0044",
+        "trkB0041",
+        "trkB0091",
+        "trkB0043",
+        "trkB0045"
+      ]
+    },
+    {
+      "qid": "t3-015",
+      "type": "T3",
+      "scenario": "api",
+      "gold": [
+        "trkC0031"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3191,
+      "category": "lexical",
+      "top_k": [
+        "trkC0031",
+        "trkC0077",
+        "trkC0038",
+        "trkC0039",
+        "trkC0010"
+      ]
+    },
+    {
+      "qid": "t3-016",
+      "type": "T3",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0037"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3265,
+      "category": "lexical",
+      "top_k": [
+        "trkD0037",
+        "trkD0091",
+        "trkD0031",
+        "trkD0032",
+        "trkD0033"
+      ]
+    },
+    {
+      "qid": "t3-017",
+      "type": "T3",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0045"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkE0049",
+        "trkE0045",
+        "trkE0036",
+        "trkE0044",
+        "trkE0041"
+      ]
+    },
+    {
+      "qid": "t3-018",
+      "type": "T3",
+      "scenario": "ops",
+      "gold": [
+        "trkF0039"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3265,
+      "category": "lexical",
+      "top_k": [
+        "trkF0037",
+        "trkF0039",
+        "trkF0027",
+        "trkF0038",
+        "trkF0040"
+      ]
+    },
+    {
+      "qid": "t3-019",
+      "type": "T3",
+      "scenario": "migration",
+      "gold": [
+        "trkG0056"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3265,
+      "category": "lexical",
+      "top_k": [
+        "trkG0056",
+        "trkG0041",
+        "trkG0040",
+        "trkG0049",
+        "trkG0055"
+      ]
+    },
+    {
+      "qid": "t3-020",
+      "type": "T3",
+      "scenario": "approval",
+      "gold": [
+        "trkH0056"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.34,
+      "category": "lexical",
+      "top_k": [
+        "trkH0056",
+        "trkH0044",
+        "trkH0048",
+        "trkH0020",
+        "trkH0045"
+      ]
+    },
+    {
+      "qid": "t3-021",
+      "type": "T3",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0048"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.34,
+      "category": "lexical",
+      "top_k": [
+        "trkA0048",
+        "trkA0049",
+        "trkA0050",
+        "trkA0051",
+        "trkA0017"
+      ]
+    },
+    {
+      "qid": "t3-022",
+      "type": "T3",
+      "scenario": "canary",
+      "gold": [
+        "trkB0051"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.375,
+      "category": "lexical",
+      "top_k": [
+        "trkB0051",
+        "trkB0050",
+        "trkB0036",
+        "trkB0043",
+        "trkB0048"
+      ]
+    },
+    {
+      "qid": "t4-001",
+      "type": "T4",
+      "scenario": "api",
+      "gold": [
+        "trkC0041"
+      ],
+      "lexical_rank": 173,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0278,
+      "category": "semantic_required",
+      "top_k": [
+        "trkC0051",
+        "trkC0056",
+        "trkF0029",
+        "trkC0032",
+        "trkC0028"
+      ]
+    },
+    {
+      "qid": "t4-002",
+      "type": "T4",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0042"
+      ],
+      "lexical_rank": 22,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0541,
+      "category": "semantic_required",
+      "top_k": [
+        "trkE0065",
+        "trkE0076",
+        "trkF0064",
+        "trkG0078",
+        "trkC0066"
+      ]
+    },
+    {
+      "qid": "t4-003",
+      "type": "T4",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0051"
+      ],
+      "lexical_rank": null,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0,
+      "category": "semantic_required",
+      "top_k": [
+        "trkB0084",
+        "trkB0085",
+        "trkE0011",
+        "trkB0014",
+        "trkB0001"
+      ]
+    },
+    {
+      "qid": "t4-004",
+      "type": "T4",
+      "scenario": "ops",
+      "gold": [
+        "trkF0045"
+      ],
+      "lexical_rank": 56,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.027,
+      "category": "semantic_required",
+      "top_k": [
+        "trkF0003",
+        "trkF0010",
+        "trkD0001",
+        "trkF0087",
+        "trkF0036"
+      ]
+    },
+    {
+      "qid": "t4-005",
+      "type": "T4",
+      "scenario": "migration",
+      "gold": [
+        "trkG0060"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3243,
+      "category": "lexical",
+      "top_k": [
+        "trkG0061",
+        "trkG0068",
+        "trkG0060",
+        "trkG0067",
+        "trkG0016"
+      ]
+    },
+    {
+      "qid": "t4-006",
+      "type": "T4",
+      "scenario": "approval",
+      "gold": [
+        "trkH0062"
+      ],
+      "lexical_rank": 0,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": true,
+      "gold_overlap": 0.3421,
+      "category": "lexical",
+      "top_k": [
+        "trkH0062",
+        "trkH0063",
+        "trkH0069",
+        "trkH0068",
+        "trkH0071"
+      ]
+    },
+    {
+      "qid": "t4-007",
+      "type": "T4",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0054"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3243,
+      "category": "lexical",
+      "top_k": [
+        "trkA0055",
+        "trkA0054",
+        "trkA0059",
+        "trkA0058",
+        "trkA0057"
+      ]
+    },
+    {
+      "qid": "t4-008",
+      "type": "T4",
+      "scenario": "canary",
+      "gold": [
+        "trkB0059"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3243,
+      "category": "lexical",
+      "top_k": [
+        "trkB0060",
+        "trkB0056",
+        "trkB0059",
+        "trkB0064",
+        "trkB0063"
+      ]
+    },
+    {
+      "qid": "t4-009",
+      "type": "T4",
+      "scenario": "api",
+      "gold": [
+        "trkC0045"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3056,
+      "category": "lexical",
+      "top_k": [
+        "trkC0046",
+        "trkC0053",
+        "trkC0052",
+        "trkC0056",
+        "trkC0045"
+      ]
+    },
+    {
+      "qid": "t4-010",
+      "type": "T4",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0050"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.359,
+      "category": "lexical",
+      "top_k": [
+        "trkD0051",
+        "trkD0050",
+        "trkD0054",
+        "trkD0053",
+        "trkD0049"
+      ]
+    },
+    {
+      "qid": "t4-011",
+      "type": "T4",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0056"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkE0057",
+        "trkE0055",
+        "trkE0056",
+        "trkE0094",
+        "trkE0067"
+      ]
+    },
+    {
+      "qid": "t4-012",
+      "type": "T4",
+      "scenario": "ops",
+      "gold": [
+        "trkF0053"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkF0054",
+        "trkF0053",
+        "trkF0060",
+        "trkF0055",
+        "trkF0059"
+      ]
+    },
+    {
+      "qid": "t4-013",
+      "type": "T4",
+      "scenario": "migration",
+      "gold": [
+        "trkG0062"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkG0063",
+        "trkG0062",
+        "trkG0089",
+        "trkG0046",
+        "trkG0047"
+      ]
+    },
+    {
+      "qid": "t4-014",
+      "type": "T4",
+      "scenario": "approval",
+      "gold": [
+        "trkH0068"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkH0062",
+        "trkH0063",
+        "trkH0069",
+        "trkH0068",
+        "trkH0071"
+      ]
+    },
+    {
+      "qid": "t4-015",
+      "type": "T4",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0058"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkA0059",
+        "trkA0057",
+        "trkA0058",
+        "trkA0055",
+        "trkA0054"
+      ]
+    },
+    {
+      "qid": "t4-016",
+      "type": "T4",
+      "scenario": "canary",
+      "gold": [
+        "trkB0063"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkB0064",
+        "trkB0063",
+        "trkB0060",
+        "trkB0059",
+        "trkE0062"
+      ]
+    },
+    {
+      "qid": "t4-017",
+      "type": "T4",
+      "scenario": "api",
+      "gold": [
+        "trkC0052"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2973,
+      "category": "lexical",
+      "top_k": [
+        "trkC0046",
+        "trkC0053",
+        "trkC0052",
+        "trkC0056",
+        "trkC0045"
+      ]
+    },
+    {
+      "qid": "t4-018",
+      "type": "T4",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0053"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkD0051",
+        "trkD0054",
+        "trkD0050",
+        "trkD0053",
+        "trkD0049"
+      ]
+    },
+    {
+      "qid": "t4-019",
+      "type": "T4",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0059"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkE0060",
+        "trkE0059",
+        "trkE0052",
+        "trkE0051",
+        "trkE0057"
+      ]
+    },
+    {
+      "qid": "t4-020",
+      "type": "T4",
+      "scenario": "ops",
+      "gold": [
+        "trkF0059"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3421,
+      "category": "lexical",
+      "top_k": [
+        "trkF0054",
+        "trkF0059",
+        "trkF0053",
+        "trkF0060",
+        "trkF0055"
+      ]
+    },
+    {
+      "qid": "t4-021",
+      "type": "T4",
+      "scenario": "migration",
+      "gold": [
+        "trkG0067"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkG0061",
+        "trkG0068",
+        "trkG0060",
+        "trkG0067",
+        "trkG0016"
+      ]
+    },
+    {
+      "qid": "t4-022",
+      "type": "T4",
+      "scenario": "approval",
+      "gold": [
+        "trkH0074"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3158,
+      "category": "lexical",
+      "top_k": [
+        "trkH0075",
+        "trkH0074",
+        "trkH0081",
+        "trkC0067",
+        "trkB0004"
+      ]
+    },
+    {
+      "qid": "t5-001",
+      "type": "T5",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0064"
+      ],
+      "lexical_rank": 268,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0189,
+      "category": "semantic_required",
+      "top_k": [
+        "trkA0021",
+        "trkA0062",
+        "trkA0067",
+        "trkA0072",
+        "trkA0034"
+      ]
+    },
+    {
+      "qid": "t5-002",
+      "type": "T5",
+      "scenario": "canary",
+      "gold": [
+        "trkB0071"
+      ],
+      "lexical_rank": 293,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0179,
+      "category": "semantic_required",
+      "top_k": [
+        "trkB0074",
+        "trkB0079",
+        "trkB0069",
+        "trkB0053",
+        "trkB0039"
+      ]
+    },
+    {
+      "qid": "t5-003",
+      "type": "T5",
+      "scenario": "api",
+      "gold": [
+        "trkC0059"
+      ],
+      "lexical_rank": 13,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0377,
+      "category": "semantic_required",
+      "top_k": [
+        "trkC0057",
+        "trkC0062",
+        "trkC0067",
+        "trkB0040",
+        "trkC0055"
+      ]
+    },
+    {
+      "qid": "t5-004",
+      "type": "T5",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0059"
+      ],
+      "lexical_rank": 119,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0175,
+      "category": "semantic_required",
+      "top_k": [
+        "trkD0062",
+        "trkD0067",
+        "trkD0057",
+        "trkD0015",
+        "trkH0027"
+      ]
+    },
+    {
+      "qid": "t5-005",
+      "type": "T5",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0064"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2979,
+      "category": "lexical",
+      "top_k": [
+        "trkE0062",
+        "trkE0072",
+        "trkE0063",
+        "trkE0067",
+        "trkE0064"
+      ]
+    },
+    {
+      "qid": "t5-006",
+      "type": "T5",
+      "scenario": "ops",
+      "gold": [
+        "trkF0063"
+      ],
+      "lexical_rank": 5,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2917,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkF0061",
+        "trkF0071",
+        "trkF0066",
+        "trkF0073",
+        "trkF0062"
+      ]
+    },
+    {
+      "qid": "t5-007",
+      "type": "T5",
+      "scenario": "migration",
+      "gold": [
+        "trkG0072"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.28,
+      "category": "lexical",
+      "top_k": [
+        "trkG0070",
+        "trkG0075",
+        "trkG0071",
+        "trkG0072",
+        "trkG0073"
+      ]
+    },
+    {
+      "qid": "t5-008",
+      "type": "T5",
+      "scenario": "approval",
+      "gold": [
+        "trkH0078"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2857,
+      "category": "lexical",
+      "top_k": [
+        "trkH0076",
+        "trkH0081",
+        "trkH0078",
+        "trkH0077",
+        "trkH0027"
+      ]
+    },
+    {
+      "qid": "t5-009",
+      "type": "T5",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0069"
+      ],
+      "lexical_rank": 5,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2979,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkA0067",
+        "trkA0072",
+        "trkA0062",
+        "trkA0073",
+        "trkA0068"
+      ]
+    },
+    {
+      "qid": "t5-010",
+      "type": "T5",
+      "scenario": "canary",
+      "gold": [
+        "trkB0076"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2857,
+      "category": "lexical",
+      "top_k": [
+        "trkB0074",
+        "trkB0069",
+        "trkB0079",
+        "trkB0071",
+        "trkB0076"
+      ]
+    },
+    {
+      "qid": "t5-011",
+      "type": "T5",
+      "scenario": "api",
+      "gold": [
+        "trkC0064"
+      ],
+      "lexical_rank": 7,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2708,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkC0057",
+        "trkC0062",
+        "trkC0067",
+        "trkC0058",
+        "trkC0068"
+      ]
+    },
+    {
+      "qid": "t5-012",
+      "type": "T5",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0064"
+      ],
+      "lexical_rank": 5,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.28,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkD0062",
+        "trkD0057",
+        "trkD0067",
+        "trkD0063",
+        "trkD0059"
+      ]
+    },
+    {
+      "qid": "t5-013",
+      "type": "T5",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0069"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3,
+      "category": "lexical",
+      "top_k": [
+        "trkE0067",
+        "trkE0062",
+        "trkE0072",
+        "trkE0069",
+        "trkE0068"
+      ]
+    },
+    {
+      "qid": "t5-014",
+      "type": "T5",
+      "scenario": "ops",
+      "gold": [
+        "trkF0068"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2857,
+      "category": "lexical",
+      "top_k": [
+        "trkF0066",
+        "trkF0061",
+        "trkF0071",
+        "trkF0067",
+        "trkF0068"
+      ]
+    },
+    {
+      "qid": "t5-015",
+      "type": "T5",
+      "scenario": "migration",
+      "gold": [
+        "trkG0077"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2941,
+      "category": "lexical",
+      "top_k": [
+        "trkG0075",
+        "trkG0070",
+        "trkG0077",
+        "trkG0076",
+        "trkG0033"
+      ]
+    },
+    {
+      "qid": "t5-016",
+      "type": "T5",
+      "scenario": "approval",
+      "gold": [
+        "trkH0083"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.28,
+      "category": "lexical",
+      "top_k": [
+        "trkH0081",
+        "trkH0082",
+        "trkH0076",
+        "trkH0083",
+        "trkH0007"
+      ]
+    },
+    {
+      "qid": "t5-017",
+      "type": "T5",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0074"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3,
+      "category": "lexical",
+      "top_k": [
+        "trkA0072",
+        "trkA0067",
+        "trkA0062",
+        "trkA0069",
+        "trkA0074"
+      ]
+    },
+    {
+      "qid": "t5-018",
+      "type": "T5",
+      "scenario": "canary",
+      "gold": [
+        "trkB0081"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2826,
+      "category": "lexical",
+      "top_k": [
+        "trkB0079",
+        "trkB0074",
+        "trkB0069",
+        "trkB0080",
+        "trkB0081"
+      ]
+    },
+    {
+      "qid": "t5-019",
+      "type": "T5",
+      "scenario": "api",
+      "gold": [
+        "trkC0069"
+      ],
+      "lexical_rank": 8,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2917,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkC0067",
+        "trkC0057",
+        "trkC0062",
+        "trkC0064",
+        "trkC0058"
+      ]
+    },
+    {
+      "qid": "t5-020",
+      "type": "T5",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0069"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2766,
+      "category": "lexical",
+      "top_k": [
+        "trkD0067",
+        "trkD0057",
+        "trkD0062",
+        "trkD0068",
+        "trkD0069"
+      ]
+    },
+    {
+      "qid": "t5-021",
+      "type": "T5",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0074"
+      ],
+      "lexical_rank": 6,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2653,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkE0072",
+        "trkE0062",
+        "trkE0063",
+        "trkE0067",
+        "trkE0064"
+      ]
+    },
+    {
+      "qid": "t5-022",
+      "type": "T5",
+      "scenario": "ops",
+      "gold": [
+        "trkF0073"
+      ],
+      "lexical_rank": 6,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.28,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkF0071",
+        "trkF0061",
+        "trkF0066",
+        "trkF0062",
+        "trkF0063"
+      ]
+    },
+    {
+      "qid": "t6-001",
+      "type": "T6",
+      "scenario": "migration",
+      "gold": [
+        "trkG0080"
+      ],
+      "lexical_rank": 26,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0233,
+      "category": "semantic_required",
+      "top_k": [
+        "trkF0085",
+        "trkG0084",
+        "trkG0081",
+        "trkG0087",
+        "trkB0099"
+      ]
+    },
+    {
+      "qid": "t6-002",
+      "type": "T6",
+      "scenario": "approval",
+      "gold": [
+        "trkH0087"
+      ],
+      "lexical_rank": 205,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0227,
+      "category": "semantic_required",
+      "top_k": [
+        "trkH0088",
+        "trkH0101",
+        "trkB0099",
+        "trkF0080",
+        "trkH0095"
+      ]
+    },
+    {
+      "qid": "t6-003",
+      "type": "T6",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0077"
+      ],
+      "lexical_rank": 26,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0638,
+      "category": "semantic_required",
+      "top_k": [
+        "trkA0078",
+        "trkD0074",
+        "trkD0085",
+        "trkD0093",
+        "trkG0084"
+      ]
+    },
+    {
+      "qid": "t6-004",
+      "type": "T6",
+      "scenario": "canary",
+      "gold": [
+        "trkB0088"
+      ],
+      "lexical_rank": 20,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.0889,
+      "category": "semantic_required",
+      "top_k": [
+        "trkB0089",
+        "trkB0099",
+        "trkA0083",
+        "trkA0088",
+        "trkB0094"
+      ]
+    },
+    {
+      "qid": "t6-005",
+      "type": "T6",
+      "scenario": "api",
+      "gold": [
+        "trkC0073"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2791,
+      "category": "lexical",
+      "top_k": [
+        "trkC0074",
+        "trkC0073",
+        "trkC0075",
+        "trkC0072",
+        "trkC0021"
+      ]
+    },
+    {
+      "qid": "t6-006",
+      "type": "T6",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0073"
+      ],
+      "lexical_rank": 5,
+      "lexical_hit_at_k": false,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.38,
+      "category": "lexical_miss_high_overlap",
+      "top_k": [
+        "trkD0074",
+        "trkD0085",
+        "trkD0093",
+        "trkD0092",
+        "trkD0084"
+      ]
+    },
+    {
+      "qid": "t6-007",
+      "type": "T6",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0080"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2889,
+      "category": "lexical",
+      "top_k": [
+        "trkE0081",
+        "trkE0080",
+        "trkE0004",
+        "trkE0082",
+        "trkE0078"
+      ]
+    },
+    {
+      "qid": "t6-008",
+      "type": "T6",
+      "scenario": "ops",
+      "gold": [
+        "trkF0079"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2889,
+      "category": "lexical",
+      "top_k": [
+        "trkF0080",
+        "trkF0079",
+        "trkF0081",
+        "trkF0002",
+        "trkF0027"
+      ]
+    },
+    {
+      "qid": "t6-009",
+      "type": "T6",
+      "scenario": "migration",
+      "gold": [
+        "trkG0083"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3043,
+      "category": "lexical",
+      "top_k": [
+        "trkG0084",
+        "trkG0083",
+        "trkG0085",
+        "trkG0019",
+        "trkG0004"
+      ]
+    },
+    {
+      "qid": "t6-010",
+      "type": "T6",
+      "scenario": "approval",
+      "gold": [
+        "trkH0094"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2889,
+      "category": "lexical",
+      "top_k": [
+        "trkH0095",
+        "trkH0094",
+        "trkH0093",
+        "trkH0099",
+        "trkH0103"
+      ]
+    },
+    {
+      "qid": "t6-011",
+      "type": "T6",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0082"
+      ],
+      "lexical_rank": 2,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.25,
+      "category": "lexical",
+      "top_k": [
+        "trkA0083",
+        "trkA0088",
+        "trkA0082",
+        "trkA0087",
+        "trkA0085"
+      ]
+    },
+    {
+      "qid": "t6-012",
+      "type": "T6",
+      "scenario": "canary",
+      "gold": [
+        "trkB0093"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2979,
+      "category": "lexical",
+      "top_k": [
+        "trkB0094",
+        "trkB0093",
+        "trkB0095",
+        "trkB0018",
+        "trkB0015"
+      ]
+    },
+    {
+      "qid": "t6-013",
+      "type": "T6",
+      "scenario": "api",
+      "gold": [
+        "trkC0080"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3846,
+      "category": "lexical",
+      "top_k": [
+        "trkC0081",
+        "trkC0080",
+        "trkC0082",
+        "trkC0003",
+        "trkC0006"
+      ]
+    },
+    {
+      "qid": "t6-014",
+      "type": "T6",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0084"
+      ],
+      "lexical_rank": 4,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3725,
+      "category": "lexical",
+      "top_k": [
+        "trkD0074",
+        "trkD0085",
+        "trkD0093",
+        "trkD0092",
+        "trkD0084"
+      ]
+    },
+    {
+      "qid": "t6-015",
+      "type": "T6",
+      "scenario": "meeting",
+      "gold": [
+        "trkE0087"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.34,
+      "category": "lexical",
+      "top_k": [
+        "trkE0088",
+        "trkE0087",
+        "trkE0089",
+        "trkE0003",
+        "trkE0002"
+      ]
+    },
+    {
+      "qid": "t6-016",
+      "type": "T6",
+      "scenario": "ops",
+      "gold": [
+        "trkF0084"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3125,
+      "category": "lexical",
+      "top_k": [
+        "trkF0085",
+        "trkF0084",
+        "trkF0086",
+        "trkF0010",
+        "trkF0006"
+      ]
+    },
+    {
+      "qid": "t6-017",
+      "type": "T6",
+      "scenario": "migration",
+      "gold": [
+        "trkG0086"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2979,
+      "category": "lexical",
+      "top_k": [
+        "trkG0087",
+        "trkG0086",
+        "trkG0088",
+        "trkG0002",
+        "trkG0011"
+      ]
+    },
+    {
+      "qid": "t6-018",
+      "type": "T6",
+      "scenario": "approval",
+      "gold": [
+        "trkH0100"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3111,
+      "category": "lexical",
+      "top_k": [
+        "trkH0101",
+        "trkH0100",
+        "trkH0102",
+        "trkH0086",
+        "trkH0021"
+      ]
+    },
+    {
+      "qid": "t6-019",
+      "type": "T6",
+      "scenario": "deploy",
+      "gold": [
+        "trkA0087"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.25,
+      "category": "lexical",
+      "top_k": [
+        "trkA0083",
+        "trkA0088",
+        "trkA0082",
+        "trkA0087",
+        "trkA0085"
+      ]
+    },
+    {
+      "qid": "t6-020",
+      "type": "T6",
+      "scenario": "canary",
+      "gold": [
+        "trkB0098"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.2955,
+      "category": "lexical",
+      "top_k": [
+        "trkB0099",
+        "trkB0098",
+        "trkB0096",
+        "trkB0100",
+        "trkB0050"
+      ]
+    },
+    {
+      "qid": "t6-021",
+      "type": "T6",
+      "scenario": "api",
+      "gold": [
+        "trkC0084"
+      ],
+      "lexical_rank": 1,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3333,
+      "category": "lexical",
+      "top_k": [
+        "trkC0085",
+        "trkC0084",
+        "trkC0086",
+        "trkC0010",
+        "trkC0008"
+      ]
+    },
+    {
+      "qid": "t6-022",
+      "type": "T6",
+      "scenario": "handoff",
+      "gold": [
+        "trkD0092"
+      ],
+      "lexical_rank": 3,
+      "lexical_hit_at_k": true,
+      "lexical_hit_at_1": false,
+      "gold_overlap": 0.3725,
+      "category": "lexical",
+      "top_k": [
+        "trkD0074",
+        "trkD0085",
+        "trkD0093",
+        "trkD0092",
+        "trkD0084"
+      ]
+    }
+  ]
+}

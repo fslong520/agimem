@@ -28,6 +28,7 @@ sys.path.insert(0, HERE)
 import gen_tricky as gt  # noqa: E402
 import score_tricky as st  # noqa: E402
 import tricky_gold as tg  # noqa: E402
+import lexical_baseline as lb  # noqa: E402
 
 FAILURES: List[str] = []
 FIXDIR = os.path.join(HERE, "fixtures")
@@ -238,6 +239,39 @@ def main() -> int:
         check(f"{t} CI 在 [0,1]", 0.0 <= ci["lo"] and ci["hi"] <= 1.0, True)
     hc = s["humanlike_score"]
     check("总分 CI 包住点估计", hc["lo"] - 1e-9 <= hc["point"] <= hc["hi"] + 1e-9, True)
+
+    print("== 9b) 语义必需子集补充轴（task C） ==")
+    ax = lb.classify(dataset, tree, k=5)
+    m = run_score(os.path.join(args.fixdir, "lexical.jsonl"), tree, dataset)
+    s = m["summary"]
+    sa = s.get("semantic_axis")
+    check("semantic_axis 存在", isinstance(sa, dict), True)
+    check("分类与独立重算一致（qids）", sa["semantic_required_qids"], ax["semantic_required_qids"])
+    check("语义必需子集题数 = 每类前 N 题", sa["subset"]["n"],
+          min(gt.SEMANTIC_PER_TYPE, 22) * len(tg.ALL_TYPES))
+    check("题面-gold bigram 重合 < overlap_max（semantic_required 守门）",
+          all(p["gold_overlap"] <= ax["params"]["overlap_max"] for p in ax["per_question"]
+              if p["category"] == "semantic_required"), True)
+    check("语义必需题词面 top-k 均不中 gold",
+          all(not p["lexical_hit_at_k"] or p["category"] != "semantic_required"
+              for p in ax["per_question"]), True)
+    check("词面可达题占比 < 1.0", ax["counts"]["lexical_hit_at_k"] < ax["n"], True)
+    sub = [r for r in m["rows"] if r.get("semantic_required")]
+    check("subset n = 逐题标记数", sa["subset"]["n"], len(sub))
+    check("subset qids 与 rows 标记一致", sorted(sa["semantic_required_qids"]),
+          sorted(r["qid"] for r in sub))
+    present = sorted({r["type"] for r in sub})
+    wsum = sum(st.WEIGHTS[t] for t in present)
+    calc = (sum(st.WEIGHTS[t] * (sum(st._row_main_value(r) for r in sub if r["type"] == t)
+                                 / sum(1 for r in sub if r["type"] == t))
+                for t in present) / wsum) if wsum else None
+    check("语义子集加权分 = 逐题重算", round(sa["subset"]["weighted_main_score"], 10),
+          round(calc, 10) if calc is not None else None)
+    check("主分口径未被轴改动（Σw·per_type.main_score 对账）",
+          round(s["humanlike_score"]["point"], 10),
+          round(sum(st.WEIGHTS[t] * s["per_type"][t]["main_score"] for t in tg.ALL_TYPES), 10))
+    check("语义子集 hit@k 与 rows 重算一致", round(sa["subset"]["hit_at_k"], 10),
+          round(sum(1 for r in sub if r["hit_at_k"]) / max(1, len(sub)), 10))
 
     print("== 10) 落盘合成臂结果 ==")
     os.makedirs(resdir, exist_ok=True)

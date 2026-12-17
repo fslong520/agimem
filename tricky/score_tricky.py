@@ -36,6 +36,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import scenarios as scn
 import tricky_gold as tg
+import lexical_baseline as lb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATASET = os.path.join(HERE, "dataset", "tricky_evalset.jsonl")
@@ -180,10 +181,63 @@ def first_match_rank(ids: List[str], expect: List[str]) -> Optional[int]:
     return None
 
 
+def _row_main_value(r: Dict[str, Any]) -> float:
+    """单题在该类主指标下的得分（与 per_type.main_score 同一口径）。"""
+    if r["type"] == tg.T6_EVIDENCE:
+        return 1.0 if r.get("evidence_first") else 0.0
+    if r["type"] in MAIN_METRIC_HIT1:
+        return 1.0 if r["hit_at_1"] else 0.0
+    return 1.0 if r["hit_at_k"] else 0.0
+
+
+def semantic_axis_summary(rows: List[Dict[str, Any]], axis: Dict[str, Any]) -> Dict[str, Any]:
+    """补充轴「语义必需子集」：不改主分，只把该子集的命中率/加权分并列报出。
+
+    分类由 lexical_baseline.classify() 按题面与树确定性算出（与臂 predictions 无关）：
+    semantic_required = 纯词面 BM25 字符-bigram top-k 不中 gold，且题面-gold bigram 重合
+    度 < overlap_max。子集加权分沿用 WEIGHTS，按子集内出现的类型重新归一。
+    """
+    subset = [r for r in rows if r.get("semantic_required")]
+    per_type: Dict[str, Any] = {}
+    for t in tg.ALL_TYPES:
+        rs = [r for r in subset if r["type"] == t]
+        if not rs:
+            continue
+        per_type[t] = {
+            "n": len(rs),
+            "qids": [r["qid"] for r in rs],
+            "hit_at_k": sum(1 for r in rs if r["hit_at_k"]) / len(rs),
+            "hit_at_1": sum(1 for r in rs if r["hit_at_1"]) / len(rs),
+            "main_score": sum(_row_main_value(r) for r in rs) / len(rs),
+        }
+    wsum = sum(WEIGHTS[t] for t in per_type)
+    weighted = (sum(WEIGHTS[t] * per_type[t]["main_score"] for t in per_type) / wsum) if wsum else None
+    n = len(subset)
+    return {
+        "note": "补充轴，不改主分口径；classification 只依赖 dataset+tree，与臂 predictions 无关",
+        "baseline": axis.get("baseline"),
+        "params": axis.get("params"),
+        "counts": axis.get("counts"),
+        "rates": axis.get("rates"),
+        "semantic_required_qids": axis.get("semantic_required_qids"),
+        "lexical_qids": axis.get("lexical_qids"),
+        "subset": {
+            "n": n,
+            "hit_at_k": (sum(1 for r in subset if r["hit_at_k"]) / n) if n else None,
+            "hit_at_1": (sum(1 for r in subset if r["hit_at_1"]) / n) if n else None,
+            "weighted_main_score": weighted,
+            "weight_renormalized_over_present_types": True,
+            "per_type": per_type,
+        },
+    }
+
+
 def score(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
           preds: Dict[str, Dict[str, Any]], topk: int, partial: bool = False) -> Dict[str, Any]:
     rows: List[Dict[str, Any]] = []
     missing: List[str] = []
+    axis = lb.classify(dataset, tree, k=topk)
+    axis_by_qid = {p["qid"]: p for p in axis["per_question"]}
 
     for q in dataset:
         qid = q["qid"]
@@ -205,6 +259,12 @@ def score(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
             "query": q["query"], "gold": list(expect), "n_hits": len(ids),
             "top": ids[:topk], "hit_at_k": rank is not None, "rank": rank,
             "hit_at_1": rank == 0,
+            "lexical_rank": axis_by_qid.get(qid, {}).get("lexical_rank"),
+            "lexical_hit_at_k": axis_by_qid.get(qid, {}).get("lexical_hit_at_k"),
+            "lexical_hit_at_1": axis_by_qid.get(qid, {}).get("lexical_hit_at_1"),
+            "gold_overlap": axis_by_qid.get(qid, {}).get("gold_overlap"),
+            "semantic_category": axis_by_qid.get(qid, {}).get("category"),
+            "semantic_required": axis_by_qid.get(qid, {}).get("category") == "semantic_required",
         }
         # 分型附加判分
         if qtype == tg.T1_INTERFERENCE:
@@ -298,6 +358,7 @@ def score(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
         "per_type": per_type,
         "weights": WEIGHTS,
         "humanlike_score": composite,
+        "semantic_axis": semantic_axis_summary(rows, axis),
     }
     return {"summary": summary, "rows": rows}
 
@@ -337,6 +398,14 @@ def render_text(result: Dict[str, Any]) -> str:
     h = s["humanlike_score"]
     L.append(f"★ 类人度总分 = {h['point']:.3f}  95%CI=[{h['lo']:.3f}, {h['hi']:.3f}]  "
              f"（{h['method']}, reps={h['reps']}, seed={h['seed']}）")
+    ax = s.get("semantic_axis")
+    if ax:
+        sub, p = ax["subset"], ax["params"]
+        L.append(f"-- 语义必需子集（补充轴，不改主分）：词面 BM25 bigram top-{p['k']} 不中 gold 且"
+                 f" 题面-gold 重合<{p['overlap_max']}；n={sub['n']}  "
+                 f"hit@{p['k']}={sub['hit_at_k'] if sub['hit_at_k'] is not None else 'n/a'}  "
+                 f"hit@1={sub['hit_at_1'] if sub['hit_at_1'] is not None else 'n/a'}  "
+                 f"加权主分={sub['weighted_main_score'] if sub['weighted_main_score'] is not None else 'n/a'}")
     return "\n".join(L)
 
 
@@ -388,6 +457,30 @@ def render_panel(result: Dict[str, Any], baselines: Optional[Dict[str, Any]] = N
              "T4 失效感知 0.15 / T5 跨时间一致 0.15 / T6 证据分级 0.15。"
              "同名异事与隐含约束最依赖常识与场景绑定，权重最高。")
     L.append("")
+    ax = s.get("semantic_axis")
+    if ax:
+        sub, p = ax["subset"], ax["params"]
+        L.append("## 二·补、语义必需子集（补充轴，不改主分）")
+        L.append("")
+        L.append(f"- 分类口径：确定性纯词面基线（BM25 字符-bigram，零 LLM），top-{p['k']} 不中 gold "
+                 f"且题面-gold bigram 重合 < {p['overlap_max']} 记为 semantic_required；"
+                 f"本题集词面可达（top-{p['k']} 中 gold）={ax['counts']['lexical_hit_at_k']}/{s['n_dataset']}，"
+                 f"语义必需={sub['n']}。子集加权分沿用六型权重、按子集内类型重新归一。")
+        L.append("")
+        L.append(f"- **语义必需子集 n={sub['n']}**：hit@{p['k']}="
+                 f"{sub['hit_at_k'] if sub['hit_at_k'] is not None else 'n/a'}，hit@1="
+                 f"{sub['hit_at_1'] if sub['hit_at_1'] is not None else 'n/a'}，"
+                 f"加权主分={sub['weighted_main_score'] if sub['weighted_main_score'] is not None else 'n/a'}")
+        if sub["per_type"]:
+            L.append("")
+            L.append("| 类型 | n | hit@k | hit@1 | 主指标值 |")
+            L.append("|---|---:|---:|---:|---:|")
+            for t in tg.ALL_TYPES:
+                if t in sub["per_type"]:
+                    d = sub["per_type"][t]
+                    L.append(f"| {t} {tg.TYPE_NAMES[t]} | {d['n']} | {d['hit_at_k']:.3f} | "
+                             f"{d['hit_at_1']:.3f} | {d['main_score']:.3f} |")
+        L.append("")
     if baselines:
         L.append("## 三、基线对照")
         L.append("")
