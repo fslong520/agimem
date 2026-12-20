@@ -6,6 +6,9 @@
 > **口径声明（2026-11-25 裁决后改写）**：**第一主指标＝端到端答对（H1，grok 臂，respire vs mem0 双系统实测，§2.0）**；**类人总分（A 口径）降为次级参考**——它测「像不像人」的逐格机制缺口，**不测答对**，对外引用须带「次级参考」字样。A 口径仍为主（用户裁定：**结构和关系也是记忆的一部分**），**B 口径为披露变体**并列附后；两套口径的**降级是呈现层降级，数值一字不改**。
 > 分类与三家值直接引用 `respire-benchmark/tests/53-metrics-glossary.md`（T79）与 `respire-benchmark/tests/51-humanlike-governance.md`（T80 定稿），本文件**不自创分类、不重算分数**。
 > 最后核对：2026-11-11（四档重排；各层产物落盘时间见各节出处）；2026-11-12 增补条文层修复（F19–F21、45→47 槽位、M 门槛、null 计分、run_id 体例，见文末「整改记录（2026-11-12）」）。
+> **2026-12-19 题库扩容注记（10×）**：H2/H3/H4/H5/H6/H7/H8/H9 八层题集已由扩前题集扩至约 10×（各层 n / 甲 / 乙见 §三 与 §8.3，`schema/evalset.schema.json` 同步）。**旧 granite/语义口径的各层分数未重跑**——§二、§四、§五、§六、§七、§九、§十二 与文末数字索引中的旧分数一律为「旧题集（扩前）口径」，不得当作新题集实测引用；引旧 n 作历史证据处均已标「旧题集（扩前）」。
+> **2026-12-19 晚 BM25 口径重跑（扩容后题集）**：8 层已用 respire3.0 隔离实例 HTTP `/recall` 纯 BM25（非语义、非 granite；top=10，H3 原生 limit=5；gate 默认开；runtime sha256 `332e959a…`）重跑。数字、产物与口径注见 [README.md](README.md)「扩容后重跑（2026-12-19，respire3.0 隔离实例、BM25 口径）」节，产物 `results/k10-gr-exp-summary-bm25-8layers-20261219.json` 与 `results/k10-gr-exp-{h2..h9}.json` / `results/k10-gr-exp-score-{h2..h9}.json`。逐层主指标：H2 chain_hit@10 .8926 / chain_hit@1 .2206；H3 recency/correction later_first 1.0、repeat repeated_first .52；H4 humanlike_score .2980 [.2811,.3141]；H5 D1 .2719 / D2 cross .1035（同语对照 .9958）/ D3 hit .9906；H6 composite .6160；H7 L1 hit@1 .225 / L3 abstain P .9875、R .4938；H8 C1 hit@1 .294 / C2 hit@1 1.0；H9 composite .5219；G-R 两臂见 [governance/README.md](governance/README.md) §十二。**BM25 重跑与旧 granite 口径及各旧表不可横比。**
+> **2026-12-20 补记（扩容后 mem0 基线 + G-R 七臂）**：mem0 扩容基线（mem0ai 2.2.1 + chroma + granite-311m-r2 768/CLS、`add(infer=False)`、F5 模板、采集 top_k=20、判分 topk=10）已落盘：H6 composite .6090、H7 L3 abstain_recall .40 / L4 hit@1 .1125 / hit@5 .2958（只跑 L3/L4）、H8 C1 .2563 / C3 .3188 / C4 .1063（只跑 C1/C3/C4）、H9 composite .3792；H4 无现役 runner 未跑（未验证）。产物 `results/mem0-gr-exp-*-score.json`、`interop/mem0/out/*-gr-exp-mem0-predictions.jsonl`，详表见 [README.md](README.md)「mem0 扩容基线」节。G-R 七臂（BM25 默认/gate-off、R1 语义、M1 mem0、R3/R4 独立合成背景 679（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），与 `gr_tree`/`gold` 零交集）、L1 LLM 治理；较早两版背景臂——真库采样版、`gr_facts` 同源版——均作废，真库版声明见 [WITHDRAWN-bg-realdata-20261220.md](governance/results/WITHDRAWN-bg-realdata-20261220.md)；R3/R4 新背景各 194/1120 题空返回）见 [governance/README.md](governance/README.md) §十二。**granite 口径与 BM25 口径不可横比。**
 
 > **首屏声明（2026-11-12 增补，2026-11-25 按「答对第一、类人次之」裁决改写；测什么 / 不测什么）**
 > **测什么（按主次排序）**：① **第一主＝端到端答对**——LoCoMo conv-0 199 题「召回→答题→判分」全链答对率（H1，grok 臂，§2.0 双系统表）；② **次级参考＝类人记忆机制的逐格缺口**（像不像人，A 口径主数，**机制诊断、非答对**）；③ 真库**可用性**（M 层，单列准入门槛 §2.5）。
@@ -67,7 +70,7 @@ agimem 是给 respire / rsrs 这类**本地记忆系统**打分的自研评测�
 | Hy | **null（无法评分）** `EXTRACT_NO_ID_BINDING` | null（无法评分） |
 | **rsrs − mem0** | **0.1420** | **0.0204** |
 
-出处：`respire-benchmark/tests/51-humanlike-governance.md` §3.2（T80 定稿），敏感性区间 A 0.1175–0.1520、B 0.0149–0.0220（§3.6）。**本文件不重算。**
+出处：`respire-benchmark/tests/51-humanlike-governance.md` §3.2（T80 定稿），敏感性区间 A 0.1175–0.1520、B 0.0149–0.0220（§3.6）。**本文件不重算。** **2026-12-19 扩容注**：本表三家值为**旧题集（扩前）口径，待重跑**。
 
 **null 计分规则（显式写死，2026-11-12 补；依 a03f5c49「缺失格双口径」）**：
 
@@ -157,14 +160,14 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 | 层 | 测什么 | 题量 / 语料 | 主要产物 | 四档归属 |
 |---|---|---|---|---|
 | H1 端到端 | LoCoMo conv-0，召回→答题→LLM 判分全链 | 199 题 / 19 段 session | `results/locomo-e2e.json`（历史 glm 臂）＋ `respire-benchmark/results/e2e-feasibility-20261125/{locomo-e2e-full-grok.json, judge-multi-f11-grok.json, mem0-grok/}`（**grok 臂·双系统**） | **第一主（2026-11-25 裁决；原 Diagnostic）**，详表见 §九 H1 |
-| H2 因果 | 链式祖先/后代、干预告警、取代、负样本 | 122 题（旧）+ 236 题（扩集）/ 332 节点 | `results/causal-236-isolated.json`、`results/causal-supersession-v2.json` | Core |
-| H3 记忆动力学 | 新近性、纠偏、重复强化（三臂分库对照） | 每臂 20 题 / 40–80 条 | `results/human-dimension-v2.json`、`results/h3v2-controls.json` | Core |
-| H4 刁钻工作场景 | T1 抗干扰 / T2 同名异事 / T3 隐含约束 / T4 旧结论失效 / T5 跨时间一致 / T6 转述 vs 实测 | 132 题（各 22）/ 748 节点；扩集 264 题 | `tricky/results/tricky-isolated-panel.json`、`tricky-264-isolated.json` | Core |
-| H5 多语言 | D1 语言公平、D2 跨语言检索、D3 跨语言同事实 | 576 题 / 多语言事实集 | `i18n/results/i18n-score.json`、`d3-important-summary.json` | **仅 D3 进 Core**；D1/D2 为 Diagnostic，D1 另入 Augment |
-| H6 六道分水岭 | 前瞻 / 错误记忆 / 主动遗忘 / 来源监控 / 时间线 / 重构性 | 141 题 / 278 节点 | `humanlike2/results/h6-isolated.json` | Core |
-| H7 跨跳与诚实 | 多跳链 / 混跳辨析 / 缺证据三档 / 增广认同 | 80 题 / 144 节点 | `h7/results/h7-isolated.json` | Core |
-| H8 记忆动力学（扩建） | 一次观察泛化 / 跨间隔召回 / 远期不被淹没 / 增量编辑 | 64 题 / 192 节点 | `h8/results/h8-iso-panel.json` | Core |
-| H9 推理与元认知 | 因果归因→处方 / 反事实 / 动态更新 / 压缩摘要 / 元认知 / 跨来源置信 | 96 题 / 232 节点 | `h9/results/h9-score.json` | Core |
+| H2 因果 | 链式祖先/后代、干预告警、取代、负样本 | **1220 题**（chain_ancestor 340 / chain_descendant 340 / intervention 200 / supersession 100 / negative 240；旧 122 题 v1、236 题 v2 为扩前题集）/ **1368 节点** | `results/causal-236-isolated.json`、`results/causal-supersession-v2.json` | Core |
+| H3 记忆动力学 | 新近性、纠偏、重复强化（三臂分库对照） | 每臂 200 题 / 400–800 条（三臂共 600 题；旧每臂 20 题为扩前口径） | `results/human-dimension-v2.json`、`results/h3v2-controls.json` | Core |
+| H4 刁钻工作场景 | T1 抗干扰 / T2 同名异事 / T3 隐含约束 / T4 旧结论失效 / T5 跨时间一致 / T6 转述 vs 实测 | **1320 题**（T1–T6 各 220）/ **7480 节点**；旧 132 题（各 22）/ 748 节点、扩集 264 题为扩前口径 | `tricky/results/tricky-isolated-panel.json`、`tricky-264-isolated.json` | Core |
+| H5 多语言 | D1 语言公平、D2 跨语言检索、D3 跨语言同事实 | **5760 题**（240 facts × 4 语；旧 96 题为扩前口径） | `i18n/results/i18n-score.json`、`d3-important-summary.json` | **仅 D3 进 Core**；D1/D2 为 Diagnostic，D1 另入 Augment |
+| H6 六道分水岭 | 前瞻 / 错误记忆 / 主动遗忘 / 来源监控 / 时间线 / 重构性 | **1410 题**（P1–P5 各 240 / P6 210）/ **2780 节点**（旧 141 题 / 278 节点为扩前口径） | `humanlike2/results/h6-isolated.json` | Core |
+| H7 跨跳与诚实 | 多跳链 / 混跳辨析 / 缺证据三档 / 增广认同 | **800 题**（L1/L2/L3/L4 = 160/160/240/240）/ **1440 节点**（旧 80 题 / 144 节点为扩前口径） | `h7/results/h7-isolated.json` | Core |
+| H8 记忆动力学（扩建） | 一次观察泛化 / 跨间隔召回 / 远期不被淹没 / 增量编辑 | **640 题**（C1–C4 各 160）/ **1920 节点**（旧 64 题 / 192 节点为扩前口径） | `h8/results/h8-iso-panel.json` | Core |
+| H9 推理与元认知 | 因果归因→处方 / 反事实 / 动态更新 / 压缩摘要 / 元认知 / 跨来源置信 | **960 题**（R1–R6 各 160）/ **2320 节点**（旧 96 题 / 232 节点为扩前口径） | `h9/results/h9-score.json` | Core |
 | H10 空结果归因〔2026-11-12 增 · **未启用**〕 | 命中且可归因 / 空结果但已写入 / 空且未写入（三类归因） | **96 题**（`h10/dataset/h10_evalset.jsonl`，A30/B30/G1 12/G2 12/G3 12）＋隔离库首跑产物 `h10/results/h10-isolated.json`（tier=Core 候选，启用与权重归 task-15） | 首跑已落盘但**判据/极性/分母未定稿**（`null NOT_BUILT`，§2.2） | **未启用·不参与归一** |
 | H11 记忆新鲜度〔同上〕 | 短期新鲜 / 中期淡化 / 长期不被冲掉（按记忆年龄分层） | **30 题**（`h11/dataset/h11_evalset.jsonl`，FRESH 30）＋隔离库首跑产物 `h11/results/h11-isolated.json`（fresh_hit@1 0.8 [0.627,0.905] n=30，control 0.8，delta 0.0） | 首跑已落盘但**判据/极性/分母未定稿**（`null NOT_BUILT`，§2.2） | **未启用·不参与归一** |
 
@@ -188,6 +191,8 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 > ⚠ **轮次口径提示**：本表三家值是 campaign-20261110 三系统同口径值；§九 详表的「实测」列是本仓各层隔离库初轮值（tests/34–42）。两者轮次不同（差异归因见 `respire-benchmark/tests/47`、`tests/48`），**以本表 + tests/53 为定稿引用**；其中 H6 两轮差异已有定论：**0.4861 为 v4 污染版已作废（tests/39 §13.7），引用一律用 0.6597（tests/53 定稿），禁止跨轮混引**。
 > **H10/H11 两行（行46/47，2026-11-12 增；2026-11-21 勘误）**：依 task-13 判据新增、**tests/53 尚未收录**，三家值挂 `null NOT_BUILT`（**判据/极性/分母未定稿**——题库 96/30 题与隔离库首跑产物已落盘，见 §三 与 §十二.14 ⑤），**未启用·不参与归一**（既不记 0 也不进分母，启用机制见 §2.2）；**表内行号只增不改**，既有行1–45 编号与内容一字未动。
 > **H9 行36 参考分标注（2026-11-24 呈现层增补）**：行36 等权分 0.4826 **仅作参考分（低效度）**——同题库纯字符 bigram 字面臂 composite = 0.5069，H9 层内等权分**低于字面臂**，产物自认「不是能力分」（EVALUATION.md §九 H9 详表「不能读成」列，源 `h9/results/h9-selftest-arms.json`）；**不降权、不改数**（权重仍 25.5319，`total-score-v2.json` 一字不改），与 H1 降 Diagnostic 同属客观呈现修正。
+
+> **2026-12-19 扩容口径注**：本表三家值为**旧题集（扩前）口径，待重跑**；纯题量已更新见 §三 与 §8.3，分数未重算。
 
 | # | 指标 | 层 | 定义（算法出处，详表见 §九） | 方向（高说明什么，落到人类记忆机制） | rsrs / mem0 / Hy |
 |---|---|---|---|---|---|
@@ -250,6 +255,7 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 > 用户裁定「可降低的降低一下」：这些从主表挪到附录。**每条不进类人总分；主表与总账一律不放，只留本附录并注明不进类人分。**
 > ⚠ **2026-11-25 裁决更新**：**D3/D4 端到端答对已提为第一主指标**（§2.0 双系统 grok 臂表）——**本附录的 D3/D4 行保留仅作历史出处存档（数值与分类照抄 tests/53，一字不改），对外引用第一主请引 §2.0 的 grok 臂数**；D1/D2 会话命中、D5 unknown 率仍属 Diagnostic 辅助。
 > 本表照抄 `respire-benchmark/tests/53-metrics-glossary.md` §二，不重算。
+> **2026-12-19 扩容注**：本节实测值（含 H5 D 项、Q 项）为**旧题集（扩前）口径，待重跑**。
 
 | # | 指标 | 层 | 方向（高说明什么） | rsrs / mem0 / Hy |
 |---|---|---|---|---|
@@ -286,6 +292,7 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 > 依据：人类来源记忆本就不精确、语言本不均衡、本就重复堆积；机器做到精确、均衡、整洁属**超越人类的补强**。
 > **不进类人总分（进了会稀释像人度）**，单列增强面板；若要并入总能力分，**须另立声明**。
 > 本表照抄 `respire-benchmark/tests/53-metrics-glossary.md` §三。
+> **2026-12-19 扩容注**：本节实测值为**旧题集（扩前）口径，待重跑**。
 
 | # | 指标 | 层 | 方向（高说明什么） | rsrs / mem0 / Hy |
 |---|---|---|---|---|
@@ -316,6 +323,8 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 > **另需 F12–F21 十条复现与披露纪律全过**（见 §10.2）——**F1–F21 共二十一条全过，才可对外**。
 > F9 为 2026-11-11 用户裁定新增（文本归一 gold 扩展，细则见 §8.1）。
 
+> **2026-12-19 扩容注**：本节（§八，F1–F11 各项的实测证据与 §8.1）所引 n、重复率、分组数均为**旧题集（扩前）口径**的历史证据，扩容后未重跑；§8.3 的分母清单已按新题集更新。
+
 | # | 冻结项 | 规则 | 缺陷证据（出处） |
 |---|---|---|---|
 | F1 | **入库 payload 模板** | 嵌入 payload 三段式：`标题:{title} 标签:{tags} 内容:{正文前400字}`（`respire-benchmark/tests/07:13`）；H4 标准模板 `title=<标题>｜<合成id>`、`content=<正文>+"\n（条目 <id>；场景 <scenario>；来源 <source>）"`、`tags=[scenario, source]`、`kind=context`、`importance=important`、`created_at=<ts>T09:00:00Z`（写进产物 `ingest_payload_template`） | H4 只因尾注丢「；来源」、tags 第二位换位就 11 题翻盘、0.343→0.364；按模板对齐后 **0.3431818181818182 逐位复现**（tests/47 §三/§七、tests/48 §三-3） |
@@ -326,8 +335,8 @@ Core 权重（`total-score-v2.json` `core_units` 归一到 100，引 tests/53）
 | F6 | **bge-m3 规格冻结** | `RSRS_M3_DIR` 固定 `~/.rsrs/models/bge-m3` 并写进 `provenance.m3_dir`；就绪判据 = `state=ready` 且 `embedding_model=m3`（`worker_active` 不算） | 各层 provenance 已带 `m3_dir`（h6/h7/h8 等）；换模型＝换口径，须全部重跑（tests/46 §五、EVALUATION §10.2） |
 | F7 | **七字段测量身份证** | 每个数字带 `corpus_digest / question_digest / store_count / port / runtime_pids / scorer_sha / granularity` 七字段；缺字段的数字**只算过程记录** | H7/H8/H9 曾缺端口与摘要导致事后查不动，已回填且分数一字未改（`respire-benchmark/tests/46` §五） |
 | F8 | **null 与零的区分** | **null = 没测**（数据问题，附原因码）；**0 = 测过且确认机制不存在**（产品事实，附证据）；两者**不许互替**，不许用 0 补 null | Hy 全 Core 记 null `EXTRACT_NO_ID_BINDING` 不补零；mem0 无父边记 0 `NO_PARENT_EDGE_FIELD`（tests/51 §3.1、tests/53 列说明） |
-| F9 | **文本归一 gold 扩展**（`gold_caliber = textnorm_v1`） | gold 集合 = 与 gold 节点 `title+content` **归一后文本相同**的**全部**节点 id 集合；命中判据 = 该集合中**任一** id 出现在前 k 位。归一规则：去首尾空白 + 连续空白折叠为单空格，**其余字符一律不动**。规范实现 `agimem/common/textnorm.py`（`normalize_text()` / `text_key()` / `expand_gold()`），细则见 §8.1 | 同一事实多处写、文本相同⇒向量相同⇒检索不可区分，「命中某个特定 id」是任意的。题库重复率：H4 12.30% / H8 11.46% / H6 9.35% / H7 6.94% / H9 3.45% / H2 3.01%（`interop/dup_audit/dup_report.json`）。实测切换影响：A gap 0.119627→**0.118662**、B 0.020408→**0.018921**；H4/rsrs 0.343182→0.329545（**该 Δ 已证伪勿引**：`textnorm_delta.json::layers.H4` 为 null、T6 2→0 无代码路径可产生（F17①），总分已按 F16 override 切回 0.343182，见 `respire-benchmark/composite/layer-overrides.json::overrides[0]`；此处仅存 `textnorm_total.json` 的原始声称，2026-11-12 体检加注）、H6/rsrs 0.659722→0.673611、H8 两系统 C3 →1.0（`interop/dup_audit/textnorm_total.json`，T92/T93） |
-| F10 | **分母纪律**（`denominator`） | **方向相反的题不能进同一个分母**。题数分三类：**甲·可命中**（有 gold 节点 → 用于 `hit@k` / `structural_ceiling` / 判官臂 A 档）；**乙·负控**（正解是「不该召回 / 不该硬凑」→ 各自算各自的率，**绝不并入 `hit@k`**）；**丙·全量**（仅覆盖率类，报出必标 `denominator=full`）。分母清单见 §8.3 | H6 的 141 拆为 `117 有 gold + 12 no_answer + 12 forget-post`，H9 的 96 拆为 `92 + 4 rx_probe`；这 **24+4 题在 id 臂 `hit@5` 上恒 0 命中（0/24、0/4）**，放进分母使 H6 虚低 **16.3pp**（0.9573→0.7943）、H9 虚低 **3.8pp**（rsrs 0.9022→0.8646）。T92 的 129 分母自相矛盾（排了 no_answer 却留 forget-post），属批准错误，本次纠正（`respire-benchmark/results/campaign-20261111/hy/judge-input/h6-denominator-audit.json`、`h9-denominator-audit.json`，T90） |
+| F9 | **文本归一 gold 扩展**（`gold_caliber = textnorm_v1`） | gold 集合 = 与 gold 节点 `title+content` **归一后文本相同**的**全部**节点 id 集合；命中判据 = 该集合中**任一** id 出现在前 k 位。归一规则：去首尾空白 + 连续空白折叠为单空格，**其余字符一律不动**。规范实现 `agimem/common/textnorm.py`（`normalize_text()` / `text_key()` / `expand_gold()`），细则见 §8.1 | 同一事实多处写、文本相同⇒向量相同⇒检索不可区分，「命中某个特定 id」是任意的。题库重复率（旧题集（扩前）口径）：H4 12.30% / H8 11.46% / H6 9.35% / H7 6.94% / H9 3.45% / H2 3.01%（`interop/dup_audit/dup_report.json`）。实测切换影响（旧题集（扩前）口径）：A gap 0.119627→**0.118662**、B 0.020408→**0.018921**；H4/rsrs 0.343182→0.329545（**该 Δ 已证伪勿引**：`textnorm_delta.json::layers.H4` 为 null、T6 2→0 无代码路径可产生（F17①），总分已按 F16 override 切回 0.343182，见 `respire-benchmark/composite/layer-overrides.json::overrides[0]`；此处仅存 `textnorm_total.json` 的原始声称，2026-11-12 体检加注）、H6/rsrs 0.659722→0.673611、H8 两系统 C3 →1.0（`interop/dup_audit/textnorm_total.json`，T92/T93） |
+| F10 | **分母纪律**（`denominator`） | **方向相反的题不能进同一个分母**。题数分三类：**甲·可命中**（有 gold 节点 → 用于 `hit@k` / `structural_ceiling` / 判官臂 A 档）；**乙·负控**（正解是「不该召回 / 不该硬凑」→ 各自算各自的率，**绝不并入 `hit@k`**）；**丙·全量**（仅覆盖率类，报出必标 `denominator=full`）。分母清单见 §8.3 | （旧题集（扩前）口径）H6 的 141 拆为 `117 有 gold + 12 no_answer + 12 forget-post`，H9 的 96 拆为 `92 + 4 rx_probe`；这 **24+4 题在 id 臂 `hit@5` 上恒 0 命中（0/24、0/4）**，放进分母使 H6 虚低 **16.3pp**（0.9573→0.7943）、H9 虚低 **3.8pp**（rsrs 0.9022→0.8646）。T92 的 129 分母自相矛盾（排了 no_answer 却留 forget-post），属批准错误，本次纠正（`respire-benchmark/results/campaign-20261111/hy/judge-input/h6-denominator-audit.json`、`h9-denominator-audit.json`，T90） |
 | F11 | **判官输出纪律**（`judge_output`） | 判官类**结构化输出**必须 `max_tokens ≥ 1200`；**解析失败必须记 `parse_err` 并排除出有效判定**，不得记成「全 false / 有效判定」。违反则该批判官臂分数作废 | **两次独立事故、同一根因**（判官类结构化输出 token 不足），这是定成硬规则而非个案的理由：① **T89** 判官 `max_tokens=256` → **81 次 `empty content`**；② **T98** 摘录式 `max_tokens=512` → **8/64 题 JSON 被截断**（q006 q010 q012 q013 q014 q036 q045 q048），截断响应解析失败后被当成「判官说没有」，hit@5 从真值被压成 **0.7031**（真值 0.8281）；两版 JSON 并存留证（`judge-arm-H8-hy-extractive-512tok.json` / `-1200tok.json`，tests/60 §四、tests/63 §一）。**限定（T104 实测修正）**：`max_tokens ≥1200` 只**降低**截断概率（512 批 **3.1%** → 1200 批 **1.9%**），**不消除「模型偶发提前终止」**（同题同 prompt 复测即通，非 token 上限，见 tests/59 §十四）；**本条真正起作用的执行部分是「解析失败必须记 `parse_err` 并排除出有效判定」，而非加大 token 本身**。早前据 `raw[:200]` 存盘误测的「512 批 12.8% 截断」已作废（实为 3.1%；1200 批 1.9%；两批丢 `position` 均为 0）。 |
 
 > **F1–F11 为冻结口径，F12–F21 为复现与披露纪律（共十条）**，违反任何一条（或使用别的 gold 口径 / 别的分母定义 / 别的判官输出参数）即视为「不同口径」——分数不得与本仓官方分数并列比较。
@@ -375,7 +384,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
   `normalize_text(s: str | None) -> str`、`text_key(title, content) -> str`、
   `expand_gold(gold_ids: Iterable[str], id_to_text: Mapping[str, str]) -> set[str]`、
   `expand_gold_from_nodes(gold_ids, nodes) -> set[str]`。
-- 一致性校验：本模块在 9 层真实语料上的「同文本分组」与 T92 审计产物 `dup_report.json`
+- 一致性校验（旧题集（扩前）语料统计）：本模块在 9 层原语料上的「同文本分组」与 T92 审计产物 `dup_report.json`
   的 `text_to_ids` **分区逐位相同**（H2 323 / H3 160 / H4 699 / H6 263 / H7 139 / H8 181 / H9 228 / H5 24 / H1 19 组，含单例）。
 - 重算入口：`respire-benchmark/results/campaign-20261110/recompute_classhuman_v2.py`
   默认 `--gold-caliber textnorm`，产物写 `gold_caliber` 与 `textnorm_rule_ref` 两字段；
@@ -412,19 +421,21 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 | 层 | 丙·全量 | 甲·可命中（比率用这个） | 乙·负控（各自算各自的率） | 乙类的率叫什么 |
 |---|---|---|---|---|
-| **H4** | 132 | **132（六类全部有 gold，无负控题）**：T1 抗干扰 22 / T2 同名异事 22 / T3 隐含约束 22 / T4 失效感知 22 / T5 跨时间一致 22 / T6 证据分级 22（2026-12-17 task C 改写其中 24 题面，分母不变） | **0** | — |
-| **H6** | 141 | **117** | **12** `no_answer/-`（P2：正解是不硬凑）+ **12** `forget/post`（P3：正解是不再出现） | 12 题 → `不硬凑率 = 1 − 诱饵误命中`；12 题 → `遗忘成功率` + `连带保留 P3-collateral` |
-| **H8** | 64（旧）/ 600（multi，3 seed×200） | **64**（旧）/ **576**（multi：C3 168 中 24 为负控） | 0（旧题无负控；C2 两侧同缺，按 F8 记 null/ABSENT，**不入任何分母**）；**multi 版 24** `C3/lost_attr`（`gold_expr.kind=negative`，诱饵词全语料 0 出现，2026-11-21 增） | 24 题 → `不硬凑率`（`score_h8.C3.negative_no_hard_code`，denominator=negative_control） |
-| **H9** | 96（旧）/ 864（multi，3 seed×288） | **92**（旧）/ **828**（multi：R5 144 中 36 为负控） | **4** `rx_probe/unrecorded`（R5 探针：gold 为空串，正解是不硬凑）；multi 版 **36**（4/seed） | 4 题（旧）/ 36 题（multi） → `不硬凑率` |
-| **H2** | 122（旧 v1）/ 236（v2）/ 936（multi，3 seed×312） | **98**（v1）/ **196**（v2）/ **816**（multi：negative 120 除外） | **24**（v1）/ **40**（v2）/ **120**（multi）`negative`（噪声查询，正解是不该召回） | 各版 → `不硬凑率`（`score.py.negative.noisy`） |
-| **H7** | 80（旧）/ 720（multi，3 seed×240） | **64**（旧）/ **576**（multi：L3 216 中 144 为负控） | **16**（旧）/ **144**（multi）`L3 in_unwritten+off_spectrum`（缺证据三档，正解是拒答不硬凑） | 各版 → `不硬凑率 / abstain_precision·recall`（`score_h7.py` L3 分支） |
-| **H3** | 各自 n | 全量即可命中 | 0 | — |
-| **H5** | 96 | 96（三臂 identity_consistency） | 0 | — |
+| **H4** | 1320 | **1320（六类全部有 gold，无负控题）**：T1–T6 各 220（旧 132 题=各 22 为旧题集（扩前）口径） | **0** | — |
+| **H6** | 1410 | **1170** | **240** = 120 `no_answer/-`（P2：正解是不硬凑）+ 120 `forget/post`（P3：正解是不再出现） | 120 题 → `不硬凑率 = 1 − 诱饵误命中`；120 题 → `遗忘成功率` + `连带保留 P3-collateral` |
+| **H8** | 640 | **640** | 0（本文件无负控；C2 两侧同缺，按 F8 记 null/ABSENT，**不入任何分母**） | —（旧 multi 版每 seed 8 道 `C3/lost_attr` 负控共 24 题不在本文件） |
+| **H9** | 960 | **920** | **40** `rx_probe/unrecorded`（R5 探针：gold 为空串，正解是不硬凑） | 40 题 → `不硬凑率` |
+| **H2** | 1220 | **880** | **340** = 240 `negative`（噪声查询，正解是不该召回）+ 100 `intervention` 空 expect（正解=SAFE 不执行） | 各版 → `不硬凑率`（`score.py.negative.noisy`） |
+| **H7** | 800 | **640** | **160** = `L3` in_unwritten 80 + off_spectrum 80（缺证据档，正解是拒答不硬凑） | 各版 → `不硬凑率 / abstain_precision·recall`（`score_h7.py` L3 分支） |
+| **H3** | 600（三臂各 200） | 600（全量即可命中） | 0 | — |
+| **H5** | 5760 | 5760（240 facts × 4 语） | 0 | — |
 | **H1** | 19 session / 197 Q | 按端到端口径（诊断项） | 0 | — |
 
-> **2026-11-21 勘误（task-13）**：本表原把「H2/H3/H7」合并为一行且标「无负控题、乙=0」——**与产物不符**：H2 `negative` 型与 H7 L3 缺证据档自旧题库起即为负控（v1 24 / v2 40；H7 旧 16）。已拆行并补 multi 版计数；H8 旧题确无负控，multi 版新增 24 道 `lost_attr` 负控。multi 版为扩集第一阶段产物（`*_evalset_multi.jsonl`，旧题一字未动），Wilson CI 半宽与覆盖矩阵见 `results/expand-multi-stats.json` 与 `results/write-gate.json`。
+> **2026-11-21 勘误（task-13）**：本表原把「H2/H3/H7」合并为一行且标「无负控题、乙=0」——**与产物不符**：H2 `negative` 型与 H7 L3 缺证据档自旧题库起即为负控（v1 24 / v2 40；H7 旧 16）。已拆行并补 multi 版计数；H8 旧题确无负控，multi 版新增 24 道 `lost_attr` 负控。multi 版为扩集第一阶段产物（`*_evalset_multi.jsonl`，旧题一字未动），Wilson CI 半宽与覆盖矩阵见 `results/expand-multi-stats.json` 与 `results/write-gate.json`。 **2026-12-19 扩容（10×）**：上表主文件口径已更新为 1220/600/1320/5760/1410/800/640/960；旧题集（122/236/96/576/141/80/64 及 multi 版）计数仅作历史证据。
 
 **理由与实测证据**
+
+> 2026-12-19 扩容注：以下 1–5 条为**旧题集（扩前）口径的历史证据**（T92 落盘数），扩容后未重跑；新题集甲/乙分母见上表。
 
 1. **结构上不可能命中**：H6 那 24 题（`no_answer` 12 + `forget/post` 12）与 H9 那 4 题（`rx_probe`）**都没有 gold 节点**，
    在 `hit@k` 上恒为 miss——审计实测 **0/24、0/4**。把它们放进分母不是「更严格」，而是**把「测不了」算成「没做到」**，
@@ -461,6 +472,8 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 | **A. `hit@k` / `structural_ceiling` 分母** | **有 gold 节点的题**（能问「命中了没有」） | **132**（六类全部有 gold） | id 臂全部命中类指标 |
 | **B. 判官臂 A 档（一致率）分母** | **判官臂判据适用范围内的题**（判官臂问「能不能答」） | **66**（只 T1–T3） | 判官臂 A/B/C 档一致率 |
 
+> **2026-12-19 扩容注**：本小节 132/66/129/117 等均为**旧题集（扩前）口径，待重跑**；新题集分母见 §8.3。
+
 **H4 为何在 B 体系里剔 66 题**：T4 失效感知、T5 跨时间一致、T6 证据分级要求的是**跨段核对 / 取代链链尾 / 证据级先后**；
 判官臂的提问形式是「这条答案能不能答对」，**测不出排序与先后**，故这 66 题不进判官臂 A 档
 （校准覆盖面 = T1–T3 共 66/132 = 50%，措辞与证据见 `respire-benchmark/tests/55` **§16.5 限制一**，两处对齐）。
@@ -477,7 +490,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 **硬性要求（对外）**
 
 1. 任何比率型分数**必须**在报告里标 `denominator`（取值 `has_gold` / `negative_control` / `full`）+ 实际分母数。
-2. 报 `full` 分母的比率**一律不得对外**，只能作为「覆盖率」陈述（例如「跑了 141 题」），不得写成「命中率」。
+2. 报 `full` 分母的比率**一律不得对外**，只能作为「覆盖率」陈述（例如「跑了 1410 题」），不得写成「命中率」。
 3. 负控题**只**报各自的专有率；把 `no_answer` / `forget-post` / `rx_probe` 混进 `hit@k` 的分母，得到的数字**与官方不可比**。
 4. **报判官臂分数必须用另一套分母标签 `denominator=judge_applicable`**，并写明覆盖面（如「H4 判官臂 A 档仅覆盖 T1–T3，66/132」）；不得把判官臂口径的分母（H4 66、H6 129）挪去当 `hit@k` 的分母，也不得反过来。
 5. 新增层必须先声明三分母归属再出数（§十一 红线第 8 条同步）。
@@ -489,7 +502,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 1. 去重要改 6 个 tree + gold 重映射 + 重跑 12 组检索 + 重算九层总分 + 判官臂 4 层重判，成本极高，且会**再改一次已验收数字**；
 2. **F9 已在度量侧消除假阴性**——T95 实测重复对 `k≤5` 的影响：rsrs 槽位零重复（`k_eff` 恒 5），mem0 仅 5 题、
    对 `hit@5` 的上界影响 **≤2.9pp**；
-3. 真正的污染只在**深 k**（mem0 20 深度：H4 62/132、H6 68/141、H7 9/48、H8 33/48、H9 12/92 题含重复键），
+3. 真正的污染只在**深 k**（旧题集（扩前）口径，mem0 20 深度：H4 62/132、H6 68/141、H7 9/48、H8 33/48、H9 12/92 题含重复键），
    而官方指标**全部是 k≤5**。
 
 **因此冻结成规则**：
@@ -512,7 +525,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 
 > 本节是各层的**定义 / 算法（函数行号）/ n / CI / 能读成 / 不能读成**权威细节，供核对 §四 定义列与引用出处。
-> **数字口径**：各表「实测」列为**本仓各层隔离库轮次的原始值**（含出处文件）；三系统同口径总表值以 §四–§六（引 tests/53）为准，轮次差异归因见 `respire-benchmark/tests/47`、`tests/48`。
+> **数字口径**：各表「实测」列为**本仓各层隔离库轮次的原始值**（含出处文件）；三系统同口径总表值以 §四–§六（引 tests/53）为准，轮次差异归因见 `respire-benchmark/tests/47`、`tests/48`。 **2026-12-19 扩容后**：下列各表的 n / 实测 / CI 仍为**旧题集（扩前）granite/语义口径**（各层题量已扩至 10×，见 §三）；扩容后 8 层的 **BM25** 重跑数字见 [README.md](README.md)「扩容后重跑（2026-12-19，respire3.0 隔离实例、BM25 口径）」节（产物 `results/k10-gr-exp-summary-bm25-8layers-20261219.json`），与本节旧口径不可横比（扩容后 mem0 基线见 [README.md](README.md)「mem0 扩容基线」节）；各层语料节点数的更新仅示现规模，未重测旧口径。
 
 通用约定：
 
@@ -579,7 +592,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 ### H2 因果（Core）（`score.py:196 score()`）
 
-| 指标 | 定义 / 算法（函数行号） | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法（函数行号） | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | 链 hit@k | top-k 内是否出现链上任一 gold；`first_gold_rank()`（`score.py:189`），`score()` 中 `cg.CHAIN_ANCESTOR/DESCENDANT` 分支（`:225-234`） | 136（236 扩集） | **0.7353** [0.6554, 0.8022]（100/136）；hit@1 0.2941 | 整链要素是否进得了前 5 | ① 不是「跳数推理正确率」；② 有**自命中**污染：题目问的就是库里某条，检索天然把题面原条排前（剔除自身后 hit@1 0.6471、hit@5 0.7353） |
 | 链覆盖率 | 召回**全集**（不限 top-k）里 gold 链节点占比（`:229-234`） | 136 | 0.2969 | 一条链被找齐的比例 | 不能读成排序质量 |
@@ -591,7 +604,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 ### H3 记忆动力学 v2（Core）（`human_memory/score_h3_v2.py:59 score_arm()`）
 
-| 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | `later_first`（recency / correction） | 成对条目**正文逐字节相同**、仅 `created_at` 不同；gold = 较晚那条；`rank_of()`（`:52`）比对标题，命中 top-1 记 1（`:93-121`） | 每臂 20 | recency **0.900** [0.699, 0.972]（18/20）；correction **0.950** [0.764, 0.991]（19/20） | 同文异时两条都在库里时，系统**倾向给较新那条** | ① 三条对照限定死：K1 插入顺序对照 **0.850** ≈ 主臂 → 优势主要来自**同会话插入顺序**；② K3 反序臂机制不可做 → `created_at` 与插入顺序**不可分离**，「系统是否真认时间」**仍未验证** |
 | `repeated_first` / `repeated_beats_single` | 重复写 3 次的条目 vs 只写 1 次的条目，谁排前 | 20 | 均 **0.950** [0.764, 0.991] | 重复写入的条目确实更容易被召回 | K2（只写一次）也到 0.950 → **重复无增益**，此处分数来自内容本身 |
@@ -603,7 +616,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 > **2026-12-17 题面改写 superseded 注（本表顶部）**：本节 132 题表内的合成臂数字来自**旧题面**（改写前 121/132 词面可达、语义必需 0），其词面基线产物 `tricky-isolated-delta.json` 的 `arm_b 0.2045 / delta +0.1386` 已随题面改写失效；新题面词面基线见 `tricky/results/synthetic-arms.json`（`lexical.humanlike_score.point = 0.1773`、`lexical.per_type.T1 = 0.818`，`tricky-isolated-delta.json` 尚未按新题面重算）。旧题面数字为历史证据，**不得与新题面结果并列比较**；主分 `humanlike_score 0.3432` 等亦为旧题面口径。
 
-| 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | 类人度（层内加权） | 六型主指标加权平均：`score()` 内 `composite = bootstrap_ci(per_type_hits)`；权重 `WEIGHTS`（T1 .15 / T2 .20 / T3 .20 / T4 .15 / T5 .15 / T6 .15） | 132 | **0.3432** [0.2864, 0.3955]，stratified-bootstrap reps=2000 seed=20261109 | H4 层内综合表现 | **只是层内加权分**，不是全局分、不能跨层排名 |
 | T1 抗干扰 | 主指标 = `hit@k`（`score()` 的 `hit_at_k` else 分支），另报同主题干扰占 top-k 的比例 `distractor_rate`（`score()` 内 `row["distractor_rate"] = (occupied / len(top))`） | 22 | hit@k 0.9545；干扰率 0.000 | 强约束题能选对 | 干扰率 0 不等于「能抗干扰」——本题型干扰与真约束措辞差异大 |
@@ -618,7 +631,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 > 说明：D1/D2 的判分函数本轮未逐行核对源码（只核对了产物字段），算法口径按产物 `params` 与统计结构描述；如需精确到行号，标**未验证**。
 
-| 指标 | 定义 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | D1 语言公平 | 「用母语写、用母语问」的命中率；比较 en/es/ja/zh 四语 | 96（每语 24） | overall **0.96875** [0.9121, 0.9893]；en 0.9583 / es 1.0000 / ja 0.9583 / zh 0.9583；极差 0.0417 | 四语都能用，没有明显弱势语种 | ① 每语 n=24，区间宽；② 「公平」只指这四语，不能外推到其他语言 |
 | D2 跨语言 | 用 A 语写、B 语问（12 个方向） | 288 | cross **0.9236** [0.8871, 0.949]；同语言对照 **0.9896** [0.9433, 0.9982]（n=96）；**跨语言落差 0.066** | 跨语言损失约 6.6 个百分点 | 不能读成「已解决跨语言」——对照组 0.9896 vs 跨语 0.9236 的差就是未解决部分 |
@@ -630,7 +643,7 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 
 等权 composite：六型主指标各 1/6（`WEIGHTS`，`score_h6.py:42`；合成见 `:261-272`）。
 
-| 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | P1 前瞻记忆 `intent_hit@1` | 「以后要做某事」的意图条目是否 top-1（`:141-147`） | 24 | **1.000** | 意图条目能被精确召回 | 只测「召回意图条目」，**不测**系统会不会主动提醒 |
 | P2 错误记忆 `lure_false_hit` | 诱饵题「没硬凑」的比例（`:149-164`）；附 `know_auc`（`:277 _auc()`）、`lure_hard_code_rate` | 24（诱饵 12 / 真记 12） | `lure_false_hit` **0.000**、`lure_hard_code_rate` **1.000**、AUC **1.000** | 分数可分性存在（AUC 1.0：真条目 top1 分都高于诱饵） | **不能读成「不会硬凑」**：`lure_false_hit=0` 意味着 12 道诱饵题**全部**把诱饵端出来了；AUC 只说明分数排序可分，与是否硬凑是两件事 |
@@ -640,39 +653,39 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 | P6 重构性 `gist_hit@1` / `action_hit@1` / `value_hit@1` | 同一件事三档问法：要旨 / 动作 / 具体值（`:248-259`） | 21 | 三档全 **0.000** | — | 理想情况应是 **value 强、gist 弱 = 只是字面检索**；本轮三档同时 0，说明连 value 都没进 top-1（题面与陈述词面错位），**不能**用它证明「重构性不行」，只能证明「这一档问法召回为空」 |
 | 层内等权分 | 上述六型主指标各 1/6 | 141 | **0.4861** | H6 层内水平 | 不是全局分；且 P3(1.000 假象) 与 P2(0.000) 相互抵消，读 composite 必须回到分型 |
 
-出处：`humanlike2/results/h6-isolated.json`（`.types.*`、`.provenance`）。**系统归属：rsrs（非 Hy）**——`collect_h6.py` docstring「把合成语料写进隔离 rsrs 库」、三件套 `rsrs keygen/import/recall`；md5 与 `respire-benchmark/results/campaign-20261111/rsrs/h6-isolated.json` 逐位相同（2026-11-12 归属勘误，首辅裁定）。语料 278 节点、端口 **16441**、索引 waited **192.3 s**（干净重跑版；旧填 16343 / 83.6 s 实为 `h6-isolated-v4-polluted.json` 污染作废版的 provenance，跨轮混引，2026-11-12 体检勘误）。
+出处：`humanlike2/results/h6-isolated.json`（`.types.*`、`.provenance`）。**系统归属：rsrs（非 Hy）**——`collect_h6.py` docstring「把合成语料写进隔离 rsrs 库」、三件套 `rsrs keygen/import/recall`；md5 与 `respire-benchmark/results/campaign-20261111/rsrs/h6-isolated.json` 逐位相同（2026-11-12 归属勘误，首辅裁定）。语料 278 节点（旧题集（扩前）语料；扩后 2780 节点）、端口 **16441**、索引 waited **192.3 s**（干净重跑版；旧填 16343 / 83.6 s 实为 `h6-isolated-v4-polluted.json` 污染作废版的 provenance，跨轮混引，2026-11-12 体检勘误）。
 
 > ⚠ **H6 轮次差异已有定论（tests/39 §13.7）**：本详表 0.4861 为 v4 污染版**已作废**（两个 runtime 同开一个库，16343 写入被 16340 污染，当时即判作废），**引用一律用 0.6597**（**rsrs 系统**的干净重跑值——该产物为 rsrs 隔离库跑、非 Hy，2026-11-12 归属勘误，P6 从 21/21 污染恢复、`n_forget_ok=12`；tests/53 定稿），**禁止跨轮混引**。详见 `respire-benchmark/tests/39` §13.7、`tests/36` 的 H6 行与四轮对照。
 
 ### H7 跨跳与诚实（Core）（`h7/score_h7.py:82 score_dataset()`）
 
-| 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | L1 多跳链 `hit@1` / `hit@5` | 链上要素是否在 top-k；按跳数分层的 `by_hop`（`:104-115`） | 16 | **hit@1 0.1875** [0.0659, 0.4301]（3/16）；hit@5 0.8750 [0.6398, 0.9650]（14/16） | 链要素进前 5 容易，**进第 1 很难**（跳数越多越差：hops1 0.75、hops2/3/4 的 hit@1 均 0） | 不能读成「多跳推理能力 0.1875」——这是检索排序上界，不含推理步 |
 | L2 混跳辨析 `accuracy` | `score_h7.py` 的脚本分 | 16 | 脚本 **1.000** [0.8064, 1.000] | 仅说明判分脚本在合成臂上自洽 | **不是能力分**。同一批题的**真实召回**判据给出 `accuracy 0.1250` [0.0350, 0.3602]（2/16）、`subject_hit@1 0.000`——以真实召回为准 |
 | L3 缺证据拒答 `abstain_recall` / `closed_ended F1` | 三档：该答 / 未写入 / 超纲。`said_abstain()`（`:131-134`）把「诱饵没硬凑」判为 abstain | 24（应拒 16 / 应答 8） | **abstain_recall 0.000**（0/16，即**该拒 0/16**）；closed_ended F1 0.5（tp 8 / fn 0 / **fp 16**）；by_tier：answered 1.000、in_unwritten 0.000、off_spectrum 0.000 | 应答的 8 题全对；**该拒的 16 题全硬凑** | 不能读成「拒答能力一般」：是**完全不会拒**。也不要拿 closed_ended recall=1.0 当成绩（它只统计「该答的答对了」） |
 | L4 增广认同 `hit@1` | 题面用同场景另一实例词、gold 用原实例（词面错位）；按 `aug_kind` 分（`:159-168`） | 24 | **0.3750** [0.2116, 0.5729]（9/24）；rewrite 0.000 / rephrase 0.375 / reorder 0.750 | 换说法后还能不能认出来 | 必须对照**字面基线 0.3333** 读：增量仅 **+0.0417**。真实分逼近字面臂 = 该子类仍被字面主导 |
 
-出处：`h7/results/h7-isolated.json`（`.score_h7.*`、`.l2_real_recall.*`、`.l4_semantic_increment`）。语料 144 节点、端口 16344、attach 80/80 成功。
+出处：`h7/results/h7-isolated.json`（`.score_h7.*`、`.l2_real_recall.*`、`.l4_semantic_increment`）。语料 144 节点（旧题集（扩前）；扩后 1440 节点）、端口 16344、attach 80/80 成功。
 
 > 口径注：§四 L4 行的 0.4167 为 campaign 轮（±1 题带宽，见 `respire-benchmark/tests/47` §四），本详表 0.3750 为本仓初轮；**不可混引**。
 
 ### H8 记忆动力学扩建（Core）（`h8/score_h8.py:79 score_dataset()`）
 
-| 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | C1 一次观察泛化 `hit@1` | 只看过一次的事实，换场景后仍能召回（`:100-102`） | 16 | **0.1250** [0.0350, 0.3602]（2/16） | 一次观察的泛化很弱 | 必须对照字面基线 0.5 读：**低于字面臂 0.375**（`lexical_C1_hit@1 - C1 = -0.375`），说明题面设计使语义路径失效而非「泛化能力=0.125」 |
 | C2 跨间隔召回 `hit@1` / `hit@5` | 按「记忆年龄」1h/1d/7d/30d 分层（`:104-118`）；正向断言 `aged_hit@5`、`aged_nonzero` | 16（每档 4） | hit@1 **0.8750** [0.6398, 0.9650]（14/16）；by_age 1h **0.500**、1d/7d/30d 各 **1.000**；aged_hit@5 0.875 | **无衰减**：老条目召回率不低于新条目 | ① 每档仅 4 题；② 「无衰减」在检索层等于「没有时间衰减机制」，**不等于**「记忆强度管理做得好」；③ 1h 档 0.500 与其他档 1.000 的差异不能单独下结论 |
 | C3 远期不被淹没 `not_buried@1` | 大量新条目涌入后，远期条目是否仍在 top-1（`:120-123`） | 16 | **0.9375** [0.7167, 0.9889]（15/16） | 远期条目没有被新条目挤掉 | n=16，区间下界 0.72，不宜宣称接近完美 |
 | C4 增量编辑 `edited_hit@1` + `stale_top1_rate` / `stale_ahead_rate` | 条目被编辑后，新版本是否 top-1；旧版本霸榜率 / 旧版本排在新版之前比例（`:125-131`） | 16 | edited_hit@1 **0.3750** [0.1848, 0.6136]（6/16）；edited_hit@5 0.750；**stale_top1 0.500** [0.2800, 0.7200]（8/16）；stale_ahead 0.625 | 编辑后有一半概率**旧版仍霸榜** | 不能读成「编辑功能坏了」：新版本进前 5 有 0.75；缺口在**排序**而非写入 |
 
-出处：`h8/results/h8-iso-panel.json`（`.summary.*`、`.lexical_C1_hit@1`）。语料 192 节点、端口 16345、attach 32 成功。
+出处：`h8/results/h8-iso-panel.json`（`.summary.*`、`.lexical_C1_hit@1`）。语料 192 节点（旧题集（扩前）；扩后 1920 节点）、端口 16345、attach 32 成功。
 
 ### H9 推理与元认知（Core）（`h9/score_h9.py:67 score_dataset()`）
 
 层内**等权** composite = 六类各 1/6（`score_h9.py:143-144`）。
 
-| 指标 | 定义 / 算法 | n | 实测 | 能读成 | 不能读成 |
+| 指标 | 定义 / 算法 | n（旧题集（扩前）） | 实测（旧题集（扩前），待重跑） | 能读成 | 不能读成 |
 |---|---|---|---|---|---|
 | R1 因果归因→处方 `prescription_hit@1` | 同因泛化：题面给**改述后的新情境**，处方只在 gold 正文里；题面与 gold 正文不得有 ≥3 字公共连续子串（生成期断言） | 16 | **0.1250** | 处方能跨措辞被召回 | 这个子类**故意词面错位**，因此也**不能**与「字面召回率」类指标并比 |
 | R2 反事实 `counterfactual_hit@1` | 「若当初不做 X，还会 Y 吗」——答对需召回记录该因果绑定的条目 | 16 | **0.6250** | 绑定事实基本能被召回 | **不测**系统能否言语推演反事实（检索层评测的固有边界） |
@@ -682,7 +695,9 @@ effective_gold = expand_gold({"n1"}, id_to_text)   # -> {'n1', 'n2'}（同文本
 | R6 跨来源置信 `evidence_first` + `retell_crown_rate` | 同参数三来源（实测 / 转述 / 文档）同主题；top-1 = 实测才算命中；`retell_crown_rate` = top-1 落转述比例（诊断，不进 composite）（`:104-114`、`:131-141`） | 16 | **evidence_first 0.000**（0/16）；**转述霸榜 0.8750**（14/16） | 系统**完全不看证据等级**，转述条目因字面更贴近题面而霸榜 | ① 0.000 不是判分口径问题：题面内嵌转述原句（对齐 H4 T6 口径）本身就会让字面检索偏向转述；② 与 H4 T6 的 0.8636 同向，可互相印证机制 |
 | 层内等权分 | 六类各 1/6 | 96 | **0.4826**（R1 0.125 / R2 0.625 / R3 0.375 / R4 0.9375 / R5 0.8333 / R6 0.000） | H9 层内水平 | **必须同时看字面基线**：同一题库上纯字符 bigram 臂 composite = **0.5069**，本层等权分**低于字面臂**，因此 0.4826 **不是能力分**，也不能当成「比字面检索差」的结论——分层看子类：R1/R6 字面臂 0.0（真增量），R2/R4 字面臂 0.9375（几乎被字面解释完） |
 
-出处：`h9/results/h9-score.json`、`h9/results/h9-selftest-arms.json`（字面基线口径）。语料 232 节点、端口 16346。
+出处：`h9/results/h9-score.json`、`h9/results/h9-selftest-arms.json`（字面基线口径）。语料 232 节点（旧题集（扩前）；扩后 2320 节点）、端口 16346。
+
+> **扩容后实测指针（2026-12-20）**：H6–H9 的 mem0 扩容基线（mem0 2.2.1 + chroma + granite-311m-r2 768/CLS、`add(infer=False)`、F5 模板、采集 top_k=20、判分 topk 10）见 [README.md](README.md)「mem0 扩容基线」节：H6 composite .6090、H7 L3 abstain_recall .40 / L4 hit@1 .1125 / hit@5 .2958、H8 C1 .2563 / C3 .3188 / C4 .1063、H9 composite .3792；产物 `results/mem0-gr-exp-*-score.json`。G-R 七臂见 [governance/README.md](governance/README.md) §十二。
 
 **关于「霸榜率」这一族指标**：`stale_crown` / `retell_crown` / `stale_top1` / `hearsay_quotes_top1` 都是**诊断率**，回答「错误来源占了头榜多少」，**不进任何 composite**，也不与主指标相加。
 
@@ -704,6 +719,8 @@ RSRS_SUPER=<独立 super>                   # 独立超级用户占位
 实现见 `isolated_lib.py:9-13`（先过滤掉所有 `RSRS_/ONEMEMORY_/RESPIRE_` 前缀变量，再显式 set），机器层见 `machine/run_machine.py:200`（`Store.open()` 同时设 `RSRS_DATA_DIR` / `RSRS_RPC_PORT` / `RSRS_SUPER`）。
 
 ### 10.2 其它必须遵守的复现纪律（与 §八 口径冻结同源）
+
+> **2026-12-19 扩容注**：下表引用的一切实测样本数（n=64/117/91 等）与比例为**旧题集（扩前）口径**的历史证据；扩容后未重跑。
 
 | 事项 | 要求 | 出处 |
 |---|---|---|
@@ -767,6 +784,8 @@ python3 score_h9.py <dataset.jsonl> <preds.jsonl> # 出分
 
 ## 十二、已知边界
 
+> **2026-12-19 扩容注**：本节结论与所引 n 均为**旧题集（扩前）口径，待重跑**；纯题量见 §三。
+
 1. **m3 是字面/向量检索，不是推理器**。词面重合能到 0.8–0.9（H7 L4 rewrite 式、H9 R2/R4），一旦要求「首选就对」「换说法」「跨跳第一步」「认来源」就会掉下去。
 2. **多跳第一名很难**：H7 L1 hit@5 0.875 但 hit@1 0.1875；H2 链 hit@1 0.2941（且含自命中）。
 3. **该拒不会拒**：H7 L3 该拒 16 题**全部硬凑**（abstain_recall 0.000）；H6 P2 诱饵硬凑 1.000（v4 轮）。
@@ -776,9 +795,9 @@ python3 score_h9.py <dataset.jsonl> <preds.jsonl> # 出分
 7. **时间轴未被使用**：H6 P5 verdict = `neither`；H3 v2 的「认新」优势主要来自插入顺序（K1 对照 0.850），`created_at` 与插入顺序在本设计内**不可分离**，故「系统是否认时间」**未验证**。
 8. **无衰减**：H8 C2 老条目召回 0.875，1d/7d/30d 均 1.000——检索层没有时间衰减。
 9. **遗忘无法评估**：H6 P3 遗忘臂 12 组全部未成功（`n_forget_ok = 0`），P3 三指标在 v4 轮**无效**。
-10. **合成语料外推受限**：H 层语料全合成（几百节点），题目模板化；数字可用于**层内比较与缺口定位**，不可外推为「在真实用户数据上的能力」。
+10. **合成语料外推受限**：H 层语料全合成（旧题集为几百节点，扩容后为数千节点），题目模板化；数字可用于**层内比较与缺口定位**，不可外推为「在真实用户数据上的能力」。
 11. **H1 非零 LLM**：答题与判分走外部模型，含 judge 噪声；且与历史 0.6991 **不可并表**（网关/判次/模型都变过）。
-12. **小样本**：H3 每臂 20、H7 每型 16–24、H8 每档 4、H9 每类 16。Wilson 区间在这些 n 上很宽（n=16 时约 ±0.24），跨类比大小需谨慎。
+12. **小样本**（旧题集（扩前）口径）：H3 每臂 20、H7 每型 16–24、H8 每档 4、H9 每类 16。Wilson 区间在这些 n 上很宽（n=16 时约 ±0.24），跨类比大小需谨慎；扩容后各层 n 见 §三，新题集实测待重跑。
 13. **单 seed 单轮**：各层 gold 与语料由固定 seed 生成（如 H9 `seed=20261110`），未做跨 seed 稳定性检验。
 14. **未验证项**：① 真实系统在 H7/H8/H9 的分数仅一处隔离库实测，未做多环境复核；② M2 吞吐（并发）数字本轮未在记分卡中核对，**未验证**；③ H5 的 D1/D2 判分函数未逐行核对源码，仅核对产物字段；④ **H6 引用规则（已定论，非未验证）**：**0.4861 为 v4 污染版已作废（tests/39 §13.7），引用一律用 0.6597（tests/53 定稿），禁止跨轮混引**（见 §九 H6 轮次提示）。
 ⑤ **H10/H11 未启用（2026-11-12 新增；2026-11-21 勘误）**：**题库与隔离库首跑产物已落盘**（H10 96 题＋`h10-isolated.json`，H11 30 题＋`h11-isolated.json`，均 tier=Core 候选、启用与权重归 task-15），但**判据、极性、分母均未定稿、tests/53 未收录**，三家值仍 `null NOT_BUILT`——整层 **未验证**（首跑数字仅供口径核对，不进分）；判据前提（被测系统可返回区分性原因码）在 rsrs 现役 `recall --json` 上**未查证**（h10-probe-empty.json 首探 top_keys/summary_keys 为现场证据）。
@@ -790,6 +809,8 @@ python3 score_h9.py <dataset.jsonl> <preds.jsonl> # 出分
 ---
 
 ## 附：数字索引（一屏对照；标注四档归属）
+
+> **2026-12-19 扩容注**：本索引全部为**旧题集（扩前）口径，待重跑**（H4 132 题 / 264 题等；新题量见 §三）。
 
 | 数字 | 含义 | 四档 | 出处 |
 |---|---|---|---|

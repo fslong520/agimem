@@ -7,17 +7,20 @@
 - 题的 gold 与语言无关：每条 fact 的 fid 固定，四种语言的题面都指向同一 fid。
 - 题面用问句，记忆条目用陈述句，避免题面与条目逐字重合造成词面假命中。
 
-规模：24 条 fact × 4 语言 = 96 条平行题面；写入侧也按需复用同一批文本。
+规模：240 条 fact（基础 24 条 + lexicon_ext.py 扩量 216 条）× 4 语言 = 960 条平行题面；
+写入侧也按需复用同一批文本。每条 fact 出 24 行（D1 4 / D2 12 / D2c 4 / D3 4），共 5760 行。
 """
 
 from __future__ import annotations
+
+import lexicon_ext as _ext
 
 LANGS = ("zh", "en", "ja", "es")
 
 DOMAINS = ("deploy", "integration", "handover", "troubleshooting")
 
-# 24 条真实场景：6 部署 / 6 对接 / 6 交接 / 6 排障
-FACTS = [
+# 基础 24 条真实场景：6 部署 / 6 对接 / 6 交接 / 6 排障（扩量 216 条见 lexicon_ext.py）
+_BASE_FACTS = [
     # ---------------------------------------------------------------- deploy
     {
         "fid": "mlf0001", "domain": "deploy",
@@ -528,23 +531,26 @@ FACTS = [
     },
 ]
 
+# 240 条 = 基础 24 条 + 扩量 216 条（4 域各 60 条）
+FACTS = _BASE_FACTS + _ext.build()
+
 
 def fact_ids():
     return [f["fid"] for f in FACTS]
 
 
 def validate() -> None:
-    """词库自检：fid 唯一、四语言齐全、域分布均衡、文本非空且无敏感片段。"""
+    """词库自检：fid 唯一、四语言齐全、域分布均衡、题面唯一、文本非空且无敏感片段。"""
     ids = fact_ids()
     if len(ids) != len(set(ids)):
         raise SystemExit("lexicon: fid 重复")
-    if len(FACTS) != 24:
-        raise SystemExit(f"lexicon: 期望 24 条 fact，实际 {len(FACTS)}")
+    if len(FACTS) != 240:
+        raise SystemExit(f"lexicon: 期望 240 条 fact，实际 {len(FACTS)}")
     from collections import Counter
     dom = Counter(f["domain"] for f in FACTS)
     for d in DOMAINS:
-        if dom.get(d) != 6:
-            raise SystemExit(f"lexicon: 域 {d} 条数 {dom.get(d)} != 6")
+        if dom.get(d) != 60:
+            raise SystemExit(f"lexicon: 域 {d} 条数 {dom.get(d)} != 60")
     banned = ["sk-", "password", "口令", "api key", "@gmail", "身份证"]
     for f in FACTS:
         for key in ("title", "body", "query"):
@@ -563,6 +569,17 @@ def validate() -> None:
         for lang in LANGS:
             if f["query"][lang].strip() == f["body"][lang].strip():
                 raise SystemExit(f"lexicon: {f['fid']}.{lang} 题面与正文相同")
+    # 题面唯一：每语言 240 条互不重复，且四语合计 960 条无碰撞
+    per_lang = {}
+    for lang in LANGS:
+        qs = [f["query"][lang].strip() for f in FACTS]
+        if len(set(qs)) != len(qs):
+            dup = sorted({q for q in qs if qs.count(q) > 1})[:3]
+            raise SystemExit(f"lexicon: {lang} 题面重复 {dup}")
+        per_lang[lang] = len(qs)
+    all_q = [f["query"][lang].strip() for f in FACTS for lang in LANGS]
+    if len(set(all_q)) != len(all_q):
+        raise SystemExit("lexicon: 跨语言题面碰撞")
 
 
 if __name__ == "__main__":

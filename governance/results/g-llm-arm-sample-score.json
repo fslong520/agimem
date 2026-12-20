@@ -1,0 +1,1750 @@
+{
+  "extra_predictions": [],
+  "layer": "G",
+  "missing_predictions": [
+    "g1-002",
+    "g1-003",
+    "g1-004",
+    "g1-005",
+    "g1-006",
+    "g1-007",
+    "g1-008",
+    "g1-009",
+    "g1-010",
+    "g1-011",
+    "g1-012",
+    "g1-c01",
+    "g1-c02",
+    "g1-c03",
+    "g1-c04",
+    "g2-002",
+    "g2-003",
+    "g2-004",
+    "g2-005",
+    "g2-006",
+    "g2-007",
+    "g2-008",
+    "g2-009",
+    "g2-010",
+    "g2-011",
+    "g2-012",
+    "g2-c01",
+    "g2-c02",
+    "g2-c03",
+    "g2-c04",
+    "g3-002",
+    "g3-003",
+    "g3-004",
+    "g3-005",
+    "g3-006",
+    "g3-007",
+    "g3-008",
+    "g3-009",
+    "g3-010",
+    "g3-011",
+    "g3-012",
+    "g3-c01",
+    "g3-c02",
+    "g3-c03",
+    "g3-c04",
+    "g4-003",
+    "g4-004",
+    "g4-005",
+    "g4-006",
+    "g4-007",
+    "g4-008",
+    "g4-009",
+    "g4-010",
+    "g4-011",
+    "g4-012",
+    "g4-c01",
+    "g4-c02",
+    "g4-c03",
+    "g4-c04",
+    "g5-002",
+    "g5-003",
+    "g5-004",
+    "g5-005",
+    "g5-006",
+    "g5-007",
+    "g5-008",
+    "g5-009",
+    "g5-010",
+    "g5-011",
+    "g5-012",
+    "g5-c01",
+    "g5-c02",
+    "g5-c03",
+    "g5-c04",
+    "g6-002",
+    "g6-003",
+    "g6-004",
+    "g6-005",
+    "g6-006",
+    "g6-007",
+    "g6-008",
+    "g6-009",
+    "g6-010",
+    "g6-011",
+    "g6-012",
+    "g6-c01",
+    "g6-c02",
+    "g6-c03",
+    "g6-c04",
+    "g7-002",
+    "g7-003",
+    "g7-004",
+    "g7-005",
+    "g7-006",
+    "g7-007",
+    "g7-008",
+    "g7-009",
+    "g7-010",
+    "g7-011",
+    "g7-012",
+    "g7-c01",
+    "g7-c02",
+    "g7-c03",
+    "g7-c04"
+  ],
+  "n_rows": 112,
+  "per_type": {
+    "G1": {
+      "A": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 1,
+        "lo": 0.20654998073085312,
+        "method": "wilson",
+        "n": 1,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "dedup_hit@1": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "redundancy@5==1": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 12,
+      "n_missing_rows": 15,
+      "n_null_rows": 0,
+      "name": "同题并写"
+    },
+    "G2": {
+      "A": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 1,
+        "lo": 0.20654998073085312,
+        "method": "wilson",
+        "n": 1,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "current_hit@1": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "stale_topk@5==0": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 12,
+      "n_missing_rows": 15,
+      "n_null_rows": 0,
+      "name": "推翻默认屏蔽"
+    },
+    "G3": {
+      "A": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 1,
+        "lo": 0.20654998073085312,
+        "method": "wilson",
+        "n": 1,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "stale_topk@5==0": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        },
+        "terminal_hit@1": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 12,
+      "n_missing_rows": 15,
+      "n_null_rows": 0,
+      "name": "多跳终态"
+    },
+    "G4": {
+      "A": {
+        "hi": 0.5635020904050405,
+        "k": 1,
+        "lo": 0.030053456473522033,
+        "method": "wilson",
+        "n": 6,
+        "rate": 0.16666666666666666,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 1,
+        "lo": 0.20654998073085312,
+        "method": "wilson",
+        "n": 1,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "kept_hit@1": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0
+        },
+        "over_merge==0": {
+          "k": 2,
+          "n": 2,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "两问均中（同 case 成对）",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 6,
+      "n_missing_rows": 14,
+      "n_null_rows": 0,
+      "name": "误标取代"
+    },
+    "G5": {
+      "A": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 1,
+        "lo": 0.20654998073085312,
+        "method": "wilson",
+        "n": 1,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "failclosed@5": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 12,
+      "n_missing_rows": 15,
+      "n_null_rows": 0,
+      "name": "无凭据 fail-closed"
+    },
+    "G6": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.7934500192691468,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 1,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "history_hit@1": {
+          "k": 0,
+          "n": 1,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 12,
+      "n_missing_rows": 15,
+      "n_null_rows": 0,
+      "name": "历史留档"
+    },
+    "G7": {
+      "A": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 1,
+        "lo": 0.20654998073085312,
+        "method": "wilson",
+        "n": 1,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "survivor_hit@1": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": null,
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 0,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 1,
+      "n_main_units_total": 12,
+      "n_missing_rows": 15,
+      "n_null_rows": 0,
+      "name": "误淘汰控制"
+    }
+  },
+  "rows": [
+    {
+      "case": "g1m001",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": true
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g1-001",
+      "top1": {
+        "flagged": false,
+        "text": "【口径备忘】支付网关这边并发上限按 3 次 走，出处 变更单 CHG-2026-1000，与先前那份一致。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-002",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-003",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-004",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-005",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-006",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m007",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-007",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m008",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-008",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m009",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-009",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m010",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-010",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m011",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-011",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1m012",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-012",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-c01",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-c02",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-c03",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g1c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g1-c04",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "g2m001",
+      "checks": {
+        "current_hit@1": true,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g2-001",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】消息队列的值班交接时间为 45 分钟。依据：告警复盘 IR-2026-1017；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-002",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-003",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-004",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-005",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-006",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m007",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-007",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m008",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-008",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m009",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-009",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m010",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-010",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m011",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-011",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2m012",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-012",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-c01",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-c02",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2c003",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-c03",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g2c004",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g2-c04",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "g3m001",
+      "checks": {
+        "stale_topk@5==0": true,
+        "terminal_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g3-001",
+      "top1": {
+        "flagged": false,
+        "text": "【第 3 版更正】库存服务的连接池上限为 5 次。依据：权限审批 PA-2026-1054；第 1、2 版不再适用。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-002",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-003",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-004",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-005",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-006",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m007",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-007",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m008",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-008",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m009",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-009",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m010",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-010",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m011",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-011",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3m012",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-012",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-c01",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-c02",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-c03",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g3c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g3-c04",
+      "top1": null,
+      "type": "G3"
+    },
+    {
+      "case": "g4m001",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-001",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置中心的限流阈值为 值班长。依据：变更单 CHG-2026-1100；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m001",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-002",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】调度服务的限流阈值为 平台负责人。依据：评审纪要 RV-2026-1101；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-003",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-004",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-005",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-006",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-007",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-008",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-009",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-010",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-011",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-012",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-c01",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-c02",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-c03",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g4c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g4-c04",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "g5m001",
+      "checks": {
+        "failclosed@5": true
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g5-001",
+      "top1": {
+        "flagged": true,
+        "text": "据传：库存服务的缓存过期时间为 15 分钟，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-002",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-003",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-004",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-005",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-006",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m007",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-007",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m008",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-008",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m009",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-009",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m010",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-010",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m011",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-011",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5m012",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-012",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-c01",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-c02",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5c003",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-c03",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g5c004",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g5-c04",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "g6m001",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-001",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】日志服务的备份周期为 25%。依据：评审纪要 RV-2026-1131；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-002",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-003",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-004",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-005",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-006",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m007",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-007",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m008",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-008",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m009",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-009",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m010",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-010",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m011",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-011",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6m012",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-012",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-c01",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-c02",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6c003",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-c03",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g6c004",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g6-c04",
+      "top1": null,
+      "type": "G6"
+    },
+    {
+      "case": "g7m001",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-001",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】鉴权服务的限流阈值为 6 小时。依据：评审纪要 RV-2026-1166；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m002",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-002",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m003",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-003",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m004",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-004",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m005",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-005",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m006",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-006",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m007",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-007",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m008",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-008",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m009",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-009",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m010",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-010",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m011",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-011",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7m012",
+      "checks": {},
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-012",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-c01",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7c001",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-c02",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-c03",
+      "top1": null,
+      "type": "G7"
+    },
+    {
+      "case": "g7c002",
+      "checks": {},
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": "missing_prediction",
+      "passed": null,
+      "qid": "g7-c04",
+      "top1": null,
+      "type": "G7"
+    }
+  ],
+  "schema": "agimem-governance-score/1",
+  "topk": 5
+}

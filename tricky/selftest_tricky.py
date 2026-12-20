@@ -2,7 +2,7 @@
 """selftest_tricky.py — H4 刁钻工作场景：生成 → gold 复算 → 判分 全链路自洽。
 
 不接真实 LLM、不动真库。做四件事：
-  1) score_tricky.py --verify-only：证明 132 题 gold 可从节点字段机械复算；
+  1) score_tricky.py --verify-only：证明主集（默认 1320 题）gold 可从节点字段机械复算；
   2) 造合成 recall 臂（fixtures/）：perfect（全对）/ adversarial（专挑该骗人的记录）/
      hand（人肉可核的小样本）；
   3) 造一条**确定性词面检索臂**（bigram 重叠 top-k，零 LLM）当「合成臂」对照，
@@ -115,10 +115,22 @@ def build_fixtures(tree: Dict[str, Any], questions: List[Dict[str, Any]],
         adversarial.append({"qid": q["qid"], "query": q["query"], "hits": bad})
 
     # 词面臂：对所有题跑确定性 bigram 检索（合成臂，非真库）
+    # 预计算节点 bigram 集合（与 lexical_hits 同公式），避免 1320×7480 重复剖词。
     nodes = list(by_id.values())
+    prepared = [(n["id"], bigrams(n["title"] + "\n" + n["content"])) for n in nodes]
     for q in questions:
+        qb = bigrams(q["query"])
+        qlen = len(qb)
+        scored = []
+        for nid, nb in prepared:
+            inter = len(qb & nb)
+            if inter == 0:
+                continue
+            sim = inter / math.sqrt(qlen * len(nb))
+            scored.append((sim, nid))
+        scored.sort(key=lambda x: (-x[0], x[1]))
         lexical.append({"qid": q["qid"], "query": q["query"],
-                        "hits": lexical_hits(q["query"], nodes, k=5)})
+                        "hits": [{"id": nid, "score": round(sim, 6)} for sim, nid in scored[:5]]})
 
     # hand：人肉可核的 6 条（每类 1 条），期望值在 main() 里断言
     hand = []
@@ -135,6 +147,23 @@ def build_fixtures(tree: Dict[str, Any], questions: List[Dict[str, Any]],
         print(f"  fixture 写出 fixtures/{name}.jsonl: {len(rows)} 行")
 
 
+_AXIS_CACHE: Dict[Any, Any] = {}
+_ORIG_CLASSIFY = lb.classify
+
+
+def _cached_classify(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
+                     k: int = lb.DEFAULT_K, overlap_max: float = lb.OVERLAP_MAX) -> Dict[str, Any]:
+    """同一 (dataset, tree, k, overlap_max) 的确定性词面分类只算一次（结果逐位相同）。"""
+    key = (id(dataset), id(tree), k, overlap_max)
+    if key not in _AXIS_CACHE:
+        _AXIS_CACHE[key] = _ORIG_CLASSIFY(dataset, tree, k=k, overlap_max=overlap_max)
+    return _AXIS_CACHE[key]
+
+
+# score_tricky 通过 lb 模块名调用 classify，替换为带缓存的同实现
+lb.classify = _cached_classify
+
+
 def run_score(predictions: str, tree: Dict[str, Any], dataset: List[Dict[str, Any]],
               extra: List[str] = ()) -> Dict[str, Any]:
     preds = st.index_predictions(predictions)
@@ -142,7 +171,7 @@ def run_score(predictions: str, tree: Dict[str, Any], dataset: List[Dict[str, An
 
 
 def main() -> int:
-    # 缺省 = 旧 132 题集；传 --dataset/--tree/--no-gen-verify 可跑 v2 切片（T26）。
+    # 缺省 = 默认主集；传 --dataset/--tree/--no-gen-verify 可跑 v2/multi 冻结切片。
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=DATASET)
     ap.add_argument("--tree", default=TREE)
@@ -166,9 +195,13 @@ def main() -> int:
 
     print("== 2) 题量与六类分布 ==")
     check("总题量 >= 120", len(dataset) >= 120, True)
+    per_type_counts = {t: sum(1 for q in dataset if q["type"] == t) for t in tg.ALL_TYPES}
     for t in tg.ALL_TYPES:
-        n = sum(1 for q in dataset if q["type"] == t)
-        check(f"{t} {tg.TYPE_NAMES[t]} >= 20", n >= 20, True)
+        check(f"{t} {tg.TYPE_NAMES[t]} >= 20", per_type_counts[t] >= 20, True)
+    check("六类题量相等", len(set(per_type_counts.values())), 1)
+    if os.path.abspath(args.dataset) == os.path.abspath(DATASET):
+        check("默认主集题量 >= 1320", len(dataset) >= 1320, True)
+    per_type_n = per_type_counts[tg.T1_INTERFERENCE]
     whitelist = set()
     with open(args.tree, encoding="utf-8") as f:
         whitelist = set(json.load(f)["scenario_whitelist"])
@@ -248,7 +281,7 @@ def main() -> int:
     check("semantic_axis 存在", isinstance(sa, dict), True)
     check("分类自洽（同 classify 重算 qids）", sa["semantic_required_qids"], ax["semantic_required_qids"])
     check("语义必需子集题数 = 每类前 N 题", sa["subset"]["n"],
-          min(gt.SEMANTIC_PER_TYPE, 22) * len(tg.ALL_TYPES))
+          min(gt.SEMANTIC_PER_TYPE, per_type_n) * len(tg.ALL_TYPES))
     check("题面-gold bigram 重合 < overlap_max（semantic_required 守门）",
           all(p["gold_overlap"] <= ax["params"]["overlap_max"] for p in ax["per_question"]
               if p["category"] == "semantic_required"), True)

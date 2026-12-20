@@ -107,7 +107,8 @@ def title_uuid_map(st: Any, tree: Dict[str, Any]) -> Dict[str, str]:
     标题含 id 时按尾注解析；否则按树里 title 精确匹配（同名多条时按节点序取首个，
     与 import 序一致；完全同文重复条目本就是语料既有结构，见 task-48 报告）。
     """
-    p = il.run(["rsrs", "list", "--limit", "300", "--json"], st.env, timeout=300, check=False)
+    limit = max(300, len(tree["nodes"]) + 100)
+    p = il.run(["rsrs", "list", "--limit", str(limit), "--json"], st.env, timeout=300, check=False)
     d = il.parse_env(p.stdout) or {}
     by_title: Dict[str, str] = {}
     for e in (d.get("details") or []):
@@ -243,7 +244,7 @@ def run_collect(args: argparse.Namespace) -> int:
         stats["created_at_probe"] = ca
         print(f"[collect_h6] created_at 落库探针: {ca['n_match']}/{ca['n']} match ok={ca['ok']}")
 
-        # 3b) P3 全量 forget（T28 缺陷二：12 组全部真调 forget）
+        # 3b) P3 全量 forget（T28 缺陷二：全部 P3 组真调 forget）
         # 流程：pre recall → forget 目标（真 UUID）→ post recall → 邻居 A/C show/recall
         forget_res = run_forget_all(st, dataset, tree)
         stats["forget"] = forget_res
@@ -272,7 +273,7 @@ def run_collect(args: argparse.Namespace) -> int:
                     nid = f"ext{unmapped:04d}"
                 hits.append({"id": nid, "score": h.get("score")})
             preds.append({"qid": q["qid"], "query": q["query"], "hits": hits})
-            if (i + 1) % 24 == 0:
+            if (i + 1) % 100 == 0:
                 print(f"[collect_h6] recall {i + 1}/{len(dataset)} "
                       f"({round(time.time() - t2, 1)}s)")
         stats["recall"] = {"n": len(preds), "unmapped": unmapped,
@@ -379,12 +380,12 @@ def run_collect(args: argparse.Namespace) -> int:
 
 def run_forget_all(st: Any, dataset: List[Dict[str, Any]],
                    tree: Dict[str, Any]) -> Dict[str, Any]:
-    """T28 缺陷二：12 组 P3 全部真调 forget。
+    """T28 缺陷二：全部 P3 组真调 forget。
 
     每组：pre recall（同题面）→ forget 目标（真 UUID）→ post recall（同题面）
     → 邻居 A/C 各 show 一次（确认不误删）。
     pre/post 题面相同，所以 post 的 recall 结果就是「遗忘后」状态；
-    正式 144 题 recall 在 forget 之后统一跑，post 题自然反映遗忘后。
+    正式全量题 recall 在 forget 之后统一跑，post 题自然反映遗忘后。
     """
     id_map = title_uuid_map(st, tree)
     p3_qs = [q for q in dataset if q["type"] == "P3"]

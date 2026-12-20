@@ -183,8 +183,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=5)
     ap.add_argument("--out", default=os.path.join(OUT_DIR, "tricky-isolated-predictions.jsonl"))
     ap.add_argument("--stats", default=os.path.join(OUT_DIR, "tricky-isolated-stats.json"))
-    ap.add_argument("--tree", default=TREE, help="缺省 data/tricky_tree.json（748 节点）")
-    ap.add_argument("--dataset", default=DATASET, help="缺省 dataset/tricky_evalset.jsonl（132 题）")
+    ap.add_argument("--tree", default=TREE, help="缺省 data/tricky_tree.json（默认主集树）")
+    ap.add_argument("--dataset", default=DATASET, help="缺省 dataset/tricky_evalset.jsonl（默认主集题集）")
     args = ap.parse_args()
 
     tree = load_json(args.tree)

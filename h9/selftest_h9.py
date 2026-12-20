@@ -3,8 +3,8 @@
 
 不接真实 LLM、不动真库。做八件事：
   1) gen_h9.py --verify：确定性重生成字节一致（seed 证明）；
-  2) score_h9.py --verify-only：96 题 gold 可从节点字段机械复算；
-  3) 分类计数：R1–R6 各 16，总 96；
+  2) score_h9.py --verify-only：960 题 gold 可从节点字段机械复算；
+  3) 分类计数：R1–R6 各 160，总 960；qid/题面唯一；
   4) 铁律三道独立复核：题面 ∈ 白名单场景、含标志词、不命中禁题材词；
   5) R1/R4 题面不复述正文断言 + 负样本（故意造复述必须被拦）；
   6) R5 未记属性「确未写入」：attr_b 在全部 title+content 里 0 次出现；
@@ -149,8 +149,10 @@ def main() -> int:
     for q in dataset:
         counts[q["type"]] = counts.get(q["type"], 0) + 1
     for t in hg.TYPES:
-        check(f"{t} 题量", counts.get(t, 0), 16)
-    check("总题量", len(dataset), 96)
+        check(f"{t} 题量", counts.get(t, 0), 160)
+    check("总题量", len(dataset), 960)
+    check("qid 唯一数", len({q["qid"] for q in dataset}), len(dataset))
+    check("题面唯一数", len({q["query"] for q in dataset}), len(dataset))
 
     # 4) 铁律三道独立复核
     print("\n[4] 铁律三道独立复核")
@@ -199,8 +201,8 @@ def main() -> int:
              and q["gold_expr"].get("phase") == "unrecorded"]
     rec = [q for q in dataset if q["type"] == "R5"
            and q["gold_expr"].get("phase") == "recorded"]
-    check("未记探针题量", len(unrec), 4)
-    check("已记探针题量", len(rec), 4)
+    check("未记探针题量", len(unrec), 40)
+    check("已记探针题量", len(rec), 40)
     present = [q["qid"] for q in unrec if q["gold_expr"]["attr"] in corpus]
     check("未记属性在语料中出现次数", len(present), 0)
 

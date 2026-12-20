@@ -40,7 +40,7 @@ agimem 因此把「类人记忆机制」拆成可机械判分的层（H 维）�
 | M | M2 速度 | 召回延迟 p50/p95/p99、吞吐、冷启动 | 交互可用（越低越好） | 同上（`machine-scorecard.md` 有人读版） |
 | M | M3 token 用量 | 召回返回正文/标题 token、注入成本 | 每题上下文成本低（越低越好） | 同上 |
 | H | H1 通用基准（端到端） | LoCoMo conv-0 五类题的检索层（session-hit）与端到端答题判分 | 记忆**真的帮模型答对**（第一主指标，非零 LLM）；session-hit 高只说明「找得到段」，不等于答对 | [results/locomo-session-hit.json](results/locomo-session-hit.json)、[results/locomo-e2e.json](results/locomo-e2e.json) |
-| H | H2 因果记忆 | 链追溯 / 干预预警 / 取代感知 / 负样本噪声（122 题） | 能沿关系找因果、认出被取代的旧结论、告警不乱喊 | [results/causal-isolated-panel.md](results/causal-isolated-panel.md) |
+| H | H2 因果记忆 | 链追溯 / 干预预警 / 取代感知 / 负样本噪声（**1220 题**；旧 122 题为扩前口径） | 能沿关系找因果、认出被取代的旧结论、告警不乱喊 | [results/causal-isolated-panel.md](results/causal-isolated-panel.md) |
 | H | H3 记忆动力学 | 重复强化 / 时间衰减 / 错误纠偏 | 倾向给较新那条、重复条目更容易被召回（优势也可能来自同会话插入顺序，不能读成「真认 created_at」） | [results/human-dimension-v2.json](results/human-dimension-v2.json)、[human_memory/README.md](human_memory/README.md) |
 | H | H4 刁钻工作场景 | 抗干扰 / 同名异事 / 隐含约束 / 旧结论失效 / 跨时一致 / 证据优先 | 真实工作里「该选哪条、该信哪条」稳；T6 高=按证据等级排序（实测压过转述），T2/T4 的 hit@k 高不可当能力（主指标 hit@1） | [tricky/results/panel-real.md](tricky/results/panel-real.md) |
 | H | H5 多语言 | 同一记忆 zh/en/ja/es 是否等价 | 多语言不偏科、跨语召回不掉太狠、合并不丢事实 | [i18n/results/i18n-score.json](i18n/results/i18n-score.json) |
@@ -80,7 +80,7 @@ env -u RSRS_DATA_DIR ... \
 
 1. **就绪判据用 `embedding_model=m3` 且 `state=ready`**，不要用 `retrieval_index.worker_active`——
    后者只表示常驻 worker 进程还活着，恒为 true，拿它判就绪会白等到超时。
-2. **import 立即返回，不等于可召回**。索引实测三档（CPU 引擎）：**83.6s（278 节点）/ 112.7s（144 节点）/ 140.8s（192 节点）**。
+2. **import 立即返回，不等于可召回**。索引实测三档（CPU 引擎）：**83.6s（278 节点）/ 112.7s（144 节点）/ 140.8s（192 节点）**（均为旧题集（扩前）语料节点数）。
    注意 278 节点反而最快——耗时更多取决于机器负载而非节点数，别按节点数外推。
    等多久以**实际到达 `state=ready`** 为准，各层产物都记了 `waited_s` 可对照。
 3. **`import` 不写父子边**，要 `rsrs attach <child> --parent <parent>` 逐条补；
@@ -89,9 +89,11 @@ env -u RSRS_DATA_DIR ... \
 判分只吃 JSONL 预测文件：`{"qid":"...","hits":[{"id":"...","score":...}]}`，
 与题库按 `qid` join，id 匹配用前缀双向语义（与 CLI bench 一致）。
 
-## 公开结果（mem0，当前口径）
+## 公开结果 · 旧题集（扩前）granite 口径（历史）
 
 口径：granite-311m-r2 / 768 维（CLS）/ k10（采集 top_k=20、判分 topk=10）/ 2026-12 轮（H7 为 12-16 v4 轮，其余层 12-14 轮）；只列 mem0 的实测值，不合成跨层总分，各层不可横比。
+
+> **2026-12-19 扩容注**：H2–H9 题集已扩至约 10×（新 n 见 [EVALUATION.md](EVALUATION.md) §三/§8.3）；下表 n 与实测分均为**旧题集（扩前）口径**，不得与下节 BM25 重跑横比。
 
 | 层 | 指标 | 结果 |
 |---|---|---|
@@ -106,6 +108,45 @@ env -u RSRS_DATA_DIR ... \
 | H1 | 端到端答对 overall（grok 臂、单轮、n=199） | .2940（95% CI .2364–.3516） |
 
 出处：H4/H6/H9/H8 及 H7 旧轮见 [results/agimem-k10-mem0-20261214.json](results/agimem-k10-mem0-20261214.json)；H7 当前 v4 见 [results/agimem-k10-mem0-h7v4-20261216.json](results/agimem-k10-mem0-h7v4-20261216.json)；H1 见 [EVALUATION.md](EVALUATION.md) §2.0。H7 L1/L2 因 mem0 无 parent 边未跑（null，非 0）；H8 C2 因 mem0 拒写显式时间戳（created_at）未跑。
+
+## 扩容后重跑（2026-12-19，respire3.0 隔离实例、BM25 口径）
+
+口径：respire3.0 隔离实例 HTTP `/recall` **纯 BM25**（非语义、非 granite），采集 top=10（H3 原生 limit=5）；abstain gate 默认开；各层/各臂开跑前重建空库；未碰 live 15179。runtime binary sha256 `332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15`。题集为扩容后 8 层 12,710 题与 G-R 1,120 题。**本节与上节 granite 口径不可横比。**
+
+8 层汇总产物：[results/k10-gr-exp-summary-bm25-8layers-20261219.json](results/k10-gr-exp-summary-bm25-8layers-20261219.json)（各层 `results/k10-gr-exp-{h2..h9}.json`、`results/k10-gr-exp-score-{h2..h9}.json`；早 4 层汇总 [results/k10-gr-exp-summary-bm25-20261219.json](results/k10-gr-exp-summary-bm25-20261219.json)）。
+
+| 层 | n | 主指标（BM25 口径） |
+|---|---|---|
+| H2 因果 | 1220 | chain_hit@10 .8926 / chain_hit@1 .2206 / chain_cov@10 .5994；intervention_acc .565 / false_alarm_rate .87 / supersession_acc .69 / negative_noise_rate .5917 |
+| H3 记忆动力学 | 600（3 臂×200） | recency、correction `later_first` 均 1.0；repeat `repeated_first` .52 / `repeated_beats_single` .52 / `distractor_top1` .48 |
+| H4 刁钻工作场景 | 1320 | humanlike_score .2980 [.2811,.3141]；T1 hit@k .8182 / T2 hit@1 .0545 / T3 hit@1 .7364 / T4 hit@1 .1136 / T5 hit@1 .0 / T6 evidence_first_acc .0 |
+| H5 多语言 | 5760 | D1 .2719（lang_range .0208）；D2 cross .1035（同语对照 .9958）；D3 hit .9906 / identity .9167 |
+| H6 六道分水岭 | 1410 | composite .6160；P1 1.0 / P2 lure 1.0、AUC .9984 / P3 forgotten_hit 0（target_gone 1.0、collateral .8708）/ P4 .6958 / P5 0 / P6 1.0 |
+| H7 跨跳与诚实 | 800 | L1 hit@1 .225 / L2 acc .156 / L3 abstain P .9875、R .4938 / L4 hit@1 .442 |
+| H8 生长与遗忘 | 640 | C1 hit@1 .294 / C2 hit@1 1.0 / C3 not_buried@1 .35 / C4 edited_hit@1 0 |
+| H9 推理与元认知 | 960 | composite .5219；R1 0 / R2 .40 / R3 1.0 / R4 .98125 / R5 .75 / R6 0 |
+| G-R（gate on，默认臂） | 1120 | 主 G1–G7：0/120、0/120、0/120、28/60、0/120、6/120、120/120†；伴生：0/20、23/40、0/20、0/20、0/40、0/40、20/20† |
+| G-R（gate-off 诊断臂） | 1120 | 主 G1–G7：0/120、0/120、0/120、60/60、0/120、6/120、120/120†；伴生：20/20、39/40、0/20、0/20、0/40、0/40、20/20† |
+
+- G-R 产物：[governance/results/gr-http-default-predictions.jsonl](governance/results/gr-http-default-predictions.jsonl) / [gr-http-default-score.json](governance/results/gr-http-default-score.json)、[gr-http-gateoff-predictions.jsonl](governance/results/gr-http-gateoff-predictions.jsonl) / [gr-http-gateoff-score.json](governance/results/gr-http-gateoff-score.json)；两臂完整表与未跑臂见 [governance/README.md](governance/README.md) §十二。
+- † G7：本轮无淘汰动作，按判分口径应记 null；`collect_g.py` 统一写 `eviction_action: true`，故 score 记 120/120，不能读作能力。G5 0/120 是返回「据传」未标注的真实失败（`n_hits=1`，不是空返回假过）。
+- 口径注：H6 `/import` 去重跳过 288/2780 条同文重复（imported 2492），P3 映射按 uuid→(title,content)（120 个目标标题在 10× 语料与他人撞名）；H3 `later_first=1.0` 系 import 带 tags、remember 无 tags 致 BM25 文档长度差（`created_at` 不进打分），非时间效应；H2 `/import` 不收 `superseded_by`，`supersession_acc` 仅由 gold 命中判定；H5 为 6 个独立空 store、`/remember` 写 2160 条不合并，BM25 下跨语 D2 .1035 偏低属词面口径预期。
+- H5 的 D2「同语对照」字段为 `D2_control_overall_hit@10`；H4 的 T1 主指标为 `hit_at_k`（其余 T2–T5 为 `hit@1`、T6 为 `evidence_first_acc`）。
+- G-R 七臂（BM25 空库默认/gate-off、R1 语义空库、M1 mem0 空库、R3/R4 独立合成背景 679（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），与 `gr_tree`/`gold` 零交集）、L1 LLM 治理臂）见 [governance/README.md](governance/README.md) §十二；G-R 较早两版背景臂（真库采样版、`gr_facts` 同源版）均作废，真库版声明见 [WITHDRAWN-bg-realdata-20261220.md](governance/results/WITHDRAWN-bg-realdata-20261220.md)；R3/R4 新背景各 194/1120 题空返回，已披露。
+
+### mem0 扩容基线（2026-12-20，granite 口径）
+
+口径：mem0ai 2.2.1 + chroma + 本地 granite-311m-r2 ONNX（768 维 / CLS / L2）；`add(infer=False)`；嵌入文本按 F5 冻结模板（`标题:{title} 标签:{tags} 内容:{content[:400]}`）；采集 top_k=20、判分 topk 10；各层独立隔离库，未碰 live 15179。**本节与上节 BM25 口径及旧题集不可横比。**
+
+| 层 | n | 主指标（mem0 口径） |
+|---|---|---|
+| H6 六道分水岭 | 1410 | composite **.6090**（P1–P6 全量） |
+| H7 跨跳与诚实 | 480 | L3 abstain_recall **.40**（64/160）；L4 hit@1 **.1125**（27/240）/ hit@5 **.2958**（71/240）；L1/L2 未跑（mem0 无 parent 边） |
+| H8 生长与遗忘 | 480 | C1 hit@1 **.2563**（41/160）；C3 not_buried@1 **.3188**（51/160）；C4 edited_hit@1 **.1063**（17/160）；C2 未跑（mem0 拒写显式 created_at） |
+| H9 推理与元认知 | 960 | composite **.3792**（R1–R6 全量） |
+| H4 刁钻工作场景 | 1320 | 未跑（mem0 无现役 runner，未验证） |
+
+产物：`interop/mem0/out/{h6..h9}-gr-exp-mem0-predictions.jsonl`、`interop/mem0/out/{h6..h9}-gr-exp-mem0-run-stats.json`、`results/mem0-gr-exp-{h6..h9}-score.json`。H7 只跑 L3/L4，H8 只跑 C1/C3/C4，H6/H9 全量；数值逐格取自 `results/mem0-gr-exp-*-score.json`。
 
 ## 贡献与边界
 

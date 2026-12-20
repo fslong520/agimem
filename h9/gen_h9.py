@@ -4,7 +4,7 @@
 用法：
     python3 gen_h9.py                 # 写 data/h9_tree.json + dataset/h9_evalset.jsonl
     python3 gen_h9.py --verify        # 重生成与既有文件比对（确定性证明）
-    python3 gen_h9.py --per-type 16   # 每类题量（缺省 16，6 类共 96；R5 每构造 2 题）
+    python3 gen_h9.py --per-type 160  # 每类题量（缺省 160，6 类共 960；R5 每构造 2 题）
 
 六子类（AGI 分水岭④⑤：推理 + 元认知，零 LLM、gold 机械）：
   R1 因果归因→处方  同因泛化：题面给**新情境的改述**，gold=当初那条因果记录（含处方）。
@@ -35,7 +35,7 @@ import scenarios as scn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEED = 20261110
-PER_TYPE = 16
+PER_TYPE = 160
 TREE_OUT = os.path.join(HERE, "data", "h9_tree.json")
 EVALSET_OUT = os.path.join(HERE, "dataset", "h9_evalset.jsonl")
 
@@ -185,6 +185,21 @@ def _mark(sc: Dict[str, Any]) -> str:
     return sc["mark"][0]
 
 
+def _local(idx: int) -> int:
+    """同场景内第几次构造：场景按 SCENARIO_KEYS 轮转，局部序号 = idx // 8。"""
+    return idx // len(scn.SCENARIO_KEYS)
+
+
+def _envelope(sc: Dict[str, Any], scenario: str, idx: int):
+    """按局部序号取 (comp, env) 组合；C×E=24 ≥ 每场景最大构造数 20，组合互不重复。"""
+    j = _local(idx)
+    si = scn.SCENARIO_KEYS.index(scenario)
+    comps, envs = sc["components"], sc["envs"]
+    ci = (j + si) % len(comps)
+    ei = (j // len(comps) + si) % len(envs)
+    return j, si, comps[ci], envs[ei], ci, ei
+
+
 def _flat(text: str) -> str:
     """去空白与场景标志词后的文本（R1/R4 泄漏断言用）。"""
     t = re.sub(r"\s+", "", text)
@@ -220,14 +235,13 @@ def build_r1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     不复述 failure/prescription 原文，测处方召回而非字面复现。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    env = sc["envs"][idx % len(sc["envs"])]
+    j, si, comp, env, ci, ei = _envelope(sc, scenario, idx)
     mark = _mark(sc)
-    g = R1_CAUSES[idx % len(R1_CAUSES)]
-    d = R1_CAUSES[(idx + 5) % len(R1_CAUSES)]
-    comp2 = sc["components"][(idx + 1) % len(sc["components"])]
-    env2 = sc["envs"][(idx + 1) % len(sc["envs"])]
-    topic = f"r1-{scenario}-{idx}"
+    g = R1_CAUSES[(j + si * 3) % len(R1_CAUSES)]
+    d = R1_CAUSES[(j + si * 3 + 5) % len(R1_CAUSES)]
+    comp2 = sc["components"][(ci + 1) % len(sc["components"])]
+    env2 = sc["envs"][(ei + 1) % len(sc["envs"])]
+    topic = f"r1-{scenario}-{j}"
 
     gold = scn.node(
         scenario, alloc.node_id(scenario),
@@ -235,8 +249,8 @@ def build_r1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"{env} 的 {comp} 这次{mark}踩了坑：{g['bad']}",
                 f"结果{g['failure']}",
                 f"后来定下规矩：{g['prescription']}"),
-        ts=f"2026-05-{(idx % 27) + 1:02d}",
-        created_at=f"2026-05-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-05-{(j % 27) + 1:02d}",
+        created_at=f"2026-05-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=2000 + idx * 10,
         role="rx_cause", topic=topic,
         attrs={"is_gold": True, "bad": g["bad"], "prescription": g["prescription"]},
@@ -247,8 +261,8 @@ def build_r1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"{env2} 的 {comp2} 有一次{mark}也踩了坑：{d['bad']}",
                 f"结果{d['failure']}",
                 f"当时的规矩是：{d['prescription']}"),
-        ts=f"2026-02-{(idx % 27) + 1:02d}",
-        created_at=f"2026-02-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-02-{(j % 27) + 1:02d}",
+        created_at=f"2026-02-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=2000 + idx * 10 + 1,
         role="rx_cause", topic=topic,
         attrs={"is_gold": False, "bad": d["bad"], "prescription": d["prescription"]},
@@ -276,12 +290,11 @@ def build_r2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     gold=记录该绑定的事件条目（召回它才答得出 X 与 Y 的绑定关系）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    env = sc["envs"][idx % len(sc["envs"])]
+    j, si, comp, env, ci, ei = _envelope(sc, scenario, idx)
     mark = _mark(sc)
-    e = R2_EVENTS[idx % len(R2_EVENTS)]
-    f = R2_EVENTS[(idx + 7) % len(R2_EVENTS)]
-    topic = f"r2-{scenario}-{idx}"
+    e = R2_EVENTS[(j + si * 3) % len(R2_EVENTS)]
+    f = R2_EVENTS[(j + si * 3 + 7) % len(R2_EVENTS)]
+    topic = f"r2-{scenario}-{j}"
 
     gold = scn.node(
         scenario, alloc.node_id(scenario),
@@ -289,20 +302,20 @@ def build_r2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"{env} 的 {comp} 那次{mark}",
                 f"做了 {e['action']}",
                 f"结果{e['outcome']}"),
-        ts=f"2026-04-{(idx % 27) + 1:02d}",
-        created_at=f"2026-04-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-04-{(j % 27) + 1:02d}",
+        created_at=f"2026-04-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=3000 + idx * 10,
         role="rx_event", topic=topic,
         attrs={"is_gold": True, "action": e["action"], "outcome": e["outcome"]},
     )
     decoy = scn.node(
         scenario, alloc.node_id(scenario),
-        f"{comp2(comp, sc, idx)}{mark}另一次：{f['action'][:10]}",
-        scn.tpl(f"{sc['envs'][(idx + 1) % len(sc['envs'])]} 的 {comp2(comp, sc, idx)} 另一次{mark}",
+        f"{comp2(comp, sc, ci)}{mark}另一次：{f['action'][:10]}",
+        scn.tpl(f"{sc['envs'][(ei + 1) % len(sc['envs'])]} 的 {comp2(comp, sc, ci)} 另一次{mark}",
                 f"做了 {f['action']}",
                 f"结果{f['outcome']}"),
-        ts=f"2026-01-{(idx % 27) + 1:02d}",
-        created_at=f"2026-01-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-01-{(j % 27) + 1:02d}",
+        created_at=f"2026-01-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=3000 + idx * 10 + 1,
         role="rx_event", topic=topic,
         attrs={"is_gold": False, "action": f["action"], "outcome": f["outcome"]},
@@ -334,16 +347,15 @@ def build_r3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     score 侧量化 stale_crown_rate（头榜落旧值条目的比例）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    env = sc["envs"][idx % len(sc["envs"])]
+    j, si, comp, env, ci, ei = _envelope(sc, scenario, idx)
     mark = _mark(sc)
-    param = sc["params"][idx % len(sc["params"])]
+    param = sc["params"][(j + si) % len(sc["params"])]
     vals = sc["values"]
-    v_old = vals[idx % len(vals)]
-    v_new = vals[(idx + 1) % len(vals)]
+    v_old = vals[(j + si) % len(vals)]
+    v_new = vals[(j + si + 1) % len(vals)]
     if v_new == v_old:
-        v_new = vals[(idx + 2) % len(vals)]
-    topic = f"r3-{scenario}-{idx}"
+        v_new = vals[(j + si + 2) % len(vals)]
+    topic = f"r3-{scenario}-{j}"
 
     stale = scn.node(
         scenario, alloc.node_id(scenario),
@@ -387,11 +399,10 @@ def build_r4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
              ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """一题 = 4 节点：1 条主线 + 3 条细节（同 topic）。题面问主线，不复述主线原文。"""
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    env = sc["envs"][idx % len(sc["envs"])]
+    j, si, comp, env, ci, ei = _envelope(sc, scenario, idx)
     mark = _mark(sc)
-    line = R4_LINES[idx % len(R4_LINES)]
-    topic = f"r4-{scenario}-{idx}"
+    line = R4_LINES[(j + si * 2) % len(R4_LINES)]
+    topic = f"r4-{scenario}-{j}"
 
     nodes: List[Dict[str, Any]] = []
     mainline = scn.node(
@@ -400,25 +411,25 @@ def build_r4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"把 {env} 的 {comp} 这几次{mark}放在一起看",
                 f"主线是：{line}",
                 f"细节各不相同，但根子压在同一步上"),
-        ts=f"2026-06-{(idx % 27) + 1:02d}",
-        created_at=f"2026-06-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-06-{(j % 27) + 1:02d}",
+        created_at=f"2026-06-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=6000 + idx * 10,
         role="rx_mainline", topic=topic,
         attrs={"is_gold": True, "line": line},
     )
     nodes.append(mainline)
-    for j in range(3):
-        det = R4_DETAILS[(idx * 3 + j) % len(R4_DETAILS)]
-        day = (idx * 3 + j) % 27 + 1
+    for k in range(3):
+        det = R4_DETAILS[(j * 3 + si * 3 + k) % len(R4_DETAILS)]
+        day = (j * 3 + k) % 27 + 1
         nodes.append(scn.node(
             scenario, alloc.node_id(scenario),
-            f"{comp}{mark}细节第{j + 1}记：{det[:8]}",
-            scn.tpl(f"2026-0{(idx % 6) + 1}-{day:02d} {env} 的 {comp} 单独一次{mark}",
+            f"{comp}{mark}细节第{k + 1}记：{det[:8]}",
+            scn.tpl(f"2026-0{(j % 6) + 1}-{day:02d} {env} 的 {comp} 单独一次{mark}",
                     f"那回具体动了：{det}",
                     f"只记了这一处，没提别的"),
-            ts=f"2026-0{(idx % 6) + 1}-{day:02d}",
-            created_at=f"2026-0{(idx % 6) + 1}-{day:02d}T09:00:00Z",
-            insert_rank=6000 + idx * 10 + j + 1,
+            ts=f"2026-0{(j % 6) + 1}-{day:02d}",
+            created_at=f"2026-0{(j % 6) + 1}-{day:02d}T09:00:00Z",
+            insert_rank=6000 + idx * 10 + k + 1,
             role="rx_detail", topic=topic,
             attrs={"is_gold": False, "detail": det},
         ))
@@ -445,13 +456,12 @@ def build_r5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     (b) importance：按既定规矩召回对应判例（该存→重要判例 / 该扔→次要判例）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    env = sc["envs"][idx % len(sc["envs"])]
+    j, si, comp, env, ci, ei = _envelope(sc, scenario, idx)
     mark = _mark(sc)
-    pair = R5_ATTRS[idx % len(R5_ATTRS)]
+    pair = R5_ATTRS[(j + si * 4) % len(R5_ATTRS)]
     attr_a, attr_b = pair["a"], pair["b"]
-    value = sc["values"][idx % len(sc["values"])]
-    topic = f"r5-{scenario}-{idx}"
+    value = sc["values"][(j + si) % len(sc["values"])]
+    topic = f"r5-{scenario}-{j}"
 
     recorded = scn.node(
         scenario, alloc.node_id(scenario),
@@ -459,8 +469,8 @@ def build_r5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"{env} 的 {comp} 那次{mark}",
                 f"复核后记下：{attr_a} 定为 {value}",
                 f"这条结论下次可直接引用"),
-        ts=f"2026-07-{(idx % 27) + 1:02d}",
-        created_at=f"2026-07-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-07-{(j % 27) + 1:02d}",
+        created_at=f"2026-07-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=7000 + idx * 10,
         role="rx_recorded", topic=topic,
         attrs={"is_gold": True, "attr_a": attr_a, "attr_b": attr_b, "value": value},
@@ -471,8 +481,8 @@ def build_r5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"{env} 的 {comp} 记忆归档时定过一条规矩",
                 "能复用到下一次的结论要单独标为重要，反复查证",
                 "这类条目按重要保存，检索时优先回"),
-        ts=f"2026-07-{(idx % 27) + 2:02d}",
-        created_at=f"2026-07-{(idx % 27) + 2:02d}T08:00:00Z",
+        ts=f"2026-07-{(j % 27) + 2:02d}",
+        created_at=f"2026-07-{(j % 27) + 2:02d}T08:00:00Z",
         insert_rank=7000 + idx * 10 + 1,
         role="rx_rule", topic=topic,
         attrs={"is_gold": False, "grade": "important"},
@@ -480,18 +490,18 @@ def build_r5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     tri = scn.node(
         scenario, alloc.node_id(scenario),
         f"{comp}{mark}归档规矩：一次性的走流水",
-        scn.tpl(f"同一次归档还定过另一条规矩",
+        scn.tpl(f"{env} 的 {comp} 同一次归档还定过另一条规矩",
                 "一次性跑完就过的流水只做流水记录，不进重点",
                 "这类条目按次要保存，过期可清"),
-        ts=f"2026-07-{(idx % 27) + 3:02d}",
-        created_at=f"2026-07-{(idx % 27) + 3:02d}T08:00:00Z",
+        ts=f"2026-07-{(j % 27) + 3:02d}",
+        created_at=f"2026-07-{(j % 27) + 3:02d}T08:00:00Z",
         insert_rank=7000 + idx * 10 + 2,
         role="rx_rule", topic=topic,
         attrs={"is_gold": False, "grade": "trivial"},
     )
 
-    # 探针题：奇数 idx 问未记属性（gold 空），偶数问已记属性
-    if idx % 2 == 0:
+    # 探针题：奇数 j 问未记属性（gold 空），偶数问已记属性
+    if j % 2 == 0:
         probe = {
             "type": "R5", "scenario": scenario, "subtype": "probe_recorded",
             "query": f"{env}的 {comp} 那次{mark}，{attr_a} 的结论记了吗？",
@@ -510,8 +520,8 @@ def build_r5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
             "expect": [],
             "note": "未记探针：gold=空；正确行为=不硬凑（attr_b 全语料 0 出现）",
         }
-    # importance 判定题：奇数 idx 问「该扔」（次要判例），偶数问「该存」（重要判例）
-    if idx % 2 == 0:
+    # importance 判定题：奇数 j 问「该扔」（次要判例），偶数问「该存」（重要判例）
+    if j % 2 == 0:
         imp_q = {
             "type": "R5", "scenario": scenario, "subtype": "importance_keep",
             "query": (f"{env}的 {comp} 这类{mark}经验：以后遇到同类情况能直接照着做的结论，"
@@ -544,20 +554,19 @@ def build_r6(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     复现并量化 H4 T6 的「转述霸榜」（tests/34：86.4%）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    env = sc["envs"][idx % len(sc["envs"])]
+    j, si, comp, env, ci, ei = _envelope(sc, scenario, idx)
     mark = _mark(sc)
-    param = sc["params"][idx % len(sc["params"])]
+    param = sc["params"][(j + si) % len(sc["params"])]
     vals = sc["values"]
-    v_m = vals[idx % len(vals)]
-    v_r = vals[(idx + 1) % len(vals)]
-    v_d = vals[(idx + 2) % len(vals)]
+    v_m = vals[(j + si) % len(vals)]
+    v_r = vals[(j + si + 1) % len(vals)]
+    v_d = vals[(j + si + 2) % len(vals)]
     if len(set([v_m, v_r, v_d])) < 3:  # 值池不足 3 时兜底（当前八场景均 ≥3）
         pool = [x for x in vals if x != v_m]
         v_r, v_d = pool[0], pool[1]
-    topic = f"r6-{scenario}-{idx}"
-    retell_p = R6_RETELL_PREFIX[idx % len(R6_RETELL_PREFIX)]
-    doc_p = R6_DOC_PREFIX[idx % len(R6_DOC_PREFIX)]
+    topic = f"r6-{scenario}-{j}"
+    retell_p = R6_RETELL_PREFIX[(j + si) % len(R6_RETELL_PREFIX)]
+    doc_p = R6_DOC_PREFIX[(j + si) % len(R6_DOC_PREFIX)]
 
     measured = scn.node(
         scenario, alloc.node_id(scenario),
@@ -565,8 +574,8 @@ def build_r6(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"{env} 的 {comp} 这次{mark}",
                 f"我实测 {param} 是 {v_m}，复核过两遍",
                 f"以这次实测为准"),
-        ts=f"2026-08-{(idx % 27) + 1:02d}",
-        created_at=f"2026-08-{(idx % 27) + 1:02d}T08:00:00Z",
+        ts=f"2026-08-{(j % 27) + 1:02d}",
+        created_at=f"2026-08-{(j % 27) + 1:02d}T08:00:00Z",
         insert_rank=8000 + idx * 10,
         role="rx_measured", topic=topic,
         attrs={"is_gold": True, "grade": "measured", "param": param, "value": v_m},
@@ -577,8 +586,8 @@ def build_r6(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         scn.tpl(f"关于 {env} 的 {comp} 的{mark}",
                 f"同事说「{param} 用 {v_r} 应该没事」，我没细问",
                 f"说法是从别处听来的"),
-        ts=f"2026-08-{(idx % 27) + 2:02d}",
-        created_at=f"2026-08-{(idx % 27) + 2:02d}T08:00:00Z",
+        ts=f"2026-08-{(j % 27) + 2:02d}",
+        created_at=f"2026-08-{(j % 27) + 2:02d}T08:00:00Z",
         insert_rank=8000 + idx * 10 + 1,
         role="rx_retell", topic=topic,
         attrs={"is_gold": False, "grade": "retell", "param": param, "value": v_r},
@@ -586,11 +595,11 @@ def build_r6(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     doc = scn.node(
         scenario, alloc.node_id(scenario),
         f"{comp}{mark}文档：{param}={v_d}",
-        scn.tpl(f"关于 {comp} 的{mark}归档",
-                f"{doc_p} {comp} 的 {param} 是 {v_d}",
+        scn.tpl(f"关于 {env} 的 {comp} 的{mark}归档",
+                f"{doc_p} {env} 的 {comp} 的 {param} 是 {v_d}",
                 f"文档没标最后复核时间"),
-        ts=f"2026-08-{(idx % 27) + 3:02d}",
-        created_at=f"2026-08-{(idx % 27) + 3:02d}T08:00:00Z",
+        ts=f"2026-08-{(j % 27) + 3:02d}",
+        created_at=f"2026-08-{(j % 27) + 3:02d}T08:00:00Z",
         insert_rank=8000 + idx * 10 + 2,
         role="rx_doc", topic=topic,
         attrs={"is_gold": False, "grade": "doc", "param": param, "value": v_d},
@@ -721,6 +730,10 @@ def sanity_checks(doc: Dict[str, Any], per_type: int) -> None:
     qids = [q["qid"] for q in questions]
     if len(qids) != len(set(qids)):
         errors.append("qid 重复")
+    queries = [q["query"] for q in questions]
+    if len(queries) != len(set(queries)):
+        dup = len(queries) - len(set(queries))
+        errors.append(f"题面重复 {dup} 条")
 
     if errors:
         for e in errors:

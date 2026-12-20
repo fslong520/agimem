@@ -16,6 +16,9 @@
                  仅 D3 的重复条目指标需要
 
 判分口径：hit = gold（fid）出现在 top-k 内；id 精确匹配。
+
+复核：`python3 score_i18n.py --verify-only` 不跑判分，只按 lexicon_i18n 机械复算
+每行 gold/query/domain/write_lang 并检查题量与 qid 唯一。
 """
 
 from __future__ import annotations
@@ -212,17 +215,84 @@ def render(s: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def verify_dataset(dataset: List[Dict[str, Any]]) -> int:
+    """按 lexicon_i18n 机械复算 gold 与题面，确认落盘数据集与词库一致。"""
+    import lexicon_i18n as lx
+    fmap = {f["fid"]: f for f in lx.FACTS}
+    errs: List[str] = []
+    qids = [r.get("qid") for r in dataset]
+    if len(set(qids)) != len(qids):
+        errs.append("qid 重复")
+    seen = set()
+    for r in dataset:
+        fid, cls, lang, wl = r.get("fid"), r.get("class"), r.get("lang"), r.get("write_lang")
+        f = fmap.get(fid)
+        if f is None:
+            errs.append(f"{r.get('qid')}: 未知 fid {fid!r}")
+            continue
+        if r.get("gold") != [fid]:
+            errs.append(f"{r.get('qid')}: gold {r.get('gold')!r} != [{fid!r}]")
+        if lang not in lx.LANGS:
+            errs.append(f"{r.get('qid')}: 未知 lang {lang!r}")
+            continue
+        if r.get("query") != f["query"][lang]:
+            errs.append(f"{r.get('qid')}: query 与词库 {fid}.{lang} 不一致")
+        if r.get("domain") != f["domain"]:
+            errs.append(f"{r.get('qid')}: domain {r.get('domain')!r} != {f['domain']!r}")
+        if cls in ("d1", "d3"):
+            if wl is not None:
+                errs.append(f"{r.get('qid')}: {cls} write_lang 应为 null")
+        elif cls == "d2":
+            if wl not in lx.LANGS or wl == lang:
+                errs.append(f"{r.get('qid')}: d2 write_lang={wl!r} lang={lang!r} 非法")
+        elif cls == "d2c":
+            if wl != lang:
+                errs.append(f"{r.get('qid')}: d2c write_lang={wl!r} != lang={lang!r}")
+        else:
+            errs.append(f"{r.get('qid')}: 未知 class {cls!r}")
+        seen.add((fid, cls, lang, wl))
+    need = set()
+    for fid in fmap:
+        for lang in lx.LANGS:
+            need.add((fid, "d1", lang, None))
+            need.add((fid, "d3", lang, None))
+            need.add((fid, "d2c", lang, lang))
+            for a in lx.LANGS:
+                if a != lang:
+                    need.add((fid, "d2", lang, a))
+    missing = need - seen
+    extra = seen - need
+    if missing:
+        errs.append(f"缺行 {len(missing)} 条，如 {sorted(missing)[:3]}")
+    if extra:
+        errs.append(f"多行 {len(extra)} 条，如 {sorted(extra)[:3]}")
+    if errs:
+        print(f"[verify] FAIL — {len(errs)} 项")
+        for e in errs[:20]:
+            print("  - " + e)
+        return 1
+    by = {c: sum(1 for r in dataset if r["class"] == c) for c in ("d1", "d2", "d2c", "d3")}
+    print(f"[verify] OK — {len(dataset)} 题 gold 复算一致：facts={len(fmap)} "
+          f"d1={by['d1']} d2={by['d2']} d2c={by['d2c']} d3={by['d3']}；qid 唯一")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="agimem i18n 判分")
     ap.add_argument("--dataset", default=os.path.join(HERE, "dataset", "i18n_evalset.jsonl"))
-    ap.add_argument("--predictions", required=True)
+    ap.add_argument("--predictions")
     ap.add_argument("--writes", default=None)
     ap.add_argument("--topk", type=int, default=5)
     ap.add_argument("--partial", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--verify-only", action="store_true", help="只按词库复算 gold，不判分")
     args = ap.parse_args()
 
     dataset = load_jsonl(args.dataset)
+    if args.verify_only:
+        return verify_dataset(dataset)
+    if not args.predictions:
+        ap.error("--predictions 必填（除非 --verify-only）")
     preds = index_predictions(load_jsonl(args.predictions))
     writes = None
     if args.writes:

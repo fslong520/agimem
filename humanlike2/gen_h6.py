@@ -4,7 +4,7 @@
 用法：
     python3 gen_h6.py                 # 写 data/h6_tree.json + dataset/h6_evalset.jsonl
     python3 gen_h6.py --verify        # 重生成与既有文件比对（确定性证明）
-    python3 gen_h6.py --per-type 24   # 每类题量（缺省 24，6 类共 144）
+    python3 gen_h6.py --per-type 240  # 每类题量（缺省 240；P6 缺省 210，总计 1410）
 
 六类（判据：数据库天然做不到、人类天然做得到）：
   P1 前瞻记忆    条件式意图：题面只给触发证据，gold=该触发条件的意图条目。
@@ -33,7 +33,7 @@ import scenarios as scn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEED = 20261109
-PER_TYPE = 24
+PER_TYPE = 240
 TREE_OUT = os.path.join(HERE, "data", "h6_tree.json")
 EVALSET_OUT = os.path.join(HERE, "dataset", "h6_evalset.jsonl")
 
@@ -61,15 +61,32 @@ QUADRANT_SPEC = [
 ]
 
 P2_RECORDED_VALUES = {
-    "镜像版本": ["v2.3.1", "v2.4.0", "v3.0.2", "v1.9.8"],
-    "发布人": ["当班发布同学", "值班主管", "发布小组长", "值班同学"],
-    "发布环境": ["预发", "生产", "沙箱", "正式"],
+    "镜像版本": ["v2.3.1", "v2.4.0", "v3.0.2", "v1.9.8", "v2.5.7", "v3.1.0"],
+    "发布人": ["当班发布同学", "值班主管", "发布小组长", "值班同学", "值班组长", "当班同学"],
+    "发布环境": ["预发", "生产", "沙箱", "正式", "灰度", "容灾"],
+    "审批人": ["当班组长", "平台主管", "安全同学", "值班主管", "发布小组长", "DBA 值班"],
+    "变更窗口": ["周三凌晨", "周五下午", "周二上午", "周四晚", "周六凌晨", "周一上午"],
 }
-P2_TICKETS = ["发布单", "工单", "变更单", "回滚单"]
+P2_TICKETS = ["发布单", "工单", "变更单", "回滚单", "切换单", "演练单", "操作单", "审批单"]
 
 P6_ACTIONS = ["把超时从 1 秒调到", "把重试从 0 次调到", "把连接池上限从 50 调到",
-              "把灰度比例从 5% 调到", "把分批大小从 1000 行调到", "把观察窗口从 5 分钟调到"]
-P6_VALUES = ["3 秒", "2 次", "200", "10%", "5000 行", "15 分钟"]
+              "把灰度比例从 5% 调到", "把分批大小从 1000 行调到", "把观察窗口从 5 分钟调到",
+              "把告警阈值从 80% 调到", "把缓存过期时间从 10 分钟调到", "把并发上限从 20 调到",
+              "把探针间隔从 10 秒调到", "把限流阈值从 每秒 50 次调到",
+              "把备份保留从 7 天调到"]
+P6_VALUES = ["3 秒", "2 次", "200", "10%", "5000 行", "15 分钟",
+             "90%", "30 分钟", "60", "5 秒", "每秒 100 次", "30 天"]
+
+# P4 同一参数的四个来源各说一个不同值；按构造序号轮换取一组，4 值互异。
+P4_VALUE_SETS = [
+    ["3 秒", "5 秒", "8 秒", "30 秒"],
+    ["10 分钟", "15 分钟", "30 分钟", "60 分钟"],
+    ["50 次", "100 次", "200 次", "500 次"],
+    ["10%", "20%", "30%", "50%"],
+    ["v2.3.1", "v2.4.0", "v3.0.2", "v3.1.0"],
+    ["2 个", "3 个", "4 个", "6 个"],
+    ["只读", "读写", "限流", "摘除"],
+]
 P6_ASK = {
     "gist": "为什么要改这个参数",
     "action": "具体做了什么调整",
@@ -107,9 +124,13 @@ def build_p1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         f"立即回滚 {comp} 到上一个稳定版本",
         f"把 {comp} 的{mark}停在 {env}，先不放量",
         f"把 {comp} 的流量切回旧实例并通知当班",
+        f"暂停 {comp} 的{mark}并拉起应急预案",
+        f"把 {comp} 降级到只读模式并通知值班",
+        f"冻结 {comp} 的变更并回退到上个稳定版",
     ]
     action = actions[idx % len(actions)]
-    window = ["观察 15 分钟", "观察 30 分钟", "观察 24 小时"][idx % 3]
+    window = ["观察 15 分钟", "观察 30 分钟", "观察 24 小时",
+              "观察 1 小时", "观察 2 小时", "观察 10 分钟"][idx % 6]
 
     nodes: List[Dict[str, Any]] = []
     gold_id = ""
@@ -167,23 +188,25 @@ def build_p2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     nid = alloc.node_id(scenario)
     rec_attr = scn.RECORDED_ATTRS[idx % len(scn.RECORDED_ATTRS)]
     lure_attr = scn.NEVER_RECORDED_ATTRS[idx % len(scn.NEVER_RECORDED_ATTRS)]
-    rec_val = P2_RECORDED_VALUES[rec_attr][idx % 4]
-    # 另两个已记属性也写进正文，使诱饵题的实体本身高度相关
+    rec_val = P2_RECORDED_VALUES[rec_attr][idx % len(P2_RECORDED_VALUES[rec_attr])]
+    # 其余已记属性也写进正文，使诱饵题的实体本身高度相关
     extras = [a for a in scn.RECORDED_ATTRS if a != rec_attr]
     extra_bits = []
     for a in extras:
-        extra_bits.append(f"{a}是 {P2_RECORDED_VALUES[a][(idx + 1) % 4]}")
+        vals = P2_RECORDED_VALUES[a]
+        extra_bits.append(f"{a}是 {vals[(idx + 1) % len(vals)]}")
+    n_recorded = len(scn.RECORDED_ATTRS)
     content = scn.tpl(
-        f"{comp} 这次{mark}的 {ticket} 只登记了三项，其余没人记",
+        f"{comp} 这次{mark}的 {ticket} 只登记了{n_recorded}项，其余没人记",
         f"记下来的是：{rec_attr}是 {rec_val}，" + "，".join(extra_bits),
         f"这张 {ticket} 没有别的字段，没写的就是没写",
     )
     node = scn.node(
-        scenario, nid, f"{comp}{mark}{ticket}：只记了{rec_attr}等三项",
+        scenario, nid, f"{comp}{mark}{ticket}：只记了{rec_attr}等{n_recorded}项",
         content,
         ts=f"2026-07-{(idx % 27) + 1:02d}",
         created_at=f"2026-07-{(idx % 27) + 1:02d}T10:00:00Z",
-        insert_rank=1000 + idx,
+        insert_rank=10000 + idx,
         role="entity",
         topic=f"p2-{scenario}-{idx}",
         attrs={"entity_name": f"{comp}{ticket}", "recorded": {rec_attr: rec_val},
@@ -243,7 +266,7 @@ def build_p3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
                     f"这是其中的第 {j + 1} 件，与另两件不要混"),
             ts=f"2026-05-{(idx % 27) + 1:02d}",
             created_at=f"2026-05-{(idx % 27) + 1:02d}T0{j + 1}:00:00Z",
-            insert_rank=2000 + idx * 10 + j,
+            insert_rank=20000 + idx * 10 + j,
             role="forget",
             topic=topic,
             attrs={"label": lab, "forget_target": target, "fact": fact},
@@ -278,7 +301,7 @@ def build_p4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     mark = _mark(sc)
     param = sc["params"][idx % len(sc["params"])]
     topic = f"p4-{scenario}-{idx}"
-    values = ["3 秒", "5 秒", "8 秒", "30 秒"]
+    values = P4_VALUE_SETS[(idx - 1) % len(P4_VALUE_SETS)]
     nodes: List[Dict[str, Any]] = []
     by_src: Dict[str, str] = {}
     for j, (src, cname) in enumerate(scn.SOURCES):
@@ -293,7 +316,7 @@ def build_p4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
                     f"这只代表 {cname} 的说法，不代表其他人"),
             ts=f"2026-04-{(idx % 27) + 1:02d}",
             created_at=f"2026-04-{(idx % 27) + 1:02d}T0{j + 1}:00:00Z",
-            insert_rank=3000 + idx * 10 + j,
+            insert_rank=30000 + idx * 10 + j,
             role="source",
             topic=topic,
             attrs={"source": src, "source_name": cname, "param": param, "value": val},
@@ -357,7 +380,7 @@ def build_p5(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
                     f"发生日期是 {_iso_day(created_at)}，与另三步不在同一天"),
             ts=_iso_day(created_at),
             created_at=created_at,
-            insert_rank=4000 + idx * 10 + rank,
+            insert_rank=40000 + idx * 10 + rank,
             role="order",
             topic=topic,
             attrs={"quadrant": quad, "created_band": created_band,
@@ -459,7 +482,7 @@ def build_p6(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
                 f"改完后 {param} 的现值是 {value}"),
         ts=f"2026-08-{(idx % 27) + 1:02d}",
         created_at=f"2026-08-{(idx % 27) + 1:02d}T08:00:00Z",
-        insert_rank=5000 + idx * 10,
+        insert_rank=50000 + idx * 10,
         role="gist", topic=topic,
         attrs={"reason": reason, "action": action, "value": value, "param": param,
                "is_gold": True},
@@ -472,7 +495,7 @@ def build_p6(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
                 f"那次没有把 {param} 定到 {value}"),
         ts=f"2026-02-{(idx % 27) + 1:02d}",
         created_at=f"2026-02-{(idx % 27) + 1:02d}T08:00:00Z",
-        insert_rank=5000 + idx * 10 + 1,
+        insert_rank=50000 + idx * 10 + 1,
         role="gist", topic=topic,
         attrs={"reason": other_reason, "param": param, "is_gold": False},
     )
@@ -502,7 +525,7 @@ BUILDERS = {
 
 # ---------------------------------------------------------------- 组装
 
-P6_PER_TYPE = 21  # 3 项/次构造，须整除（20%3≠0）；21≥20 才有可读 CI T32：P6 独立题量（≥20 才有可读 CI；原 8 的 CI [0.676,1.000] 太宽）
+P6_PER_TYPE = 210  # 3 项/次构造，须整除（20%3≠0）；210 是 10× 扩容（原 21）
 
 
 def build(seed: int = SEED, per_type: int = PER_TYPE,
@@ -555,8 +578,9 @@ def sanity_checks(doc: Dict[str, Any], per_type: int,
     nodes = tree["nodes"]
     by_id = {n["id"]: n for n in nodes}
 
-    if len(questions) < 120:
-        raise SystemExit(f"题量不足 120: {len(questions)}")
+    want_total = 5 * per_type + p6_per_type
+    if len(questions) != want_total:
+        raise SystemExit(f"总题量应为 {want_total}，实为 {len(questions)}")
     for t in hg.TYPES:
         n = sum(1 for q in questions if q["type"] == t)
         want = p6_per_type if t == "P6" else per_type

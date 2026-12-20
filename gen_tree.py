@@ -4,6 +4,9 @@
 用法：
     python3 gen_tree.py --seed 20261109 --out data/tree.json [--verify]
 
+默认规模（10× 扩集）：10 个基础主题 × 4 个合成场景前缀 = 40 棵树；
+每树 9 个一级分支再各挂 2 层子节点、强制 3 对取代、噪声查询 240 条。
+
 设计（零 LLM、全确定性；节点必须是 Respire 三段式语义，见 docs/design.md）：
   1. 每棵树按骨架形状确定生成（chain / fork / fan / merge，seed 决定每棵形状）；
   2. 节点正文由「主题词库 × 结构槽位」机械拼装为【前因】【行为】【后果】；
@@ -24,8 +27,14 @@ from typing import Any, Dict, List, Optional
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_SEED = 20261109
-N_TREES = 10
-NODES_PER_TREE = 24
+
+# 合成场景前缀（扩集）：同一基础主题在 4 个通用合成子系统下各生成一棵树，
+# 题面/正文带前缀以保持题面唯一；全为通用合成名，不是真实项目名。
+SCENARIO_PREFIXES = ["核心交易", "会员服务", "订单履约", "清结算"]
+DEFAULT_SCENARIO_VARIANTS = len(SCENARIO_PREFIXES)
+DEFAULT_NOISE_LIMIT = 240
+DEFAULT_SUB_DEPTH = 2
+DEFAULT_SUP_PAIRS = 3
 
 # ---------------------------------------------------------------- 词库（全合成）
 
@@ -293,7 +302,7 @@ TREE_THEMES: Dict[str, Dict[str, Any]] = {
     },
 }
 
-NOISE_TEMPLATES: List[Dict[str, str]] = [
+NOISE_BASE: List[tuple] = [
     ("极地", "极地科考站的太阳能板除冰有哪些办法？"),
     ("粤语", "粤语九声调的辨析教学该怎么做？"),
     ("热泉", "深海热泉管虫的共生机制是什么？"),
@@ -336,6 +345,21 @@ NOISE_TEMPLATES: List[Dict[str, str]] = [
     ("古琴减字", "古琴减字谱如何转成简谱？"),
 ]
 
+# 噪声模板（扩集）：先保留原 40 条顺序，再按 5 个通用问法为每个关键词
+# 各衍 5 条，合计 240 条；query 唯一，keyword 仍与全树正文互斥（build 断言）。
+NOISE_QUERY_VARIANTS = [
+    "{kw}有哪些基础概念需要先弄清？",
+    "{kw}的入门资料应该按什么顺序阅读？",
+    "{kw}常见的术语有哪些容易混淆？",
+    "{kw}的实践案例通常收录在哪些资料里？",
+    "学习{kw}时先掌握哪部分内容比较合适？",
+]
+NOISE_TEMPLATES: List[tuple] = list(NOISE_BASE) + [
+    (kw, tpl.format(kw=kw))
+    for kw, _q in NOISE_BASE
+    for tpl in NOISE_QUERY_VARIANTS
+]
+
 FALSIFY_SIGNALS_CN = ["新结论", "改为", "不再", "无效", "取代", "证伪", "替换", "其实", "没能", "不再适用"]
 
 # 骨架形状：每棵树按 seed 决定；决定链深与子树规模，从而决定可出题量
@@ -346,9 +370,23 @@ def node_text(title: str, pre: str, beh: str, con: str) -> str:
     return f"【前因】{pre}\n【行为】{beh}\n【后果】{con}"
 
 
+def split_tree_key(tree_key: str):
+    """树 key（如 A 或 A1）→ (基础主题 key, 场景前缀)。A1..A4 对应 4 个合成场景。"""
+    if tree_key in TREE_THEMES:
+        return tree_key, ""
+    base = tree_key[0]
+    if base not in TREE_THEMES or len(tree_key) < 2 or not tree_key[1:].isdigit():
+        raise ValueError(f"非法 tree_key: {tree_key}")
+    idx = int(tree_key[1:]) - 1
+    if not (0 <= idx < len(SCENARIO_PREFIXES)):
+        raise ValueError(f"tree_key 场景序号越界: {tree_key}")
+    return base, SCENARIO_PREFIXES[idx]
+
+
 def make_step_node(tree_key: str, idx: int, prev_id: str,
                    step: tuple, rng: random.Random) -> Dict[str, Any]:
     title, pre, beh, con = step
+    base_key, _ = split_tree_key(tree_key)
     nid = f"snt{tree_key}{idx:04d}"
     node: Dict[str, Any] = {
         "id": nid,
@@ -356,7 +394,7 @@ def make_step_node(tree_key: str, idx: int, prev_id: str,
         "tree": tree_key,
         "title": title,
         "content": node_text(title, pre, beh, con),
-        "tags": [TREE_THEMES[tree_key]["chain"], TREE_THEMES[tree_key]["tag"]],
+        "tags": [TREE_THEMES[base_key]["chain"], TREE_THEMES[base_key]["tag"]],
     }
     return node
 
@@ -364,8 +402,18 @@ def make_step_node(tree_key: str, idx: int, prev_id: str,
 def gen_tree(tree_key: str, seed: int, rng: random.Random,
              branch_quota: tuple = (3, 3, 3),
              force_sup: int = 0, sub_depth: int = 0) -> Dict[str, Any]:
-    theme = TREE_THEMES[tree_key]
-    steps = theme["steps"]
+    base_key, prefix = split_tree_key(tree_key)
+    theme = TREE_THEMES[base_key]
+
+    def dtitle(title: str) -> str:
+        return f"{prefix}·{title}" if prefix else title
+
+    def dpre(pre: str) -> str:
+        return f"{prefix}：{pre}" if prefix else pre
+
+    steps = []
+    for title, pre, beh, con in theme["steps"]:
+        steps.append((dtitle(title), dpre(pre), beh, con))
     sibling_pool = list(theme["sibling"])
     fix_pool = list(theme["fix"])
     pitfall_pool = list(theme["pitfall"])
@@ -396,7 +444,7 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
         r = rng.random()
         if r < 0.45:
             key = f"act_{tree_key.lower()}{len(actions) + 1:02d}"
-            desc = st[1] if len(st) > 1 else st[0]
+            desc = f"{(st[1] if len(st) > 1 else st[0])}（{node['title']}）"
             actions[key] = {"desc": desc}
             node["action_key"] = key
             node["outcome"] = "pitfall" if r < 0.22 else "normal"
@@ -433,7 +481,8 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
     rng.shuffle(order)
 
     for bi, (kind, spec) in enumerate(branches):
-        title, pre, beh, con = spec
+        raw_title, raw_pre, beh, con = spec
+        title, pre = dtitle(raw_title), dpre(raw_pre)
         cur = new_id()
         parent = branch_positions[order[bi % len(order)]]
         node: Dict[str, Any] = {
@@ -446,7 +495,7 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
         }
         if kind in ("pitfall", "fix"):
             key = f"act_{tree_key.lower()}{len(actions) + 1:02d}"
-            actions[key] = {"desc": beh}
+            actions[key] = {"desc": f"{beh}（{title}）"}
             node["action_key"] = key
             node["outcome"] = "pitfall" if kind == "pitfall" else "normal"
         nodes.append(node)
@@ -455,13 +504,14 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
         anchor = cur
         for depth_i in range(sub_depth):
             child = new_id()
+            child_title = f"{title}·后续{depth_i + 1}"
             child_node: Dict[str, Any] = {
                 "id": child,
                 "parent_id": anchor,
                 "tree": tree_key,
-                "title": f"{title}·后续{depth_i + 1}",
+                "title": child_title,
                 "content": node_text(
-                    f"{title}·后续{depth_i + 1}",
+                    child_title,
                     f"{title} 之后继续排查",
                     f"按同一口径做第 {depth_i + 1} 步跟进",
                     "跟进记录写入复盘",
@@ -471,7 +521,8 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
             r = rng.random()
             if r < 0.45:
                 key = f"act_{tree_key.lower()}{len(actions) + 1:02d}"
-                actions[key] = {"desc": f"按同一口径做第 {depth_i + 1} 步跟进"}
+                desc = f"按同一口径做第 {depth_i + 1} 步跟进（{child_title}）"
+                actions[key] = {"desc": desc}
                 child_node["action_key"] = key
                 child_node["outcome"] = "pitfall" if r < 0.22 else "normal"
             nodes.append(child_node)
@@ -517,13 +568,14 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
     if not sup_pairs:
         # 兜底：主链中段旧结论 → 挂一个新结论节点（保证每棵树至少 1 对取代）
         old = chain_ids[len(chain_ids) // 2 - 1]
+        old_title = tree_by_id[old]["title"]
         cur = new_id()
         new_node = {
             "id": cur,
             "parent_id": old,
             "tree": tree_key,
-            "title": "新结论：按复盘口径修正此前判断",
-            "content": node_text("新结论", "复盘推翻了此前判断", "改为按新口径执行", "旧结论不再适用"),
+            "title": dtitle(f"新结论：按复盘口径修正此前判断（针对「{old_title}」）"),
+            "content": node_text("新结论", f"复盘推翻了「{old_title}」的判断", "改为按新口径执行", "旧结论不再适用"),
             "tags": [theme["chain"], "结论"],
         }
         nodes.append(new_node)
@@ -537,18 +589,22 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
     fill_i = 0
     # 自然逻辑可能把两条边挂在同一个旧节点上；按「不同旧节点」计数补齐。
     while force_sup and len({p["old"] for p in sup_pairs}) < force_sup:
-        cands = [c for c in chain_ids if c not in used_old]
+        # 优先非根链节点，避免把「最初的起因」当旧结论种取代
+        cands = [c for c in chain_ids[1:] if c not in used_old]
+        if not cands:
+            cands = [c for c in chain_ids if c not in used_old]
         if not cands:
             raise SystemExit(f"{tree_key}: 链节点不足以补足 {force_sup} 对取代")
         old = cands[0]
+        old_title = tree_by_id[old]["title"]
         fill_i += 1
         cur = new_id()
         new_node = {
             "id": cur,
             "parent_id": old,
             "tree": tree_key,
-            "title": "新结论：复盘后改为按新口径执行",
-            "content": node_text("新结论", "复盘推翻了此前判断", "改为按新口径执行", "旧结论不再适用"),
+            "title": dtitle(f"新结论：复盘后改为按新口径执行（针对「{old_title}」）"),
+            "content": node_text("新结论", f"复盘推翻了「{old_title}」的判断", "改为按新口径执行", "旧结论不再适用"),
             "tags": [theme["chain"], "结论"],
         }
         nodes.append(new_node)
@@ -567,13 +623,21 @@ def gen_tree(tree_key: str, seed: int, rng: random.Random,
     }
 
 
-def build(seed: int, branch_quota: tuple = (3, 3, 3), force_sup: int = 0,
-          noise_limit: int = 24, sub_depth: int = 0) -> Dict[str, Any]:
+def build(seed: int, branch_quota: tuple = (3, 3, 3),
+          force_sup: int = DEFAULT_SUP_PAIRS,
+          noise_limit: int = DEFAULT_NOISE_LIMIT,
+          sub_depth: int = DEFAULT_SUB_DEPTH,
+          scenario_variants: int = DEFAULT_SCENARIO_VARIANTS) -> Dict[str, Any]:
+    if not (1 <= scenario_variants <= len(SCENARIO_PREFIXES)):
+        raise SystemExit(f"scenario_variants 须在 1..{len(SCENARIO_PREFIXES)}: {scenario_variants}")
     rng = random.Random(seed)
-    keys = sorted(TREE_THEMES.keys())
+    base_keys = sorted(TREE_THEMES.keys())
     trees: List[Dict[str, Any]] = []
-    for k in keys:
-        trees.append(gen_tree(k, seed + ord(k), rng, branch_quota, force_sup, sub_depth))
+    for base in base_keys:
+        for vi in range(scenario_variants):
+            k = base if scenario_variants == 1 else f"{base}{vi + 1}"
+            trees.append(gen_tree(k, seed + ord(base) + vi * 101, rng,
+                                  branch_quota, force_sup, sub_depth))
 
     nodes: List[Dict[str, Any]] = []
     actions: Dict[str, Dict[str, str]] = {}
@@ -583,22 +647,41 @@ def build(seed: int, branch_quota: tuple = (3, 3, 3), force_sup: int = 0,
         actions.update(t["actions"])
         sup_pairs.extend(t["supersession_pairs"])
 
-    # noise：取前 24 条模板，keyword 与全树正文互斥（断言）
+    # 题面唯一前提：节点 id / 节点 title / 动作 desc 全局唯一（生成时断言）
+    ids = [n["id"] for n in nodes]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("树自检失败：节点 id 重复")
+    titles = [n["title"] for n in nodes]
+    if len(titles) != len(set(titles)):
+        dup = sorted({t for t in titles if titles.count(t) > 1})
+        raise SystemExit(f"树自检失败：节点 title 重复（题面将撞车）: {dup[:5]}")
+    descs = [a["desc"] for a in actions.values()]
+    if len(descs) != len(set(descs)):
+        dup = sorted({d for d in descs if descs.count(d) > 1})
+        raise SystemExit(f"树自检失败：动作 desc 重复（干预题面将撞车）: {dup[:5]}")
+
+    # noise：取前 noise_limit 条模板，keyword 与全树正文互斥（断言）
     blob = "\n".join(n["title"] + "\n" + n["content"] for n in nodes)
     noise_queries = []
     for i, (kw, q) in enumerate(NOISE_TEMPLATES[:noise_limit]):
         if kw in blob:
             raise SystemExit(f"脱敏/负样本自检失败：keyword {kw} 出现在树内")
         noise_queries.append({"key": f"noise-{i:02d}", "keyword": kw, "query": q})
+    noise_texts = [q["query"] for q in noise_queries]
+    if len(noise_texts) != len(set(noise_texts)):
+        raise SystemExit("树自检失败：noise query 重复")
 
     tree_doc: Dict[str, Any] = {
         "version": "0.2",
         "synthetic": True,
         "seed": seed,
         "generator": "gen_tree.py",
+        "scenario_variants": scenario_variants,
+        "scenario_prefixes": SCENARIO_PREFIXES[:scenario_variants],
+        "n_trees": len(trees),
         "note": (
             "全合成脱敏因果树（seed 确定性生成）：仅用于 agimem 造题。无真人姓名、"
-            "无真库 id（id 形如 sntXnnnn 为本基准自造 8 位短 id）、无凭据、无真实项目名。"
+            "无真库 id（id 形如 sntXnnnn 为本基准自造短 id）、无凭据、无真实项目名。"
             "节点三段式 content 遵循 respire 【前因】【行为】【后果】。"
         ),
         "actions": actions,
@@ -609,11 +692,13 @@ def build(seed: int, branch_quota: tuple = (3, 3, 3), force_sup: int = 0,
 
 
 def verify_existing(seed: int, path: str, branch_quota: tuple = (3, 3, 3),
-                    force_sup: int = 0, noise_limit: int = 24,
-                    sub_depth: int = 0) -> int:
+                    force_sup: int = DEFAULT_SUP_PAIRS,
+                    noise_limit: int = DEFAULT_NOISE_LIMIT,
+                    sub_depth: int = DEFAULT_SUB_DEPTH,
+                    scenario_variants: int = DEFAULT_SCENARIO_VARIANTS) -> int:
     with open(path, encoding="utf-8") as f:
         existing = json.load(f)
-    fresh = build(seed, branch_quota, force_sup, noise_limit, sub_depth)
+    fresh = build(seed, branch_quota, force_sup, noise_limit, sub_depth, scenario_variants)
     # 逐节点比对 id/parent/content；action/outcome/superseded_by 也比
     def key(n: Dict[str, Any]) -> str:
         return n["id"]
@@ -652,21 +737,25 @@ def main() -> int:
     ap.add_argument("--verify", action="store_true",
                     help="不写文件，只验证既有 tree 与 seed 重生成一致")
     ap.add_argument("--branches", type=int, default=9,
-                    help="每棵树分支数（默认 9 = 3+3+3，与既有 tree.json 同构）")
-    ap.add_argument("--sup-pairs", type=int, default=0,
-                    help="每棵树强制取代对数（0 = 沿用既有逻辑）")
-    ap.add_argument("--noise", type=int, default=24, help="噪声查询条数上限")
-    ap.add_argument("--sub-depth", type=int, default=0,
-                    help="每个一级分支再向下挂几层子节点（默认 0，与既有树同构）")
+                    help="每棵树分支数（默认 9 = 3+3+3）")
+    ap.add_argument("--sup-pairs", type=int, default=DEFAULT_SUP_PAIRS,
+                    help=f"每棵树强制取代对数（默认 {DEFAULT_SUP_PAIRS}）")
+    ap.add_argument("--noise", type=int, default=DEFAULT_NOISE_LIMIT,
+                    help=f"噪声查询条数上限（默认 {DEFAULT_NOISE_LIMIT}）")
+    ap.add_argument("--sub-depth", type=int, default=DEFAULT_SUB_DEPTH,
+                    help=f"每个一级分支再向下挂几层子节点（默认 {DEFAULT_SUB_DEPTH}）")
+    ap.add_argument("--scenario-variants", type=int, default=DEFAULT_SCENARIO_VARIANTS,
+                    help=f"场景前缀变体数 1..{len(SCENARIO_PREFIXES)}（默认 {DEFAULT_SCENARIO_VARIANTS}）")
     args = ap.parse_args()
     q = args.branches // 3
     branch_quota = (q + args.branches % 3, q, q)
 
     if args.verify:
         return verify_existing(args.seed, args.out, branch_quota, args.sup_pairs,
-                               args.noise, args.sub_depth)
+                               args.noise, args.sub_depth, args.scenario_variants)
 
-    tree_doc = build(args.seed, branch_quota, args.sup_pairs, args.noise, args.sub_depth)
+    tree_doc = build(args.seed, branch_quota, args.sup_pairs, args.noise,
+                     args.sub_depth, args.scenario_variants)
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(tree_doc, f, ensure_ascii=False, indent=2)
@@ -674,7 +763,7 @@ def main() -> int:
     n = len(tree_doc["nodes"])
     n_sup = sum(1 for x in tree_doc["nodes"] if x.get("superseded_by"))
     n_pit = sum(1 for x in tree_doc["nodes"] if x.get("outcome") == "pitfall")
-    print(f"[gen_tree] 写出 {args.out}: seed={args.seed} 树数={len(TREE_THEMES)} "
+    print(f"[gen_tree] 写出 {args.out}: seed={args.seed} 树数={len(TREE_THEMES) * args.scenario_variants} "
           f"节点={n} 动作={len(tree_doc['actions'])} 踩坑={n_pit} 取代对={n_sup} "
           f"噪声查询={len(tree_doc['noise_queries'])}")
     return 0

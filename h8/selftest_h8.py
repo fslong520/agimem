@@ -2,7 +2,7 @@
 """selftest_h8.py — H8「记忆动力学层」自检（生成 → gold 复算 → 四子类判分 → fixture 对照）。
 
 自检步骤：
-  1) 载入 tree/evalset，确认结构（四子类各 ≥16、总 ≥64、C2 四档年龄、C4 三版）；
+  1) 载入 tree/evalset，确认结构（四子类各 160、总 640、qid/题面唯一、C2 四档年龄、C4 三版）；
   2) 铁律三道断言（场景白名单 / 题面含场景标志词 / 不命中禁题材词；记忆 cdf155a9）；
   3) gold 机械复算（h8_gold.verify_gold）；
   4) C1 词面错位断言（正向：真实题面与观察正文连续重合 <6；反向：字面复制被拦截）；
@@ -146,14 +146,16 @@ def main() -> int:
     by_id = {n["id"]: n for n in nodes}
     print(f"[selftest] tree={len(nodes)} 节点  dataset={len(dataset)} 题")
 
-    # 1) 结构：四子类各 ≥16、总 ≥64
+    # 1) 结构：四子类各 160、总 640、qid/题面唯一
     print("[selftest] 1) 题量与结构")
     from collections import Counter
     tc = Counter(q["type"] for q in dataset)
     for t in hg.TYPES:
-        check(f"{t} 题量 ≥16", tc.get(t, 0) >= 16, True)
-    check("总题量 ≥64", len(dataset) >= 64, True)
-    check("题量分布", dict(tc), {"C1": 16, "C2": 16, "C3": 16, "C4": 16})
+        check(f"{t} 题量 ≥160", tc.get(t, 0) >= 160, True)
+    check("总题量 ≥640", len(dataset) >= 640, True)
+    check("题量分布", dict(tc), {"C1": 160, "C2": 160, "C3": 160, "C4": 160})
+    check("qid 唯一", len({q["qid"] for q in dataset}) == len(dataset), True)
+    check("题面唯一", len({q["query"] for q in dataset}) == len(dataset), True)
 
     # 2) 铁律三道
     print("[selftest] 2) 铁律三道断言（cdf155a9）")
@@ -202,9 +204,9 @@ def main() -> int:
     check("1h 晚于 1d（越新越晚）", lat_of("1h") > early_of("1d"), True)
     check("1d 晚于 7d", lat_of("1d") > early_of("7d"), True)
     check("7d 晚于 30d", lat_of("7d") > early_of("30d"), True)
-    # 每档 4 条
+    # 每档 40 条（160 / 4）
     for a in scn.C2_AGES:
-        check(f"C2 age-{a} 题数", sum(1 for q in c2_qs if q["subtype"] == f"age-{a}"), 4)
+        check(f"C2 age-{a} 题数", sum(1 for q in c2_qs if q["subtype"] == f"age-{a}"), 40)
     # 每档 created_at 一致（同档同刻，确定性 seed；档位间互异）
     stamps = {a: {q["gold_expr"]["created_at"] for q in c2_qs
                   if q["subtype"] == f"age-{a}"} for a in scn.C2_AGES}
@@ -225,7 +227,7 @@ def main() -> int:
             check(f"C3 {q['qid']} 池结构", (n_dust, n_plain, n_sal), (5, 1, 1))
             break
     else:
-        check("C3 全部 16 题池结构 5/1/1", True, True)
+        check("C3 全部 160 题池结构 5/1/1", True, True)
 
     # 7) C4 取代边
     print("[selftest] 7) C4 取代边（v1→v2→v3 superseded_by 链完整）")
@@ -242,7 +244,7 @@ def main() -> int:
             check(f"C4 {q['qid']} 取代链", False, True)
             break
     else:
-        check("C4 全部 16 题取代链完整", True, True)
+        check("C4 全部 160 题取代链完整", True, True)
     check("C4 版本数 = 3", {q["gold_expr"]["steps"] for q in c4_qs}, {3})
 
     if not args.no_fixtures:

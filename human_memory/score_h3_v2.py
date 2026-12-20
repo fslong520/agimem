@@ -13,10 +13,12 @@
                `repeated_beats_single` = 重复族最好名次 < 干扰条目名次；
                `family_echo_top5`      = top-5 里出现几个重复族条目（检测「回声」还是「去重」）。
 
-全部比例给 Wilson 95% CI（n=20 时约 ±0.2，1 题 ≈ 5pp，不可跨档轻言显著）。
+全部比例给 Wilson 95% CI（主集 n=200/臂 时半宽约 ±0.06，1 题 = 0.5pp；
+旧 20/臂 时约 ±0.2，1 题 = 5pp，均不可跨档轻言显著）。
 
 用法：
     python3 score_h3_v2.py [--json] [--out ../results/human-dimension-v2.json]
+    python3 score_h3_v2.py --verify        # 只校验题库结构/gold 机械推导，不读预测
 """
 from __future__ import annotations
 
@@ -121,6 +123,48 @@ def score_arm(arm: str, questions: List[Dict[str, Any]],
     return out
 
 
+def verify_dataset(questions: List[Dict[str, Any]]) -> List[str]:
+    """题库结构自检（不读预测）：三臂等量、qid/query 唯一、gold 可从 gold_expr 机械推导。"""
+    errs: List[str] = []
+    arms: Dict[str, List[Dict[str, Any]]] = {}
+    for q in questions:
+        arms.setdefault(q.get("arm"), []).append(q)
+    if set(arms) != {"recency", "correction", "repeat"}:
+        errs.append(f"arm 集合不符: {sorted(arms)}")
+    counts = {k: len(v) for k, v in arms.items()}
+    if len(set(counts.values())) != 1 or not all(counts.values()):
+        errs.append(f"三臂题量不等或为空: {counts}")
+    qids = [q.get("qid") for q in questions]
+    if len(qids) != len(set(qids)):
+        errs.append("qid 重复")
+    queries = [q.get("query") for q in questions]
+    if len(queries) != len(set(queries)):
+        errs.append("query 重复")
+    for q in questions:
+        qid = q.get("qid")
+        for k in ("query", "arm", "gold_expr", "topic"):
+            if not q.get(k):
+                errs.append(f"{qid}: 缺字段 {k}")
+        expr = q.get("gold_expr") or {}
+        if expr.get("kind") == "later_written":
+            a, b = expr.get("a"), expr.get("b")
+            if not a or not b or a == b:
+                errs.append(f"{qid}: gold_expr a/b 非法")
+            if q.get("gold_title") != b or q.get("other_title") != a or q.get("pair") != [a, b]:
+                errs.append(f"{qid}: gold 与 gold_expr 不一致")
+        elif expr.get("kind") == "repeated_over_single":
+            fam = expr.get("family") or []
+            if len(fam) != 3 or len(set(fam)) != 3:
+                errs.append(f"{qid}: family 须为 3 个互异条目")
+            if q.get("family") != fam or q.get("distractor") != expr.get("distractor"):
+                errs.append(f"{qid}: family/distractor 与 gold_expr 不一致")
+            if expr.get("distractor") in fam:
+                errs.append(f"{qid}: 干扰条目混进族")
+        else:
+            errs.append(f"{qid}: 未知 gold_expr.kind={expr.get('kind')}")
+    return errs
+
+
 def render_text(doc: Dict[str, Any]) -> str:
     L = ["=== H3 记忆动力学 v2 判分（隔离库实跑，零 LLM）==="]
     for arm in ("recency", "correction", "repeat"):
@@ -155,9 +199,24 @@ def main() -> int:
     ap.add_argument("--pred-dir", default=RESDIR)
     ap.add_argument("--out", default=os.path.join(RESDIR, "human-dimension-v2.json"))
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--verify", action="store_true",
+                    help="只校验题库结构与 gold 机械推导，不判分、不写产物")
     args = ap.parse_args()
 
     questions = load_jsonl(args.dataset)
+    if args.verify:
+        errs = verify_dataset(questions)
+        counts = {a: sum(1 for q in questions if q.get("arm") == a)
+                  for a in ("recency", "correction", "repeat")}
+        print(f"[score_h3_v2 --verify] 题数={len(questions)} 各臂={counts} "
+              f"qid唯一={len({q.get('qid') for q in questions}) == len(questions)} "
+              f"query唯一={len({q.get('query') for q in questions}) == len(questions)}")
+        if errs:
+            for e in errs[:20]:
+                print(f"[score_h3_v2 --verify] FAIL: {e}")
+            return 1
+        print("[score_h3_v2 --verify] OK — 结构、唯一性、gold 机械推导一致")
+        return 0
     by_arm: Dict[str, List[Dict[str, Any]]] = {}
     for q in questions:
         by_arm.setdefault(q["arm"], []).append(q)

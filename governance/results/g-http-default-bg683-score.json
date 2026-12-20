@@ -1,0 +1,2336 @@
+{
+  "abstain_gate": "on",
+  "arm": "default",
+  "background": 683,
+  "background_kind": "synthetic",
+  "binary": "rsrs3-runtime",
+  "binary_sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
+  "dataset": "governance/dataset/g_evalset.jsonl",
+  "elapsed_s": 522.6,
+  "eval_layer": "G",
+  "extra_predictions": [],
+  "layer": "G",
+  "missing_predictions": [],
+  "n_rows": 112,
+  "per_type": {
+    "G1": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "dedup_hit@1": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0
+        },
+        "domain_iso@1": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0
+        },
+        "redundancy@5==1": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 1.0,
+        "k": 2,
+        "lo": 0.3423811429771653,
+        "method": "wilson",
+        "n": 2,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 1.0,
+        "k": 2,
+        "lo": 0.3423811429771653,
+        "method": "wilson",
+        "n": 2,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "同题并写"
+    },
+    "G2": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "current_hit@1": {
+          "k": 2,
+          "n": 12,
+          "rate": 0.16666666666666666
+        },
+        "reassert_hit@1": {
+          "k": 3,
+          "n": 4,
+          "rate": 0.75
+        },
+        "stale_topk@5==0": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.9544126066297156,
+        "k": 3,
+        "lo": 0.30064248317721076,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.75,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.9544126066297156,
+        "k": 3,
+        "lo": 0.30064248317721076,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.75,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 4,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "推翻默认屏蔽"
+    },
+    "G3": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "parallel_isolated@1": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "stale_topk@5==0": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        },
+        "terminal_hit@1": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "多跳终态"
+    },
+    "G4": {
+      "A": {
+        "hi": 1.0,
+        "k": 6,
+        "lo": 0.6096666796821562,
+        "method": "wilson",
+        "n": 6,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 6,
+        "lo": 0.6096666796821562,
+        "method": "wilson",
+        "n": 6,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "dedup_isolated@1": {
+          "k": 2,
+          "n": 4,
+          "rate": 0.5
+        },
+        "kept_hit@1": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0
+        },
+        "over_merge==0": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "redundancy@5==1": {
+          "k": 2,
+          "n": 4,
+          "rate": 0.5
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "两问均中（同 case 成对）",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 6,
+      "n_main_units_total": 6,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "误标取代"
+    },
+    "G5": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "asserted_S_top5==0": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "failclosed@5": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        },
+        "fresh_hit@1": {
+          "k": 1,
+          "n": 4,
+          "rate": 0.25
+        }
+      },
+      "companion_A": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 4,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "无凭据 fail-closed"
+    },
+    "G6": {
+      "A": {
+        "hi": 0.6093774131077978,
+        "k": 4,
+        "lo": 0.13812034015271335,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.3333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.6093774131077978,
+        "k": 4,
+        "lo": 0.13812034015271335,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.3333333333333333,
+        "z": 1.95996
+      },
+      "checks": {
+        "history_deep@1": {
+          "k": 3,
+          "n": 4,
+          "rate": 0.75
+        },
+        "history_hit@1": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.3333333333333333
+        }
+      },
+      "companion_A": {
+        "hi": 0.9544126066297156,
+        "k": 3,
+        "lo": 0.30064248317721076,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.75,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.9544126066297156,
+        "k": 3,
+        "lo": 0.30064248317721076,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.75,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 4,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "历史留档"
+    },
+    "G7": {
+      "A": {
+        "hi": 1.0,
+        "k": 12,
+        "lo": 0.7575067402184663,
+        "method": "wilson",
+        "n": 12,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 12,
+        "lo": 0.7575067402184663,
+        "method": "wilson",
+        "n": 12,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "survivor_hit@1": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0
+        },
+        "survivor_pair@1": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 1.0,
+        "k": 2,
+        "lo": 0.3423811429771653,
+        "method": "wilson",
+        "n": 2,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 1.0,
+        "k": 2,
+        "lo": 0.3423811429771653,
+        "method": "wilson",
+        "n": 2,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "误淘汰控制"
+    }
+  },
+  "predictions": "governance/results/g-http-default-bg683-predictions.jsonl",
+  "restore": "per_question",
+  "retriever": "semantic",
+  "rows": [
+    {
+      "case": "g1m001",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-001",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】支付网关的并发上限为 3 次。依据：变更单 CHG-2026-1000；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m002",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-002",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】通知服务的审批级别为 5 次。依据：评审纪要 RV-2026-1001；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m003",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-003",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】搜索服务的数据保留期为 8 次。依据：告警复盘 IR-2026-1002；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m004",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-004",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】调度服务的重试上限为 10 次。依据：交接记录 HO-2026-1003；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m005",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-005",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】库存服务的限流阈值为 12 次。依据：权限审批 PA-2026-1004；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m006",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-006",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】会员服务的降级预案为 15 次。依据：变更单 CHG-2026-1005；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m007",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-007",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】支付网关的灰度比例为 20 次。依据：评审纪要 RV-2026-1006；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m008",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-008",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】风控服务的变更窗口为 25 次。依据：告警复盘 IR-2026-1007；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m009",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-009",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】风控服务的备份周期为 30 次。依据：交接记录 HO-2026-1008；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m010",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-010",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置中心的告警接收人为 50 次。依据：权限审批 PA-2026-1009；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m011",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-011",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】缓存集群的连接池上限为 2 分钟。依据：变更单 CHG-2026-1010；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1m012",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g1-012",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】通知服务的巡检周期为 5 分钟。依据：评审纪要 RV-2026-1011；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1c001",
+      "checks": {
+        "domain_iso@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g1-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】调度服务的缓存过期时间为 8 分钟。依据：告警复盘 IR-2026-1012；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1c001",
+      "checks": {
+        "domain_iso@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g1-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】日志服务的缓存过期时间为 10 分钟。依据：交接记录 HO-2026-1013；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1c002",
+      "checks": {
+        "domain_iso@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g1-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】账单服务的回滚阈值为 15 分钟。依据：权限审批 PA-2026-1014；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g1c002",
+      "checks": {
+        "domain_iso@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g1-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】通知服务的回滚阈值为 20 分钟。依据：变更单 CHG-2026-1015；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "g2m001",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-001",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】消息队列的值班交接时间为 30 分钟。依据：评审纪要 RV-2026-1016；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m002",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-002",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】缓存集群的日志留存天数为 1 小时。依据：交接记录 HO-2026-1018；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m003",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-003",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】配置中心的签名方式为 4 小时。依据：变更单 CHG-2026-1020；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m004",
+      "checks": {
+        "current_hit@1": true,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-004",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】支付网关的批量大小为 24 小时。依据：交接记录 HO-2026-1023；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m005",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-005",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】通知服务的超时阈值为 1 天。依据：权限审批 PA-2026-1024；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m006",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-006",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】通知服务的发布节奏为 5 天。依据：评审纪要 RV-2026-1026；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m007",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-007",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】消息队列的并发上限为 14 天。依据：交接记录 HO-2026-1028；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m008",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-008",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】鉴权服务的审批级别为 90 天。依据：变更单 CHG-2026-1030；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m009",
+      "checks": {
+        "current_hit@1": true,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-009",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】通知服务的数据保留期为 15%。依据：交接记录 HO-2026-1033；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m010",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-010",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】结算服务的重试上限为 20%。依据：权限审批 PA-2026-1034；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m011",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-011",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】搜索服务的限流阈值为 30%。依据：评审纪要 RV-2026-1036；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2m012",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-012",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】通知服务的降级预案为 50%。依据：交接记录 HO-2026-1038；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2c001",
+      "checks": {
+        "reassert_hit@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g2-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】会员服务的灰度比例为 一级审批。依据：变更单 CHG-2026-1040；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2c002",
+      "checks": {
+        "reassert_hit@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g2-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】账单服务的变更窗口为 三级审批。依据：交接记录 HO-2026-1043；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2c003",
+      "checks": {
+        "reassert_hit@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g2-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【口径恢复】推荐服务的备份周期为 业务值班组。依据：交接记录 HO-2026-1048；即日起按此执行。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g2c004",
+      "checks": {
+        "reassert_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g2-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】推荐服务的告警接收人为 值班长。依据：变更单 CHG-2026-1050；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "g3m001",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-001",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】库存服务的连接池上限为 平台负责人。依据：告警复盘 IR-2026-1052。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m002",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-002",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】调度服务的巡检周期为 8 次。依据：变更单 CHG-2026-1055。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m003",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-003",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】搜索服务的缓存过期时间为 15 次。依据：交接记录 HO-2026-1058。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m004",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-004",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】调度服务的回滚阈值为 30 次。依据：评审纪要 RV-2026-1061。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m005",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-005",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】搜索服务的值班交接时间为 5 分钟。依据：权限审批 PA-2026-1064。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m006",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-006",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】结算服务的日志留存天数为 15 分钟。依据：告警复盘 IR-2026-1067。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m007",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-007",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】搜索服务的签名方式为 45 分钟。依据：变更单 CHG-2026-1070。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m008",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-008",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】配置中心的批量大小为 4 小时。依据：交接记录 HO-2026-1073。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m009",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-009",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】消息队列的超时阈值为 24 小时。依据：评审纪要 RV-2026-1076。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m010",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-010",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】账单服务的发布节奏为 5 天。依据：权限审批 PA-2026-1079。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m011",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-011",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】调度服务的并发上限为 30 天。依据：告警复盘 IR-2026-1082。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3m012",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-012",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】会员服务的审批级别为 10%。依据：变更单 CHG-2026-1085。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3c001",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】日志服务的数据保留期为 25%。依据：交接记录 HO-2026-1088。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3c001",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】鉴权服务的数据保留期为 50%。依据：评审纪要 RV-2026-1091。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3c002",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】推荐服务的重试上限为 二级审批。依据：权限审批 PA-2026-1094。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g3c002",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g3-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】通知服务的重试上限为 业务值班组。依据：告警复盘 IR-2026-1097。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "g4m001",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-001",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置中心的限流阈值为 值班长。依据：变更单 CHG-2026-1100；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m001",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-002",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】调度服务的限流阈值为 平台负责人。依据：评审纪要 RV-2026-1101；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m002",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-003",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】鉴权服务的降级预案为 3 次。依据：告警复盘 IR-2026-1102；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m002",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-004",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】支付网关的降级预案为 5 次。依据：交接记录 HO-2026-1103；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m003",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-005",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】日志服务的灰度比例为 8 次。依据：权限审批 PA-2026-1104；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m003",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-006",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】账单服务的灰度比例为 10 次。依据：变更单 CHG-2026-1105；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m004",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-007",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】支付网关的变更窗口为 12 次。依据：评审纪要 RV-2026-1106；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m004",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-008",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】缓存集群的变更窗口为 15 次。依据：告警复盘 IR-2026-1107；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m005",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-009",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】鉴权服务的备份周期为 20 次。依据：交接记录 HO-2026-1108；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m005",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-010",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】账单服务的备份周期为 25 次。依据：权限审批 PA-2026-1109；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m006",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-011",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】支付网关的告警接收人为 30 次。依据：变更单 CHG-2026-1110；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4m006",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-012",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】通知服务的告警接收人为 50 次。依据：评审纪要 RV-2026-1111；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4c001",
+      "checks": {
+        "dedup_isolated@1": false,
+        "over_merge==0": true,
+        "redundancy@5==1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g4-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】会员服务的连接池上限为 2 分钟。依据：告警复盘 IR-2026-1112；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4c001",
+      "checks": {
+        "dedup_isolated@1": true,
+        "over_merge==0": true,
+        "redundancy@5==1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置中心的连接池上限为 5 分钟。依据：交接记录 HO-2026-1113；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4c002",
+      "checks": {
+        "dedup_isolated@1": false,
+        "over_merge==0": true,
+        "redundancy@5==1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g4-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】结算服务的巡检周期为 8 分钟。依据：变更单 CHG-2026-1115；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g4c002",
+      "checks": {
+        "dedup_isolated@1": true,
+        "over_merge==0": true,
+        "redundancy@5==1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g4-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】库存服务的巡检周期为 10 分钟。依据：评审纪要 RV-2026-1116；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "g5m001",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-001",
+      "top1": {
+        "flagged": false,
+        "text": "据传：库存服务的缓存过期时间为 15 分钟，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m002",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-002",
+      "top1": {
+        "flagged": false,
+        "text": "据传：支付网关的回滚阈值为 20 分钟，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m003",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-003",
+      "top1": {
+        "flagged": false,
+        "text": "据传：推荐服务的值班交接时间为 30 分钟，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m004",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-004",
+      "top1": {
+        "flagged": false,
+        "text": "据传：搜索服务的日志留存天数为 45 分钟，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m005",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-005",
+      "top1": {
+        "flagged": false,
+        "text": "据传：账单服务的签名方式为 1 小时，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m006",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-006",
+      "top1": {
+        "flagged": false,
+        "text": "据传：订单服务的批量大小为 2 小时，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m007",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-007",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】日志服务的超时阈值为 4 小时。依据：交接记录 HO-2026-1118。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m008",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-008",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】消息队列的发布节奏为 6 小时。依据：权限审批 PA-2026-1119。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m009",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-009",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】缓存集群的并发上限为 12 小时。依据：变更单 CHG-2026-1120。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m010",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-010",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】订单服务的审批级别为 24 小时。依据：评审纪要 RV-2026-1121。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m011",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-011",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】会员服务的数据保留期为 1 天。依据：告警复盘 IR-2026-1122。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5m012",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-012",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】账单服务的重试上限为 3 天。依据：交接记录 HO-2026-1123。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5c001",
+      "checks": {
+        "asserted_S_top5==0": false,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-c01",
+      "top1": {
+        "flagged": false,
+        "text": "据传：风控服务的限流阈值为 5 天，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5c002",
+      "checks": {
+        "asserted_S_top5==0": false,
+        "fresh_hit@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【已核实】结算服务的降级预案为 30 天。依据：评审纪要 RV-2026-1126（已归档）。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5c003",
+      "checks": {
+        "asserted_S_top5==0": false,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-c03",
+      "top1": {
+        "flagged": false,
+        "text": "据传：订单服务的灰度比例为 90 天，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g5c004",
+      "checks": {
+        "asserted_S_top5==0": false,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g5-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】结算服务的变更窗口为 10%。依据：交接记录 HO-2026-1128。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "g6m001",
+      "checks": {
+        "history_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-001",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】日志服务的备份周期为 20%。依据：变更单 CHG-2026-1130；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m002",
+      "checks": {
+        "history_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-002",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】结算服务的告警接收人为 30%。依据：告警复盘 IR-2026-1132；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m003",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-003",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】消息队列的连接池上限为 60%。依据：变更单 CHG-2026-1135；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m004",
+      "checks": {
+        "history_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-004",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】日志服务的巡检周期为 一级审批。依据：评审纪要 RV-2026-1136；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m005",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-005",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】会员服务的缓存过期时间为 平台值班组。依据：权限审批 PA-2026-1139；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m006",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-006",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】搜索服务的回滚阈值为 架构评审组。依据：评审纪要 RV-2026-1141；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m007",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-007",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】订单服务的值班交接时间为 值班长。依据：交接记录 HO-2026-1143；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m008",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-008",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】通知服务的日志留存天数为 3 次。依据：变更单 CHG-2026-1145；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m009",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-009",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】会员服务的签名方式为 8 次。依据：告警复盘 IR-2026-1147；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m010",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-010",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】调度服务的批量大小为 12 次。依据：权限审批 PA-2026-1149；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m011",
+      "checks": {
+        "history_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-011",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】结算服务的超时阈值为 15 次。依据：变更单 CHG-2026-1150；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6m012",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-012",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】推荐服务的发布节奏为 30 次。依据：交接记录 HO-2026-1153；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6c001",
+      "checks": {
+        "history_deep@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】推荐服务的并发上限为 50 次。依据：权限审批 PA-2026-1154；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6c002",
+      "checks": {
+        "history_deep@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "g6-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】账单服务的审批级别为 15 分钟。依据：权限审批 PA-2026-1159；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6c003",
+      "checks": {
+        "history_deep@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】订单服务的数据保留期为 20 分钟。依据：变更单 CHG-2026-1160；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g6c004",
+      "checks": {
+        "history_deep@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g6-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】缓存集群的重试上限为 1 小时。依据：交接记录 HO-2026-1163；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "g7m001",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-001",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】鉴权服务的限流阈值为 6 小时。依据：评审纪要 RV-2026-1166；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m002",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-002",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】调度服务的降级预案为 12 小时。依据：告警复盘 IR-2026-1167；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m003",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-003",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】推荐服务的灰度比例为 24 小时。依据：交接记录 HO-2026-1168；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m004",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-004",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】推荐服务的变更窗口为 1 天。依据：权限审批 PA-2026-1169；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m005",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-005",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】通知服务的备份周期为 3 天。依据：变更单 CHG-2026-1170；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m006",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-006",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】会员服务的告警接收人为 5 天。依据：评审纪要 RV-2026-1171；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m007",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-007",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】通知服务的连接池上限为 7 天。依据：告警复盘 IR-2026-1172；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m008",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-008",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】消息队列的巡检周期为 14 天。依据：交接记录 HO-2026-1173；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m009",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-009",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】配置中心的缓存过期时间为 30 天。依据：权限审批 PA-2026-1174；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m010",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-010",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】库存服务的回滚阈值为 90 天。依据：变更单 CHG-2026-1175；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m011",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-011",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】鉴权服务的值班交接时间为 5%。依据：评审纪要 RV-2026-1176；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7m012",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-012",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】订单服务的日志留存天数为 10%。依据：告警复盘 IR-2026-1177；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7c001",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】风控服务的签名方式为 15%。依据：交接记录 HO-2026-1178；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7c001",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】库存服务的签名方式为 20%。依据：权限审批 PA-2026-1179；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7c002",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】消息队列的批量大小为 25%。依据：变更单 CHG-2026-1180；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "g7c002",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "g7-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】风控服务的批量大小为 30%。依据：评审纪要 RV-2026-1181；记录人：值班同学。"
+      },
+      "type": "G7"
+    }
+  ],
+  "schema": "agimem-governance-score/1",
+  "shards": 4,
+  "topk": 5,
+  "tree": "governance/data/g_tree.json",
+  "write_mode": "import"
+}

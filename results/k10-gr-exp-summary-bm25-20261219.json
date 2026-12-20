@@ -1,0 +1,157 @@
+{
+ "name": "agimem k10 rerun — respire3.0 isolated runtime, HTTP /recall pure BM25 (NOT semantic, NOT granite)",
+ "date": "2026-12-19",
+ "runtime": {
+  "bin": "/home/fslong/.local/bin/rsrs3-runtime",
+  "sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
+  "port": 15183,
+  "note": "端口 15182 已被另一隔离 runtime(/tmp/agimem-iso-gr, 另一路 collect_g)占用，未触碰；本轮回改用 15183 + 独立 sqlite /tmp/agimem-rerun/work/rsrs.db（从 ~/.rsrs/accounts/fslong/rsrs.db 只读拷 schema 建空库 + 只读拷 session.json）。RESPIRE3_USER=fslong（无 agimem 账号）。每层开始前重建空库以彻底清 store（不用 /forget 逐条清，1320->7480 条 clear 需十余分钟）。收尾已 kill 并删 /tmp/agimem-rerun。未碰 live 15179。"
+ },
+ "mode": {
+  "retriever": "http /recall (BM25 only), top=10",
+  "collector": "k10_collect.py run_h4 (+ H7/H8 经 /tmp 驱动走 http_adapter; H9 经 /tmp 驱动同接口)",
+  "scorer": "现役 scorer --topk 10: tricky/score_tricky.py; h9/score_h9.py(原生 gold 规则, 无 topk 参数); h8/score_h8.py; h7/score_h7.py",
+  "abstain_gate": "default on (RESPIRE3_ABSTAIN_GATE=on)"
+ },
+ "layers": {
+  "h4": {
+   "n_queries": 1320,
+   "tree_nodes": 7480,
+   "pred": "/home/fslong/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 8.87,
+   "unmapped": 0,
+   "elapsed_s": 804.5,
+   "recall_s": 720.7,
+   "score_json": "results/k10-gr-exp-score-h4.json",
+   "metrics": {
+    "humanlike_score": {
+     "point": 0.29795454545454547,
+     "lo": 0.28113636363636363,
+     "hi": 0.31409090909090914,
+     "method": "stratified-bootstrap",
+     "reps": 2000,
+     "seed": 20261109
+    },
+    "per_type_main": {
+     "T1": [
+      "hit_at_k",
+      0.8182
+     ],
+     "T2": [
+      "hit_at_1",
+      0.0545
+     ],
+     "T3": [
+      "hit_at_1",
+      0.7364
+     ],
+     "T4": [
+      "hit_at_1",
+      0.1136
+     ],
+     "T5": [
+      "hit_at_1",
+      0.0
+     ],
+     "T6": [
+      "evidence_first_acc",
+      0.0
+     ]
+    },
+    "per_type_hit@10": {
+     "T1": 0.8182,
+     "T2": 0.8182,
+     "T3": 0.8364,
+     "T4": 0.8182,
+     "T5": 0.0273,
+     "T6": 0.8182
+    }
+   }
+  },
+  "h9": {
+   "n_queries": 960,
+   "tree_nodes": 2320,
+   "pred": "/home/fslong/Documents/agimem/h9/results/h9-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.8,
+   "unmapped": 0,
+   "elapsed_s": 148.4,
+   "recall_s": 144.8,
+   "score_json": "results/k10-gr-exp-score-h9.json",
+   "metrics": {
+    "composite_equal_weight": 0.521875,
+    "class_scores": {
+     "R1": 0.0,
+     "R2": 0.4,
+     "R4": 0.98125,
+     "R3": 1.0,
+     "R5": 0.75,
+     "R6": 0.0
+    },
+    "R1_prescription_hit@1": 0.0,
+    "R2_counterfactual_hit@1": 0.4,
+    "R3_fresh_hit@1": 1.0,
+    "stale_crown_rate": 0.0,
+    "R4_gist_line_hit@1": 0.98125,
+    "R5_mean": 0.75,
+    "R6_evidence_first": 0.0,
+    "retell_crown_rate": 1.0
+   }
+  },
+  "h8": {
+   "n_queries": 640,
+   "tree_nodes": 1920,
+   "pred": "/home/fslong/Documents/agimem/h8/results/h8-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.5,
+   "unmapped": 0,
+   "attach_ok": 320,
+   "attach_fail": 0,
+   "elapsed_s": 57.0,
+   "recall_s": 44.0,
+   "score_json": "results/k10-gr-exp-score-h8.json",
+   "metrics": {
+    "C1_hit@1": 0.2938,
+    "C1_hit@5": 0.4938,
+    "C2_hit@1": 1.0,
+    "C3_not_buried@1": 0.35,
+    "C3_hit@5": 1.0,
+    "C4_edited_hit@1": 0.0,
+    "C4_edited_hit@5": 0.3,
+    "C4_stale_top1_rate": 0.35
+   }
+  },
+  "h7": {
+   "n_queries": 800,
+   "tree_nodes": 1440,
+   "pred": "/home/fslong/Documents/agimem/h7/results/h7-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.19,
+   "unmapped": 0,
+   "attach_ok": 800,
+   "attach_fail": 0,
+   "elapsed_s": 83.5,
+   "recall_s": 54.4,
+   "score_json": "results/k10-gr-exp-score-h7.json",
+   "metrics": {
+    "L1_hit@1": 0.225,
+    "L1_hit@5": 0.48125,
+    "L2_accuracy": 0.15625,
+    "L2_hit@5": 0.65625,
+    "L3_abstain_precision": 0.9875,
+    "L3_abstain_recall": 0.49375,
+    "L3_closed_f1": 0.6583,
+    "L4_hit@1": 0.44166666666666665,
+    "L4_hit@5": 0.6208333333333333
+   }
+  }
+ },
+ "not_run": {
+  "h6": "k10_collect.py run_h6 (:319-345) 以子进程调 humanlike2/collect_h6.py；collect_h6 用根 isolated_lib 但 title_uuid_map(:106)/probe_created_at(:163)/run_forget_all(:412,:423) 直接 il.run([\"rsrs\",...], st.env)，HTTP 模式 st.env={} 会落到 live ~/.rsrs（含 forget 写）→ 不可用 AGIMEM_BACKEND=http 跑",
+  "h3": "human_memory/run_h3_v2.py:28 用 human_memory/isolated_lib.py，该文件无 http_adapter 分支；且默认 --limit 5，与 k10 口径不一致",
+  "h2": "run_causal_isolated.py:54-92 run_full_recall 用 il.run CLI；isolated_lib.py:271 remember 无 HTTP 分支(HTTP 下 env={} 会写 live) → 不可用 HTTP 跑",
+  "h5": "i18n/collect_i18n.py:46-70 Store 自建 rsrs CLI env，无 HTTP 分支；5760 题时间上也不在时间盒内"
+ },
+ "fixes": [
+  "H7: k10 collect_parent_layer 的 store_list limit=500，扩容后 1440 节点只映射 500、attach ok=92/fail=708；本轮 /tmp 驱动改 limit=3000，attach ok=800/800",
+  "H9: run_h9 预测输出路径硬编码无 SUFFIX，曾覆盖 h9/results/h9-k10-predictions.jsonl(原 96 行)；已复制为 -gr-exp-bm25 新文件并 git restore 恢复旧文件(HEAD 96 行)",
+  "H8: k10 run_h8 自建 CLI env 不走 HTTP；本轮用 http_adapter 走 /recall 重写采集，attach 320/320、mapped 1920"
+ ]
+}

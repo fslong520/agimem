@@ -1,0 +1,38 @@
+G-R 事实样本（seed=20261219；只含计数与 25 条三元组）
+
+计数
+源条数：own 6890；friend 5705
+初筛候选：own 4538；friend 3749
+抽样：own 400；friend 400（合计 800）
+记录口径：抽样 800 = 人工复核排除 1 + LLM 不可用 104 + LLM 可用 695；LLM 回包 800，无结果/调用失败 0
+LLM 可用：own 377；friend 318（合计 695，其中 PII 标记 2 条另剔除；693 条进入 facts 校验）
+facts：1026（own 567；friend 459）
+场景分布：release 277；handover 193；review 308；oncall 248
+fact 级丢弃：校验 284；二次清理 70；最终保留 1026；重复 0
+
+样本（25 条）
+01. fid=rf0201 | src=friend | domain=参数校验 | topic=工具名字符集 | value=字母数字下划线 | variants=仅字母数字 / 仅小写字母 | scenario_hint=review
+02. fid=rf0647 | src=own | domain=算法窗口 | topic=样例期望输出 | value=1 | variants=2 / 3 | scenario_hint=release
+03. fid=rf0842 | src=own | domain=记忆系统 | topic=首跑答题准确率 | value=90% | variants=85% / 95% | scenario_hint=oncall
+04. fid=rf0072 | src=friend | domain=复现策略 | topic=停止策略 | value=自然停止后取证 | variants=超时强制停止 / 失败自动重试 | scenario_hint=release
+05. fid=rf0638 | src=own | domain=题目修订 | topic=代码空格数 | value=8 空 | variants=15 空 / 10 空 | scenario_hint=release
+06. fid=rf1023 | src=own | domain=代码提交 | topic=排除项数量 | value=7 项 | variants=5 项 / 9 项 | scenario_hint=review
+07. fid=rf1016 | src=own | domain=构建流程 | topic=编译退出码 | value=0 | variants=1 / 2 | scenario_hint=release
+08. fid=rf0107 | src=friend | domain=实机测试 | topic=构建签名一致次数 | value=10 次 | variants=20 次 / 5 次 | scenario_hint=handover
+09. fid=rf0746 | src=own | domain=算法验证 | topic=对拍组数 | value=25 组 | variants=50 组 / 100 组 | scenario_hint=oncall
+10. fid=rf0646 | src=own | domain=课程教学 | topic=章节顺延层级 | value=四→八 | variants=四→五 / 四→六 | scenario_hint=release
+11. fid=rf1014 | src=own | domain=生产发布 | topic=探活次数与间隔 | value=9次×5秒 | variants=5次×10秒 / 12次×3秒 | scenario_hint=release
+12. fid=rf0868 | src=own | domain=检索策略 | topic=树形探索方向 | value=上溯下探横移 | variants=仅上溯父节点 / 仅下探子节点 | scenario_hint=review
+13. fid=rf0160 | src=friend | domain=重试策略 | topic=首次失败重试间隔 | value=3 秒 | variants=5 秒 / 1 秒 | scenario_hint=review
+14. fid=rf0050 | src=friend | domain=匹配算法 | topic=匹配回退策略 | value=唯一掩码匹配 | variants=精确匹配 / 前缀匹配 | scenario_hint=release
+15. fid=rf0510 | src=own | domain=检索配额 | topic=池上限参数 | value=60 和 20 | variants=80 和 30 / 40 和 15 | scenario_hint=handover
+16. fid=rf0725 | src=own | domain=图表绘制 | topic=通道拟合窗口 | value=120 | variants=60 / 240 | scenario_hint=review
+17. fid=rf0164 | src=friend | domain=命令基线 | topic=基线项数 | value=31 项 | variants=30 项 / 32 项 | scenario_hint=release
+18. fid=rf0882 | src=own | domain=测试验收 | topic=测试通过数 | value=268 单测＋47 测 | variants=200 单测＋47 测 / 268 单测＋30 测 | scenario_hint=review
+19. fid=rf0766 | src=own | domain=测试修复 | topic=全量测试通过数 | value=144 个 | variants=288 个 / 72 个 | scenario_hint=release
+20. fid=rf0426 | src=friend | domain=验收流程 | topic=扫描场景数 | value=5 个扫描场景 | variants=8 个扫描场景 / 3 个扫描场景 | scenario_hint=review
+21. fid=rf0098 | src=friend | domain=触发规则 | topic=自动触发条件 | value=两个不重叠写集 | variants=三个不重叠写集 / 四个不重叠写集 | scenario_hint=oncall
+22. fid=rf0031 | src=friend | domain=任务流程 | topic=实施时限 | value=30 分钟 | variants=45 分钟 / 60 分钟 | scenario_hint=release
+23. fid=rf0005 | src=friend | domain=故障处理 | topic=落地响应时延 | value=96 毫秒 | variants=120 毫秒 / 60 毫秒 | scenario_hint=oncall
+24. fid=rf0543 | src=own | domain=条文撤销 | topic=撤销日期 | value=2026-09-14 | variants=2026-09-13 / 2026-09-15 | scenario_hint=review
+25. fid=rf0496 | src=friend | domain=审计判定 | topic=审计轮次 | value=第 4 轮 | variants=第 3 轮 / 第 5 轮 | scenario_hint=review

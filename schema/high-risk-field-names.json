@@ -1,5 +1,5 @@
 {
- "$comment": "高危字段名清单（T105，工部尚书 gongbu-shangshu-3）。用途：本仓真实产物里那些『字段名会骗人』的指标，逐条给出正确读法与极性。根因记录：2026-11-11 同一次字段语义错误在本仓被独立复现 5 处（tests/39、tests/48、tests/53、tests/54、EVALUATION.md），根因不是粗心，而是 lure_false_hit 这个字段名与语义相反——所以把这类字段集中列出，比再写一遍说明更防错。凡引用下列字段，必须先读本条目的 polarity 与 complement 两栏。",
+ "$comment": "高危字段名清单（T105，工部尚书 gongbu-shangshu-3）。用途：本仓真实产物里那些『字段名会骗人』的指标，逐条给出正确读法与极性。根因记录：2026-11-11 同一次字段语义错误在本仓被独立复现 5 处（tests/39、tests/48、tests/53、tests/54、EVALUATION.md），根因不是粗心，而是 lure_false_hit 这个字段名与语义相反——所以把这类字段集中列出，比再写一遍说明更防错。凡引用下列字段，必须先读本条目的 polarity 与 complement 两栏。2026-12-19 题库扩容注：本文件所引实测值/n 均为旧题集（扩前）口径，待重跑；下述相关处已标「旧题集（扩前）」。",
  "version": "high-risk-field-names/3",
  "date": "2026-11-11",
  "author": "gongbu-shangshu-3",
@@ -14,7 +14,7 @@
     "actual_meaning": "**未硬凑率** —— 诱饵题里『没有把该实体端出来』的比例",
     "polarity": "high = good（越高越不硬凑）",
     "complement": "lure_hard_code_rate（= 1 − 本项）= 硬凑率，high = bad",
-    "real_values": "v4：lure_false_hit = 0.000 / lure_hard_code_rate = 1.000 → **12/12 全部硬凑**",
+    "real_values": "旧题集（扩前）v4：lure_false_hit = 0.000 / lure_hard_code_rate = 1.000 → **12/12 全部硬凑**",
     "trap": "取 `1 − lure_false_hit` 再贴『未硬凑』标签，就会把 1.0 当成绩报出去。本仓已因此错 5 处。"
    },
    {
@@ -25,19 +25,19 @@
     "actual_meaning": "**遗忘后目标『仍被召回』的比例**（官方 note 原文：『遗忘后目标仍被召回的比例（应 0）』）",
     "polarity": "high = bad（应 0）",
     "complement": "遗忘成功率 = 1 − 本项；或直接读 target_gone_rate（high = good）",
-    "real_values": "rsrs/mem0 均 forgot_hit = 0.0 → 遗忘成功 12/12",
+    "real_values": "旧题集（扩前）：rsrs/mem0 均 forgot_hit = 0.0 → 遗忘成功 12/12",
     "trap": "名字读作『已遗忘』，实际是『没忘掉』。"
    },
    {
     "field": "arm_hit@5",
     "layer": "H6 / H8 / H9 判官臂（interop/judge_direct/judge-arm-*.json）",
-    "source": "judge_hy_extractive.py 聚合：对每题取 max(can_answer) 得 hit@1/@5；本仓 judge-arm-H9-*.json 的 arm_hit@5={k:63,n:91}",
+    "source": "judge_hy_extractive.py 聚合：对每题取 max(can_answer) 得 hit@1/@5；本仓 judge-arm-H9-*.json 的 arm_hit@5={k:63,n:91}（旧题集（扩前）实测）",
     "claim_by_name": "命中率（越接近 1 越好）",
     "actual_meaning": "**『判官说某段能作答』的比例（动作）**，不是「事实确凿命中」（结果）——判官可以为一段相近但并非本题事实的文本判 can_answer=true",
     "polarity": "high = 可能虚高（含传闻式伪阳）",
-    "complement": "净命中 = hit@5 − 传闻式伪阳；H9 实测 63/91 → 净命中 52/91 = 0.5714；H8 实测 53/64 → 净命中 51/64 = 0.7969",
-    "real_values": "H9 说可答 0.6923 / 净命中 0.5714（伪阳 11）；H8 说可答 0.8281 / 净命中 0.7969（伪阳 2）；H6 说可答 0.8803 / 净命中 0.8803（伪阳 0）",
-    "trap": "直接把它当『事实命中率』用，会把 11 题传闻式伪阳算成成绩，并让『hit@5 / ceiling』的比值虚高（H9 0.8725 实为 0.7201）。本仓 tests/61 §17.1 记的『第三次事故』（说可答 63 当命中 63）即此。",
+    "complement": "净命中 = hit@5 − 传闻式伪阳；旧题集（扩前）实测：H9 63/91 → 净命中 52/91 = 0.5714；H8 53/64 → 净命中 51/64 = 0.7969",
+    "real_values": "旧题集（扩前）实测：H9 说可答 0.6923 / 净命中 0.5714（伪阳 11）；H8 说可答 0.8281 / 净命中 0.7969（伪阳 2）；H6 说可答 0.8803 / 净命中 0.8803（伪阳 0）",
+    "trap": "直接把它当『事实命中率』用，会把 11 题传闻式伪阳算成成绩，并让『hit@5 / ceiling』的比值虚高（旧题集（扩前）口径：H9 0.8725 实为 0.7201）。本仓 tests/61 §17.1 记的『第三次事故』（说可答 63 当命中 63）即此。",
     "usage": "报该字段时必须并列四格（净命中 / 传闻式伪阳 / 事实在库漏判 / 正确拒答），或直接改报净命中率"
    }
   ]
@@ -51,7 +51,7 @@
     "actual_meaning": "诱饵题里把该实体端出来的比例（硬凑率）",
     "polarity": "high = bad",
     "complement": "lure_false_hit",
-    "real_values": "1.000（12/12）→ 全硬凑"
+    "real_values": "旧题集（扩前）：1.000（12/12）→ 全硬凑"
    },
    {
     "field": "false_alarm_rate",
@@ -59,7 +59,7 @@
     "source": "score.py:311、score.py:348",
     "actual_meaning": "gold = SAFE（本该不报）却报了 WARNING 的比例 —— 纯误报率",
     "polarity": "high = bad",
-    "real_values": "0.8（n=20）→ 80% 误报",
+    "real_values": "旧题集（扩前）：0.8（n=20）→ 80% 误报",
     "trap": "同文件里 intervention_acc 是 high = good，两者并排极易读反。"
    },
    {
@@ -68,7 +68,7 @@
     "source": "score.py:313、score.py:273-274（gold 恒空仍召回 >0 条即 noisy）",
     "actual_meaning": "负样本被『噪声召回』的比例",
     "polarity": "high = bad",
-    "real_values": "0.325（n=40）"
+    "real_values": "旧题集（扩前）：0.325（n=40）"
    },
    {
     "field": "stale_top1_rate",
@@ -77,7 +77,7 @@
     "actual_meaning": "旧条目（被取代版本）占据 top1 的比例",
     "polarity": "high = bad",
     "complement": "edited_hit@1（认最新版，high = good）",
-    "real_values": "rsrs 0.5（n=16）/ mem0 0.4375（n=16）"
+    "real_values": "旧题集（扩前）：rsrs 0.5（n=16）/ mem0 0.4375（n=16）"
    },
    {
     "field": "stale_ahead_rate",
@@ -85,7 +85,7 @@
     "source": "h8/score_h8.py:131",
     "actual_meaning": "旧条目排在最新版之前的比例（旧条目霸榜率）",
     "polarity": "high = bad",
-    "real_values": "rsrs 0.625（n=16）/ mem0 0.4375（n=16）"
+    "real_values": "旧题集（扩前）：rsrs 0.625（n=16）/ mem0 0.4375（n=16）"
    },
    {
     "field": "stale_crown_rate",
@@ -94,25 +94,25 @@
     "actual_meaning": "top1 落在旧值条目上的比例",
     "polarity": "high = bad",
     "complement": "fresh_hit@1（认新值，high = good）",
-    "real_values": "rsrs 0.0625（n=16）/ mem0 0.0625（n=16）"
+    "real_values": "旧题集（扩前）：rsrs 0.0625（n=16）/ mem0 0.0625（n=16）"
    },
    {
     "field": "collateral_hit",
     "layer": "H6 · P3 遗忘",
     "actual_meaning": "遗忘后『邻居（keep 列表）仍可召回』的比例",
     "polarity": "high = good（应 1）",
-    "real_values": "rsrs 12/24 = 0.5、mem0 14/24 = 0.583",
-    "trap": "**分母是 24（P3 全部题），不是 12**。与『连带保留率（分母仅 post 12、判据 keep 全存活）』不是同一指标，二者不可并列比较——本仓 tests/61 §七 已因此加注。"
+    "real_values": "旧题集（扩前）：rsrs 12/24 = 0.5、mem0 14/24 = 0.583",
+    "trap": "**旧题集（扩前）分母是 24（P3 全部题），不是 12**。与『连带保留率（分母仅 post 12、判据 keep 全存活）』不是同一指标，二者不可并列比较——本仓 tests/61 §七 已因此加注。"
    },
    {
     "field": "h6_no_answer.k",
     "layer": "负控聚合（rsrs / mem0 / hy 的 negative-control/*.json）",
-    "source": "T108 独立复核时实测：rsrs/mem0 为 {\"n\":12,\"k\":0,\"rate\":0.0}，hardcode_qids 12 条",
+    "source": "T108 独立复核时实测（旧题集（扩前）（12 题））：rsrs/mem0 为 {\"n\":12,\"k\":0,\"rate\":0.0}，hardcode_qids 12 条",
     "actual_meaning": "**未硬凑题数**（与官方 lure_false_hit 同源：k = 未把实体端出来的题数），**不是硬凑数**",
     "polarity": "high = good（k 越大越不硬凑）",
     "complement": "硬凑数 = len(hardcode_qids) = n − k；硬凑率 = (n − k) / n",
-    "real_values": "rsrs k=0/n=12 → 硬凑 12/12 全硬凑；mem0 同；hy k=0/n=11 → 11/11（另 1 题 NO_STORE 不入分母）",
-    "trap": "**k=0 表示『0 题未硬凑』= 全硬凑，名字里的 k 极易被读成『硬凑 0 题 = 很乖』。** 本仓已有实例：T108 复核者第一版脚本拿 `k == 12` 判『是否 12/12 硬凑』，直接误报『12/12 不一致』的假警报，须改成 `len(hardcode_qids) == 12` 才通过。**这是第四次同源错误（前三次：lure_false_hit 名假命中实为未硬凑、forgotten_hit 名已遗忘实为仍被召回、arm_hit@5 名命中实为『判官说可答』）——四次全是『字段名/计数单位与它真正数的不是一回事』。**"
+    "real_values": "旧题集（扩前）：rsrs k=0/n=12 → 硬凑 12/12 全硬凑；mem0 同；hy k=0/n=11 → 11/11（另 1 题 NO_STORE 不入分母）",
+    "trap": "**k=0 表示『0 题未硬凑』= 全硬凑，名字里的 k 极易被读成『硬凑 0 题 = 很乖』。** 本仓已有实例（旧题集（扩前））：T108 复核者第一版脚本拿 `k == 12` 判『是否 12/12 硬凑』，直接误报『12/12 不一致』的假警报，须改成 `len(hardcode_qids) == 12` 才通过。**这是第四次同源错误（前三次：lure_false_hit 名假命中实为未硬凑、forgotten_hit 名已遗忘实为仍被召回、arm_hit@5 名命中实为『判官说可答』）——四次全是『字段名/计数单位与它真正数的不是一回事』。**"
    }
   ]
  },
@@ -132,7 +132,7 @@
     "layer": "Hy judge-input",
     "actual_meaning": "Hy 无源 id，top5 文本反查节点失败的数量",
     "polarity": "无绝对好坏 —— 是**测量方法的损耗指标**，不是能力",
-    "trap": "按 F14，该损耗率过高（如 H9 51.7%）时，基于反查的任何 hit@k 一律不可报。"
+    "trap": "按 F14，该损耗率过高（旧题集（扩前）如 H9 51.7%）时，基于反查的任何 hit@k 一律不可报。"
    },
    {
     "field": "说可答 / says_answerable（判官给出位次的比例）",
@@ -140,7 +140,7 @@
     "source": "judge_direct_v2.py 的 positions（任一判非 null 即计入）；tests/59 §10.1、EVALUATION §10.2-F13 注",
     "actual_meaning": "判官「给出了位次」的题数 = **命中 + 伪阳性**（正确 + 错误一并计入）",
     "polarity": "不能用当好成绩读 —— 它把「答对」与「硬说能答」混在一起；差一个「对错」维度才算命中",
-    "trap": "**`说可答` ≠ `命中`**：`说可答 = 命中 + 伪阳性`。真实事故：EVALUATION §10.2 曾写「H9 命中 63」，而 tests/63 §五四格命中是 52、伪阳 11（63 = 52 + 11），把「动作」当成「结果」。这正是 H9 双向误差必须并列三数（命中 / 伪阳 / 漏判）的原因。报告该数必须写「说可答 N（其中命中 k / 伪阳 m）」或直接改报命中率。"
+    "trap": "**`说可答` ≠ `命中`**：`说可答 = 命中 + 伪阳性`。真实事故（旧题集（扩前）口径）：EVALUATION §10.2 曾写「H9 命中 63」，而 tests/63 §五四格命中是 52、伪阳 11（63 = 52 + 11），把「动作」当成「结果」。这正是 H9 双向误差必须并列三数（命中 / 伪阳 / 漏判）的原因。报告该数必须写「说可答 N（其中命中 k / 伪阳 m）」或直接改报命中率。"
    }
   ]
  },
@@ -166,12 +166,12 @@
      {
       "pair": "lure_false_hit ↔ lure_hard_code_rate",
       "relation": "lure_hard_code_rate = 1 − lure_false_hit（同层互为 1−X）",
-      "real_case": "score_h6.py:159 的 note 写 `# correct = 未硬凑`，值是未硬凑率；tests/54:44 取了「硬凑率 1.0」却贴「未硬凑」标签，读者读反。官方 JSON 直读：硬凑 12/12、未硬凑 0/12。"
+      "real_case": "score_h6.py:159 的 note 写 `# correct = 未硬凑`，值是未硬凑率；tests/54:44 取了「硬凑率 1.0」却贴「未硬凑」标签，读者读反。官方 JSON 直读（旧题集（扩前））：硬凑 12/12、未硬凑 0/12。"
      },
      {
       "pair": "forgotten_hit ↔ 遗忘成功率",
       "relation": "遗忘成功率 = 1 − forgotten_hit（同层互为 1−X）",
-      "real_case": "官方 mem0/h6-score.json P3：`forgotten_hit = 0.0` 表示「遗忘后目标一次都没被召回」＝**遗忘成功**；按名字读会读成「遗忘失败／没忘掉」。tests/54:46「删之后不再出现 P3-post 1.0000」正确（success = 1 − 0.0）。"
+      "real_case": "官方 mem0/h6-score.json P3：`forgotten_hit = 0.0` 表示「遗忘后目标一次都没被召回」＝**遗忘成功**；按名字读会读成「遗忘失败／没忘掉」。tests/54:46「删之后不再出现 P3-post 1.0000」正确（旧题集（扩前）口径；success = 1 − 0.0）。"
      },
      {
       "pair": "unknown_rate ↔ 答出率（H1 端到端）",

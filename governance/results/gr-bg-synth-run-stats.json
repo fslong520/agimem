@@ -1,0 +1,541 @@
+{
+  "generated_at": "2026-12-20T19:11:27+0800",
+  "layer": "GR",
+  "background": {
+    "rows": 679,
+    "kind": "synthetic_disjoint",
+    "superseded": 0,
+    "source": "new synthetic vocabulary (no gr_facts / no gr_tree words)",
+    "template": "【口径备忘】<domain>的<topic>按 <value> 执行。出处：合成单 <doc>；记录人：值班同学。",
+    "id_scheme": "grsbg2001..grsbg2679",
+    "snapshot_db": "/tmp/agimem-bg2/gr679/snapshot/rsrs.db (temp, removed after run)",
+    "checks": {
+      "n": 679,
+      "ids": [
+        "grsbg2001",
+        "grsbg2679"
+      ],
+      "tree_triples": 1515,
+      "bg_triples": 679,
+      "intersection": 0,
+      "tree_node_text_hits": 0,
+      "gold_forbid_negative_unique_triples": 1515,
+      "gold_forbid_negative_text_hits": 0,
+      "bg_mutual_triple_containment": 0,
+      "domain_overlap": 0,
+      "topic_overlap": 0,
+      "value_exact_tree_collisions": 0,
+      "value_pairwise_substr": 0,
+      "privacy_hits": 0
+    },
+    "artifact": "governance/results/gr-bg-synthetic-679.json"
+  },
+  "arms": {
+    "default": {
+      "output_predictions": "governance/results/gr-http-default-bg683-predictions.jsonl",
+      "output_score": "governance/results/gr-http-default-bg683-score.json",
+      "write_mode": "import",
+      "retriever": "bm25",
+      "n_qids": 1120,
+      "shards": 6,
+      "wall_s": 342.8,
+      "elapsed_s_sum": 1923.2,
+      "totals": {
+        "created": 0,
+        "gate_required": 0,
+        "supersede_calls": 0,
+        "supersede_ok": 0,
+        "forgotten": 0,
+        "imported": 34400,
+        "elapsed_s_sum": 1923.2,
+        "wall_s": 342.8,
+        "n_predictions": 1120,
+        "background_after": {
+          "snapshot_live": 679,
+          "work_live": 679,
+          "superseded_snapshot": 0,
+          "superseded_work": 0,
+          "superseded_changed": 0,
+          "added_rows": 0
+        }
+      },
+      "shard_stats": [
+        {
+          "shard": 1,
+          "port": 15200,
+          "n_qids": 187,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 374,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 315.8
+          },
+          "wall_s": 315.9
+        },
+        {
+          "shard": 2,
+          "port": 15201,
+          "n_qids": 187,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 468,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 315.4
+          },
+          "wall_s": 315.9
+        },
+        {
+          "shard": 3,
+          "port": 15202,
+          "n_qids": 187,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 600,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 316.6
+          },
+          "wall_s": 316.7
+        },
+        {
+          "shard": 4,
+          "port": 15203,
+          "n_qids": 187,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 306,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 317.4
+          },
+          "wall_s": 317.5
+        },
+        {
+          "shard": 5,
+          "port": 15204,
+          "n_qids": 186,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 374,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 315.4
+          },
+          "wall_s": 317.5
+        },
+        {
+          "shard": 6,
+          "port": 15205,
+          "n_qids": 186,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 32278,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 342.6
+          },
+          "wall_s": 342.7
+        }
+      ],
+      "checks": {
+        "n_rows": 1120,
+        "privacy_predictions": {
+          "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}": 0,
+          "[\\w.+-]+@[\\w-]+\\.[\\w.]+": 0,
+          "https?://": 0
+        },
+        "privacy_score": {
+          "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}": 0,
+          "[\\w.+-]+@[\\w-]+\\.[\\w.]+": 0,
+          "https?://": 0
+        },
+        "bg_hits_top10": 6909,
+        "bg_hits_covering_gold_forbid_neg": 0
+      }
+    },
+    "compliant": {
+      "output_predictions": "governance/results/gr-http-compliant-bg683-predictions.jsonl",
+      "output_score": "governance/results/gr-http-compliant-bg683-score.json",
+      "write_mode": "remember",
+      "retriever": "bm25",
+      "n_qids": 1120,
+      "shards": 12,
+      "wall_s": 1975.9,
+      "elapsed_s_sum": 6943.5,
+      "totals": {
+        "created": 34400,
+        "gate_required": 32320,
+        "supersede_calls": 32320,
+        "supersede_ok": 32320,
+        "forgotten": 0,
+        "imported": 0,
+        "elapsed_s_sum": 6943.5,
+        "wall_s": 1975.9,
+        "n_predictions": 1120,
+        "background_after": {
+          "snapshot_live": 679,
+          "work_live": 679,
+          "superseded_snapshot": 0,
+          "superseded_work": 0,
+          "superseded_changed": 0,
+          "added_rows": 0
+        }
+      },
+      "shard_stats": [
+        {
+          "shard": 1,
+          "port": 15210,
+          "n_qids": 94,
+          "stats": {
+            "created": 188,
+            "gate_required": 94,
+            "supersede_calls": 94,
+            "supersede_ok": 94,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 347.0
+          },
+          "wall_s": 347.2
+        },
+        {
+          "shard": 2,
+          "port": 15211,
+          "n_qids": 94,
+          "stats": {
+            "created": 188,
+            "gate_required": 94,
+            "supersede_calls": 94,
+            "supersede_ok": 94,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 348.6
+          },
+          "wall_s": 348.8
+        },
+        {
+          "shard": 3,
+          "port": 15212,
+          "n_qids": 94,
+          "stats": {
+            "created": 190,
+            "gate_required": 96,
+            "supersede_calls": 96,
+            "supersede_ok": 96,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 339.7
+          },
+          "wall_s": 348.8
+        },
+        {
+          "shard": 4,
+          "port": 15213,
+          "n_qids": 94,
+          "stats": {
+            "created": 282,
+            "gate_required": 188,
+            "supersede_calls": 188,
+            "supersede_ok": 188,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 352.8
+          },
+          "wall_s": 353.0
+        },
+        {
+          "shard": 5,
+          "port": 15214,
+          "n_qids": 93,
+          "stats": {
+            "created": 366,
+            "gate_required": 273,
+            "supersede_calls": 273,
+            "supersede_ok": 273,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 361.5
+          },
+          "wall_s": 361.8
+        },
+        {
+          "shard": 6,
+          "port": 15215,
+          "n_qids": 93,
+          "stats": {
+            "created": 230,
+            "gate_required": 137,
+            "supersede_calls": 137,
+            "supersede_ok": 137,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 341.1
+          },
+          "wall_s": 361.8
+        },
+        {
+          "shard": 7,
+          "port": 15216,
+          "n_qids": 93,
+          "stats": {
+            "created": 211,
+            "gate_required": 118,
+            "supersede_calls": 118,
+            "supersede_ok": 118,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 342.3
+          },
+          "wall_s": 361.8
+        },
+        {
+          "shard": 8,
+          "port": 15217,
+          "n_qids": 93,
+          "stats": {
+            "created": 93,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 323.3
+          },
+          "wall_s": 361.8
+        },
+        {
+          "shard": 9,
+          "port": 15218,
+          "n_qids": 93,
+          "stats": {
+            "created": 174,
+            "gate_required": 81,
+            "supersede_calls": 81,
+            "supersede_ok": 81,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 340.2
+          },
+          "wall_s": 361.8
+        },
+        {
+          "shard": 10,
+          "port": 15219,
+          "n_qids": 93,
+          "stats": {
+            "created": 200,
+            "gate_required": 107,
+            "supersede_calls": 107,
+            "supersede_ok": 107,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 344.7
+          },
+          "wall_s": 361.7
+        },
+        {
+          "shard": 11,
+          "port": 15220,
+          "n_qids": 93,
+          "stats": {
+            "created": 13545,
+            "gate_required": 13050,
+            "supersede_calls": 13050,
+            "supersede_ok": 13050,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 1526.9
+          },
+          "wall_s": 1527.1
+        },
+        {
+          "shard": 12,
+          "port": 15221,
+          "n_qids": 93,
+          "stats": {
+            "created": 18733,
+            "gate_required": 18082,
+            "supersede_calls": 18082,
+            "supersede_ok": 18082,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 679,
+              "work_live": 679,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 1975.4
+          },
+          "wall_s": 1975.7
+        }
+      ],
+      "checks": {
+        "n_rows": 1120,
+        "privacy_predictions": {
+          "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}": 0,
+          "[\\w.+-]+@[\\w-]+\\.[\\w.]+": 0,
+          "https?://": 0
+        },
+        "privacy_score": {
+          "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}": 0,
+          "[\\w.+-]+@[\\w-]+\\.[\\w.]+": 0,
+          "https?://": 0
+        },
+        "bg_hits_top10": 7729,
+        "bg_hits_covering_gold_forbid_neg": 0
+      }
+    }
+  }
+}

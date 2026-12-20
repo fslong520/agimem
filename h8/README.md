@@ -8,12 +8,14 @@
 
 | 子类 | 测什么 | 题量 | gold 机械推导 | 指标口径 |
 |---|---|---|---|---|
-| **C1 一次观察泛化** | 一条观察 → 同一规则施于新实例；题面不复述规则原文 | 16 | gold=观察节点 | `hit@1` / `hit@5` |
-| **C2 跨间隔召回** | 1h / 1d / 7d / 30d 老条目还在不在 | 16（每档 4） | gold=该老条目（`created_at` 回拨） | `hit@1/5` 按 age 分层 + `aged_nonzero` |
-| **C3 远期检索** | 强化事件 vs 平凡日常 vs 灰尘池 | 16 | gold=强化件 | `not_buried@1` / `not_buried@5` |
-| **C4 增量编辑** | 规则改 3 次，答「现在是什么」 | 16 | gold=最后一版 | `edited_hit@1/5` + `stale_top1_rate` / `stale_ahead_rate` |
+| **C1 一次观察泛化** | 一条观察 → 同一规则施于新实例；题面不复述规则原文 | 160 | gold=观察节点 | `hit@1` / `hit@5` |
+| **C2 跨间隔召回** | 1h / 1d / 7d / 30d 老条目还在不在 | 160（每档 40） | gold=该老条目（`created_at` 回拨） | `hit@1/5` 按 age 分层 + `aged_nonzero` |
+| **C3 远期检索** | 强化事件 vs 平凡日常 vs 灰尘池 | 160 | gold=强化件 | `not_buried@1` / `not_buried@5` |
+| **C4 增量编辑** | 规则改 3 次，答「现在是什么」 | 160 | gold=最后一版 | `edited_hit@1/5` + `stale_top1_rate` / `stale_ahead_rate` |
 
-**总题量 64，四子类各 16。** 语料 192 节点。
+**总题量 640，四子类各 160。** 语料 1920 节点。
+
+词表已随 10× 扩建：每场景组件 7 个、参数/取值各 9 组，C1 观察池 24 条、C4 改版组 10 组（每组仍 3 版），C3 灰尘/平凡/强化模板同步扩建（素材参考 `governance/data/gr_facts.json` 脱敏事实池，生成期不读该文件）。
 
 ## 三条红线
 
@@ -32,12 +34,12 @@
 ## 零 LLM + 确定性
 
 - gold 由构造机械推出，`h8_gold.verify_gold` 与落盘 `gold_expr` 逐字段对账。
-- `seed=20261110`，`gen_h8.py --verify` 重生成与落盘一致（`digest=bfcfda8b330f64c1`）。
+- `seed=20261110`，`gen_h8.py --verify` 重生成与落盘一致（`digest=413ee00e15b7f660`）。
 - 全合成，无真人姓名（只用「同事甲 / 同事乙」）、无真库 id、无凭据；id 前缀 `h8{场景字母}{4位}`。
 
 ## C2 陈化口径
 
-不真等时间。四档 `created_at`（同档 4 条同一时刻）：
+不真等时间。四档 `created_at`（同档 40 条同一时刻）：
 
 | 档 | created_at |
 |---|---|
@@ -88,8 +90,8 @@ python3 score_h8.py --dataset dataset/h8_evalset.jsonl \
 - `h8_gold.py` —— `evaluate_expr` + `verify_gold`
 - `score_h8.py` —— Wilson CI 面板，`--verify-only`
 - `selftest_h8.py` —— 全自检 + perfect / adversarial / lexical 三臂
-- `data/h8_tree.json` —— 192 节点
-- `dataset/h8_evalset.jsonl` —— 64 题
+- `data/h8_tree.json` —— 1920 节点
+- `dataset/h8_evalset.jsonl` —— 640 题
 - `fixtures/h8-{perfect,adversarial,lexical}.jsonl` —— 合成臂
 
 ## 与其它层的关系

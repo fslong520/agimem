@@ -12,12 +12,20 @@
 | `h6_gold.py` | 六类 gold 机械推导 + `verify_gold()` 对账 + `evaluate_expr()` 判分 |
 | `score_h6.py` | 指标汇总（Wilson CI、P2 AUC、P5 created_at_effect） |
 | `selftest_h6.py` | 全链路自检（确定性/gold/计数/诱饵/四象限/合成臂） |
-| `collect_h6.py` | 隔离库真跑：建库→等索引→created_at 探针→144 题 recall→判分（`--run` 显式开跑） |
-| `data/h6_tree.json` | 280 节点全合成语料 |
-| `dataset/h6_evalset.jsonl` | 144 题（六类各 24） |
+| `collect_h6.py` | 隔离库真跑：建库→等索引→created_at 探针→逐题 recall→判分（`--run` 显式开跑） |
+| `data/h6_tree.json` | 2780 节点全合成语料 |
+| `dataset/h6_evalset.jsonl` | 1410 题（P1–P5 各 240、P6 210） |
 | `fixtures/` | perfect / adversarial / lexical 三条合成臂 |
 | `results/h6-isolated.json` | 隔离库真跑判分（六类+CI+P5 判决+P3 forget 探针+provenance） |
 | `results/h6-isolated-predictions.jsonl` | 144 题原始召回（合成 id，无真 UUID） |
+
+## 10× 扩容（2026-12-19）
+
+题量 141 → **1410**（P1–P5 各 240、P6 210），节点 278 → **2780**；同 seed、同范式/结构/gold/判分，旧冻结产物不动。
+- 词库扩为每场景 7 组件 × 5 环境 × 6 参数；触发器 9 个、重构原因 12 条、P6 动作/数值 12 对、P4 值集 7 组、P2 工单 8 种、已记属性 5 个、诱饵属性 5 个。
+- 唯一性：qid 唯一；非 P3 题面唯一；P3 pre/post 共用题面，每段恰为一对（120 段）。
+- 口径：frozen_audit 应改 `n_total=1410`、`has_gold=1170`、`negative_control=240`（120 `no_answer` + 120 `forget/post`）。
+- 验证：`gen_h6 --verify` digest `3cea258dd5c8e3dd`，selftest 全绿（20s）。
 
 ## 快速跑
 

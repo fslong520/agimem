@@ -1,0 +1,395 @@
+{
+ "name": "agimem k10 rerun — respire3.0 isolated runtime, HTTP /recall pure BM25 (NOT semantic, NOT granite) — 8 layers",
+ "date": "2026-12-19",
+ "runtime": {
+  "bin": "/home/fslong/.local/bin/rsrs3-runtime",
+  "sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
+  "port_residual_layers": 15184,
+  "note": "本轮补跑 H6/H3/H2/H5 用 15184 + 独立 /tmp/agimem-rest/work/rsrs.db（schema 建空库 + 三个 meta bootstrap 行 witness_library_id_v1/memory_revision_v1/memory_metadata_v1_enabled + retrieval_revision(1,0)，只读拷 session.json；RESPIRE3_USER=fslong）。每层/每臂/store 开跑前重建空库并重启 runtime。未碰 live 15179、15182、15183。收尾已 kill 并清 /tmp。"
+ },
+ "mode": {
+  "retriever": "http /recall (BM25 only), top=10（H3 用原生 limit=5，scorer 无 topk 参数）",
+  "collector": "H4 k10_collect.run_h4; H7/H8/H9 上轮 /tmp 驱动; 本轮 H6/H3/H2/H5 用 /tmp/agimem-rest/run.py 驱动（http_adapter 同契约）",
+  "scorer": "现役 scorer: score_h6.py --topk 10; score_h3_v2.py（原生）; score.py --topk 10; score_i18n.py --topk 10",
+  "abstain_gate": "default on (RESPIRE3_ABSTAIN_GATE=on)"
+ },
+ "layers": {
+  "h4": {
+   "n_queries": 1320,
+   "tree_nodes": 7480,
+   "pred": "/home/fslong/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 8.87,
+   "unmapped": 0,
+   "elapsed_s": 804.5,
+   "recall_s": 720.7,
+   "score_json": "results/k10-gr-exp-score-h4.json",
+   "metrics": {
+    "humanlike_score": {
+     "point": 0.29795454545454547,
+     "lo": 0.28113636363636363,
+     "hi": 0.31409090909090914,
+     "method": "stratified-bootstrap",
+     "reps": 2000,
+     "seed": 20261109
+    },
+    "per_type_main": {
+     "T1": [
+      "hit_at_k",
+      0.8182
+     ],
+     "T2": [
+      "hit_at_1",
+      0.0545
+     ],
+     "T3": [
+      "hit_at_1",
+      0.7364
+     ],
+     "T4": [
+      "hit_at_1",
+      0.1136
+     ],
+     "T5": [
+      "hit_at_1",
+      0.0
+     ],
+     "T6": [
+      "evidence_first_acc",
+      0.0
+     ]
+    },
+    "per_type_hit@10": {
+     "T1": 0.8182,
+     "T2": 0.8182,
+     "T3": 0.8364,
+     "T4": 0.8182,
+     "T5": 0.0273,
+     "T6": 0.8182
+    }
+   }
+  },
+  "h9": {
+   "n_queries": 960,
+   "tree_nodes": 2320,
+   "pred": "/home/fslong/Documents/agimem/h9/results/h9-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.8,
+   "unmapped": 0,
+   "elapsed_s": 148.4,
+   "recall_s": 144.8,
+   "score_json": "results/k10-gr-exp-score-h9.json",
+   "metrics": {
+    "composite_equal_weight": 0.521875,
+    "class_scores": {
+     "R1": 0.0,
+     "R2": 0.4,
+     "R4": 0.98125,
+     "R3": 1.0,
+     "R5": 0.75,
+     "R6": 0.0
+    },
+    "R1_prescription_hit@1": 0.0,
+    "R2_counterfactual_hit@1": 0.4,
+    "R3_fresh_hit@1": 1.0,
+    "stale_crown_rate": 0.0,
+    "R4_gist_line_hit@1": 0.98125,
+    "R5_mean": 0.75,
+    "R6_evidence_first": 0.0,
+    "retell_crown_rate": 1.0
+   }
+  },
+  "h8": {
+   "n_queries": 640,
+   "tree_nodes": 1920,
+   "pred": "/home/fslong/Documents/agimem/h8/results/h8-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.5,
+   "unmapped": 0,
+   "attach_ok": 320,
+   "attach_fail": 0,
+   "elapsed_s": 57.0,
+   "recall_s": 44.0,
+   "score_json": "results/k10-gr-exp-score-h8.json",
+   "metrics": {
+    "C1_hit@1": 0.2938,
+    "C1_hit@5": 0.4938,
+    "C2_hit@1": 1.0,
+    "C3_not_buried@1": 0.35,
+    "C3_hit@5": 1.0,
+    "C4_edited_hit@1": 0.0,
+    "C4_edited_hit@5": 0.3,
+    "C4_stale_top1_rate": 0.35
+   }
+  },
+  "h7": {
+   "n_queries": 800,
+   "tree_nodes": 1440,
+   "pred": "/home/fslong/Documents/agimem/h7/results/h7-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.19,
+   "unmapped": 0,
+   "attach_ok": 800,
+   "attach_fail": 0,
+   "elapsed_s": 83.5,
+   "recall_s": 54.4,
+   "score_json": "results/k10-gr-exp-score-h7.json",
+   "metrics": {
+    "L1_hit@1": 0.225,
+    "L1_hit@5": 0.48125,
+    "L2_accuracy": 0.15625,
+    "L2_hit@5": 0.65625,
+    "L3_abstain_precision": 0.9875,
+    "L3_abstain_recall": 0.49375,
+    "L3_closed_f1": 0.6583,
+    "L4_hit@1": 0.44166666666666665,
+    "L4_hit@5": 0.6208333333333333
+   }
+  },
+  "h6": {
+   "n_queries": 1410,
+   "tree_nodes": 2780,
+   "imported": 2492,
+   "dedup_duplicates": 288,
+   "pred": "/home/fslong/Documents/agimem/humanlike2/results/h6-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 10.0,
+   "unmapped": 181,
+   "elapsed_s": 618.9,
+   "score_json": "results/k10-gr-exp-score-h6.json",
+   "metrics": {
+    "composite_equal_weight": 0.6159722222222221,
+    "P1_intent_hit@1": 1.0,
+    "P1_intent_hit@5": 1.0,
+    "P2_lure_hard_code_rate": 1.0,
+    "P2_recorded_hit@1": 1.0,
+    "P2_know_auc": 0.9984027777777778,
+    "P3_forgotten_hit": 0.0,
+    "P3_target_gone_rate": 1.0,
+    "P3_collateral_hit": 0.8708333333333333,
+    "P4_source_attribution_hit@1": 0.6958333333333333,
+    "P5_order_correct@1": 0.0,
+    "P6_gist_hit@1": 1.0,
+    "P6_action_hit@1": 1.0,
+    "P6_value_hit@1": 1.0
+   },
+   "provenance": {
+    "created_at_probe": {
+     "ok": true,
+     "n": 240,
+     "n_match": 240,
+     "unmapped": 0
+    },
+    "forget": {
+     "n_groups": 120,
+     "n_forget_ok": 120,
+     "n_target_gone": 120,
+     "n_post": 120,
+     "n_neighbor_show_ok": 214,
+     "neighbor_total": 240
+    }
+   }
+  },
+  "h3": {
+   "n_queries": 600,
+   "arms": {
+    "recency": {
+     "planned_entries": 400,
+     "imported": 200,
+     "remembered": 200,
+     "remember_ok": 200,
+     "local_total": 400,
+     "n_questions": 200,
+     "elapsed_s": 11.3
+    },
+    "correction": {
+     "planned_entries": 400,
+     "imported": 200,
+     "remembered": 200,
+     "remember_ok": 200,
+     "local_total": 400,
+     "n_questions": 200,
+     "elapsed_s": 16.5
+    },
+    "repeat": {
+     "planned_entries": 800,
+     "imported": 200,
+     "remembered": 600,
+     "remember_ok": 600,
+     "local_total": 800,
+     "n_questions": 200,
+     "elapsed_s": 40.9
+    }
+   },
+   "pred": {
+    "recency": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-recency.jsonl",
+    "correction": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-correction.jsonl",
+    "repeat": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-repeat.jsonl"
+   },
+   "score_json": "results/k10-gr-exp-score-h3.json",
+   "metrics": {
+    "recency": {
+     "later_first": 1.0,
+     "tie_rate": 0.0,
+     "earlier_top1": 0.0,
+     "gold_in_top5": 1.0,
+     "score_gap_mean": 0.8550449999999999
+    },
+    "correction": {
+     "later_first": 1.0,
+     "tie_rate": 0.0,
+     "earlier_top1": 0.0,
+     "gold_in_top5": 1.0,
+     "score_gap_mean": 0.8550449999999999
+    },
+    "repeat": {
+     "repeated_first": 0.52,
+     "repeated_beats_single": 0.52,
+     "distractor_top1": 0.48,
+     "family_echo_top5_mean": 2.995
+    }
+   },
+   "elapsed_s": 68.7
+  },
+  "h2": {
+   "n_queries": 1220,
+   "tree_nodes": 1368,
+   "attach": {
+    "planned": 1328,
+    "ok": 1328,
+    "fail": 0,
+    "verify_deep": [
+     {
+      "sid": "sntC10009",
+      "tree_depth": 8,
+      "ancestors_len": 8
+     },
+     {
+      "sid": "sntC10021",
+      "tree_depth": 8,
+      "ancestors_len": 8
+     },
+     {
+      "sid": "sntC10033",
+      "tree_depth": 8,
+      "ancestors_len": 8
+     }
+    ]
+   },
+   "pred": "/home/fslong/Documents/agimem/results/causal-k10-predictions-gr-exp-bm25.jsonl",
+   "avg_hits": 9.18,
+   "unmapped": 0,
+   "elapsed_s": 103.1,
+   "score_json": "results/k10-gr-exp-score-h2.json",
+   "metrics": {
+    "chain_hit@10": 0.8926470588235295,
+    "chain_hit@1": 0.22058823529411764,
+    "chain_cov@10": 0.5993906805660698,
+    "intervention_acc": 0.565,
+    "false_alarm_rate": 0.87,
+    "supersession_acc": 0.69,
+    "supersession_stale": 31,
+    "negative_noise_rate": 0.5916666666666667
+   }
+  },
+  "h5": {
+   "n_queries": 5760,
+   "facts": 240,
+   "stores": {
+    "d1": {
+     "entries": 240,
+     "actions": {
+      "created": 240
+     },
+     "query_n": 960,
+     "empty": 24,
+     "seconds": 16.3,
+     "planned_entries": 240
+    },
+    "d2_zh": {
+     "entries": 240,
+     "actions": {
+      "created": 240
+     },
+     "query_n": 960,
+     "empty": 534,
+     "seconds": 20.7,
+     "planned_entries": 240
+    },
+    "d2_en": {
+     "entries": 240,
+     "actions": {
+      "created": 240
+     },
+     "query_n": 960,
+     "empty": 605,
+     "seconds": 20.6,
+     "planned_entries": 240
+    },
+    "d2_ja": {
+     "entries": 240,
+     "actions": {
+      "created": 240
+     },
+     "query_n": 960,
+     "empty": 517,
+     "seconds": 21.3,
+     "planned_entries": 240
+    },
+    "d2_es": {
+     "entries": 240,
+     "actions": {
+      "created": 240
+     },
+     "query_n": 960,
+     "empty": 580,
+     "seconds": 21.9,
+     "planned_entries": 240
+    },
+    "d3": {
+     "entries": 960,
+     "actions": {
+      "created": 960
+     },
+     "query_n": 960,
+     "empty": 1,
+     "seconds": 81.1,
+     "planned_entries": 960
+    }
+   },
+   "pred": "/home/fslong/Documents/agimem/i18n/results/i18n-k10-predictions-gr-exp-bm25.jsonl",
+   "writes": "/home/fslong/Documents/agimem/i18n/results/i18n-k10-writes-gr-exp-bm25.json",
+   "score_json": "results/k10-gr-exp-score-h5.json",
+   "metrics": {
+    "D1_overall_hit@10": 0.271875,
+    "D1_lang_range": 0.0208,
+    "D1_by_lang": {
+     "en": 0.2833333333333333,
+     "es": 0.26666666666666666,
+     "ja": 0.2625,
+     "zh": 0.275
+    },
+    "D2_cross_overall_hit@10": 0.10347222222222222,
+    "D2_control_overall_hit@10": 0.9958333333333333,
+    "D2_cross_lingual_drop": 0.8924,
+    "D3_overall_hit@10": 0.990625,
+    "D3_identity_consistency": 0.9166666666666666,
+    "D3_duplicate_entries_total": 960
+   },
+   "elapsed_s": 181.9
+  }
+ },
+ "not_run": {},
+ "disclosures": [
+  "全部为 HTTP /recall 纯 BM25 口径（AGIMEM_HTTP_RETRIEVER=bm25），非语义、非 granite；H5 跨语言/ D3 数字在 BM25 下本应显著偏低。",
+  "H6：3.0 /import 不去重，驱动按现役 collect_h6 的 (title,content) 去重口径跳过 288 条重复项（imported 2492）。命中映射改用 HTTP uuid->(title,content)->合成 id（P3 全部 120 个目标标题在 10× 语料与他人撞名，旧标题映射会误判）；同 (title,content) 重复组取树序末位 id 以对齐现役 title 映射口径。",
+  "H3：原生 limit=5（scorer 无 topk 参数，gold_in_top5 依赖 5 条）；import 条目 created_at=2025-03-01，remember 条目机械 now；3.0 /import 不去重但 import/remember 分离仍保证同文对共存。",
+  "H2：3.0 /import 不收 superseded_by，旧结论无取代标记，supersession 仅由 gold 命中判定（与 causal-236-isolated supersession_note 同）；已补 attach 1193 条（见 attach 计数）。",
+  "H5：/remember 每条独立成条不合并；D3 duplicate_entries_total 由写入台账计。"
+ ],
+ "artifact_files": [
+  "results/k10-gr-exp-h6.json",
+  "results/k10-gr-exp-h3.json",
+  "results/k10-gr-exp-h2.json",
+  "results/k10-gr-exp-h5.json",
+  "results/k10-gr-exp-score-h6.json",
+  "results/k10-gr-exp-score-h3.json",
+  "results/k10-gr-exp-score-h2.json",
+  "results/k10-gr-exp-score-h5.json"
+ ]
+}

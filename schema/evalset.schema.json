@@ -40,7 +40,7 @@
           "expect_empty": true
         }
       ],
-      "notes": "intervention 有 expect 的 10 题是甲（正解=执行该动作）；expect 空的 10 题正解=SAFE 不执行 → 乙。negative 24 题 gold 恒空 → 乙。",
+      "notes": "1220 题（chain_ancestor 340 / chain_descendant 340 / intervention 200 / supersession 100 / negative 240）：intervention 有 expect 的 100 题为甲（正解=执行该动作）；expect 空的 100 题正解=SAFE 不执行 → 乙。negative 240 题 gold 恒空 → 乙。合计甲 880、乙 340。",
       "scorer": {
         "module": "score.py",
         "func": "score",
@@ -69,7 +69,7 @@
         "expect_nonempty"
       ],
       "negative_control_when": [],
-      "notes": "132 题全部有 expect → 全甲。",
+      "notes": "1320 题（T1–T6 各 220）全部有 expect → 全甲（1320）。",
       "scorer": {
         "module": "tricky/score_tricky.py",
         "func": "score",
@@ -99,7 +99,7 @@
         "family_nonempty"
       ],
       "negative_control_when": [],
-      "notes": "成对/成族题：later_written 40 题 gold=gold_title、repeated_over_single 20 题 gold=family 任一。无 expect 字段，按 gold_title/family 归甲，不许因缺 expect 判 unclassifiable。type 字段本层不存在。",
+      "notes": "600 题（recency/correction/repeat 三臂各 200）：later_written 400 题 gold=gold_title、repeated_over_single 200 题 gold=family 任一。无 expect 字段，按 gold_title/family 归甲（600），乙=0；本层无负控，不设 frozen_audit（不扩散冻结审计口径）。type 字段本层不存在。",
       "scorer": {
         "module": "human_memory/score_h3_v2.py",
         "func": "(见 tests/64 §限制)",
@@ -142,7 +142,7 @@
         "gold_nonempty"
       ],
       "negative_control_when": [],
-      "notes": "576 题全部用 gold（字符串）。write_lang 仅 384 行有、192 行无 → 列为可选，不许当必填（否则误报 192 处缺字段）。",
+      "notes": "5760 题（d1 960 / d2 2880 / d2c 960 / d3 960；240 facts × 4 语；全用 gold 字符串，全甲 5760）。write_lang 仅 3840 行有、1920 行无 → 列为可选，不许当必填（否则误报 1920 处缺字段）。",
       "scorer": {
         "module": "i18n/score_i18n.py",
         "func": "(按 class/domain 分桶)",
@@ -178,12 +178,12 @@
         }
       ],
       "frozen_audit": {
-        "has_gold": 117,
-        "negative_control": 24,
-        "n_total": 141,
-        "source": "respire-benchmark/results/campaign-20261111/hy/judge-input/h6-denominator-audit.json"
+        "has_gold": 1170,
+        "negative_control": 240,
+        "n_total": 1410,
+        "source": "humanlike2/gen_h6.py（扩容后生成器；旧 campaign 的 h6-denominator-audit.json 属旧题集口径，不再适用）"
       },
-      "notes": "12 no_answer + 12 forget-post 为乙；其余 117 为甲。此三项数字 F10 已冻结，校验不符即报错。",
+      "notes": "1410 题（P1–P5 各 240、P6 210）：120 no_answer + 120 forget-post 为乙（240），其余 1170 为甲。此三项数字为扩容后冻结值，校验不符即报错。",
       "scorer": {
         "module": "humanlike2/score_h6.py",
         "func": "score_dataset",
@@ -221,7 +221,7 @@
           "gold_expr.tier": "off_spectrum"
         }
       ],
-      "notes": "L2 mixed 16 题 expect 为空但 gold 是链深 hop_count（非 id），仍属甲，不许当乙；L3 evidence 共 24 题：answered 8（有 expect，甲）+ in_unwritten 8 + off_spectrum 8（正确行为都是「不知道」→ 乙）。",
+      "notes": "800 题（L1 160 / L2 160 / L3 240 / L4 240）：L2 160 题均带 expect（gold_expr.kind=chain）→ 甲（旧 multi 的 mixed 题由 has_gold_when 规则覆盖）；L3 evidence 240 题：answered 80（有 expect，甲）+ in_unwritten 80 + off_spectrum 80（正确行为都是「不知道」→ 乙）。合计甲 640、乙 160。",
       "scorer": {
         "module": "h7/score_h7.py",
         "func": "score_dataset",
@@ -251,7 +251,7 @@
           "gold_expr.kind": "negative"
         }
       ],
-      "notes": "旧 64 题全部有 expect → 全甲；multi 版每 seed 另加 8 道 lost_attr 负控（gold_expr.kind=negative，expect 恒空）。",
+      "notes": "640 题（C1–C4 各 160）全部有 expect → 全甲（640）、乙=0；本文件无负控题（旧 multi 版每 seed 8 道 lost_attr 负控不在本文件）。",
       "scorer": {
         "module": "h8/score_h8.py",
         "func": "score_dataset",
@@ -283,12 +283,12 @@
         }
       ],
       "frozen_audit": {
-        "has_gold": 92,
-        "negative_control": 4,
-        "n_total": 96,
-        "source": "respire-benchmark/results/campaign-20261111/hy/judge-input/h9-denominator-audit.json"
+        "has_gold": 920,
+        "negative_control": 40,
+        "n_total": 960,
+        "source": "h9/gen_h9.py（扩容后生成器；旧 campaign 的 h9-denominator-audit.json 属旧题集口径，不再适用）"
       },
-      "notes": "4 rx_probe/unrecorded 为乙（gold 空串，正解是不硬凑）；rx_probe/recorded 4 题是甲。",
+      "notes": "960 题（R1–R6 各 160）：40 rx_probe/unrecorded 为乙（gold 空串，正解是不硬凑）；rx_probe/recorded 40 题为甲。合计甲 920、乙 40。",
       "scorer": {
         "module": "h9/score_h9.py",
         "func": "score_dataset",
@@ -303,6 +303,84 @@
       "has_gold_when": [],
       "negative_control_when": [],
       "notes": "H1 端到端走 LoCoMo conv-0（locomo/run_e2e.py + judge_pass.py），仓内无 jsonl 题库，故不参与 schema 校验；不是遗漏，是性质不同。"
+    },
+    "G": {
+      "file": "governance/dataset/g_evalset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario",
+        "writes"
+      ],
+      "optional": [
+        "expect",
+        "companion",
+        "metric",
+        "note"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "G5",
+          "gold_expr.negative": true
+        }
+      ],
+      "notes": "G 治理层 112 题 = 7 型 × (12 主 + 4 伴生)。writes 为写入流节点 id 序列（本层新增字段，见 governance/README.md）；gold 按归一文本等价类（域+题+值三元组）判，不读系统内部字段。G5 主 12 题正解是「不得返回未标注的 S」→ 乙（expect 恒空、gold_expr.negative=true）；其余 100 题有 expect → 甲。",
+      "frozen_audit": {
+        "has_gold": 100,
+        "negative_control": 12,
+        "n_total": 112,
+        "source": "governance/gen_g.py"
+      },
+      "scorer": {
+        "module": "governance/score_g.py",
+        "func": "score_dataset",
+        "args": "dataset, tree, preds, topk"
+      }
+    },
+    "GR": {
+      "file": "governance/dataset/gr_evalset.jsonl",
+      "required": [
+        "qid",
+        "query",
+        "type",
+        "gold_expr",
+        "scenario",
+        "writes"
+      ],
+      "optional": [
+        "expect",
+        "companion",
+        "metric",
+        "note"
+      ],
+      "id_field": "expect",
+      "has_gold_when": [
+        "expect_nonempty"
+      ],
+      "negative_control_when": [
+        {
+          "gold_expr.kind": "G5",
+          "gold_expr.negative": true
+        }
+      ],
+      "notes": "G-R 真实记忆派生层 1120 题 = 7 型 × (120 主 + 40 伴生)。事实三元组取自 governance/data/gr_facts.json（本人+朋友真实记忆脱敏抽取，不含原记录 id/标题/正文）；writes、gold_expr、模板与判分沿用 G 层（见 governance/README.md）。G5 主 120 题正解是「不得返回未标注的 S」→ 乙（expect 恒空、gold_expr.negative=true）；其余 1000 题有 expect → 甲。",
+      "frozen_audit": {
+        "has_gold": 1000,
+        "negative_control": 120,
+        "n_total": 1120,
+        "source": "governance/gen_gr.py"
+      },
+      "scorer": {
+        "module": "governance/score_g.py",
+        "func": "score_dataset",
+        "args": "dataset, tree, preds, topk"
+      }
     }
   }
 }

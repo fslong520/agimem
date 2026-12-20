@@ -29,13 +29,15 @@
 
 ## 三、规模与确定性
 
-- 树：`data/tricky_tree.json`，seed=20261109，**748 节点**，八场景白名单，节点正文 Respire 三段式
+- 树：`data/tricky_tree.json`，seed=20261109，**7480 节点**，八场景白名单，节点正文 Respire 三段式
   【前因】【行为】【后果】；`superseded_by`/`source`/`evidence_grade`/`same_name_group`/`implicit`
   等字段由生成器种入（T4/T5 取代边为**oracle 口径**，与主链一致）。
-- 题集：`dataset/tricky_evalset.jsonl`，**132 题 = 6 类 × 22 题**（每类 ≥20），场景分布 16–17 题。
-- 确定性：`python3 gen_tricky.py --verify` 重生成逐字段比对，digest `b4b70890949abd77`（2026-12-17 task C 题面改写后；改写前旧 digest `410a13b7c828dd5d`）。
-- **2026-12-17 task C 题面语义改写**：每类前 4 题（`t*-001..004`，共 24/132）由 `gen_tricky.SEMANTIC_RULES` 确定性同义/转述/指代改写题面（`semantic_paraphrase()`），保留场景白名单标志词、数字/版本事实锚点与 `gold_expr`/`expect`/树节点不变；总数仍 132 = 6×22。改写前 `data/tricky_tree.json` 与旧题面已入库的历史结果保留为证据，但**旧 H4 数字对应的题面已 superseded，不能与新题面结果并列比较**（需用新题集重跑后另立）。
-- 单题权重 1/132 ≈ 0.76pp。
+- 题集：`dataset/tricky_evalset.jsonl`，**1320 题 = 6 类 × 220 题**，八场景各 165 题。
+- 确定性：`python3 gen_tricky.py --verify` 重生成逐字段比对，digest `b68c348856f4152f`（2026-12-19 扩 10× 后；此前 digests `b4b70890949abd77` 与 `410a13b7c828dd5d` 已 superseded）。
+- **2026-12-17 task C 题面语义改写**：每类前 N 题由 `gen_tricky.SEMANTIC_RULES` 确定性同义/转述/指代改写题面（`semantic_paraphrase()`），保留场景白名单标志词、数字/版本事实锚点与 `gold_expr`/`expect`/树节点不变。
+- **2026-12-19 扩 10×（本版）**：`PER_TYPE=220`、`SEMANTIC_PER_TYPE=40`（每类前 40 题，共 240/1320 题面改写）；`scenarios.py` 扩八场景组件/环境/属性/坑位词池、同名物池、参数池与取值表、隐含规矩载体池（`PLACES`），T2 批次后缀改为任意轮次可生成（`_batch_suffix()`），T4/T5 取值按参数配套不再错配。铁律守门、gold 机械复算、qid/query 唯一性与脱敏自检均在 `gen_tricky.py` 生成期与 `sanity_checks` 内断言。
+- **冻结/历史文件（本次未改，勿与主集混算）**：`data/tricky_tree_v2.json` + `dataset/tricky_evalset_v2.jsonl`（264 题续写切片，仍是旧每类 22 题）、`data/tricky_tree_multi_seed2026111{0,1,2}.json` + `dataset/tricky_evalset_multi.jsonl`、`results/` 下 10× 前的面板/预测/统计产物。旧 H4 数字对应的题面与题库已 superseded，需按新题集重跑另立。
+- 单题权重 1/1320 ≈ 0.076pp。
 
 ## 四、判分口径（search-only，零 LLM）
 
@@ -67,9 +69,9 @@ seed=20261109）**，避免 22 题小样本点估计被误读。
 - **纯词面基线**（`lexical_baseline.py`，确定性 BM25 字符-bigram，k=5，零 LLM/随机；同 `tg.id_match` gold 判据）逐题分类：
   - `semantic_required` = 词面 top-5 **不中** gold，且题面-gold 节点文本 bigram 重合度 `< 0.20`（`OVERLAP_MAX`）；
   - `lexical` = 词面 top-5 中 gold（词面可达）；其余 `lexical_miss_high_overlap` = 词面不中但重合高。
-- **当前题集实测**（`python3 lexical_baseline.py`，产物 `results/lexical-baseline.json`）：词面可达 **100/132（75.8%）**，语义必需 **24/132**（即每类前 4 题，qids `t*-001..004`），词面不中但高重合 8；改写前词面可达 121/132（91.7%）、语义必需 0（旧记录）。
+- **当前题集实测**（`python3 lexical_baseline.py --out results/lexical-baseline.json`，k=5）：词面可达 **838/1320（63.5%）**，语义必需 **240/1320（18.2%，即每类前 40 题，qids `t*-001..040`）**，词面不中但高重合 242。旧 132 题集记录（100/132 词面可达、24/132 语义必需）已 superseded。
 - `score_tricky.py` 的 `summary.semantic_axis` 与逐题行（`lexical_rank`/`lexical_hit_at_k`/`gold_overlap`/`semantic_category`/`semantic_required`）只**并列报告**该子集：subsets 的 `hit@k`/`hit@1`/按六型权重对子集内类型重新归一的 `weighted_main_score`，以及全题集词面可达计数；**主分 `humanlike_score` 与 per_type 主指标不变**，不重算或替代主分。子集命中率依赖臂 predictions，需新题面重跑后才有数。
-- 复算：`python3 lexical_baseline.py --out results/lexical-baseline.json`；`python3 score_tricky.py --predictions <臂>.jsonl --panel <panel.md>` 会在 summary/JSON/文本与面板里带出该轴；`selftest_tricky.py` 第 9b 节断言分类、子集加权分与主分口径不被改动。
+- 复算：`python3 lexical_baseline.py --out results/lexical-baseline.json`；`python3 score_tricky.py --predictions <臂>.jsonl --panel <panel.md>` 会在 summary/JSON/文本与面板里带出该轴；`selftest_tricky.py` 第 9b 节断言分类、子集加权分与主分口径不被改动（子集题数期望按每型题量 `min(SEMANTIC_PER_TYPE, per_type)` 计算）。
 
 ## 五、隔离库真跑（RSRS_DATA_DIR 法，可复用）
 
@@ -128,10 +130,10 @@ python3 score_tricky.py --predictions results/tricky-isolated-predictions.jsonl 
 
 ```bash
 cd tricky
-python3 gen_tricky.py                 # 生成树 + 132 题（含铁律守门、gold 机械复算、脱敏自检）
+python3 gen_tricky.py                 # 生成树 + 1320 题（含铁律守门、gold 机械复算、qid/query 唯一性、脱敏自检）
 python3 gen_tricky.py --verify        # 确定性证明：重生成与落盘一致
 python3 score_tricky.py --verify-only # gold 机械复现对账
-python3 selftest_tricky.py            # 生成→gold→判分→CI→总分（含语义必需子集轴 9b）
+python3 selftest_tricky.py            # 生成→gold→判分→CI→总分（含语义必需子集轴 9b；默认主集 1320 题）
 python3 lexical_baseline.py --out results/lexical-baseline.json  # 纯词面基线逐题分类（补充轴）
 python3 score_tricky.py --predictions fixtures/lexical.jsonl \
     --panel results/panel-synthetic-lexical.md --baseline-dir fixtures    # 合成词面臂
@@ -144,7 +146,7 @@ python3 score_tricky.py --predictions results/real-predictions.jsonl \
 
 ## 七、当前数字（2026-11-09，均为非能力分，见口径声明）
 
-> **2026-12-17 task C 标注（superseded/口径变化）**：下表是**旧题面**（改写前）的产物（`results/panel-*` 等历史证据保留不删；`fixtures/` 与 `results/synthetic-arms.json` 已由 selftest 按新题面重生成）；题面已在 task C 改写 24/132 题并新增语义必需子集补充轴，**旧数字不能与新题面口径混引**，需用新题集重跑后另出新表。下表仅作历史对照。
+> **2026-12-19 扩 10× 标注（superseded/口径变化）**：下表是**旧 132 题集/旧题面**的产物（`results/panel-*`、预测文件等历史证据保留不删；`fixtures/` 与 `results/synthetic-arms.json` 已由 selftest 按 1320 题新题集重生成；`results/lexical-baseline.json` 已按 1320 题重算）。主集已扩为 1320 题（6×220）、树 7480 节点，**旧数字不能与新题集口径混引**，需用新题集重跑各臂后另出新表。下表仅作历史对照。
 
 | 臂 | 类人度总分 | 95% CI | 说明 |
 |---|---|---|---|
@@ -170,8 +172,11 @@ python3 score_tricky.py --predictions results/real-predictions.jsonl \
    不测「能否自动发现证伪」（与主链 tests/29 同一声明）。
 4. **T6 证据分级依赖字段**（`source`/`evidence_grade`）：真实系统若无来源字段，本类判分需另立口径，
    不得与「模型自己判断可信度」并表。
-5. 场景词库是有限集（八场景 × 各自词表），未做人工通读校对；机械守门只保证「不越界」，
-   不保证每道题都足够刁。
+5. 场景词库是有限集（八场景 × 各自词表），扩 10× 后新增词池与题面未做人工通读校对；机械守门只保证「不越界」，
+   不保证每道题都足够刁。T5 仍有 165/220 题属「词面不中但高重合」（`lexical_miss_high_overlap`），
+   语义必需子集占比 240/1320（18.2%），两者均需人工抽检。
+6. 主集扩 10× 后，`fixtures/` 与 `results/synthetic-arms.json` 的合成臂数字已按新题集重算，
+   但 `results/` 下隔离库/真库臂的面板与预测仍是旧 132 题集产物，未重跑，不得当作 1320 题集结果引用。
 
 ## 九、文件
 

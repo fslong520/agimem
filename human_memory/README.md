@@ -5,6 +5,10 @@ H3 测的是「记忆随时间与重复如何变化」：**重复强化**（C1�
 **度量无效**，v2 是针对病因重设的版本。两份脚本都保留，v1 的数字与病因证据见
 [`../../tests/32`](../../tests/32-agimem-suite.md) §五 H3。
 
+> **规模（2026-12-19 扩集）**：题库由 20 题/臂扩至 **200 题/臂**，三臂共 **600 题**
+> （recency 400 条、correction 400 条、repeat 800 条）。扩集口径、来源与 frozen multi 说明见 §七；
+> §六 的数字是扩集前（20 题/臂）的历史实跑，**不得**与新题库数字并表。
+
 ## 一、为什么 v1 的 C2/C3 不算数（病因，可复核）
 
 tests/32 §五 H3.3 的最小步隔离探针（2 条条目、零 LLM、`/tmp/agimem-human-dim-probe`）给出四组证据：
@@ -75,9 +79,11 @@ env.update(RSRS_DATA_DIR="/tmp/<arm>", RSRS_RPC_PORT="16221", RSRS_SUPER="A3-000
 
 ```bash
 cd human_memory
-python3 gen_h3_v2.py                 # 生成 data/h3_v2_plan.json + data/h3_v2_dataset.jsonl（20×3 题）
-python3 gen_h3_v2.py --verify        # 确定性重生成比对
-python3 run_h3_v2.py --root /tmp/agimem-h3v2 --base-port 16221   # 三臂隔离库实跑（约 3 分钟）
+python3 gen_h3_v2.py                 # 生成 data/h3_v2_plan.json + data/h3_v2_dataset.jsonl（200×3 = 600 题）
+python3 gen_h3_v2.py --verify        # 确定性重生成比对（plan + dataset 逐行）
+python3 selftest_h3_v2.py            # 最小自检：规模/唯一性/设计不变量/gold 机械复算/判分器冒烟
+python3 score_h3_v2.py --verify      # 只校验题库结构与 gold 机械推导，不读预测
+python3 run_h3_v2.py --root /tmp/agimem-h3v2 --base-port 16221   # 三臂隔离库实跑（20 题/臂 约 3 分钟，200 题/臂 未实测）
 python3 score_h3_v2.py               # 判分 → ../results/human-dimension-v2.json
 python3 controls_h3_v2.py --root /tmp/agimem-h3v2-ctl --base-port 16231  # 三个对照臂 → ../results/h3v2-controls.json
 ```
@@ -85,7 +91,10 @@ python3 controls_h3_v2.py --root /tmp/agimem-h3v2-ctl --base-port 16231  # 三�
 产物：`../results/human-dimension-v2.json`（三臂数字与分题下钻）、`../results/h3v2-controls.json`
 （对照臂）、`../results/h3v2-run-stats.json`（导入条数/索引等待/端口）。
 
-## 六、v2 结果与读法（2026-11-09 16:36 实跑）
+## 六、v2 结果与读法（2026-11-09 16:36 实跑，20 题/臂，扩集前历史结果）
+
+> 以下数字来自扩集前题库（20 题/臂）。现行题库为 200 题/臂（§七），重跑 `run_h3_v2.py` 之前
+> **不得**把本节数字当作新题库结果引用。
 
 三臂全部一次跑通、无重试；索引均 `state=ready`、`embedding_model=m3`
 （recency 40 条 / correction 40 条 / repeat 80 条，索引等待 18.9s / 19.8s / 7.2s）。
@@ -125,3 +134,29 @@ python3 controls_h3_v2.py --root /tmp/agimem-h3v2-ctl --base-port 16231  # 三�
 4. **C1 的「重复强化」在检索层测不到**：K2（不重复）与 repeat 臂同为 0.950，且重复族 3 条同文里
    只有约 1.15 条能进 top-5（近重复被合并/去重）。所以 0.950 是「事实比干扰更贴题」，不是「反复经历更牢」。
    这是如实结论，没有为凑数调参。
+
+## 七、扩集到 200 题/臂（2026-12-19）
+
+- **规模**：`gen_h3_v2.N = 200`/臂，三臂共 **600 题**；条目 recency 400、correction 400、repeat 800。
+  `--verify` 同时比对 `h3_v2_plan.json` 与 `h3_v2_dataset.jsonl`（600/600 行）。
+- **主题池**：`TOPICS` 共 200 条 = 前 24 条原手写主题（原位、原措辞不动）+ 176 条由
+  `governance/data/gr_facts.json`（md5 `5e360e952e639b51717d8839bb2f8a76`，seed=20261219）的脱敏三元组派生。
+  筛选口径（按 fid 升序取前 176 条）：
+  1. 值校验沿用 `governance/gen_gr.py::validate_fact` 同口径（value+variants 非空、互异、互不为子串）；
+  2. 主题名 4–10 字、纯中文、不含标签词（旧版/新版/版本/纠正/old/new 等）；与原有 24 主题及已选主题
+     无 3 字公共子串（避免跨主题词面串台）；
+  3. value/variants 不含 ASCII 字母；domain/topic/value/variants 不含 agimem/rsrs/respire/用户/朋友/本人/
+     同学/老师/公司/学校/微信/手机/电话/邮箱/密码/token/api/key/http 等词；
+  4. 正文模板：`「{domain}」相关记录中，{topic}这一项执行的是：{value}。后续核对以本条为准。`；
+     干扰条目 4 选 1 模板（只含主题/领域词、不写取值）。fid 仅在 `gen_h3_v2.py` 注释记来源，不进题目字段；
+     无真人/真库标识。
+- **判分语义不变**：gold 仍由 `gold_expr` 机械推导——成对臂 `later_written`（b=后写=remember，
+  a=先写=import），repeat 臂 `repeated_over_single`（family 3 条同文 vs distractor 1 条）。
+  三臂 query 模板不同且主题唯一 ⇒ query 全局唯一；qid 全局唯一（`c2-`/`c3-`/`c1-` + `01`…`200`）。
+- **冻结 multi 未动**：`h3_v2_multi.jsonl` 与 3 个 `h3_v2_plan_multi_seed*.json` 一字未改；前 24 主题与
+  `gen()` 逻辑不变，故 `gen(20, seed)` 仍逐字节复现三个 seed 的 plan（实测 True）。冻结 multi 的基数
+  单独记为 `gen_h3_v2.MULTI_N = 20`。**注意**：`expand_evalsets_phase2.py:152` 仍写 `gen.gen(gen.N, seed)`
+  （本层写入范围外，未改）——重跑 phase2 前须改为 `gen.MULTI_N`（或 20），否则会把 multi 扩成 200/臂。
+- **本轮验证（2026-12-19，退出码）**：`gen_h3_v2.py` 0；`gen_h3_v2.py --verify` 0；
+  `selftest_h3_v2.py` 0；`score_h3_v2.py --verify` 0。**未验证**：未跑采集（`run_h3_v2.py` /
+  `controls_h3_v2.py`），新题库的实测判分数字未产生；`controls_h3_v2.py --n` 默认已同步为 `gen.N`=200。

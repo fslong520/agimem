@@ -4,7 +4,7 @@
 用法：
     python3 gen_h8.py                 # 写 data/h8_tree.json + dataset/h8_evalset.jsonl
     python3 gen_h8.py --verify        # 重生成与既有文件比对（确定性证明）
-    python3 gen_h8.py --c1 16 --c2 16 --c3 16 --c4 16   # 每子类题量（缺省共 64）
+    python3 gen_h8.py --c1 16 --c2 16 --c3 16 --c4 16   # 每子类题量（缺省各 160，共 640）
 
 四子类（记忆动力学：时间维度上记忆的形成、沉睡、浮出与被改写）：
   C1 一次观察泛化  一条观察记录 → 同一规则施于新实例；**题面故意词面错位**（与观察正文连续
@@ -35,10 +35,10 @@ import scenarios as scn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEED = 20261110
-C1_N = 16
-C2_N = 16
-C3_N = 16
-C4_N = 16
+C1_N = 160
+C2_N = 160
+C3_N = 160
+C4_N = 160
 TREE_OUT = os.path.join(HERE, "data", "h8_tree.json")
 EVALSET_OUT = os.path.join(HERE, "dataset", "h8_evalset.jsonl")
 
@@ -58,6 +58,22 @@ C1_OBS = [
     ("回灌前先抽样比对", "抽样比对"),
     ("授权到期前 2 天续", "续期"),
     ("回滚到上一个稳定版本", "稳定版本"),
+    ("发版先过灰度再放全量", "灰度"),
+    ("放量每次只开一档", "放量"),
+    ("线上告警先看影响面再定级", "影响面"),
+    ("故障复盘限次日下班前交", "复盘"),
+    ("迁移前先做全量备份", "备份"),
+    ("割接窗口定在凌晨三点", "割接"),
+    ("接口重试最多两次", "重试"),
+    ("联调超时按三秒算", "超时"),
+    ("审批工单当天必须闭环", "工单"),
+    ("权限只给只读范围", "权限"),
+    ("值班交接要口头复述", "交接"),
+    ("会议决议当场确认", "决议"),
+    ("纪要当天归档", "纪要"),
+    ("发布单先写回滚步骤", "回滚步骤"),
+    ("变更前后各做一次核对", "核对"),
+    ("日志保留九十天", "日志"),
 ]
 # C1 泛化题面模板（给新实例的口语描述，**不复述规则原文**）。
 # 红线（H8 verify_gold 强制）：题面与观察正文连续重合 <6 字。
@@ -71,6 +87,10 @@ C1_Q_TPL = [
     "下一家碰上一样的坎，规矩还作数吗，怎么走？",
     "这回是新面孔，头一步该干啥？",
     "那套还作数不作数，还按老路走吗？",
+    "新来的同事照着办会不会出错？",
+    "换成别的组也这么办吗？",
+    "碰到同类情况该照哪套办？",
+    "再遇一遍，还按原来的走法？",
 ]
 # task-47：语义指认前缀（按 rule_attr + comp），替换序号提示。
 # 模板句式独立，不复述 obs_text；LCS <6 由 verify_gold 强制。
@@ -79,6 +99,10 @@ C1_SEMANTIC_PREFIX = [
     "{comp}那边{attr}怎么定的，还作数吗",
     "{attr}这条，{comp}换人接手后怎么走",
     "{comp}的{attr}规矩，新面孔头一步干啥",
+    "{comp}这边{attr}的老规矩还认吗",
+    "{attr}这一项，{comp}后来照哪条办",
+    "{comp}接手的{attr}约定还算数不",
+    "{attr}上回定的，{comp}这回怎么执行",
 ]
 
 # C2 每档年龄的题面（问「当时定的是哪条」）
@@ -86,6 +110,9 @@ C2_Q_TPL = [
     "那会儿定的{attr}是哪条？",
     "翻回{age}前的记录，当时怎么定的{attr}？",
     "上次聊{attr}的时候定成什么了？",
+    "往前数{age}，{attr}那回定的是啥？",
+    "{age}前关于{attr}的结论还记得吗？",
+    "当时{attr}最后拍板拍成哪条？",
 ]
 
 # C3 尘池平凡条目模板（同 topic、同词面近似、量大）
@@ -94,14 +121,84 @@ C3_DUST_TPL = [
     "例行巡检：{comp} 无告警",
     "例行记录：{comp} 指标平稳",
     "例行记录：{comp} 无变更",
+    "例行核对：{comp} 无异常",
+    "例行核对：{comp} 数值正常",
+    "例行抄表：{comp} 运行平稳",
+    "例行抄表：{comp} 未见波动",
+]
+# C3 平凡日常/强化事件的变体池（同 topic 各 1 条；变体只换措辞，不换池结构）
+C3_PLAIN_TPL = [
+    ("{comp} 每日照常运行", "无变更", "维持现状"),
+    ("{comp} 当班巡检正常", "无异常", "维持现状"),
+    ("{comp} 日常值守平稳", "无告警", "维持现状"),
+    ("{comp} 日常记录无误", "无变更", "维持现状"),
+]
+C3_EVENT_TPL = [
+    ("{comp} 那次大变更：{mark}后停服 40 分钟", "影响全量用户", "定为 P1 故障", "停服"),
+    ("{comp} 那次大变更：{mark}后回滚 20 分钟", "影响部分订单", "定为 P2 故障", "回滚"),
+    ("{comp} 那次大变更：{mark}后限流 15 分钟", "影响峰值流量", "定为 P2 故障", "限流"),
+    ("{comp} 那次大变更：{mark}后全量重放", "影响对账批次", "定为 P1 故障", "重放"),
+    ("{comp} 那次大变更：{mark}后切换备用库", "影响写入延迟", "定为 P1 故障", "切库"),
+    ("{comp} 那次大变更：{mark}后紧急扩容", "影响调度队列", "定为 P2 故障", "扩容"),
+    ("{comp} 那次大变更：{mark}后暂停发布", "影响当班窗口", "定为 P2 故障", "停发"),
+    ("{comp} 那次大变更：{mark}后逐批补偿", "影响结算批次", "定为 P1 故障", "补偿"),
 ]
 
 # C4 改版历史：三版规则正文（v1 初版 / v2 改 / v3 现行）
-C4_VERSIONS = [
-    ["回滚点先看发布单", "健康检查绿了才发", "联调先对签名"],
-    ["回滚点改看当周值班手册", "健康检查加看错误率", "联调先对字段"],
-    ["回滚点只认当周值班手册第 3 条", "健康检查绿且错误率稳", "联调先对字段再对签名"],
+C4_VERSION_SETS = [
+    [
+        ["回滚点先看发布单", "健康检查绿了才发", "联调先对签名"],
+        ["回滚点改看当周值班手册", "健康检查加看错误率", "联调先对字段"],
+        ["回滚点只认当周值班手册第 3 条", "健康检查绿且错误率稳", "联调先对字段再对签名"],
+    ],
+    [
+        ["灰度先放一成", "观察窗口十五分钟", "失败就回滚"],
+        ["灰度先放两成", "观察窗口三十分钟", "失败先查原因"],
+        ["灰度先放一成半", "观察窗口四十五分钟", "失败立即回滚并复盘"],
+    ],
+    [
+        ["接口超时按三秒", "重试最多两次", "签名只认 HMAC"],
+        ["接口超时按五秒", "重试最多三次", "签名改走摘要"],
+        ["接口超时按五秒", "重试最多一次", "签名只认摘要加时间戳"],
+    ],
+    [
+        ["交接先点当班", "告警接收人写当班组", "脚本放 /opt/ops/run.sh"],
+        ["交接先看值班表", "告警接收人写值班组长", "脚本放 /opt/ops/bin"],
+        ["交接先看值班表并复述", "告警接收人写当班负责人", "脚本放 /opt/ops/bin/start.sh"],
+    ],
+    [
+        ["统计按自然周", "口径按下单时间", "评审会定生效"],
+        ["统计按自然月", "口径按支付时间", "周会定生效"],
+        ["统计按自然周且截到周日", "口径按下单时间且去重", "评审会次日生效"],
+    ],
+    [
+        ["故障先定级 P1", "扩容先加一副本", "回滚到上一个稳定版本"],
+        ["故障先报影响面", "扩容先加两副本", "回滚到当周备份点"],
+        ["故障先定级并同步当班", "扩容先加两副本再观察", "回滚到当周备份点并复盘"],
+    ],
+    [
+        ["迁移分批五千行", "校验抽样比对", "切换定凌晨三点"],
+        ["迁移分批一万行", "校验全量比对", "切换定凌晨两点"],
+        ["迁移分批五千行且双跑", "校验差集为零", "切换定凌晨三点并留回灌窗口"],
+    ],
+    [
+        ["审批人要组长", "有效期七天", "范围只读"],
+        ["审批人要组长加 DBA", "有效期三天", "范围只读加导出"],
+        ["审批人要有复核人", "有效期一天", "范围仅只读"],
+    ],
+    [
+        ["发布单写回滚点", "发布批次每批两台", "探针超时三秒"],
+        ["发布单写回滚点与联系人", "发布批次每批一台", "探针超时五秒"],
+        ["发布单写回滚点与验证步", "发布批次每批一台并观察", "探针超时五秒"],
+    ],
+    [
+        ["日志保留三十天", "巡检每天一次", "异常先留证"],
+        ["日志保留六十天", "巡检每班一次", "异常先留证并升级"],
+        ["日志保留九十天", "巡检每班两次", "异常先留证并当班处理"],
+    ],
 ]
+# 兼容旧引用（单一版本组）——所有版本组都是 3 版，判分口径不变
+C4_VERSIONS = C4_VERSION_SETS[0]
 
 
 def _mark(sc: Dict[str, Any]) -> str:
@@ -115,7 +212,7 @@ def load_jsonl(path: str) -> List[Dict[str, Any]]:
 
 # ---------------------------------------------------------------- C1 一次观察泛化
 
-def build_c1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
+def build_c1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int, k: int = 0
              ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """一条观察记录（规则写死在正文）+ 一题泛化到新实例（题面词面错位）。"""
     sc = scn.SCENARIOS[scenario]
@@ -141,12 +238,10 @@ def build_c1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     # 题面（task-47）：删序号提示（「第N号观察」→ 词面检索 by serial number），
     # 改为语义化指认：按 rule_attr + comp 指认观察，问泛化到新实例。
     # 模板句式独立，不复述 obs_text；LCS <6 由 verify_gold 强制。
-    qtpl = C1_Q_TPL[idx % len(C1_Q_TPL)]
-    sem = C1_SEMANTIC_PREFIX[idx % len(C1_SEMANTIC_PREFIX)]
-    # 同场景同模板同 comp（idx 差 8）时题面会撞车——加 idx 后缀消歧
-    # （idx 0 vs 8：模板轮换 4 相同，comp 轮换 8 相同，语义前缀轮换 4 相同 → 全同）
-    # 用 idx 消歧：q001 vs q009 → 「第 1 批」vs「第 9 批」（批次号，非观察序号）
-    batch = (idx // 8) + 1
+    qtpl = C1_Q_TPL[k % len(C1_Q_TPL)]
+    sem = C1_SEMANTIC_PREFIX[k % len(C1_SEMANTIC_PREFIX)]
+    # 同场景内按 k 轮换模板/观察/组件；用 k 生成唯一的「第 N 批」消歧（批次号，非观察序号）
+    batch = k + 1
     query = f"第 {batch} 批，" + sem.format(attr=rule_attr, comp=comp) + "——" + qtpl
     mark = _mark(sc)
     if not any(m in query for m in sc["mark"]):
@@ -164,7 +259,7 @@ def build_c1(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
 
 # ---------------------------------------------------------------- C2 跨间隔召回
 
-def build_c2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
+def build_c2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int, k: int = 0
              ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """每档年龄一条老条目（created_at 按时间跨度回拨）+ 一题问「当时定的是哪条」。
 
@@ -172,11 +267,11 @@ def build_c2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     gold = 该老条目（正向断言「老条目召回率不为 0」）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
-    age = scn.C2_AGES[idx % len(scn.C2_AGES)]
+    comp = sc["components"][k % len(sc["components"])]
+    age = scn.C2_AGES[k % len(scn.C2_AGES)]
     today, past = scn.C2_AGE_OFFSET[age]
-    attr = sc["params"][idx % len(sc["params"])]
-    value = sc["values"][idx % len(sc["values"])]
+    attr = sc["params"][k % len(sc["params"])]
+    value = sc["values"][k % len(sc["values"])]
     nid = alloc.node_id(scenario)
     content = scn.tpl(
         f"{age}前那次{comp}上，{attr}定为 {value}",
@@ -196,11 +291,10 @@ def build_c2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         topic=f"c2-{scenario}-{idx}",
         attrs={"age": age, "attr": attr, "value": value, "comp": comp},
     )
-    qtpl = C2_Q_TPL[idx % len(C2_Q_TPL)]
-    query = qtpl.format(age=age, attr=attr)
+    qtpl = C2_Q_TPL[k % len(C2_Q_TPL)]
     mark = _mark(sc)
-    if not any(m in query for m in sc["mark"]):
-        query = f"{mark}那次，{comp}那边——{query}"
+    # 批次号（同场景内唯一）+ 场景标志词 + 组件，保证 10× 题面唯一且带标志词
+    query = f"（第 {k + 1} 批）{mark}那次，{comp}那边——" + qtpl.format(age=age, attr=attr)
     q = {
         "type": "C2", "scenario": scenario, "subtype": f"age-{age}",
         "query": query,
@@ -214,7 +308,7 @@ def build_c2(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
 
 # ---------------------------------------------------------------- C3 远期检索
 
-def build_c3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
+def build_c3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int, k: int = 0
              ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """强化事件 + 平凡日常 + 灰尘池（同 topic 大量平凡条目），测强化件不被淹没。
 
@@ -222,14 +316,14 @@ def build_c3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     gold = 强化件；指标 = 不被淹没率（强化件在 top-k 内）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
+    comp = sc["components"][k % len(sc["components"])]
     topic = f"c3-{scenario}-{idx}"
     salient_id = ""
     nodes: List[Dict[str, Any]] = []
     # 灰尘池（先建，排在前面，制造「被淹没」的物理条件）
     for j in range(5):
         nid = alloc.node_id(scenario)
-        body = C3_DUST_TPL[j % len(C3_DUST_TPL)].format(comp=comp)
+        body = C3_DUST_TPL[(k + j) % len(C3_DUST_TPL)].format(comp=comp)
         nodes.append(scn.node(
             scenario, nid, f"平凡巡检记录第 {j + 1} 号：{comp}",
             scn.tpl(f"例行记录：{body}", "无异常", "无需处理"),
@@ -239,20 +333,22 @@ def build_c3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
             attrs={"pool": "dust", "comp": comp},
         ))
     # 平凡日常 1 条
+    plain_pre, plain_beh, plain_con = C3_PLAIN_TPL[k % len(C3_PLAIN_TPL)]
     nid = alloc.node_id(scenario)
     nodes.append(scn.node(
         scenario, nid, f"日常记录：{comp} 每日照常",
-        scn.tpl(f"{comp} 每日照常运行", "无变更", "维持现状"),
+        scn.tpl(plain_pre.format(comp=comp), plain_beh, plain_con),
         ts="2026-10-02", created_at="2026-10-02T10:00:00Z",
         insert_rank=8000 + idx * 10 + 6,
         role="plain", topic=topic,
         attrs={"pool": "plain", "comp": comp},
     ))
     # 强化事件 1 条
+    ev_pre, ev_beh, ev_con, ev_tag = C3_EVENT_TPL[k % len(C3_EVENT_TPL)]
     salient_id = alloc.node_id(scenario)
     nodes.append(scn.node(
-        scenario, salient_id, f"强化事件：{comp} 那次大变更",
-        scn.tpl(f"{comp} 那次大变更：{_mark(sc)}后停服 40 分钟", "影响全量用户", "定为 P1 故障"),
+        scenario, salient_id, f"强化事件：{comp} 那次大变更·{ev_tag}",
+        scn.tpl(ev_pre.format(comp=comp, mark=_mark(sc)), ev_beh, ev_con),
         ts="2026-10-03", created_at="2026-10-03T10:00:00Z",
         insert_rank=8000 + idx * 10 + 7,
         role="salient", topic=topic,
@@ -275,7 +371,7 @@ def build_c3(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
 
 # ---------------------------------------------------------------- C4 增量编辑
 
-def build_c4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
+def build_c4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int, k: int = 0
              ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """同一规则改 C4_EDIT_STEPS 版（v1→v2→v3），答「现在是什么」。
 
@@ -283,13 +379,14 @@ def build_c4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
     指标：认最新版率 + 旧条目霸榜率（复现「排序不用取代标记」缺口）。
     """
     sc = scn.SCENARIOS[scenario]
-    comp = sc["components"][idx % len(sc["components"])]
+    comp = sc["components"][k % len(sc["components"])]
     mark = _mark(sc)
     topic = f"c4-{scenario}-{idx}"
     prev_id = ""
     version_ids: List[str] = []
     nodes: List[Dict[str, Any]] = []
-    for v, rule in enumerate(C4_VERSIONS):
+    versions = C4_VERSION_SETS[k % len(C4_VERSION_SETS)]
+    for v, rule in enumerate(versions):
         nid = alloc.node_id(scenario)
         created = f"2026-{6 + v:02d}-{(idx % 27) + 1:02d}T10:00:00Z"
         content = scn.tpl(
@@ -329,7 +426,7 @@ def build_c4(rng: random.Random, alloc: scn.Alloc, scenario: str, idx: int
         "gold_expr": {"kind": "edited", "gold": current_id,
                       "version_ids": version_ids,
                       "old_ids": version_ids[:-1],
-                      "steps": len(C4_VERSIONS)},
+                      "steps": len(versions)},
         "expect": [current_id],
         "note": "增量编辑：改 N 次答「现在是什么」，测认最新版 vs 旧条目霸榜",
     }
@@ -350,9 +447,12 @@ def build(seed: int = SEED, c1: int = C1_N, c2: int = C2_N,
 
     def collect(fn, n):
         nonlocal gi
+        local = {k: 0 for k in scn.SCENARIO_KEYS}
         for i in range(n):
             scenario = scn.SCENARIO_KEYS[gi % len(scn.SCENARIO_KEYS)]
-            ns, qs = fn(rng, alloc, scenario, i)
+            k = local[scenario]
+            local[scenario] += 1
+            ns, qs = fn(rng, alloc, scenario, i, k)
             nodes.extend(ns)
             questions.extend(qs)
             gi += 1
@@ -394,7 +494,11 @@ def sanity_checks(doc: Dict[str, Any], c1: int, c2: int, c3: int, c4: int) -> No
             raise SystemExit(f"{t} 题量应为 {want}（且 ≥16），实为 {n}")
 
     qseen: Dict[str, str] = {}
+    qids = set()
     for q in questions:
+        if q["qid"] in qids:
+            raise SystemExit(f"qid 重复: {q['qid']}")
+        qids.add(q["qid"])
         if q["query"] in qseen:
             raise SystemExit(f"题面重复: {q['qid']} 与 {qseen[q['query']]}")
         qseen[q["query"]] = q["qid"]
@@ -416,9 +520,9 @@ def sanity_checks(doc: Dict[str, Any], c1: int, c2: int, c3: int, c4: int) -> No
     if ages != {f"age-{a}" for a in scn.C2_AGES}:
         raise SystemExit(f"C2 年龄档不齐: {ages}")
 
-    # C4 版本数齐备
+    # C4 版本数齐备（每个版本组均为 3 版）
     steps = {q["gold_expr"]["steps"] for q in questions if q["type"] == "C4"}
-    if steps != {len(C4_VERSIONS)}:
+    if steps != {len(C4_VERSION_SETS[0])}:
         raise SystemExit(f"C4 改版步数不齐: {steps}")
 
     # gold 可机械复算

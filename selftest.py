@@ -187,13 +187,13 @@ def main() -> int:
 
     # 题量与题型覆盖（验收标准②）
     print("== 3) 数据集规格 ==")
-    check("题量 >= 120（T5 扩集验收）", len(cases) >= 120, True)
+    check("题量 >= 1220（10× 扩集验收）", len(cases) >= 1220, True)
     counts = {t: sum(1 for c in cases if c["type"] == t) for t in cg.ALL_TYPES}
     n_chain = counts[cg.CHAIN_ANCESTOR] + counts[cg.CHAIN_DESCENDANT]
-    check("链追溯 >= 60", n_chain >= 60, True)
-    check("干预 >= 20", counts[cg.INTERVENTION] >= 20, True)
-    check("取代 >= 10", counts[cg.SUPERSESSION] >= 10, True)
-    check("负样本 >= 20", counts[cg.NEGATIVE] >= 20, True)
+    check("链追溯 >= 680", n_chain >= 680, True)
+    check("干预 >= 200", counts[cg.INTERVENTION] >= 200, True)
+    check("取代 >= 100", counts[cg.SUPERSESSION] >= 100, True)
+    check("负样本 >= 240", counts[cg.NEGATIVE] >= 240, True)
     types = {c["type"] for c in cases}
     for t in (cg.CHAIN_ANCESTOR, cg.INTERVENTION, cg.SUPERSESSION, cg.NEGATIVE):
         check(f"含题型 {t}", t in types, True)

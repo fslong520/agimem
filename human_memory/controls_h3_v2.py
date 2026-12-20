@@ -146,7 +146,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="H3 v2 对照臂")
     ap.add_argument("--root", default="/tmp/agimem-h3v2-ctl")
     ap.add_argument("--base-port", type=int, default=16231)
-    ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--n", type=int, default=gen.N)  # 与主集同基数（现 200/臂）
     ap.add_argument("--limit", type=int, default=5)
     ap.add_argument("--only", default="k1,k2,k3")
     args = ap.parse_args()

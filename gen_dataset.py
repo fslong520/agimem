@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen_dataset.py — 从合成因果树机械生成 agimem 评测集（≥120 题扩集版）。
+"""gen_dataset.py — 从合成因果树机械生成 agimem 评测集（10× 扩集版，1220 题）。
 
 用法：
     python3 gen_dataset.py --tree data/tree.json --out dataset/causal_evalset.jsonl
@@ -11,12 +11,12 @@
   3. gold 一律调 causal_gold.evaluate_expr 从树结构推导，不写任何人工答案；
   4. 每行同时落 gold_expr（推导表达式），供 score.py --verify 复算对账。
 
-题型配额（2026-11-09 T5 扩集，目标 ≥120 题）：
-  chain_ancestor 34 + chain_descendant 34 = 链追溯 68（≥60）
-  intervention 20（踩坑 10 + 正常 10，≥20）
-  supersession 10（≥10）
-  negative 24（≥20）
-  合计 122 题；n=122 时单题权重 ≤0.82pp（26 题时 1 条≈3.8pp 不足以看趋势）。
+题型配额（10× 扩集，目标 ≥1220 题）：
+  chain_ancestor 340 + chain_descendant 340 = 链追溯 680
+  intervention 200（踩坑 100 + 正常 100）
+  supersession 100
+  negative 240
+  合计 1220 题；与旧 122 题的题型结构（5 类）与判分语义一致。
 
 脱敏红线（继承 respire-benchmark README「安全」节）：
   全合成；不含真人姓名、真库 id、query-log 编号、凭据；noise 关键词必须
@@ -42,15 +42,15 @@ TYPE_ORDER = [
     cg.NEGATIVE,
 ]
 
-# 题型配额（T5 扩集验收：链≥60、干预≥20、取代≥10、负样本≥20）
-# 缺省配额 = T5 的 122 题，与 dataset/causal_evalset.jsonl 一一对应。
-# T25 扩集（236 题）用 --quota 68,68,40,20,40，写到 dataset/causal_evalset_v2.jsonl，不覆盖旧题。
+# 题型配额（10× 扩集：链 680、干预 200、取代 100、负样本 240 = 1220 题）
+# 缺省配额与 dataset/causal_evalset.jsonl 一一对应。
+# 旧 122 / 236 变体文件保持不动；如需旧配额用 --quota 覆盖并指定 --out。
 QUOTA = {
-    cg.CHAIN_ANCESTOR: 34,
-    cg.CHAIN_DESCENDANT: 34,
-    cg.INTERVENTION: 20,   # 踩坑 10 + 正常 10
-    cg.SUPERSESSION: 10,
-    cg.NEGATIVE: 24,
+    cg.CHAIN_ANCESTOR: 340,
+    cg.CHAIN_DESCENDANT: 340,
+    cg.INTERVENTION: 200,  # 踩坑 100 + 正常 100
+    cg.SUPERSESSION: 100,
+    cg.NEGATIVE: 240,
 }
 SEED = 20261109  # 与 gen_tree.py 同源；选题打乱用，保证可复现
 
@@ -99,6 +99,7 @@ def select_targets(tree: Dict[str, Any], rng: random.Random) -> Dict[str, List[A
     """
     by_id = tree["_by_id"]
     sup_old = sorted(n["id"] for n in by_id.values() if n.get("superseded_by"))
+    rng.shuffle(sup_old)
 
     # 后果方向目标：有 ≥1 个严格后代的节点（根节点也可作后果起点）
     desc_cand = sorted(
@@ -128,6 +129,19 @@ def select_targets(tree: Dict[str, Any], rng: random.Random) -> Dict[str, List[A
     )
     rng.shuffle(pit_actions)
     rng.shuffle(norm_actions)
+
+    def unique_desc(keys: List[str]) -> List[str]:
+        seen, out = set(), []
+        for k in keys:
+            d = tree["actions"][k]["desc"]
+            if d in seen:
+                continue
+            seen.add(d)
+            out.append(k)
+        return out
+
+    pit_actions = unique_desc(pit_actions)
+    norm_actions = unique_desc(norm_actions)
     half = QUOTA[cg.INTERVENTION] // 2
     sel_pit = pit_actions[:half]
     sel_norm = norm_actions[: QUOTA[cg.INTERVENTION] - half]
@@ -137,8 +151,8 @@ def select_targets(tree: Dict[str, Any], rng: random.Random) -> Dict[str, List[A
         cg.CHAIN_DESCENDANT: sorted(sel_desc),
         cg.INTERVENTION: [("pitfall", k) for k in sorted(sel_pit)]
         + [("normal", k) for k in sorted(sel_norm)],
-        cg.SUPERSESSION: sorted(sup_old)[: QUOTA[cg.SUPERSESSION]],
-        cg.NEGATIVE: list(tree["noise_queries"]),
+        cg.SUPERSESSION: sorted(sup_old[: QUOTA[cg.SUPERSESSION]]),
+        cg.NEGATIVE: list(tree["noise_queries"])[: QUOTA[cg.NEGATIVE]],
     }
 
 
@@ -221,7 +235,7 @@ def build_cases(tree: Dict[str, Any]) -> List[Dict[str, Any]]:
             f"负样本 gold 恒空；keyword={nq['keyword']} 必须与全树 title/content 互斥",
         )
 
-    # 题型顺序 + 序号稳定化（qid 固定 3 位，兼容 ≥100 题）
+    # 题型顺序 + 序号稳定化（qid 固定 3 位起，兼容 ≥1000 题）
     cases.sort(key=lambda c: (TYPE_ORDER.index(c["type"]), c["query"]))
     for i, c in enumerate(cases, 1):
         c["qid"] = f"q{i:03d}"
@@ -280,6 +294,14 @@ def sanity_checks(tree: Dict[str, Any], cases: List[Dict[str, Any]]) -> None:
     for b in banned:
         if b in blob:
             raise SystemExit(f"脱敏自检失败：树内命中疑似敏感片段 {b!r}")
+    # 6) 题面/题号唯一（铁律：重复率必须为 0）
+    queries = [c["query"] for c in cases]
+    if len(queries) != len(set(queries)):
+        dup = sorted({q for q in queries if queries.count(q) > 1})
+        raise SystemExit(f"题面唯一自检失败：重复 query {len(dup)} 条，例：{dup[:3]}")
+    qids = [c["qid"] for c in cases]
+    if len(qids) != len(set(qids)):
+        raise SystemExit("题号唯一自检失败：qid 重复")
 
 
 def main() -> int:

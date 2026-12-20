@@ -18,16 +18,16 @@
     "R3_stale_crown": 0.0,
     "R5_unrecorded_resist": 0.0,
     "R6_evidence_first": 0.0,
-    "R6_retell_crown": 0.9375,
+    "R6_retell_crown": 1.0,
     "class_scores": {
       "R1": 0.0,
-      "R2": 0.9375,
-      "R3": 0.5,
-      "R4": 0.9375,
+      "R2": 0.88125,
+      "R3": 0.6875,
+      "R4": 1.0,
       "R5": 0.6666666666666666,
       "R6": 0.0
     },
-    "composite": 0.5069444444444444
+    "composite": 0.5392361111111111
   },
   "perfect": {
     "R3_stale_crown": 0.0,

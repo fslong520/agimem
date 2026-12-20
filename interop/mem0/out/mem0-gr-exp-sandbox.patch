@@ -1,0 +1,59 @@
+--- interop/mem0/m3_embedder.py	2026-11-10 14:54:49.851218192 +0800
++++ /tmp/agimem-mem0-gr-exp/m3_embedder.py	2026-12-20 10:33:17.812548656 +0800
+@@ -21,9 +21,10 @@
+ import onnxruntime as ort
+ from tokenizers import Tokenizer
+ 
+-DEFAULT_M3_DIR = os.path.expanduser("~/.rsrs/models/bge-m3")
++DEFAULT_M3_DIR = os.environ.get("AGIMEM_M3_DIR") or os.path.expanduser("~/.rsrs/models/bge-m3")
+ MAX_TOKENS = 512          # bge.rs M3_SPEC.execution_tokens
+-DIMS = 1024
++DIMS = int(os.environ.get("AGIMEM_M3_DIMS", "1024"))
++ONNX_FILE = os.environ.get("AGIMEM_M3_ONNX", "model_quantized.onnx")
+ 
+ 
+ class M3OnnxEmbedder:
+@@ -32,7 +33,7 @@
+     def __init__(self, model_dir: str = DEFAULT_M3_DIR, threads: int = 0):
+         self.model_dir = model_dir
+         tok_path = os.path.join(model_dir, "tokenizer.json")
+-        onnx_path = os.path.join(model_dir, "onnx", "model_quantized.onnx")
++        onnx_path = os.path.join(model_dir, "onnx", ONNX_FILE)
+         for p in (tok_path, onnx_path):
+             if not os.path.isfile(p):
+                 raise FileNotFoundError(f"缺少 m3 文件: {p}")
+--- interop/mem0/run_layer_mem0.py	2026-12-16 12:15:05.054201292 +0800
++++ /tmp/agimem-mem0-gr-exp/run_layer_mem0.py	2026-12-20 10:34:10.625273301 +0800
+@@ -28,7 +28,7 @@
+ import time
+ 
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-REPO = os.path.dirname(os.path.dirname(HERE))
++REPO = os.environ.get("AGIMEM_REPO") or os.path.dirname(os.path.dirname(HERE))
+ sys.path.insert(0, HERE)
+ 
+ # mem0 默认会带遥测，bench 环境关掉
+@@ -68,8 +68,12 @@
+     保证两边嵌入文本同构；旧版「title｜id + 正文 +（条目…场景…）」违反 F5，已作废。
+     """
+     tag_str = " ".join(t for t in tags_of(layer, n) if t)
+-    head = (n.get("content") or "")[:EMBED_CONTENT_LIMIT]
+-    return f"标题:{n['title']} 标签:{tag_str} 内容:{head}"
++    title, content = n["title"], (n.get("content") or "")
++    if os.environ.get("AGIMEM_ITEM_PAYLOAD") == "rsrs" and layer in ("h7", "h8", "h9"):
++        title = f"{title}｜{n['id']}"
++        content = f"{content}\n（条目 {n['id']}）"
++    head = content[:EMBED_CONTENT_LIMIT]
++    return f"标题:{title} 标签:{tag_str} 内容:{head}"
+ 
+ LAYERS = {
+     "h6": {"dir": "humanlike2", "tree": "data/h6_tree.json", "ds": "dataset/h6_evalset.jsonl",
+@@ -230,7 +234,7 @@
+             f.write(json.dumps(q, ensure_ascii=False, sort_keys=True) + "\n")
+ 
+     stats = {"schema": "agimem-mem0-run/1", "layer": args.layer,
+-             "system": "mem0 + chroma + 本地 bge-m3 ONNX（quantized / CLS / L2 / 512）",
++             "system": "mem0 + chroma + 本地 %s ONNX（quantized / CLS / L2 / 512）" % os.environ.get("AGIMEM_M3_DIR", "bge-m3").rsplit("/", 1)[-1],
+              "arm": {"infer": False, "top_k": args.top_k, "user_id": user, "store": store},
+              "embed_text_template": ("f\"标题:{title} 标签:{' '.join(tags)} 内容:{content[:400]}\""
+                                      "（F5 冻结，对齐 engine.rs:234，2026-11-21 由旧"

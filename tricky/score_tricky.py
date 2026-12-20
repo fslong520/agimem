@@ -358,6 +358,7 @@ def score(dataset: List[Dict[str, Any]], tree: Dict[str, Any],
     composite = bootstrap_ci(per_type_hits)
     summary = {
         "n_dataset": len(dataset),
+        "tree_nodes": len(tree.get("nodes", [])),
         "scored": len(rows),
         "excluded_missing": len(missing),
         "missing_predictions": missing,
@@ -426,7 +427,7 @@ def render_panel(result: Dict[str, Any], baselines: Optional[Dict[str, Any]] = N
     if arm_label:
         L.append(f"> **本臂：{arm_label}。**")
         L.append(">")
-        L.append("> **醒目声明：本臂是隔离 rsrs 库真跑——748 条合成记录确实写进了该库并被真召回，"
+        L.append(f"> **醒目声明：本臂是隔离 rsrs 库真跑——{s.get('tree_nodes', '?')} 条合成记录确实写进了该库并被真召回，"
                  "因此下表可读成「该记忆系统在本合成语料上的检索层类人表现」。但语料全合成、"
                  "gold 机械推导、且为 oracle 级字段（superseded_by 等），外推到真实业务需另证；"
                  "perfect/adversarial 仍是判分器两极自证，不代表真实系统水平。**")

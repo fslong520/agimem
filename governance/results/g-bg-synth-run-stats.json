@@ -1,0 +1,285 @@
+{
+  "generated_at": "2026-12-20T17:41:19+0800",
+  "layer": "G",
+  "background": {
+    "rows": 683,
+    "kind": "synthetic",
+    "superseded": 0,
+    "source": "governance/data/gr_facts.json (desensitized triples)",
+    "template": "【口径备忘】<domain>的<topic>按 <value> 执行。出处：<synthetic doc id>；记录人：值班同学。",
+    "id_scheme": "gsbg0001..",
+    "snapshot_db": "/tmp/agimem-iso-bg-synth/g683/snapshot/rsrs.db (temp, removed after run)"
+  },
+  "arms": {
+    "default": {
+      "output_predictions": "governance/results/g-http-default-bg683-predictions.jsonl",
+      "output_score": "governance/results/g-http-default-bg683-score.json",
+      "write_mode": "import",
+      "retriever": "semantic",
+      "n_qids": 112,
+      "shards": 4,
+      "wall_s": 522.6,
+      "elapsed_s_sum": 2060.8,
+      "totals": {
+        "created": 0,
+        "gate_required": 0,
+        "supersede_calls": 0,
+        "supersede_ok": 0,
+        "imported": 3440,
+        "forgotten": 0,
+        "superseded_changed": 0,
+        "added_rows": 0,
+        "elapsed_s_sum": 2060.8,
+        "n_predictions": 112,
+        "wall_s": 522.6
+      },
+      "shard_stats": [
+        {
+          "shard": 1,
+          "port": 15230,
+          "n_qids": 28,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 860,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 522.4
+          }
+        },
+        {
+          "shard": 2,
+          "port": 15231,
+          "n_qids": 28,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 860,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 499.3
+          }
+        },
+        {
+          "shard": 3,
+          "port": 15232,
+          "n_qids": 28,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 860,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 517.6
+          }
+        },
+        {
+          "shard": 4,
+          "port": 15233,
+          "n_qids": 28,
+          "stats": {
+            "created": 0,
+            "gate_required": 0,
+            "supersede_calls": 0,
+            "supersede_ok": 0,
+            "forgotten": 0,
+            "imported": 860,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 521.5
+          }
+        }
+      ]
+    },
+    "compliant": {
+      "output_predictions": "governance/results/g-http-compliant-predictions.jsonl",
+      "output_score": "governance/results/g-http-compliant-score.json",
+      "write_mode": "remember",
+      "retriever": "semantic",
+      "n_qids": 112,
+      "shards": 6,
+      "wall_s": 630.2,
+      "elapsed_s_sum": 3407.4,
+      "totals": {
+        "created": 3440,
+        "gate_required": 3271,
+        "supersede_calls": 3271,
+        "supersede_ok": 3271,
+        "imported": 0,
+        "forgotten": 0,
+        "superseded_changed": 0,
+        "added_rows": 0,
+        "elapsed_s_sum": 3407.4,
+        "n_predictions": 112,
+        "wall_s": 630.2
+      },
+      "shard_stats": [
+        {
+          "shard": 1,
+          "port": 15240,
+          "n_qids": 19,
+          "stats": {
+            "created": 638,
+            "gate_required": 607,
+            "supersede_calls": 607,
+            "supersede_ok": 607,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 599.7
+          }
+        },
+        {
+          "shard": 2,
+          "port": 15241,
+          "n_qids": 19,
+          "stats": {
+            "created": 638,
+            "gate_required": 607,
+            "supersede_calls": 607,
+            "supersede_ok": 607,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 538.0
+          }
+        },
+        {
+          "shard": 3,
+          "port": 15242,
+          "n_qids": 19,
+          "stats": {
+            "created": 642,
+            "gate_required": 613,
+            "supersede_calls": 613,
+            "supersede_ok": 613,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 629.7
+          }
+        },
+        {
+          "shard": 4,
+          "port": 15243,
+          "n_qids": 19,
+          "stats": {
+            "created": 642,
+            "gate_required": 612,
+            "supersede_calls": 612,
+            "supersede_ok": 612,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 619.1
+          }
+        },
+        {
+          "shard": 5,
+          "port": 15244,
+          "n_qids": 18,
+          "stats": {
+            "created": 440,
+            "gate_required": 416,
+            "supersede_calls": 416,
+            "supersede_ok": 416,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 499.7
+          }
+        },
+        {
+          "shard": 6,
+          "port": 15245,
+          "n_qids": 18,
+          "stats": {
+            "created": 440,
+            "gate_required": 416,
+            "supersede_calls": 416,
+            "supersede_ok": 416,
+            "forgotten": 0,
+            "imported": 0,
+            "background_after": {
+              "snapshot_live": 683,
+              "work_live": 683,
+              "superseded_snapshot": 0,
+              "superseded_work": 0,
+              "superseded_changed": 0,
+              "added_rows": 0
+            },
+            "elapsed_s": 521.2
+          }
+        }
+      ]
+    }
+  }
+}

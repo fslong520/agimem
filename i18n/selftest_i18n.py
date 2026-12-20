@@ -2,7 +2,7 @@
 """selftest_i18n.py — 多语言子层自洽自检（不碰真库、不调模型）。
 
 断言：
-1) 词库与数据集规格：24 fact × 4 语言；D1 每 fid 恰 4 行且 gold 完全一致；
+1) 词库与数据集规格：240 fact × 4 语言 = 5760 行；D1 每 fid 恰 4 行且 gold 完全一致；
    D2 覆盖全部 12 个有序语言对；D3 每 fid 恰 4 行。
 2) 判分口径：perfect 臂三类指标全 1.0；adversarial 臂全 0；
    缺预测按 0 分严判、--partial 剔除分母。
@@ -38,12 +38,16 @@ def main() -> int:
     lx.validate()
     ds = gen_i18n.build()
     rows = ds["rows"]
-    check("fact 数", ds["meta"]["n_facts"], 24)
+    check("fact 数", ds["meta"]["n_facts"], 240)
     check("语言数", len(ds["meta"]["langs"]), 4)
-    check("d1 行数", ds["meta"]["classes"]["d1"], 96)
-    check("d2 行数", ds["meta"]["classes"]["d2"], 288)
-    check("d2c 行数", ds["meta"]["classes"]["d2c"], 96)
-    check("d3 行数", ds["meta"]["classes"]["d3"], 96)
+    check("总行数", len(rows), 5760)
+    check("d1 行数", ds["meta"]["classes"]["d1"], 960)
+    check("d2 行数", ds["meta"]["classes"]["d2"], 2880)
+    check("d2c 行数", ds["meta"]["classes"]["d2c"], 960)
+    check("d3 行数", ds["meta"]["classes"]["d3"], 960)
+    check("qid 唯一", len({r["qid"] for r in rows}), len(rows))
+    check("每语言题面唯一", sorted({len({r["query"] for r in rows if r["lang"] == l}) for l in lx.LANGS}),
+          [len(lx.FACTS)])
 
     by_fid_d1 = {}
     by_fid_d3 = {}
@@ -100,6 +104,7 @@ def main() -> int:
 
     print("== 4) 落盘冒烟（临时目录） ==")
     tmp = "/tmp/agimem-i18n/selftest_out.jsonl"
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
     with open(tmp, "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -112,6 +117,10 @@ def main() -> int:
                        capture_output=True, text=True)
     check("score_i18n 子进程 exit", p.returncode, 0)
     print(p.stdout)
+    pv = subprocess.run([sys.executable, os.path.join(HERE, "score_i18n.py"), "--verify-only",
+                         "--dataset", tmp], capture_output=True, text=True)
+    check("score_i18n --verify-only exit", pv.returncode, 0)
+    print(pv.stdout)
 
     if FAILS:
         print(f"SELFTEST FAIL — {len(FAILS)} 项")

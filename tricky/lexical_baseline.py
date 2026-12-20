@@ -11,7 +11,7 @@
     （属「词面有锚点但排序难」，不算纯语义题）。
 
 用法：
-    python3 lexical_baseline.py                     # 打印汇总（当前 132 题集）
+    python3 lexical_baseline.py                     # 打印汇总（当前主集，默认 1320 题）
     python3 lexical_baseline.py --json              # 打印逐题 JSON
     python3 lexical_baseline.py --out results/lexical-baseline.json
     python3 lexical_baseline.py --k 1 --overlap-max 0.20

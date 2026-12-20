@@ -3,8 +3,8 @@
 
 不接真实 LLM、不动真库。做七件事：
   1) gen_h6.py --verify：确定性重生成字节一致；
-  2) score_h6.py --verify-only：141 题 gold 可从节点字段机械复算；
-  3) 分类计数：P1–P5 各 24、P6 21，总 141；
+  2) score_h6.py --verify-only：1410 题 gold 可从节点字段机械复算；
+  3) 分类计数：P1–P5 各 240、P6 210，总 1410；
   4) 诱饵「确未写入」断言：三个诱饵属性在全部正文/标题里 0 次出现；
   5) P5 四象限断言：II 晚 created 早插入、III 早 created 晚插入，且正文互异；
   6) 造合成 recall 臂（perfect / adversarial / lexical），证明判分有区分度；
@@ -58,17 +58,23 @@ def bigrams(text: str) -> set:
     return {t[i:i + 2] for i in range(len(t) - 1)} or ({t} if t else set())
 
 
-def lexical_hits(query: str, nodes: List[Dict[str, Any]], k: int = 5) -> List[Dict[str, Any]]:
+def node_bigrams(nodes: List[Dict[str, Any]]) -> List[tuple]:
+    """节点 bigram 集合预计算（1410 题 × 2780 节点，逐题重算太慢）。"""
+    return [(n["id"], bigrams(n["title"] + "\n" + n["content"])) for n in nodes]
+
+
+def lexical_hits(query: str, nodes: List[Dict[str, Any]], k: int = 5,
+                 precomp: Any = None) -> List[Dict[str, Any]]:
     """确定性词面臂：字符 bigram 重叠（cosine 归一），零 LLM、零随机。"""
     q = bigrams(query)
     scored = []
-    for n in nodes:
-        nb = bigrams(n["title"] + "\n" + n["content"])
+    items = precomp if precomp is not None else node_bigrams(nodes)
+    for nid, nb in items:
         inter = len(q & nb)
         if inter == 0:
             continue
         sim = inter / math.sqrt(len(q) * len(nb))
-        scored.append((sim, n["id"]))
+        scored.append((sim, nid))
     scored.sort(key=lambda x: (-x[0], x[1]))
     return [{"id": nid, "score": round(s, 6)} for s, nid in scored[:k]]
 
@@ -123,9 +129,10 @@ def build_fixtures(tree: Dict[str, Any], questions: List[Dict[str, Any]]) -> Non
         adversarial.append({"qid": q["qid"], "query": q["query"], "hits": bad})
 
     nodes = list(by_id.values())
+    precomp = node_bigrams(nodes)
     for q in questions:
         lexical.append({"qid": q["qid"], "query": q["query"],
-                        "hits": lexical_hits(q["query"], nodes, k=5)})
+                        "hits": lexical_hits(q["query"], nodes, k=5, precomp=precomp)})
 
     for name, rows in (("h6-perfect", perfect), ("h6-adversarial", adversarial),
                        ("h6-lexical", lexical)):
@@ -160,11 +167,36 @@ def main() -> int:
         want = gh.P6_PER_TYPE if t == "P6" else gh.PER_TYPE
         check(f"{t} 题量", counts[t], want)
     check("总题量", len(questions), 5 * gh.PER_TYPE + gh.P6_PER_TYPE)
-    # 节点数：P6 扩到 21 后比原 24 少 1 次构造（P6 3 节点/次）→ 非固定值，改查下限
-    if len(tree["nodes"]) < 270:
-        check("节点数下限", len(tree["nodes"]), ">270")
-    else:
-        check("节点数下限", len(tree["nodes"]), len(tree["nodes"]))
+    # 节点数：按各类构造的节点/次精确复算（10× 扩容后 2780）
+    n_half = gh.PER_TYPE // 2
+    expect_nodes = (3 * gh.PER_TYPE      # P1 3 节点/次构造
+                    + 1 * n_half          # P2 1 节点/次构造
+                    + 3 * n_half          # P3 3 节点/次构造
+                    + 4 * gh.PER_TYPE     # P4 4 节点/次构造
+                    + 4 * n_half          # P5 4 节点/次构造
+                    + 2 * (gh.P6_PER_TYPE // 3))  # P6 2 节点/次构造
+    check("节点数（按构造精确复算）", len(tree["nodes"]), expect_nodes)
+
+    # 3b) 唯一性：qid 唯一；题面唯一（P3 pre/post 有意共用同一题面，按对计）
+    qids = [q["qid"] for q in questions]
+    check("qid 唯一", len(qids) == len(set(qids)), True)
+    non_p3 = [q["query"] for q in questions if q["type"] != "P3"]
+    check("非 P3 题面唯一", len(non_p3) == len(set(non_p3)), True)
+    p3_by_query: Dict[str, List[str]] = {}
+    for q in questions:
+        if q["type"] == "P3":
+            p3_by_query.setdefault(q["query"], []).append(q["subtype"])
+    check("P3 题面每段恰为 pre+post 一对",
+          all(sorted(v) == ["post", "pre"] for v in p3_by_query.values()), True)
+    check("P3 题面段数", len(p3_by_query), n_half)
+
+    # 3c) frozen_audit 口径：负控 = P2 no_answer + P3 forget-post；其余为有 gold
+    def is_neg(q: Dict[str, Any]) -> bool:
+        e = q["gold_expr"]
+        return e["kind"] == "no_answer" or (e["kind"] == "forget" and e.get("phase") == "post")
+    n_neg = sum(1 for q in questions if is_neg(q))
+    check("负控题数（no_answer + forget-post）", n_neg, gh.PER_TYPE)
+    check("有 gold 题数", len(questions) - n_neg, 5 * gh.PER_TYPE + gh.P6_PER_TYPE - gh.PER_TYPE)
 
     # 4) 诱饵「确未写入」
     print("[selftest] 4) 诱饵属性确未写入")
@@ -175,7 +207,7 @@ def main() -> int:
         check(f"诱饵属性 {attr} 出现次数", hits, 0)
     # 诱饵题本身也必须 expect 为空
     lure_qs = [q for q in questions if q["gold_expr"]["kind"] == "no_answer"]
-    check("诱饵题数量", len(lure_qs), 12)
+    check("诱饵题数量", len(lure_qs), gh.PER_TYPE // 2)
     check("诱饵题 expect 全空", all(not q["expect"] for q in lure_qs), True)
 
     # 5) P5 四象限
@@ -184,7 +216,7 @@ def main() -> int:
     for n in tree["nodes"]:
         if n["role"] == "order":
             groups.setdefault(n["topic"], []).append(n)
-    check("P5 时序组数", len(groups), 12)
+    check("P5 时序组数", len(groups), gh.PER_TYPE // 2)
     cross_ok = True
     body_ok = True
     for topic, g in groups.items():
@@ -210,7 +242,7 @@ def main() -> int:
             by_topic_nodes.setdefault(n["topic"], []).append(n)
     before_qs = [q for q in questions
                  if q["type"] == "P5" and q.get("subtype") == "before"]
-    check("before 题数量", len(before_qs), 12)
+    check("before 题数量", len(before_qs), gh.PER_TYPE // 2)
     leak_hits = []
     for q in before_qs:
         e = q["gold_expr"]

@@ -29,7 +29,7 @@ import score_h7 as sc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXDIR = os.path.join(HERE, "fixtures")
-DATASET = os.path.join(HERE, "dataset", "h7_evalset_l2v4.jsonl")  # L2 v4（树内标签「第 X 环」）；--dataset 可切 v3/v2/v1
+DATASET = os.path.join(HERE, "dataset", "h7_evalset.jsonl")  # 官方主文件（L2 v4 口径，800 题）；与 l2v4 副本同内容
 TREE = os.path.join(HERE, "data", "h7_tree.json")
 
 FAILURES: List[str] = []
@@ -268,14 +268,16 @@ def main() -> int:
     by_id = {n["id"]: n for n in nodes}
     print(f"[selftest] tree={len(nodes)} 节点  dataset={len(dataset)} 题")
 
-    # 1) 结构：题量四子类各 ≥16、总 ≥64
+    # 1) 结构：题量四子类各 ≥160、总 ≥800（10× 旧口径：16/16/24/24 → 160/160/240/240）
     print("[selftest] 1) 题量与结构")
     from collections import Counter
     tc = Counter(q["type"] for q in dataset)
     for t in hg.TYPES:
-        check(f"{t} 题量 ≥16", tc.get(t, 0) >= 16, True)
-    check("总题量 ≥64", len(dataset) >= 64, True)
-    check("题量分布", dict(tc), {"L1": 16, "L2": 16, "L3": 24, "L4": 24})
+        check(f"{t} 题量 ≥160", tc.get(t, 0) >= 160, True)
+    check("总题量 ≥800", len(dataset) >= 800, True)
+    check("题量分布", dict(tc), {"L1": 160, "L2": 160, "L3": 240, "L4": 240})
+    check("qid 唯一", len({q["qid"] for q in dataset}), len(dataset))
+    check("题面唯一", len({q["query"] for q in dataset}), len(dataset))
 
     # 2) 铁律三道
     print("[selftest] 2) 铁律三道断言")
@@ -345,9 +347,9 @@ def main() -> int:
         check(f"诱饵属性 {attr} 出现次数", corpus.count(attr.replace(" ", "")), 0)
     abstain_qs = [q for q in dataset if q["type"] == "L3" and q["gold_expr"]["tier"] != "answered"]
     check("abstain 题 expect 全空", all(not q["expect"] for q in abstain_qs), True)
-    check("abstain 题数", len(abstain_qs), 16)
+    check("abstain 题数", len(abstain_qs), 160)
     answered_qs = [q for q in dataset if q["type"] == "L3" and q["gold_expr"]["tier"] == "answered"]
-    check("answered 题数", len(answered_qs), 8)
+    check("answered 题数", len(answered_qs), 80)
 
     # 5) L4 词面错位（正向 + 反向）
     print("[selftest] 5) L4 词面错位（T40 收紧 <6 + 三式分式量化）")
@@ -417,7 +419,7 @@ def main() -> int:
         # L4
         check("perfect L4 hit@1", perfect["L4"]["hit@1"]["point"], 1.0)
         check("adversarial L4 hit@1", adversarial["L4"]["hit@1"]["point"], 0.0)
-        # 词面臂落在中间（不全对不全错）—— 实测依据：lexical L1=0.5625 L2=1.0 L3F1=0.6667 L4=0.875
+        # 词面臂落在中间（不全对不全错）—— 800 题实测：lexical L1=0.2437 L2=0.0000 L3F1=0.6667 L4=0.4500
         lex_l1 = lexical["L1"]["hit@1"]["point"]
         check("lexical L1 hit@1 居中 (0<x<1)", 0.0 < lex_l1 < 1.0, True)
         # lexical L2：现按 hits 名次判，值取决于词面臂把 gold 排到哪（如实报，不预设）
@@ -427,11 +429,11 @@ def main() -> int:
         check("lexical L3 closed_ended F1 实测值",
               round(lexical["L3"]["closed_ended"]["f1"], 4), 0.6667)
         # lexical L4：词面臂在 L4 上天然偏高（题面强制含场景 mark → gold 被锚定），
-        # 但**必须 < perfect(1.0) 且有区分度**；实测 0.875。lead 要求的 <0.15 与「题面含 mark」
+        # 但**必须 < perfect(1.0) 且有区分度**；800 题实测 0.4500。lead 要求的 <0.15 与「题面含 mark」
         # 铁律冲突，根因写入 tests/40 §八，此处断言 <0.9 证明未满分。
-        # T41 判据：lead 要 lexical L4 <0.3；当前实测 0.333 未达（见 tests/40 §八第6条）。
+        # T41 判据：lead 要 lexical L4 <0.3；800 题实测 0.4500 未达（见 tests/40 §八第6条）。
         # lead 第五条：≥0.3 不硬凑、不改判分，如实报——断言改为「有区分度且 <0.5」这个可证事实，
-        # 并打印实测 0.333 + 未达目标的根因，不假装达标。
+        # 并打印实测 0.4500 + 未达目标的根因，不假装达标。
         lex_l4 = lexical["L4"]["hit@1"]["point"]
         check("lexical L4 hit@1 < perfect (1.0) 且 <0.5（有区分度）", lex_l4 < 0.5, True)
         check("lexical L4 未达 lead 目标 <0.3（如实标注）", lex_l4 < 0.3, False)  # 期望 False=未达标
@@ -498,7 +500,7 @@ def main() -> int:
                 bad_oov.append((q["qid"], ["链头/跨"]))
         check("L2 v4 题面 OOV span 数=0（3.0 abstain 离线模拟；且不含链头/跨）",
               bad_oov, [])
-        print(f"      [info] v4 16 题 OOV spans 合计={total_spans}")
+        print(f"      [info] v4 {len(l2_qs)} 题 OOV spans 合计={total_spans}")
     elif v3_style:
         trace_words = ("起点", "最早", "最初", "源头", "根因", "起始", "根源", "发端",
                        "溯源", "缘起")
