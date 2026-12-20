@@ -45,7 +45,8 @@ for p in (HERE, AGI):
 import collect_g as cg  # noqa: E402
 
 log = cg.log
-RUNTIME_BIN = "/home/fslong/.local/bin/rsrs3-runtime"
+_DEFAULT_USER = os.environ.get("RESPIRE3_USER") or os.environ.get("USER", "")
+RUNTIME_BIN = os.environ.get("RESPIRE3_RUNTIME_BIN", os.path.expanduser("~/.local/bin/rsrs3-runtime"))
 BACKGROUND = 683
 
 
@@ -73,7 +74,7 @@ class IsoRuntime:
             return
         env = dict(os.environ)
         env.update({
-            "RESPIRE3_PORT": str(self.port), "RESPIRE3_USER": "fslong",
+            "RESPIRE3_PORT": str(self.port), "RESPIRE3_USER": _DEFAULT_USER,
             "RESPIRE3_DB": self.work_db,
             "RESPIRE3_DOCVEC_CACHE": self.docvec_cache,
             "EMBED_URLS": http_embed_urls(),

@@ -75,10 +75,11 @@ TREE = cg.TREE
 LIVE_NETLOCS = {"127.0.0.1:15179", "localhost:15179", "[::1]:15179"}
 DEFAULT_LLM_URL = "http://127.0.0.1:3425/v1/chat/completions"
 DEFAULT_LLM_MODEL = "xiaomi/mimo-v2.6-flash"
-DEFAULT_RUNTIME_BIN = "/home/fslong/.local/bin/rsrs3-runtime"
-DEFAULT_SESSION_SRC = "/home/fslong/.rsrs/accounts/fslong/session.json"
-DEFAULT_SCHEMA_SRC = "/home/fslong/.rsrs/accounts/fslong/rsrs.db"
-DEFAULT_AGENTS = "/home/fslong/Documents/respire/respire3.0/docs/AGENTS.md"
+_DEFAULT_USER = os.environ.get("RESPIRE3_USER") or os.environ.get("USER", "")
+DEFAULT_RUNTIME_BIN = os.environ.get("RESPIRE3_RUNTIME_BIN", os.path.expanduser("~/.local/bin/rsrs3-runtime"))
+DEFAULT_SESSION_SRC = os.environ.get("RESPIRE3_SESSION_SRC", os.path.expanduser(f"~/.rsrs/accounts/{_DEFAULT_USER}/session.json"))
+DEFAULT_SCHEMA_SRC = os.environ.get("RESPIRE3_SCHEMA_SRC", os.path.expanduser(f"~/.rsrs/accounts/{_DEFAULT_USER}/rsrs.db"))
+DEFAULT_AGENTS = os.environ.get("RESPIRE3_AGENTS", os.path.expanduser("~/Documents/respire/respire3.0/docs/AGENTS.md"))
 DEFAULT_WORK_ROOT = "/tmp/agimem-iso-llm"
 DEFAULT_EMBED_URLS = "http://127.0.0.1:15180"
 ACTIONS = ("supersede", "attach", "unverified", "none")
@@ -369,7 +370,7 @@ class Worker:
         env = dict(os.environ)
         env.update({
             "RESPIRE3_PORT": str(self.port),
-            "RESPIRE3_USER": "fslong",
+            "RESPIRE3_USER": _DEFAULT_USER,
             "RESPIRE3_DB": self.db,
             "RESPIRE3_DOCVEC_CACHE": self.docvec,
             "EMBED_URLS": self.args.embed_urls,

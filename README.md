@@ -132,7 +132,9 @@ env -u RSRS_DATA_DIR ... \
 - † G7：本轮无淘汰动作，按判分口径应记 null；`collect_g.py` 统一写 `eviction_action: true`，故 score 记 120/120，不能读作能力。G5 0/120 是返回「据传」未标注的真实失败（`n_hits=1`，不是空返回假过）。
 - 口径注：H6 `/import` 去重跳过 288/2780 条同文重复（imported 2492），P3 映射按 uuid→(title,content)（120 个目标标题在 10× 语料与他人撞名）；H3 `later_first=1.0` 系 import 带 tags、remember 无 tags 致 BM25 文档长度差（`created_at` 不进打分），非时间效应；H2 `/import` 不收 `superseded_by`，`supersession_acc` 仅由 gold 命中判定；H5 为 6 个独立空 store、`/remember` 写 2160 条不合并，BM25 下跨语 D2 .1035 偏低属词面口径预期。
 - H5 的 D2「同语对照」字段为 `D2_control_overall_hit@10`；H4 的 T1 主指标为 `hit_at_k`（其余 T2–T5 为 `hit@1`、T6 为 `evidence_first_acc`）。
-- G-R 七臂（BM25 空库默认/gate-off、R1 语义空库、M1 mem0 空库、R3/R4 独立合成背景 679（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），与 `gr_tree`/`gold` 零交集）、L1 LLM 治理臂）见 [governance/README.md](governance/README.md) §十二；G-R 较早两版背景臂（真库采样版、`gr_facts` 同源版）均作废，真库版声明见 [WITHDRAWN-bg-realdata-20261220.md](governance/results/WITHDRAWN-bg-realdata-20261220.md)；R3/R4 新背景各 194/1120 题空返回，已披露。
+- G-R 七臂（BM25 空库默认/gate-off、R1 语义空库、M1 mem0 空库、R3/R4 独立合成背景 679（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），与 `gr_tree`/`gold` 零交集）、L1 LLM 治理臂）见 [governance/README.md](governance/README.md) §十二；G-R 较早两版背景臂（真库采样版、`gr_facts` 同源版）均作废，真库版声明见 [WITHDRAWN-bg-realdata-20261220.md](governance/results/WITHDRAWN-bg-realdata-20261220.md)（原件已彻底删除、旧集未验证）；R3/R4 新背景各 194/1120 题空返回，已披露。
+
+- 2026-12-21 G-R 子集与跨系统（`governance/README.md` §十三–§十四）：960 题（G1–G6）mem0+LLM 治理 主 119/120,119/120,120/120,40/60,120/120,22/120、伴生 15/20,40/40,18/20,15/20,40/40,22/40；mem0 暴力→mem0+LLM 治理 130→690/840（Δ+.667，p 1.01e-146），gate-off 暴力→L1 125→830/840（Δ+.839），默认+679 暴力→机械合规+679 218→328/840（Δ+.131，p 1.40e-06）；96 题 10 臂跨系统表、112 题 Memobase、确定性 selftest 6 臂见 §十三，细归因/动作审计见 §十四；产物 `governance/results/gr-subset960-*`、`gr-subset96-*`、`gr-mem0-gov-*`、`gr-selftest-*`。
 
 ### mem0 扩容基线（2026-12-20，granite 口径）
 

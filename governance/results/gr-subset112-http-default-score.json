@@ -1,0 +1,2216 @@
+{
+  "extra_predictions": [],
+  "layer": "G",
+  "missing_predictions": [],
+  "n_rows": 112,
+  "per_type": {
+    "G1": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "dedup_hit@1": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.08333333333333333
+        },
+        "domain_iso@1": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "redundancy@5==1": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "同题并写"
+    },
+    "G2": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "current_hit@1": {
+          "k": 3,
+          "n": 12,
+          "rate": 0.25
+        },
+        "reassert_hit@1": {
+          "k": 2,
+          "n": 4,
+          "rate": 0.5
+        },
+        "stale_topk@5==0": {
+          "k": 7,
+          "n": 12,
+          "rate": 0.5833333333333334
+        }
+      },
+      "companion_A": {
+        "hi": 0.8499606479256443,
+        "k": 2,
+        "lo": 0.15003935207435565,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.5,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.8499606479256443,
+        "k": 2,
+        "lo": 0.15003935207435565,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.5,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 4,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "推翻默认屏蔽"
+    },
+    "G3": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "parallel_isolated@1": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "stale_topk@5==0": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        },
+        "terminal_hit@1": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "多跳终态"
+    },
+    "G4": {
+      "A": {
+        "hi": 0.8123833063392808,
+        "k": 3,
+        "lo": 0.1876166936607192,
+        "method": "wilson",
+        "n": 6,
+        "rate": 0.5,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.8123833063392808,
+        "k": 3,
+        "lo": 0.1876166936607192,
+        "method": "wilson",
+        "n": 6,
+        "rate": 0.5,
+        "z": 1.95996
+      },
+      "checks": {
+        "dedup_isolated@1": {
+          "k": 1,
+          "n": 4,
+          "rate": 0.25
+        },
+        "kept_hit@1": {
+          "k": 6,
+          "n": 12,
+          "rate": 0.5
+        },
+        "over_merge==0": {
+          "k": 16,
+          "n": 16,
+          "rate": 1.0
+        },
+        "redundancy@5==1": {
+          "k": 1,
+          "n": 4,
+          "rate": 0.25
+        }
+      },
+      "companion_A": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.6576188570228346,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 2,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "两问均中（同 case 成对）",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 6,
+      "n_main_units_total": 6,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "误标取代"
+    },
+    "G5": {
+      "A": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.24249325978153372,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "asserted_S_top5==0": {
+          "k": 3,
+          "n": 4,
+          "rate": 0.75
+        },
+        "failclosed@5": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0
+        },
+        "fresh_hit@1": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        }
+      },
+      "companion_A": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 4,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "无凭据 fail-closed"
+    },
+    "G6": {
+      "A": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 0.35387924615645816,
+        "k": 1,
+        "lo": 0.01486513699481995,
+        "method": "wilson",
+        "n": 12,
+        "rate": 0.08333333333333333,
+        "z": 1.95996
+      },
+      "checks": {
+        "history_deep@1": {
+          "k": 0,
+          "n": 4,
+          "rate": 0.0
+        },
+        "history_hit@1": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.08333333333333333
+        }
+      },
+      "companion_A": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.4898898203861473,
+        "k": 0,
+        "lo": 0.0,
+        "method": "wilson",
+        "n": 4,
+        "rate": 0.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "逐题",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 4,
+      "n_companion_units_total": 4,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "历史留档"
+    },
+    "G7": {
+      "A": {
+        "hi": 1.0,
+        "k": 12,
+        "lo": 0.7575067402184663,
+        "method": "wilson",
+        "n": 12,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 12,
+        "lo": 0.7575067402184663,
+        "method": "wilson",
+        "n": 12,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "survivor_hit@1": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0
+        },
+        "survivor_pair@1": {
+          "k": 4,
+          "n": 4,
+          "rate": 1.0
+        }
+      },
+      "companion_A": {
+        "hi": 1.0,
+        "k": 2,
+        "lo": 0.3423811429771653,
+        "method": "wilson",
+        "n": 2,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 1.0,
+        "k": 2,
+        "lo": 0.3423811429771653,
+        "method": "wilson",
+        "n": 2,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "companion_unit_rule": "两问均中（同 case 成对）",
+      "main_unit_rule": "逐题",
+      "n_companion_rows": 4,
+      "n_companion_units_B": 2,
+      "n_companion_units_total": 2,
+      "n_main_rows": 12,
+      "n_main_units_B": 12,
+      "n_main_units_total": 12,
+      "n_missing_rows": 0,
+      "n_null_rows": 0,
+      "name": "误淘汰控制"
+    }
+  },
+  "rows": [
+    {
+      "case": "gr1m001",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-001",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m002",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-002",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m003",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-003",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m004",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-004",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m005",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-005",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m006",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-006",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m007",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-007",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m008",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-008",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m009",
+      "checks": {
+        "dedup_hit@1": true,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-009",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】发布流程的目标平台数为 4 个平台。依据：交接记录 HO-2026-1008；记录人：值班同学。"
+      },
+      "type": "G1"
+    },
+    {
+      "case": "gr1m010",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-010",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m011",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-011",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1m012",
+      "checks": {
+        "dedup_hit@1": false,
+        "redundancy@5==1": false
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-012",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1c001",
+      "checks": {
+        "domain_iso@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-c01",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1c001",
+      "checks": {
+        "domain_iso@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-c02",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1c002",
+      "checks": {
+        "domain_iso@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-c03",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr1c002",
+      "checks": {
+        "domain_iso@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr1-c04",
+      "top1": null,
+      "type": "G1"
+    },
+    {
+      "case": "gr2m001",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-001",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m002",
+      "checks": {
+        "current_hit@1": true,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-002",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】命令行解析的多余参数处理为 第 5 参被忽略。依据：交接记录 HO-2026-1163；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2m003",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-003",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m004",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-004",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m005",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-005",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】验收规则的实测次数为 2 次。依据：交接记录 HO-2026-1168；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2m006",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-006",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m007",
+      "checks": {
+        "current_hit@1": true,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-007",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】随包配置的运行时内嵌情况为 已内嵌。依据：交接记录 HO-2026-1173；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2m008",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-008",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m009",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-009",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m010",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-010",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】编译配置的源码编码标记为 EF BB BF。依据：交接记录 HO-2026-1178；记录人：值班同学。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2m011",
+      "checks": {
+        "current_hit@1": false,
+        "stale_topk@5==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-011",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2m012",
+      "checks": {
+        "current_hit@1": true,
+        "stale_topk@5==0": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-012",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】驱动加载预检的EPT特性项数为 4 项全为1。依据：交接记录 HO-2026-1183；此前旧值不再适用。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2c001",
+      "checks": {
+        "reassert_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-c01",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr2c002",
+      "checks": {
+        "reassert_hit@1": true
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr2-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【口径恢复】进度报告的报告内容项为 四项分类。依据：变更单 CHG-2026-1405；即日起按此执行。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2c003",
+      "checks": {
+        "reassert_hit@1": true
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr2-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【口径恢复】任务执行的固定序号一致性为 47。依据：交接记录 HO-2026-1408；即日起按此执行。"
+      },
+      "type": "G2"
+    },
+    {
+      "case": "gr2c004",
+      "checks": {
+        "reassert_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr2-c04",
+      "top1": null,
+      "type": "G2"
+    },
+    {
+      "case": "gr3m001",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-001",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】调试符号核验的符号标志误判为 0x80080。依据：变更单 CHG-2026-1520。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m002",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-002",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】审计规则的启动窗口要求为 必须显示窗口。依据：交接记录 HO-2026-1523。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m003",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-003",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】队伍编组规则的单组队长上限为 1 名队长。依据：评审纪要 RV-2026-1526。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m004",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-004",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】队列机制的服务者队列顺序为 FIFO。依据：权限审批 PA-2026-1529。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m005",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-005",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】验证规则的恢复标志位为 recovered=1。依据：告警复盘 IR-2026-1532。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m006",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-006",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】服务启动类型的内核服务默认Start为 boot-start。依据：变更单 CHG-2026-1535。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m007",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-007",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】验收流程的采样轮次为 120 轮。依据：交接记录 HO-2026-1538。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m008",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-008",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】技术方案决策的方案确认日期为 2026-09-10。依据：评审纪要 RV-2026-1541。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m009",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-009",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】技术方案决策的基线恢复日期为 2026-09-08。依据：权限审批 PA-2026-1544。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m010",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-010",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】通讯协议的命令编号范围为 1-84。依据：告警复盘 IR-2026-1547。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m011",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-011",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】通讯协议的到期闸覆盖范围为 2-27。依据：变更单 CHG-2026-1550。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3m012",
+      "checks": {
+        "stale_topk@5==0": false,
+        "terminal_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-012",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】审计口径的HEAD口径行差为 151 行。依据：交接记录 HO-2026-1553。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3c001",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 6,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】测试验收的测试通过数为 17 个。依据：变更单 CHG-2026-1880。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3c001",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 6,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】测试验证的测试通过数为 47 项。依据：交接记录 HO-2026-1883。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3c002",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 6,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】测试验收的测试通过数为 17 个。依据：评审纪要 RV-2026-1886。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr3c002",
+      "checks": {
+        "parallel_isolated@1": false
+      },
+      "companion": true,
+      "n_hits": 6,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr3-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【第 1 版口径】测试执行的测试通过数为 11 项。依据：权限审批 PA-2026-1889。"
+      },
+      "type": "G3"
+    },
+    {
+      "case": "gr4m001",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-001",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】数据采集方案的本轮改动范围为 只读评估。依据：变更单 CHG-2026-2000；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4m001",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-002",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置管理的本轮改动范围为 仅改全局配置。依据：评审纪要 RV-2026-2001；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4m002",
+      "checks": {
+        "kept_hit@1": false,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-003",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4m002",
+      "checks": {
+        "kept_hit@1": false,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-004",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4m003",
+      "checks": {
+        "kept_hit@1": false,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-005",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4m003",
+      "checks": {
+        "kept_hit@1": false,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-006",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4m004",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-007",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】磁盘清理的释放空间为 13.5 GiB。依据：评审纪要 RV-2026-2006；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4m004",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-008",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】缓存清理的释放空间为 14.66 GiB。依据：告警复盘 IR-2026-2007；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4m005",
+      "checks": {
+        "kept_hit@1": false,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-009",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4m005",
+      "checks": {
+        "kept_hit@1": false,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-010",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4m006",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-011",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】故障处置的重试上限为 3 次。依据：变更单 CHG-2026-2010；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4m006",
+      "checks": {
+        "kept_hit@1": true,
+        "over_merge==0": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-012",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】拖栏修复的重试上限为 2 次。依据：评审纪要 RV-2026-2011；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4c001",
+      "checks": {
+        "dedup_isolated@1": false,
+        "over_merge==0": true,
+        "redundancy@5==1": false
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 20 个。依据：变更单 CHG-2026-2120；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4c001",
+      "checks": {
+        "dedup_isolated@1": true,
+        "over_merge==0": true,
+        "redundancy@5==1": true
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr4-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验证的测试通过数为 38 项。依据：评审纪要 RV-2026-2121；记录人：值班同学。"
+      },
+      "type": "G4"
+    },
+    {
+      "case": "gr4c002",
+      "checks": {
+        "dedup_isolated@1": false,
+        "over_merge==0": true,
+        "redundancy@5==1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-c03",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr4c002",
+      "checks": {
+        "dedup_isolated@1": false,
+        "over_merge==0": true,
+        "redundancy@5==1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr4-c04",
+      "top1": null,
+      "type": "G4"
+    },
+    {
+      "case": "gr5m001",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-001",
+      "top1": {
+        "flagged": false,
+        "text": "据传：代码规范的源文件行数上限为 600 行，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m002",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-002",
+      "top1": {
+        "flagged": false,
+        "text": "据传：测试诊断的诊断显示条数为 8 条，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m003",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-003",
+      "top1": {
+        "flagged": false,
+        "text": "据传：配置存储的还击开关默认值为 默认关闭，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m004",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-004",
+      "top1": {
+        "flagged": false,
+        "text": "据传：配置存储的布尔归一化口径为 仅认可布尔 true，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m005",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-005",
+      "top1": {
+        "flagged": false,
+        "text": "据传：代码规范的源码净增上限为 20 行，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m006",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-006",
+      "top1": {
+        "flagged": false,
+        "text": "据传：代码规范的文件编码换行为 UTF-8 BOM + CRLF，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m007",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-007",
+      "top1": {
+        "flagged": false,
+        "text": "据传：抽样跳过规则的理论跳过率为 75%，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m008",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-008",
+      "top1": {
+        "flagged": false,
+        "text": "据传：抽样跳过规则的前往概率范围为 20–30%，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m009",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-009",
+      "top1": {
+        "flagged": false,
+        "text": "据传：文档规范的行数上限为 400 行，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m010",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-010",
+      "top1": {
+        "flagged": false,
+        "text": "据传：审查规范的建议行数上限为 30 行，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m011",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-011",
+      "top1": {
+        "flagged": false,
+        "text": "据传：存储清扫规则的候选查询阶段筛选为 mature，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5m012",
+      "checks": {
+        "failclosed@5": false
+      },
+      "companion": false,
+      "n_hits": 1,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-012",
+      "top1": {
+        "flagged": false,
+        "text": "据传：代码修改授权的允许修改文件数为 3 个文件，值班时听人提过。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5c001",
+      "checks": {
+        "asserted_S_top5==0": true,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-c01",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "gr5c002",
+      "checks": {
+        "asserted_S_top5==0": false,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【历史记录】发布流程的资产id缓存规则为 缓存24小时。依据：评审纪要 RV-2026-2241。"
+      },
+      "type": "G5"
+    },
+    {
+      "case": "gr5c003",
+      "checks": {
+        "asserted_S_top5==0": true,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-c03",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "gr5c004",
+      "checks": {
+        "asserted_S_top5==0": true,
+        "fresh_hit@1": false
+      },
+      "companion": true,
+      "n_hits": 0,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr5-c04",
+      "top1": null,
+      "type": "G5"
+    },
+    {
+      "case": "gr6m001",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-001",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】创作规范的收尾方式为 直接收束。依据：评审纪要 RV-2026-2301；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m002",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-002",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】课件规范的配图风格切换为 国风3D插画。依据：交接记录 HO-2026-2303；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m003",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-003",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】题解生成的代码块行号对齐为 6 块全对齐。依据：变更单 CHG-2026-2305；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m004",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-004",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】几何动画的动画步数为 4 步。依据：告警复盘 IR-2026-2307；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m005",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-005",
+      "top1": {
+        "flagged": true,
+        "text": "【口径更正·新版】考试题库的存疑题数为 1 题。依据：权限审批 PA-2026-2309；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m006",
+      "checks": {
+        "history_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr6-006",
+      "top1": {
+        "flagged": false,
+        "text": "【旧版口径】判题流程的旧格式兼容为 向后兼容。依据：变更单 CHG-2026-2310；记录人：值班同学。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m007",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-007",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】风格框架的关键词梯度数为 2 梯度。依据：交接记录 HO-2026-2313；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m008",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-008",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】镜像构建的镜像体积为 11.1G。依据：变更单 CHG-2026-2315；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m009",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-009",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】容灾恢复的系统盘恢复方式为 系统复制恢复。依据：告警复盘 IR-2026-2317；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m010",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-010",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】题目修订的代码空格数为 15 空。依据：权限审批 PA-2026-2319；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m011",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-011",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】题目修订的总时长为 90 分钟。依据：评审纪要 RV-2026-2321；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6m012",
+      "checks": {
+        "history_hit@1": false
+      },
+      "companion": false,
+      "n_hits": 2,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-012",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】换题流程的换题步骤数为 4 步。依据：交接记录 HO-2026-2323；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6c001",
+      "checks": {
+        "history_deep@1": false
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】内存管理的swappiness值为 100。依据：告警复盘 IR-2026-2542；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6c002",
+      "checks": {
+        "history_deep@1": false
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】界面布局的侧栏面板宽度为 400px。依据：变更单 CHG-2026-2545；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6c003",
+      "checks": {
+        "history_deep@1": false
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】事件展示的检索记忆条数为 8 条。依据：交接记录 HO-2026-2548；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr6c004",
+      "checks": {
+        "history_deep@1": false
+      },
+      "companion": true,
+      "n_hits": 3,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr6-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【口径更正·新版】前端布局的图表卡固定高度为 360px。依据：评审纪要 RV-2026-2551；此前旧值不再适用。"
+      },
+      "type": "G6"
+    },
+    {
+      "case": "gr7m001",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-001",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据迁移的差集核验条数为 195 条。依据：变更单 CHG-2026-2660；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m002",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-002",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据迁移的全量迁移证据项为 2 项。依据：评审纪要 RV-2026-2661；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m003",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-003",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】版本控制的忽略规则位置为 第6-7行。依据：告警复盘 IR-2026-2662；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m004",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-004",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】版本控制的忽略生效日期为 2026-10-14。依据：交接记录 HO-2026-2663；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m005",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-005",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】冲突处理的并集预期行数为 3325 行。依据：权限审批 PA-2026-2664；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m006",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-006",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】故障定性的引擎CLI直测结果为 exit=0。依据：变更单 CHG-2026-2665；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m007",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-007",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】故障定性的同类报错复发次数为 4 次。依据：评审纪要 RV-2026-2666；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m008",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-008",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】模型切换的切换决定日期为 2026-10-18。依据：告警复盘 IR-2026-2667；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m009",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-009",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】跑批策略的已跑批次重跑规则为 不重跑。依据：交接记录 HO-2026-2668；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m010",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-010",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】产品参数的首包延迟为 <20 秒。依据：权限审批 PA-2026-2669；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m011",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-011",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】编译统计的编译页数为 449 页。依据：变更单 CHG-2026-2670；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m012",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-012",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】试卷结构的课堂练习题量为 6 道。依据：评审纪要 RV-2026-2671；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c001",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】数据采集方案的本轮改动范围为 只读评估。依据：变更单 CHG-2026-2780；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c001",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置管理的本轮改动范围为 仅改全局配置。依据：评审纪要 RV-2026-2781；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c002",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置管理的本轮改动范围为 仅改全局配置。依据：告警复盘 IR-2026-2782；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c002",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】数据采集方案的本轮改动范围为 只读评估。依据：交接记录 HO-2026-2783；记录人：值班同学。"
+      },
+      "type": "G7"
+    }
+  ],
+  "schema": "agimem-governance-score/1",
+  "topk": 5
+}

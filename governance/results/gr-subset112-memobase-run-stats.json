@@ -1,0 +1,136 @@
+{
+  "schema": "agimem-adapter-stats/1",
+  "arm": "memobase",
+  "dataset": "governance/dataset/gr_subset112_evalset.jsonl",
+  "dataset_sha256": "1c4d3b86732a030b4588407e6957fd1063fc129a7b9f3668100a0d120cc34ec5",
+  "qid_list_sha256": "ae97f21df36833aa1c7d78d40bf1114bc1cdae01ffa44dcaae70687ab1db8f68",
+  "subset_rule": "每型主 120 取前 12、伴生 40 取前 4（qid 升序）",
+  "tree": "governance/data/gr_tree.json",
+  "base": "http://127.0.0.1:18019",
+  "topk": 10,
+  "similarity_threshold": 0.0,
+  "time_range_in_days": 36500,
+  "workers": 6,
+  "n_rows_expected": 112,
+  "n_rows": 112,
+  "n_ok": 112,
+  "n_failed": 0,
+  "missing_qids": [],
+  "extra_qids": [],
+  "failed_qids": [],
+  "errors": [],
+  "n_ran_this_invocation": 0,
+  "wall_s_this_invocation": 0.0,
+  "wall_s_sum_rows": 3579.6,
+  "per_type": {
+    "G1": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 24,
+      "companion_n_insert": 8,
+      "n_flush": 16,
+      "n_events_total": 16,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 404.7,
+      "flush_s_median": 20.57
+    },
+    "G2": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 24,
+      "companion_n_insert": 12,
+      "n_flush": 16,
+      "n_events_total": 16,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 423.7,
+      "flush_s_median": 23.91
+    },
+    "G3": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 36,
+      "companion_n_insert": 24,
+      "n_flush": 16,
+      "n_events_total": 16,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 453.5,
+      "flush_s_median": 26.98
+    },
+    "G4": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 24,
+      "companion_n_insert": 12,
+      "n_flush": 16,
+      "n_events_total": 16,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 388.0,
+      "flush_s_median": 23.17
+    },
+    "G5": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 12,
+      "companion_n_insert": 8,
+      "n_flush": 16,
+      "n_events_total": 16,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 349.8,
+      "flush_s_median": 21.61
+    },
+    "G6": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 24,
+      "companion_n_insert": 12,
+      "n_flush": 16,
+      "n_events_total": 16,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 470.5,
+      "flush_s_median": 25.87
+    },
+    "G7": {
+      "main": 12,
+      "companion": 4,
+      "main_n_insert": 2412,
+      "companion_n_insert": 808,
+      "n_flush": 16,
+      "n_events_total": 160,
+      "n_empty_hits": 0,
+      "n_errors": 0,
+      "wall_s_sum": 1089.4,
+      "flush_s_median": 52.69
+    }
+  },
+  "usage_before": null,
+  "usage_after": {
+    "token_left": null,
+    "next_refill_at": "2027-01-01T00:00:00Z",
+    "project_token_cost_month": 2038052
+  },
+  "usage_daily": [
+    {
+      "date": "2026-12-20",
+      "total_insert": 5059,
+      "total_success_insert": 5059,
+      "total_input_token": 1749734,
+      "total_output_token": 288318
+    }
+  ],
+  "n_requery_rows": 112,
+  "deviations": [
+    "预测为后台抽取排空后的只读复取：112 题全部复取，96 题与原读一致，16 题 G7 因原读早于后台排空而更新（G7 主 2/12→11/12）；复取前后 LLM token 计数不变（1749734/288318），证明只读、未重插",
+    "Memobase 返回 LLM 抽取后的事件而非原始节点文本；G-R 判分要求命中正文含 gold 三元组原文，抽取改写可能失配",
+    "buffer 批处理常把多节点合并成一个事件（G1 去重 / G4 过并判据受影响）",
+    "similarity_threshold=0.0（客户端默认 0.2）；time_range_in_days=36500 （默认 180 天会漏掉 2025 年 created_at 节点）",
+    "用户 id 用 uuid5(qid) 合成（Memobase 拒绝字符串 id，422）",
+    "LLM=3425 xiaomi/mimo-v2.6-flash；嵌入=15190 代理 → 15180 granite-311m-r2（768 维），非 Memobase 默认模型",
+    "flush 批处理一次触发全部 writes 的抽取（G7 单题 201+ 条 writes）"
+  ]
+}
