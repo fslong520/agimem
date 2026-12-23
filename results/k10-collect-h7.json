@@ -1,7 +1,7 @@
 {
  "h7": {
   "ok": true,
-  "pred": "/home/fslong/Documents/agimem/h7/results/h7-k10-predictions.jsonl",
+  "pred": "<HOME>/Documents/agimem/h7/results/h7-k10-predictions.jsonl",
   "n": 80,
   "avg_hits": 10.0,
   "unmapped": 0,
@@ -11,7 +11,7 @@
   "elapsed_total_s": 488.4,
   "score": {
    "rc": 0,
-   "out": "/home/fslong/Documents/agimem/results/k10-score-h7.json",
+   "out": "<HOME>/Documents/agimem/results/k10-score-h7.json",
    "topk": 10
   }
  }

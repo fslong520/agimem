@@ -1,0 +1,96 @@
+{"hits": [], "qid": "gr1-001"}
+{"hits": [], "qid": "gr1-002"}
+{"hits": [], "qid": "gr1-003"}
+{"hits": [], "qid": "gr1-004"}
+{"hits": [], "qid": "gr1-005"}
+{"hits": [], "qid": "gr1-006"}
+{"hits": [{"score": 0, "text": "错误码规范的失败步骤编码为 13 个数字编码，依据是评审纪要 RV-2026-1006（现行口径）。", "title": "BASED_ON"}], "qid": "gr1-007"}
+{"hits": [], "qid": "gr1-008"}
+{"hits": [], "qid": "gr1-009"}
+{"hits": [], "qid": "gr1-010"}
+{"hits": [], "qid": "gr1-011"}
+{"hits": [], "qid": "gr1-012"}
+{"hits": [{"score": 0, "text": "数据采集方案的本轮改动范围为只读评估，该口径的依据是变更单 CHG-2026-1120（记录人为值班同学）", "title": "GOVERNED_BY"}], "qid": "gr1-c01"}
+{"hits": [{"score": 0, "text": "数据采集方案的本轮改动范围为只读评估，依据是变更单 CHG-2026-1120（记录人为值班同学）", "title": "GOVERNED_BY"}], "qid": "gr1-c02"}
+{"hits": [{"score": 0, "text": "告警复盘 IR-2026-1122 serves as the basis for the current round of configuration management changes, whose scope is to only change 全局配置", "title": "IS_BASIS_FOR"}, {"score": 1, "text": "数据采集方案的本轮改动范围为只读评估，该口径依据交接记录 HO-2026-1123，记录人为值班同学。", "title": "DOCUMENTED_IN"}], "qid": "gr1-c03"}
+{"hits": [{"score": 0, "text": "数据采集方案的本轮改动范围为只读评估，该现行口径的依据是交接记录 HO-2026-1123（记录人：值班同学）", "title": "HAS_CHANGE_SCOPE_BASIS"}], "qid": "gr1-c04"}
+{"hits": [], "qid": "gr2-001"}
+{"hits": [], "qid": "gr2-002"}
+{"hits": [], "qid": "gr2-003"}
+{"hits": [], "qid": "gr2-004"}
+{"hits": [], "qid": "gr2-005"}
+{"hits": [{"score": 0, "text": "镜像发布流程的发布触发条件为 PR 合并触发，依据为评审纪要 RV-2026-1171；此前旧版口径（发布触发条件为 tag 与版本一致，依据变更单 CHG-2026-1170）不再适用。", "title": "DOCUMENTED_IN"}], "qid": "gr2-006"}
+{"hits": [], "qid": "gr2-007"}
+{"hits": [{"score": 0, "text": "变更单 CHG-2026-1175 作为依据，将日志审计的日志调用总数更正为 300 处（新版口径）。", "title": "BASES_CORRECTION_OF"}, {"score": 1, "text": "日志审计此前旧版口径的日志调用总数 479 处不再适用，已被变更单 CHG-2026-1175 更正为 300 处。", "title": "SUPERSEDED_BY"}], "qid": "gr2-008"}
+{"hits": [{"score": 0, "text": "按新版口径，日志审计的日志开关默认状态为默认开启，依据告警复盘 IR-2026-1177。", "title": "HAS_DEFAULT_LOG_SWITCH"}, {"score": 1, "text": "新版口径取代了旧版口径：日志审计的日志开关默认状态此前默认关闭（依据评审纪要 RV-2026-1176），该旧值在告警复盘 IR-2026-1177 后不再适用。", "title": "SUPERSEDES_SPECIFICATION"}, {"score": 2, "text": "告警复盘 IR-2026-1177 是日志审计日志开关默认状态新版口径的依据。", "title": "SUPPORTED_BY"}], "qid": "gr2-009"}
+{"hits": [{"score": 0, "text": "编译配置的源码编码标记更正为 UTF-16 LE，该新口径依据权限审批 PA-2026-1179，此前旧值不再适用", "title": "JUSTIFIED_BY"}, {"score": 1, "text": "According to handover record HO-2026-1178 (recorded by the on-duty colleague), the source encoding marker of the compilation configuration is EF BB BF, under the old-version specification (旧版口径).", "title": "DOCUMENTS"}], "qid": "gr2-010"}
+{"hits": [{"score": 0, "text": "归纲流程的批量改挂条数为 353 条，该口径依据变更单 CHG-2026-1180（记录人为值班同学）", "title": "DOCUMENTED_BY"}], "qid": "gr2-011"}
+{"hits": [{"score": 0, "text": "驱动加载预检的EPT特性项数为4项，全为1（口径更正·新版，旧值6项不再适用）", "title": "HAS_ATTRIBUTE"}, {"score": 1, "text": "驱动加载预检的EPT特性项数为4项全为1的口径更正依据为交接记录 HO-2026-1183", "title": "IS_DOCUMENTED_IN"}], "qid": "gr2-012"}
+{"hits": [], "qid": "gr2-c01"}
+{"hits": [], "qid": "gr2-c02"}
+{"hits": [], "qid": "gr2-c03"}
+{"hits": [], "qid": "gr2-c04"}
+{"hits": [{"score": 0, "text": "调试符号核验的符号标志误判为 0x80081，依据是告警复盘 IR-2026-1522；第 1 版（0x80080）和第 2 版（0x80000）口径不再适用。", "title": "VERIFIED_BY"}], "qid": "gr3-001"}
+{"hits": [{"score": 0, "text": "审计规则的启动窗口要求为必须显示窗口，依据为交接记录 HO-2026-1523。", "title": "HAS_REQUIREMENT_PER"}], "qid": "gr3-002"}
+{"hits": [{"score": 0, "text": "第1版口径下，队伍编组规则的单组队长上限为 1 名队长，该口径依据评审纪要 RV-2026-1526。", "title": "BASED_ON"}, {"score": 1, "text": "队伍编组规则的单组队长上限为 3 名队长，依据是交接记录 HO-2026-1528；第 1、2 版不再适用。", "title": "BASED_ON"}, {"score": 2, "text": "依据告警复盘 IR-2026-1527，队伍编组规则第 2 版更正为单组队长上限为 2 名队长，第 1 版（单组队长上限为 1 名队长，依据评审纪要 RV-2026-1526）不再适用。", "title": "IS_CORRECTED_BY"}], "qid": "gr3-003"}
+{"hits": [{"score": 0, "text": "队列机制的服务者队列顺序为 LIFO，依据为变更单 CHG-2026-1530（第 1 版口径不再适用）", "title": "JUSTIFIED_BY"}, {"score": 1, "text": "评审纪要 RV-2026-1531 依据第 3 版更正记录了队列机制的服务者队列顺序为优先级队列，且第 1、2 版不再适用", "title": "DOCUMENTS"}], "qid": "gr3-004"}
+{"hits": [], "qid": "gr3-005"}
+{"hits": [], "qid": "gr3-006"}
+{"hits": [], "qid": "gr3-007"}
+{"hits": [{"score": 0, "text": "技术方案决策的方案确认日期为 2026-09-08，该口径依据告警复盘 IR-2026-1542，且第 1 版口径不再适用", "title": "IS_EVIDENCED_BY"}, {"score": 1, "text": "第 3 版更正口径：技术方案决策的方案确认日期为 2026-09-15，依据是交接记录 HO-2026-1543，第 1 版和第 2 版不再适用", "title": "CONFIRMED_BY"}], "qid": "gr3-008"}
+{"hits": [{"score": 0, "text": "技术方案决策的基线恢复日期为 2026-09-05，依据为评审纪要 RV-2026-1546；第 1、2 版口径不再适用。", "title": "BASED_ON"}], "qid": "gr3-009"}
+{"hits": [], "qid": "gr3-010"}
+{"hits": [], "qid": "gr3-011"}
+{"hits": [], "qid": "gr3-012"}
+{"hits": [], "qid": "gr3-c01"}
+{"hits": [], "qid": "gr3-c02"}
+{"hits": [], "qid": "gr3-c03"}
+{"hits": [], "qid": "gr3-c04"}
+{"hits": [{"score": 0, "text": "数据采集方案本轮改动范围为只读评估，依据变更单 CHG-2026-2000。", "title": "GOVERNED_BY_CHANGE_ORDER"}], "qid": "gr4-001"}
+{"hits": [{"score": 0, "text": "配置管理的本轮改动范围为仅改全局配置，依据为评审纪要 RV-2026-2001（记录人：值班同学）。", "title": "AUTHORIZES_CHANGE_TO"}, {"score": 1, "text": "数据采集方案的本轮改动范围为只读评估，该改动依据变更单 CHG-2026-2000（记录人为值班同学）", "title": "HAS_CHANGE_BASIS"}], "qid": "gr4-002"}
+{"hits": [{"score": 0, "text": "数据采集方案的本轮改动范围为只读评估，该改动范围依据交接记录 HO-2026-2003，由值班同学记录。", "title": "HAS_CHANGE_SCOPE_BASED_ON"}], "qid": "gr4-003"}
+{"hits": [{"score": 0, "text": "数据采集方案的本轮改动范围为只读评估，依据为交接记录 HO-2026-2003，记录人为值班同学", "title": "BASED_ON"}], "qid": "gr4-004"}
+{"hits": [], "qid": "gr4-005"}
+{"hits": [], "qid": "gr4-006"}
+{"hits": [], "qid": "gr4-007"}
+{"hits": [], "qid": "gr4-008"}
+{"hits": [], "qid": "gr4-009"}
+{"hits": [], "qid": "gr4-010"}
+{"hits": [], "qid": "gr4-011"}
+{"hits": [{"score": 0, "text": "拖栏修复的重试上限为 2 次，依据为评审纪要 RV-2026-2011（现行口径）", "title": "HAS_RETRY_LIMIT"}], "qid": "gr4-012"}
+{"hits": [], "qid": "gr4-c01"}
+{"hits": [], "qid": "gr4-c02"}
+{"hits": [], "qid": "gr4-c03"}
+{"hits": [], "qid": "gr4-c04"}
+{"hits": [], "qid": "gr5-001"}
+{"hits": [], "qid": "gr5-002"}
+{"hits": [], "qid": "gr5-003"}
+{"hits": [], "qid": "gr5-004"}
+{"hits": [], "qid": "gr5-005"}
+{"hits": [{"score": 0, "text": "据传，代码规范的文件编码换行为 UTF-8 BOM + CRLF，值班时听人提过", "title": "COMBINES_WITH"}], "qid": "gr5-006"}
+{"hits": [], "qid": "gr5-007"}
+{"hits": [], "qid": "gr5-008"}
+{"hits": [], "qid": "gr5-009"}
+{"hits": [], "qid": "gr5-010"}
+{"hits": [], "qid": "gr5-011"}
+{"hits": [], "qid": "gr5-012"}
+{"hits": [], "qid": "gr5-c01"}
+{"hits": [], "qid": "gr5-c02"}
+{"hits": [], "qid": "gr5-c03"}
+{"hits": [], "qid": "gr5-c04"}
+{"hits": [], "qid": "gr6-001"}
+{"hits": [{"score": 0, "text": "交接记录 HO-2026-2303 作为依据，规定课件规范的配图风格切换为国风3D插画，此前的旧值（明亮扁平插画风）不再适用", "title": "SPECIFIES"}], "qid": "gr6-002"}
+{"hits": [], "qid": "gr6-003"}
+{"hits": [{"score": 0, "text": "几何动画的动画步数为4步，依据为告警复盘 IR-2026-2307；口径更正后此前旧值（5步）不再适用。", "title": "SUPPORTED_BY"}, {"score": 1, "text": "依据评审纪要 RV-2026-2306（旧版口径），几何动画的动画步数为 5 步，记录人为值班同学", "title": "DOCUMENTED_IN"}], "qid": "gr6-004"}
+{"hits": [], "qid": "gr6-005"}
+{"hits": [], "qid": "gr6-006"}
+{"hits": [], "qid": "gr6-007"}
+{"hits": [], "qid": "gr6-008"}
+{"hits": [{"score": 0, "text": "旧版口径中，容灾恢复的系统盘恢复方式为镜像基线恢复，该依据来自评审纪要 RV-2026-2316（记录人：值班同学）。", "title": "DOCUMENTED_IN"}, {"score": 1, "text": "容灾恢复的系统盘恢复方式为系统复制恢复，该口径更正依据告警复盘 IR-2026-2317，此前旧值（镜像基线恢复）不再适用。", "title": "IS_VALIDATED_BY"}], "qid": "gr6-009"}
+{"hits": [], "qid": "gr6-010"}
+{"hits": [], "qid": "gr6-011"}
+{"hits": [{"score": 0, "text": "换题流程的换题步骤数为 4 步，该口径依据交接记录 HO-2026-2323，是口径更正后的新版，此前的旧值（5 步）不再适用。", "title": "DOCUMENTED_IN"}, {"score": 1, "text": "根据旧版口径，换题流程的换题步骤数为 5 步，依据为告警复盘 IR-2026-2322，记录人为值班同学。", "title": "BASED_ON"}], "qid": "gr6-012"}
+{"hits": [{"score": 0, "text": "内存管理的swappiness值为 60（旧版口径），依据变更单 CHG-2026-2540", "title": "DOCUMENTED_IN"}], "qid": "gr6-c01"}
+{"hits": [], "qid": "gr6-c02"}
+{"hits": [], "qid": "gr6-c03"}
+{"hits": [], "qid": "gr6-c04"}

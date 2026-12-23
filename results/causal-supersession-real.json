@@ -2,10 +2,10 @@
   "schema": "agimem-causal-supersession-real/2",
   "arm": "isolated-rsrs-real-supersedes-edges",
   "files": {
-    "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-supersession-real-predictions.jsonl",
-    "build": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-supersession-real-build.json",
-    "chain": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-supersede-chain.json",
-    "baseline": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-isolated-predictions.jsonl"
+    "predictions": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-supersession-real-predictions.jsonl",
+    "build": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-supersession-real-build.json",
+    "chain": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-supersede-chain.json",
+    "baseline": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-isolated-predictions.jsonl"
   },
   "write_side": {
     "command": "rsrs remember <新结论> --importance important --supersedes <旧UUID> --force",

@@ -114,7 +114,7 @@
      }
     }
    },
-   "artifacts": "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h4-score.json",
+   "artifacts": "<HOME>/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h4-score.json",
    "caliber": "h4 可跑（六类全有 gold，无负控）"
   },
   "H6": {

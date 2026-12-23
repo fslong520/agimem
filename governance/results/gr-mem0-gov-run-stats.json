@@ -1,32 +1,84 @@
 {
   "actions": {
     "attach": 0,
-    "none": 1078,
-    "supersede": 1042,
+    "none": 24801,
+    "supersede": 9519,
     "unverified": 80
   },
   "arm": "mem0-llm-mimo",
-  "dataset": "/tmp/agimem-gr960.jsonl",
+  "dataset": "governance/dataset/gr_evalset.jsonl",
   "deviations": [
     "bge-m3 模型目录迁移至 ~/.rsrs/accounts/<USER>/models/bge-m3（预置 m3._CORE，不改源码）",
     "stale_after 变体用 metadata 标注、不设 mem0 expiration_date（避免 search 隐藏致 G5 假过）",
     "现行视图 superseded 过滤在 Python 侧（mem0 原生不滤）",
     "attach 用 metadata.attached_to 等价标记（mem0 无 parent 边）",
-    "related 候选用 add 后按新条目原文检索 top5（id 为 mem0 uuid）"
+    "related 候选用 add 后按新条目原文检索 top5（id 为 mem0 uuid）",
+    "G7 分两段跑（段1 37 题被杀无 summary、统计由 trace 聚合；段2 123 题有 g7-run-stats）",
+    "G7 段2 与 960 段 workers 同为 6；elapsed_s 含段1 推算值"
   ],
-  "done": 960,
-  "elapsed_s": 1976.2,
+  "done": 1120,
+  "elapsed_s": 23150.7,
   "failed": 0,
   "failures": [],
+  "g7": {
+    "actions": {
+      "attach": 0,
+      "none": 23723,
+      "supersede": 8477,
+      "unverified": 0
+    },
+    "disclosure": "G7 采集臂固定 eviction_action=true，按 §十二† 约定不作能力读数（照旧披露）",
+    "failed": 0,
+    "llm_calls": 32360,
+    "llm_ms_avg": 3172.3,
+    "llm_ms_total": 102655085.8,
+    "lost_rounds": "12-21 两次死机丢弃 /tmp 跑批（约 124 题中间进度），其统计未保留；本文件只含仓内两段（37+123）",
+    "qids": 160,
+    "segments": {
+      "seg1_37q_killed": {
+        "actions": {
+          "none": 5496,
+          "supersede": 1941
+        },
+        "elapsed_s": "derived: 启动 2026-12-21T20:37:31 至进程被杀 22:07（文件 mtime），≈5376s",
+        "failed": 0,
+        "llm_calls": 7474,
+        "llm_ms_avg": 3174.9,
+        "llm_ms_total": 23729291.0,
+        "qids": 37,
+        "writes": 7437
+      },
+      "seg2_123q": {
+        "actions": {
+          "attach": 0,
+          "none": 18227,
+          "supersede": 6536,
+          "unverified": 0
+        },
+        "done": 123,
+        "elapsed_s": 15798.5,
+        "llm_calls": 24886,
+        "llm_ms_avg": 3171.5,
+        "workers": 6,
+        "writes": 24763
+      }
+    },
+    "writes": 32200
+  },
   "invalid": 0,
-  "llm_calls": 3160,
+  "llm_calls": 35520,
   "llm_effort": "none",
   "llm_model": "xiaomi/mimo-v2.6-flash",
-  "llm_ms_avg": 3290.3,
-  "llm_ms_total": 10397222.6,
+  "llm_ms_avg": 3182.8,
+  "llm_ms_total": 113052308.4,
   "m3_dir": "<HOME>/.rsrs/accounts/<USER>/models/bge-m3",
+  "merged_from": [
+    "gr-mem0-gov-run-stats.json(960 段)",
+    "gr-mem0-gov-g7-run-stats.json(G7 段2)",
+    "G7 段1 统计=trace 聚合(derived)"
+  ],
   "predictions": "governance/results/gr-mem0-gov-predictions.jsonl",
-  "predictions_rows": 960,
+  "predictions_rows": 1120,
   "prompt_chars": 1222,
   "prompt_sha256": "4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a",
   "retriever": "mem0-dense",
@@ -37,5 +89,5 @@
   "tree": "governance/data/gr_tree.json",
   "workers": 6,
   "write_mode": "mem0-add+llm-governance",
-  "writes": 2200
+  "writes": 34400
 }

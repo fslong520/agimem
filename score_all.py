@@ -151,10 +151,13 @@ def load_whitelist() -> Dict[str, Any]:
 
 
 def whitelisted(path: str) -> bool:
+    """白名单条目允许三种写法：`~/...`（发布版不写死家目录）、绝对路径、相对 HERE 路径。"""
     wl = load_whitelist()
     ap = os.path.abspath(path)
     for p in wl.get("legacy_paths") or []:
-        cand = p if os.path.isabs(p) else os.path.join(HERE, p)
+        cand = os.path.expanduser(p)
+        if not os.path.isabs(cand):
+            cand = os.path.join(HERE, cand)
         if os.path.abspath(cand) == ap:
             return True
     import fnmatch
@@ -210,10 +213,17 @@ def verify_identity(artifact: Dict[str, Any], path: str, system: Optional[str] =
             "issues": issues}
 
 
+def _home_relative(p: str) -> str:
+    """发布版不写死家目录：绝对路径落在 $HOME 下时改写成 `~/...`（读侧 expanduser 还原）。"""
+    ap = os.path.abspath(p)
+    home = os.path.abspath(os.path.expanduser("~"))
+    return "~" + ap[len(home):] if ap.startswith(home + os.sep) else ap
+
+
 def gen_identity_whitelist(roots: Optional[List[str]] = None) -> Dict[str, Any]:
     """扫描既有判分产物，把「未自证身份」的登记进白名单（只登记、不改产物）。"""
     import glob
-    roots = roots or [HERE, "/home/fslong/Documents/respire/respire-benchmark"]
+    roots = roots or [HERE, os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark")]
     legacy, stamped = [], []
     for root in roots:
         for p in glob.glob(root + "/**/*.json", recursive=True):
@@ -239,7 +249,7 @@ def gen_identity_whitelist(roots: Optional[List[str]] = None) -> Dict[str, Any]:
                         "判分器遇到它们只提示「可回填」而不阻断。**只登记，不改任何既有产物。**"
                         "重新生成：python3 score_all.py --gen-identity-whitelist",
             "version": "artifact-identity-whitelist/1", "date": "2026-11-11",
-            "legacy_paths": [os.path.abspath(os.path.join(
+            "legacy_paths": [_home_relative(os.path.join(
                 roots[0] if e["repo"] == os.path.basename(roots[0]) else roots[1], e["path"]))
                 for e in legacy],
             "legacy_detail": legacy, "already_stamped": stamped,
@@ -387,7 +397,7 @@ LAYERS: Dict[str, Dict[str, Any]] = {
            "predictions": "h9/results/h9-isolated-predictions.jsonl",
            # 注意：工作区 h9/results/h9-score.json 实际是 **mem0** 的产物（跨系统同名同形态），
            # 故 rsrs 基准显式指向 campaign 里的 rsrs 判分产物，避免默认比对就跨系统。
-           "official": "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/rsrs/h9-score.json",
+           "official": os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark", "results", "campaign-20261110", "rsrs", "h9-score.json"),
            "adapter": "h9",
            "note": "official 指向 campaign-20261110/rsrs（0.4826388888888889）；工作区那份是 mem0 的 0.4931"},
     "H7": {"dataset": "h7/dataset/h7_evalset.jsonl",
@@ -419,7 +429,7 @@ LAYERS: Dict[str, Dict[str, Any]] = {
 
 # 第二系统的产物位置（跨系统的官方产物不在本仓 agimem 内，路径相对 respire-benchmark 结果目录）。
 # 只在 --system 指定时启用；缺省仍是 rsrs（本仓 agimem 自带的产物）。
-CAMPAIGN = "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261111"
+CAMPAIGN = os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark", "results", "campaign-20261111")
 SYSTEM_ARTIFACTS = {
     "mem0": {
         "H6": {"predictions": f"{CAMPAIGN}/mem0/h6/h6-predictions-top5.jsonl",

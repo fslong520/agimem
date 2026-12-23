@@ -20,7 +20,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AGIMEM = "/home/fslong/Documents/agimem"
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 
 TREES = {
     "H4": os.path.join(AGIMEM, "tricky/data/tricky_tree.json"),

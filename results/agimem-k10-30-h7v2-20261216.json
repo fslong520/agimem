@@ -27,17 +27,17 @@
   "path": "/tmp/rsrs3-h7",
   "sha256": "7d60284e0705faf0744179fc7cf4bef60b57543a92eef539fa185ce9dbebb3e8",
   "built_from": "respire3.0 working tree @ HEAD 076fc6a + 未提交改动（A 祖先扩展提分版 + B abstain v2 + 评审修复）",
-  "note": "自建二进制；未覆盖 /home/fslong/.local/bin/rsrs3-runtime（线上 3333ee00 为 12-16 11:59 他人替换，非本工操作，不用于本次跑分）；本次 rootFloor 臂二进制 sha 已更新（prev_sha256_feat0.9=base/feat-0.9 两臂所用二进制）",
+  "note": "自建二进制；未覆盖 <HOME>/.local/bin/rsrs3-runtime（线上 3333ee00 为 12-16 11:59 他人替换，非本工操作，不用于本次跑分）；本次 rootFloor 臂二进制 sha 已更新（prev_sha256_feat0.9=base/feat-0.9 两臂所用二进制）",
   "prev_sha256_feat0.9": "d7eba7db54869e3dae54f947ba17b1440f513527142eafae453aba19284d88d1"
  },
  "dataset": {
   "h7": {
-   "path": "/home/fslong/Documents/agimem/h7/dataset/h7_evalset_l2v2.jsonl",
+   "path": "<HOME>/Documents/agimem/h7/dataset/h7_evalset_l2v2.jsonl",
    "sha256": "0ac36d8463fbd8a2ecdb7d73dec5d7191391fc0b4c0c85d7caa1c1d1769abfef",
    "note": "v2 集：L2 改为链尾判分（hit@1/hit@5），L4 题面随 v2 更新；共 80 题（L1 16/L2 16/L3 24/L4 24）"
   },
   "h8": {
-   "path": "/home/fslong/Documents/agimem/h8/dataset/h8_evalset.jsonl",
+   "path": "<HOME>/Documents/agimem/h8/dataset/h8_evalset.jsonl",
    "sha256": "c761d33330e53eaa6cc5c967d62b04bdf1ee20497014eedaad28f42f70be65ed",
    "note": "H8 无 v2 集，沿用原集（64 题：C1-C4 各 16）"
   },

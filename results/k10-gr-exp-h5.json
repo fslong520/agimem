@@ -68,11 +68,11 @@
    "planned_entries": 960
   }
  },
- "pred": "/home/fslong/Documents/agimem/i18n/results/i18n-k10-predictions-gr-exp-bm25.jsonl",
- "writes": "/home/fslong/Documents/agimem/i18n/results/i18n-k10-writes-gr-exp-bm25.json",
+ "pred": "<HOME>/Documents/agimem/i18n/results/i18n-k10-predictions-gr-exp-bm25.jsonl",
+ "writes": "<HOME>/Documents/agimem/i18n/results/i18n-k10-writes-gr-exp-bm25.json",
  "score": {
   "rc": 0,
-  "out": "/home/fslong/Documents/agimem/results/k10-gr-exp-score-h5.json",
+  "out": "<HOME>/Documents/agimem/results/k10-gr-exp-score-h5.json",
   "summary": {
    "params": {
     "topk": 10,
@@ -4490,7 +4490,7 @@
  "layer": "h5",
  "mode": "http-bm25",
  "http_base": "http://127.0.0.1:15184",
- "runtime_bin": "/home/fslong/.local/bin/rsrs3-runtime",
+ "runtime_bin": "<HOME>/.local/bin/rsrs3-runtime",
  "runtime_sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
  "runtime_port": 15184
 }

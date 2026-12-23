@@ -54,7 +54,7 @@
       "embedding_model": "m3",
       "waited_s": 1.6
     },
-    "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-edged-predictions.jsonl",
+    "predictions": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-edged-predictions.jsonl",
     "n_hits": 505
   },
   "metrics": {
@@ -250,7 +250,7 @@
     ]
   },
   "delta_vs_noedge": {
-    "baseline": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-arms/full-predictions.jsonl",
+    "baseline": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-arms/full-predictions.jsonl",
     "baseline_arm": "T19 full（143 文本零边）",
     "metrics": {
       "chain_hit": {
@@ -304,7 +304,7 @@
     }
   },
   "multihop": {
-    "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-multihop.json",
+    "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-multihop.json",
     "n_questions": 10,
     "multi_hop_rate": 0.5,
     "multi_hop_ci": {

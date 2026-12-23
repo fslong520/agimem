@@ -4,7 +4,7 @@
   "why_no_noparent_arm": "import 无法给已存在条目补父子边：两遍导入第二遍 duplicates 2 / reattached 0，recall 载荷 ancestors 恒为空（实测探针）；且 T15 的完整树臂本来就没有任何边——所以「有结构 vs 无结构」在库层定义性地等于 0，本层只能做节点集退化。",
   "arms": {
     "full": {
-      "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-arms/full-predictions.jsonl",
+      "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-arms/full-predictions.jsonl",
       "metrics": {
         "chain_hit_at_k": 0.47058823529411764,
         "chain_cov": 0.11523827479709832,
@@ -86,7 +86,7 @@
       }
     },
     "leaves": {
-      "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-arms/leaves-predictions.jsonl",
+      "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-arms/leaves-predictions.jsonl",
       "metrics": {
         "chain_hit_at_k": 0.3382352941176471,
         "chain_cov": 0.08308599080657904,
@@ -168,7 +168,7 @@
       }
     },
     "half": {
-      "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-arms/half-predictions.jsonl",
+      "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-arms/half-predictions.jsonl",
       "metrics": {
         "chain_hit_at_k": 0.39705882352941174,
         "chain_cov": 0.08712292609351434,
@@ -250,7 +250,7 @@
       }
     },
     "full_anon": {
-      "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-arms/full-anon-predictions.jsonl",
+      "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-arms/full-anon-predictions.jsonl",
       "metrics": {
         "chain_hit_at_k": 0.14705882352941177,
         "chain_cov": 0.03407670760611937,
@@ -332,7 +332,7 @@
       }
     },
     "full_t15": {
-      "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-isolated-predictions.jsonl",
+      "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-isolated-predictions.jsonl",
       "metrics": {
         "chain_hit_at_k": 0.47058823529411764,
         "chain_cov": 0.11523827479709832,

@@ -36,10 +36,10 @@
   "unmapped": 181,
   "elapsed_s": 618.9
  },
- "pred": "/home/fslong/Documents/agimem/humanlike2/results/h6-k10-predictions-gr-exp-bm25.jsonl",
+ "pred": "<HOME>/Documents/agimem/humanlike2/results/h6-k10-predictions-gr-exp-bm25.jsonl",
  "score": {
   "rc": 0,
-  "out": "/home/fslong/Documents/agimem/results/k10-gr-exp-score-h6.json",
+  "out": "<HOME>/Documents/agimem/results/k10-gr-exp-score-h6.json",
   "summary": {
    "n_total": 1410,
    "topk": 10,
@@ -21101,7 +21101,7 @@
  "layer": "h6",
  "mode": "http-bm25",
  "http_base": "http://127.0.0.1:15184",
- "runtime_bin": "/home/fslong/.local/bin/rsrs3-runtime",
+ "runtime_bin": "<HOME>/.local/bin/rsrs3-runtime",
  "runtime_sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
  "runtime_port": 15184
 }

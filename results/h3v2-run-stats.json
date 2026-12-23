@@ -18,7 +18,7 @@
       },
       "local_total": 40,
       "n_questions": 20,
-      "predictions": "/home/fslong/Documents/agimem/results/h3v2-predictions-recency.jsonl",
+      "predictions": "<HOME>/Documents/agimem/results/h3v2-predictions-recency.jsonl",
       "elapsed_s": 42.1
     },
     {
@@ -38,7 +38,7 @@
       },
       "local_total": 40,
       "n_questions": 20,
-      "predictions": "/home/fslong/Documents/agimem/results/h3v2-predictions-correction.jsonl",
+      "predictions": "<HOME>/Documents/agimem/results/h3v2-predictions-correction.jsonl",
       "elapsed_s": 42.2
     },
     {
@@ -58,7 +58,7 @@
       },
       "local_total": 80,
       "n_questions": 20,
-      "predictions": "/home/fslong/Documents/agimem/results/h3v2-predictions-repeat.jsonl",
+      "predictions": "<HOME>/Documents/agimem/results/h3v2-predictions-repeat.jsonl",
       "elapsed_s": 68.0
     }
   ],

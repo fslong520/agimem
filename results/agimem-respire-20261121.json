@@ -64,7 +64,7 @@
    "index_pending": "0",
    "store_entries": 6795,
    "report_ts": "2026-11-21T15:20:06.555570384+00:00",
-   "artifact": "results/machine-m1-rerun-20261121.raw.json",
+   "artifact": "<withdrawn: see WITHDRAWN>",
    "runner": "machine/run_machine.py m1_from_raw()(同函数) + rsrs bench run --save 直跑（runner wait_report 在本环境误判循环，见 incident）",
    "caliber": "bench-recall/evalset_l2train300.jsonl（L2-train seed=20261109）topk=20；真库只读（bench 不写 query_log：跑前16862 跑后16862）；本轮 expect 用 8-char 前缀（bench CLI 现要求，语义不变）",
    "gate_note": "硬门槛 M1 hit@20≥0.50【建议·待用户裁】：本轮 0.8567 过线（仅报数，未代裁）"
@@ -200,7 +200,7 @@
    },
    "n_queries": 300,
    "tokenizers": {
-    "bge-m3": "tokenizers.Tokenizer.from_file(/home/fslong/.rsrs/models/bge-m3/tokenizer.json)（嵌入模型同源）",
+    "bge-m3": "tokenizers.Tokenizer.from_file(<HOME>/.rsrs/models/bge-m3/tokenizer.json)（嵌入模型同源）",
     "cl100k_base": "tiktoken 0.14.0 cl100k_base（对照口径）"
    },
    "artifact": "machine/results/machine-scorecard.json",
@@ -312,7 +312,7 @@
     }
    },
    "controls": {
-    "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-controls.json",
+    "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/h3v2-controls.json",
     "insertion_control": {
      "later_first": {
       "point": 0.85,
@@ -383,7 +383,7 @@
     ],
     "artifact": "tricky/results/tricky-264-isolated.json"
    },
-   "artifact": "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/rsrs/h4-score.json",
+   "artifact": "<HOME>/Documents/respire/respire-benchmark/results/campaign-20261110/rsrs/h4-score.json",
    "artifact_mtime": "2026-11-10 19:48",
    "rerun_this_round": false,
    "note": "口径核对：现役对齐版 0.343182（campaign h4-score.json::summary.humanlike_score，F16 override 定稿，EVALUATION.md §九 573 行）；本仓 tricky-264-isolated.json merged264=0.33864 为初轮分段产物、点估计口径略异，勿混引"

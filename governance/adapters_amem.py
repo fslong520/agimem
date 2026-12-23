@@ -291,6 +291,7 @@ def main(argv=None) -> int:
             "n_empty_hits": sum(1 for s in rs if not s.get("n_hits")),
             "n_failed": sum(1 for s in rs if s.get("error")),
         }
+    has_g7 = any(s.get("type") == "G7" for s in results)
     stats = {
         "schema": "agimem-gr-subset112-amem-run-stats/1",
         "arm": "amem-native-brutewrite",
@@ -313,7 +314,8 @@ def main(argv=None) -> int:
             "A-MEM timestamp 格式 YYYYMMDDHHMM：node.created_at 由 ISO 转换后传入",
             "m.search() 不返回正文：按 id 用 m.read(id).content 补正文（排序不变）",
             "stale_after 非 A-MEM 可接受字段，未传",
-            "本臂未执行淘汰动作：行内缺省 eviction_action → G7 16 行记 null（README §七）",
+            ("本臂未执行淘汰动作：行内缺省 eviction_action → G7 16 行记 null（README §七）"
+             if has_g7 else "本臂未执行淘汰动作（行内缺省 eviction_action，A 口径不计分）"),
             "基建调参：LLM 调用注入 max_tokens=4096（A-MEM 默认不传，实测思考 tokens "
             "不封顶、单调用 7–19s；封顶后 ~5–6s，4096 留足长 JSON 不截断）",
         ],

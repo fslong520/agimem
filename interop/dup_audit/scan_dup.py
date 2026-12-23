@@ -21,7 +21,7 @@ import os
 import re
 from typing import Any, Dict, List, Tuple
 
-AGIMEM = "/home/fslong/Documents/agimem"
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = re.compile(r"\s+")
 
@@ -80,7 +80,7 @@ def layer_sets() -> Dict[str, List[Dict[str, Any]]]:
     out["H5"] = h5
 
     # H1：LoCoMo conv-0 session 级
-    loc = load_json("/home/fslong/locomo-src/data/locomo10.json")
+    loc = load_json(os.path.join(os.path.expanduser("~"), "locomo-src", "data", "locomo10.json"))
     conv = loc[0]["conversation"]
     h1 = []
     for k, v in conv.items():

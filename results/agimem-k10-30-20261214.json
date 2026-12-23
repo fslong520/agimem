@@ -9,11 +9,11 @@
   "隔离": "每层从 template-empty.db 复制独立库 + 独立 RESPIRE3_DOCVEC_CACHE 文件 + 隔离实例 127.0.0.1:16590 起停；线上 15179 全程只读（GET）"
  },
  "环境": {
-  "runtime_binary": "/home/fslong/.local/bin/rsrs3-runtime（mtime 2026-12-14 17:58:35，16784543 B，sha256 前缀 ceda19d2b9de1fb8）",
+  "runtime_binary": "<HOME>/.local/bin/rsrs3-runtime（mtime 2026-12-14 17:58:35，16784543 B，sha256 前缀 ceda19d2b9de1fb8）",
   "runtime_version_note": "二进制内嵌 buildinfo 仅 path=respire3.0/runtime/server，无 vcs.revision 戳；源码仓库 HEAD=076fc6a，二进制与 HEAD 逐字节对应【未验证】",
   "embedding_model": "granite-311m-r2 (dim=768)；3.0 臂=127.0.0.1:15180/15181 服务自报（隔离实例启动日志），2.0 臂=host_transport shim（跑时脚本 /tmp/granite-shim.py，已随 /tmp 清理、无留存）转接同一 granite，mem0 臂=本地 granite-311m-r2 ONNX quint8 avx2（CLS/L2/512 token，768 维）",
   "embed_caveat": "本轮三臂统一 granite-311m-r2 / 768 维，非跨模型对比：3.0 走 15180/15181 HTTP 服务；2.0 走 host_transport shim（跑时脚本 /tmp/granite-shim.py 与证据 /tmp/evidence-k10-20/granite-host.json、granite-shim.log、granite-shim-count.txt，该目录已随 /tmp 清理、无留存；模型口径以各臂产物记录为准）；mem0 走本地 ONNX quint8（模型目录 ~/.rsrs/models/granite-311m-r2）。这与 11-22 的 bge-m3(1024) 旧基线不同模型，本轮数字不与 11-22 跨模型直比",
-  "env": "RESPIRE3_PORT=16590 RESPIRE3_USER=fslong EMBED_TIMEOUT_SEC=300 DOCVEC_WORKERS=2 RESPIRE3_DOCVEC_WARMUP=0",
+  "env": "RESPIRE3_PORT=16590 RESPIRE3_USER=<USER> EMBED_TIMEOUT_SEC=300 DOCVEC_WORKERS=2 RESPIRE3_DOCVEC_WARMUP=0",
   "adapter_endpoints_added": "show()（扁平 showResponse: created_at/body）+ update()（POST /update，本轮无采集器调用）+ forget() 404→rc=1 归一化；原有 import/list/attach/forget/recall-semantic",
   "collector_patch": "HTTP 接线补丁（跑时存 /tmp/h6h8.patch；/tmp 已随系统清理、无留存副本，**未上真实仓库**，内容不可复核）：humanlike2/collect_h6.py 加 HTTP 分支+客户端预去重+stats 落盘；k10_collect.py 加 run_h8_http 并在各 HTTP 采集器显式 clear_for_run()；isolated_lib.py open() 不再自动清库、新增 clear_for_run()；http_adapter.py 加 show()/update()/降级等待/live 写守卫",
   "live_write_guard": "http_adapter.py 硬拒 127.0.0.1:15179 的任何 POST（clear/forget/import/attach/update 全走 guard_write），除非显式 AGIMEM_ALLOW_LIVE=1；clear_store 前打印 `clear_store BASE=… (isolated asserted: != live)` 断言行",

@@ -171,10 +171,10 @@ class IsolatedStore:
             # read_manifest() 找不到 manifest，keygen 报 offline_keygen_handoff_unsupported
             shutil.copytree(os.path.expanduser("~/.rsrs/bin"),
                             os.path.join(self.dir, "bin"), dirs_exist_ok=True)
-            # 模型资产走 copytree 真实拷贝（源=dafeiyu 完整 bge-m3，含真 ort
+            # 模型资产走 copytree 真实拷贝（源=<USER> 账号完整 bge-m3，含真 ort
             # model_quantized.cpu-v1.ort sha 7ff152e9；runtime 硬禁 symlink：
             # model_asset_files.rs:297 "model paths must not follow symlinks"）
-            shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+            shutil.copytree(os.path.join(os.path.expanduser("~/.rsrs/accounts"), os.environ.get("RSRS_ACCOUNT", "<USER>"), "models", "bge-m3"),
                             os.path.join(self.dir, "models", "bge-m3"), dirs_exist_ok=True)
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("RSRS_", "ONEMEMORY_", "RESPIRE_"))}
@@ -205,7 +205,7 @@ class IsolatedStore:
         else:
             # task-48 硬2：keygen 走 run()（内部已 PATH 前置 newbin 新 CLI，与 task-47
             # h6-task47 成功轮同一链；实测链：h8-newbin 旧 CLI keygen 也成功）。
-            # 曾试主库 /home/fslong/.local/bin/rsrs 直连 keygen → 帧通道挂起（stage=prepared
+            # 曾试主库 ~/.local/bin/rsrs 直连 keygen → 帧通道挂起（stage=prepared
             # 后无 host control 应答），两试无进展后弃用，回退成功链。
             p = run(["rsrs", "keygen", "--json"], env, timeout=600)
             d = parse_env(p.stdout) or {}

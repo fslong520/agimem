@@ -32,8 +32,8 @@ import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List, Optional
 
-AGIMEM = "/home/fslong/Documents/agimem"
-BENCH = "/home/fslong/Documents/respire/respire-benchmark"
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
+BENCH = os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 sys.path.insert(0, os.path.join(AGIMEM, "interop", "semantic_binding"))

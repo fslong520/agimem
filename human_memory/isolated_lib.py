@@ -70,14 +70,14 @@ class IsolatedStore:
         os.makedirs(self.dir, exist_ok=True)
         # task-40 三件套（850a5d62）：预置主库 bin 树（manifest+runtime/<ver>/），
         # 否则 read_manifest 找不到 manifest、keygen 报 offline_keygen_handoff_unsupported；
-        # dafeiyu 真 ort copytree（runtime 硬禁 symlink）。
+        # <USER> 账号真 ort copytree（runtime 硬禁 symlink）。
         shutil.copytree(os.path.expanduser("~/.rsrs/bin"),
                         os.path.join(self.dir, "bin"), dirs_exist_ok=True)
         for leftover in ("runtime.json.bak-dev24-20261118-235411",):
             lp = os.path.join(self.dir, "bin", leftover)
             if os.path.exists(lp):
                 os.remove(lp)
-        shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+        shutil.copytree(os.path.join(os.path.expanduser("~/.rsrs/accounts"), os.environ.get("RSRS_ACCOUNT", "<USER>"), "models", "bge-m3"),
                         os.path.join(self.dir, "models", "bge-m3"), dirs_exist_ok=True)
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("RSRS_", "ONEMEMORY_", "RESPIRE_"))}

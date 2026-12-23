@@ -6,7 +6,7 @@
   "cli_version": "1.0.19",
   "isolated_store": "/tmp/agimem-locomo-e2e/om-store-conv0",
   "rpc_port": 16180,
-  "m3": "/home/fslong/.rsrs/models/bge-m3",
+  "m3": "<HOME>/.rsrs/models/bge-m3",
   "recall_limit": 5,
   "answer_model": "commandcode/z-ai/glm-5.3-flash",
   "judge_model": "commandcode/z-ai/glm-5.3-flash",

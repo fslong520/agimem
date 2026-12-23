@@ -117,7 +117,7 @@
     ],
     "未覆盖": "现役 5 条 k5 产物一律未动",
     "代码固化": [
-      "isolated_lib.py open()（bin copytree + dafeiyu bge-m3 copytree + runtime start）",
+      "isolated_lib.py open()（bin copytree + <USER> 账号 bge-m3 copytree + runtime start）",
       "tricky/isolated_lib.py（bin copytree）",
       "k10_collect.py run_h8()（bin+models copytree + runtime start + recall 读 details）"
     ]

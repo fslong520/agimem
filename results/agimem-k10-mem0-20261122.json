@@ -387,7 +387,7 @@
    "h8": "/tmp/agimem-mem0/out/h8/h8-mem0-predictions.jsonl",
    "h9": "/tmp/agimem-mem0/out/h9/h9-mem0-predictions.jsonl"
   },
-  "h4_predictions": "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h4/h4-predictions.jsonl",
+  "h4_predictions": "<HOME>/Documents/respire/respire-benchmark/results/campaign-20261110/mem0/h4/h4-predictions.jsonl",
   "scorers": {
    "H4": "tricky/score_tricky.py sha256:c2305154521c0196",
    "H6": "humanlike2/score_h6.py sha256:36b7ddae9f9b4f8d",

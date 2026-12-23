@@ -43,7 +43,7 @@
  },
  "cli_version": {
   "stdout": "rsrs 2.0.0-dev.11",
-  "binary": "/home/fslong/Documents/agimem/newbin/rsrs"
+  "binary": "<HOME>/Documents/agimem/newbin/rsrs"
  },
  "isolated": {
   "dir": "/tmp/agimem-h8-newbin/h8",

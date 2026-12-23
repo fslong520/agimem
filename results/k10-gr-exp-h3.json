@@ -13,7 +13,7 @@
    "remember_ok": 200,
    "local_total": 400,
    "n_questions": 200,
-   "pred": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-recency.jsonl",
+   "pred": "<HOME>/Documents/agimem/results/k10-gr-exp-h3-predictions-recency.jsonl",
    "elapsed_s": 11.3
   },
   "correction": {
@@ -23,7 +23,7 @@
    "remember_ok": 200,
    "local_total": 400,
    "n_questions": 200,
-   "pred": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-correction.jsonl",
+   "pred": "<HOME>/Documents/agimem/results/k10-gr-exp-h3-predictions-correction.jsonl",
    "elapsed_s": 16.5
   },
   "repeat": {
@@ -33,13 +33,13 @@
    "remember_ok": 600,
    "local_total": 800,
    "n_questions": 200,
-   "pred": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-repeat.jsonl",
+   "pred": "<HOME>/Documents/agimem/results/k10-gr-exp-h3-predictions-repeat.jsonl",
    "elapsed_s": 40.9
   }
  },
  "score": {
   "rc": 0,
-  "out": "/home/fslong/Documents/agimem/results/k10-gr-exp-score-h3.json",
+  "out": "<HOME>/Documents/agimem/results/k10-gr-exp-score-h3.json",
   "summary": {
    "schema": "agimem-human-dimension-v2/1",
    "arms": {
@@ -14187,7 +14187,7 @@
     "import_dedupe_workaround": "旧条目 import（显式 2025-03-01）＋新条目 remember --force（now）"
    },
    "controls": {
-    "path": "/home/fslong/Documents/agimem/results/h3v2-controls.json",
+    "path": "<HOME>/Documents/agimem/results/h3v2-controls.json",
     "insertion_control": {
      "later_first": {
       "point": 0.85,
@@ -14238,7 +14238,7 @@
  "layer": "h3",
  "mode": "http-bm25",
  "http_base": "http://127.0.0.1:15184",
- "runtime_bin": "/home/fslong/.local/bin/rsrs3-runtime",
+ "runtime_bin": "<HOME>/.local/bin/rsrs3-runtime",
  "runtime_sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
  "runtime_port": 15184
 }

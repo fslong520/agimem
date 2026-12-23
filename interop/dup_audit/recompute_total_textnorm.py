@@ -124,7 +124,7 @@ def expand(g, id2k, t2i):
 
 def judge_arm_recompute():
     rep = json.load(open(DUP_REPORT))['layers']
-    jd = '/home/fslong/Documents/agimem/interop/judge_direct'
+    jd = os.path.join(os.path.expanduser("~"), "Documents", "agimem", "interop", "judge_direct")
     out = []
     for f in sorted(glob.glob(os.path.join(jd, 'judge-arm-H*.json'))):
         d = json.load(open(f))

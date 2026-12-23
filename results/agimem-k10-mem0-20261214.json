@@ -18,7 +18,7 @@
  },
  "embed_model": {
   "name": "granite-311m-r2",
-  "dir": "/home/fslong/.rsrs/models/granite-311m-r2",
+  "dir": "<HOME>/.rsrs/models/granite-311m-r2",
   "onnx": "onnx/model_quint8_avx2.onnx",
   "onnx_sha256_16": "f1fdd44e7e1ac51f",
   "tokenizer_sha256_16": "0087c868b33bad55",
@@ -27,7 +27,7 @@
   "normalize": "L2",
   "max_tokens": 512,
   "env": {
-   "AGIMEM_M3_DIR": "/home/fslong/.rsrs/models/granite-311m-r2",
+   "AGIMEM_M3_DIR": "<HOME>/.rsrs/models/granite-311m-r2",
    "AGIMEM_M3_DIMS": "768",
    "AGIMEM_M3_ONNX": "model_quint8_avx2.onnx",
    "AGIMEM_ITEM_PAYLOAD": "rsrs"
@@ -572,7 +572,7 @@
   "score_dir": "/tmp/sbx-mem0b-score",
   "run_logs": "/tmp/sbx-mem0b-score/*.run.log",
   "runner": "interop/mem0/run_layer_mem0.py（沙箱副本）+ interop/mem0/m3_embedder.py",
-  "python": "/home/fslong/.venvs/mem0-h6/bin/python (3.12.2)",
+  "python": "<HOME>/.venvs/mem0-h6/bin/python (3.12.2)",
   "mem0_version": "2.2.1",
   "chromadb_version": "1.5.9",
   "onnxruntime": "1.31.1",

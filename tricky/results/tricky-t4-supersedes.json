@@ -151,7 +151,7 @@
     "hit_at_5": 1.0,
     "source": "tests/34 §9"
   },
-  "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/tricky/results/t4-supersedes-predictions.jsonl",
+  "predictions": "<HOME>/Documents/respire/respire-benchmark/agimem/tricky/results/t4-supersedes-predictions.jsonl",
   "elapsed_s": 267.7,
   "delta_vs_t11": {
     "hit_at_1": {

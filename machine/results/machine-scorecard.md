@@ -13,7 +13,7 @@
 | index_pending | 0 |
 | CPU | Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz |
 | 核数/内存 | 6 / 23.2 GB |
-| 主机/OS | fslong-hasee / Linux-7.0.0-4-generic-x86_64-with-glibc2.43 |
+| 主机/OS | <HOST> / Linux-7.0.0-4-generic-x86_64-with-glibc2.43 |
 
 ## M1 召回率（本轮复跑）
 

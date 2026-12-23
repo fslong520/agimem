@@ -112,6 +112,6 @@
     "waited_s": 1.4
   },
   "n_hits": 505,
-  "predictions": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/causal-supersession-real-predictions.jsonl",
+  "predictions": "<HOME>/Documents/respire/respire-benchmark/agimem/results/causal-supersession-real-predictions.jsonl",
   "elapsed_s": 161.1
 }

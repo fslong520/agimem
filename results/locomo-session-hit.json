@@ -1,6 +1,6 @@
 {
  "results_dir": "../../results/locomo",
- "data": "/home/fslong/locomo-src/data/locomo10.json",
+ "data": "<HOME>/locomo-src/data/locomo10.json",
  "data_present": true,
  "runs": [
   {

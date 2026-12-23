@@ -14,9 +14,9 @@ import json
 import os
 from typing import Any, Dict, List, Optional, Set
 
-AGIMEM = os.environ.get("AGIMEM_HOME", "/home/fslong/Documents/agimem")   # 可用 AGIMEM_HOME 覆盖
+AGIMEM = os.environ.get("AGIMEM_HOME", os.path.join(os.path.expanduser("~"), "Documents", "agimem"))   # 可用 AGIMEM_HOME 覆盖
 CAMP = os.environ.get("RESPIRE_CAMPAIGN",
-                       "/home/fslong/Documents/respire/respire-benchmark/results/campaign-20261111")
+                       os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark", "results", "campaign-20261111"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 EVALSETS = {

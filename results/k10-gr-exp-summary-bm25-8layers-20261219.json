@@ -2,10 +2,10 @@
  "name": "agimem k10 rerun — respire3.0 isolated runtime, HTTP /recall pure BM25 (NOT semantic, NOT granite) — 8 layers",
  "date": "2026-12-19",
  "runtime": {
-  "bin": "/home/fslong/.local/bin/rsrs3-runtime",
+  "bin": "<HOME>/.local/bin/rsrs3-runtime",
   "sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
   "port_residual_layers": 15184,
-  "note": "本轮补跑 H6/H3/H2/H5 用 15184 + 独立 /tmp/agimem-rest/work/rsrs.db（schema 建空库 + 三个 meta bootstrap 行 witness_library_id_v1/memory_revision_v1/memory_metadata_v1_enabled + retrieval_revision(1,0)，只读拷 session.json；RESPIRE3_USER=fslong）。每层/每臂/store 开跑前重建空库并重启 runtime。未碰 live 15179、15182、15183。收尾已 kill 并清 /tmp。"
+  "note": "本轮补跑 H6/H3/H2/H5 用 15184 + 独立 /tmp/agimem-rest/work/rsrs.db（schema 建空库 + 三个 meta bootstrap 行 witness_library_id_v1/memory_revision_v1/memory_metadata_v1_enabled + retrieval_revision(1,0)，只读拷 session.json；RESPIRE3_USER=<USER>）。每层/每臂/store 开跑前重建空库并重启 runtime。未碰 live 15179、15182、15183。收尾已 kill 并清 /tmp。"
  },
  "mode": {
   "retriever": "http /recall (BM25 only), top=10（H3 用原生 limit=5，scorer 无 topk 参数）",
@@ -17,7 +17,7 @@
   "h4": {
    "n_queries": 1320,
    "tree_nodes": 7480,
-   "pred": "/home/fslong/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 8.87,
    "unmapped": 0,
    "elapsed_s": 804.5,
@@ -71,7 +71,7 @@
   "h9": {
    "n_queries": 960,
    "tree_nodes": 2320,
-   "pred": "/home/fslong/Documents/agimem/h9/results/h9-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/h9/results/h9-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.8,
    "unmapped": 0,
    "elapsed_s": 148.4,
@@ -100,7 +100,7 @@
   "h8": {
    "n_queries": 640,
    "tree_nodes": 1920,
-   "pred": "/home/fslong/Documents/agimem/h8/results/h8-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/h8/results/h8-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.5,
    "unmapped": 0,
    "attach_ok": 320,
@@ -122,7 +122,7 @@
   "h7": {
    "n_queries": 800,
    "tree_nodes": 1440,
-   "pred": "/home/fslong/Documents/agimem/h7/results/h7-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/h7/results/h7-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.19,
    "unmapped": 0,
    "attach_ok": 800,
@@ -147,7 +147,7 @@
    "tree_nodes": 2780,
    "imported": 2492,
    "dedup_duplicates": 288,
-   "pred": "/home/fslong/Documents/agimem/humanlike2/results/h6-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/humanlike2/results/h6-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 10.0,
    "unmapped": 181,
    "elapsed_s": 618.9,
@@ -217,9 +217,9 @@
     }
    },
    "pred": {
-    "recency": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-recency.jsonl",
-    "correction": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-correction.jsonl",
-    "repeat": "/home/fslong/Documents/agimem/results/k10-gr-exp-h3-predictions-repeat.jsonl"
+    "recency": "<HOME>/Documents/agimem/results/k10-gr-exp-h3-predictions-recency.jsonl",
+    "correction": "<HOME>/Documents/agimem/results/k10-gr-exp-h3-predictions-correction.jsonl",
+    "repeat": "<HOME>/Documents/agimem/results/k10-gr-exp-h3-predictions-repeat.jsonl"
    },
    "score_json": "results/k10-gr-exp-score-h3.json",
    "metrics": {
@@ -271,7 +271,7 @@
      }
     ]
    },
-   "pred": "/home/fslong/Documents/agimem/results/causal-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/results/causal-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.18,
    "unmapped": 0,
    "elapsed_s": 103.1,
@@ -352,8 +352,8 @@
      "planned_entries": 960
     }
    },
-   "pred": "/home/fslong/Documents/agimem/i18n/results/i18n-k10-predictions-gr-exp-bm25.jsonl",
-   "writes": "/home/fslong/Documents/agimem/i18n/results/i18n-k10-writes-gr-exp-bm25.json",
+   "pred": "<HOME>/Documents/agimem/i18n/results/i18n-k10-predictions-gr-exp-bm25.jsonl",
+   "writes": "<HOME>/Documents/agimem/i18n/results/i18n-k10-writes-gr-exp-bm25.json",
    "score_json": "results/k10-gr-exp-score-h5.json",
    "metrics": {
     "D1_overall_hit@10": 0.271875,

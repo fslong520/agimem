@@ -36,7 +36,7 @@ REPLACE = os.environ.get("AGIMEM_REPLACE_BIN") or os.path.join(
 # 实测链：新 CLI 单独 keygen → missing host control response frame（帧往返断）；
 # 旧 CLI keygen 成功 → 换新 → 新 CLI runtime start → installation, selection or
 # image changed。故 keygen/spawn 走主库 CLI，测完按任务要求给新 CLI 兜底验证。
-OLDCLI = "/home/fslong/.local/bin/rsrs"
+OLDCLI = os.path.join(os.path.expanduser("~"), ".local", "bin", "rsrs")
 NEWRT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "newbin", "rsrs-runtime")
 TAG = os.environ.get("AGIMEM_H8_TAG", "h8")
 PORT = int(os.environ.get("AGIMEM_H8_PORT", "16550"))
@@ -259,7 +259,7 @@ def main() -> int:
         lp = os.path.join(iso, "bin", leftover)
         if os.path.exists(lp):
             os.remove(lp)
-    shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+    shutil.copytree(os.path.join(os.path.expanduser("~/.rsrs/accounts"), os.environ.get("RSRS_ACCOUNT", "<USER>"), "models", "bge-m3"),
                     os.path.join(iso, "models", "bge-m3"), dirs_exist_ok=True)
     run(["rsrs", "runtime", "stop", "--json"], env, timeout=180, check=False)
     time.sleep(0.5)

@@ -22,8 +22,8 @@ import subprocess
 import sys
 import urllib.request
 
-BENCH = os.environ.get("RESPIRE_BENCH", "/home/fslong/Documents/respire/respire-benchmark")
-AGIMEM = os.environ.get("AGIMEM_HOME", "/home/fslong/Documents/agimem")
+BENCH = os.environ.get("RESPIRE_BENCH", os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark"))
+AGIMEM = os.environ.get("AGIMEM_HOME", os.path.join(os.path.expanduser("~"), "Documents", "agimem"))
 CAMPAIGN = os.path.join(BENCH, "results/campaign-20261111")
 
 PY_EXPECT = "3.12"

@@ -18,7 +18,7 @@ import subprocess
 import sys
 import time
 
-AGI = "/home/fslong/Documents/agimem"
+AGI = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 sys.path.insert(0, AGI)
 import isolated_lib as il  # noqa: E402  agimem 根 isolated_lib（H2/H4/H7/H9 同源）
 try:
@@ -222,9 +222,9 @@ def run_h8() -> dict:
     # offline_keygen_handoff_unsupported（同 tricky/isolated_lib.open() 的解法）
     shutil.copytree(os.path.expanduser("~/.rsrs/bin"),
                     os.path.join(iso, "bin"), dirs_exist_ok=True)
-    # 模型资产走 copytree 真实拷贝（源=dafeiyu 完整 bge-m3，含真 ort；
+    # 模型资产走 copytree 真实拷贝（源=<USER> 账号完整 bge-m3，含真 ort；
     # runtime 硬禁 symlink：model_asset_files.rs:297）
-    shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+    shutil.copytree(os.path.join(os.path.expanduser("~/.rsrs/accounts"), os.environ.get("RSRS_ACCOUNT", "<USER>"), "models", "bge-m3"),
                     os.path.join(iso, "models", "bge-m3"), dirs_exist_ok=True)
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(("RSRS_", "ONEMEMORY_", "RESPIRE_"))}

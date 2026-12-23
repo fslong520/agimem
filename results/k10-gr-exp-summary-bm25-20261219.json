@@ -2,10 +2,10 @@
  "name": "agimem k10 rerun — respire3.0 isolated runtime, HTTP /recall pure BM25 (NOT semantic, NOT granite)",
  "date": "2026-12-19",
  "runtime": {
-  "bin": "/home/fslong/.local/bin/rsrs3-runtime",
+  "bin": "<HOME>/.local/bin/rsrs3-runtime",
   "sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
   "port": 15183,
-  "note": "端口 15182 已被另一隔离 runtime(/tmp/agimem-iso-gr, 另一路 collect_g)占用，未触碰；本轮回改用 15183 + 独立 sqlite /tmp/agimem-rerun/work/rsrs.db（从 ~/.rsrs/accounts/fslong/rsrs.db 只读拷 schema 建空库 + 只读拷 session.json）。RESPIRE3_USER=fslong（无 agimem 账号）。每层开始前重建空库以彻底清 store（不用 /forget 逐条清，1320->7480 条 clear 需十余分钟）。收尾已 kill 并删 /tmp/agimem-rerun。未碰 live 15179。"
+  "note": "端口 15182 已被另一隔离 runtime(/tmp/agimem-iso-gr, 另一路 collect_g)占用，未触碰；本轮回改用 15183 + 独立 sqlite /tmp/agimem-rerun/work/rsrs.db（从 ~/.rsrs/accounts/<USER>/rsrs.db 只读拷 schema 建空库 + 只读拷 session.json）。RESPIRE3_USER=<USER>（无 agimem 账号）。每层开始前重建空库以彻底清 store（不用 /forget 逐条清，1320->7480 条 clear 需十余分钟）。收尾已 kill 并删 /tmp/agimem-rerun。未碰 live 15179。"
  },
  "mode": {
   "retriever": "http /recall (BM25 only), top=10",
@@ -17,7 +17,7 @@
   "h4": {
    "n_queries": 1320,
    "tree_nodes": 7480,
-   "pred": "/home/fslong/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 8.87,
    "unmapped": 0,
    "elapsed_s": 804.5,
@@ -71,7 +71,7 @@
   "h9": {
    "n_queries": 960,
    "tree_nodes": 2320,
-   "pred": "/home/fslong/Documents/agimem/h9/results/h9-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/h9/results/h9-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.8,
    "unmapped": 0,
    "elapsed_s": 148.4,
@@ -100,7 +100,7 @@
   "h8": {
    "n_queries": 640,
    "tree_nodes": 1920,
-   "pred": "/home/fslong/Documents/agimem/h8/results/h8-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/h8/results/h8-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.5,
    "unmapped": 0,
    "attach_ok": 320,
@@ -122,7 +122,7 @@
   "h7": {
    "n_queries": 800,
    "tree_nodes": 1440,
-   "pred": "/home/fslong/Documents/agimem/h7/results/h7-k10-predictions-gr-exp-bm25.jsonl",
+   "pred": "<HOME>/Documents/agimem/h7/results/h7-k10-predictions-gr-exp-bm25.jsonl",
    "avg_hits": 9.19,
    "unmapped": 0,
    "attach_ok": 800,

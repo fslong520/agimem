@@ -1,0 +1,41 @@
+{
+  "actions": {
+    "attach": 0,
+    "none": 18227,
+    "supersede": 6536,
+    "unverified": 0
+  },
+  "arm": "mem0-llm-mimo",
+  "dataset": "<HOME>/Documents/agimem/governance/dataset/gr_evalset.jsonl",
+  "deviations": [
+    "bge-m3 模型目录迁移至 ~/.rsrs/accounts/<USER>/models/bge-m3（预置 m3._CORE，不改源码）",
+    "stale_after 变体用 metadata 标注、不设 mem0 expiration_date（避免 search 隐藏致 G5 假过）",
+    "现行视图 superseded 过滤在 Python 侧（mem0 原生不滤）",
+    "attach 用 metadata.attached_to 等价标记（mem0 无 parent 边）",
+    "related 候选用 add 后按新条目原文检索 top5（id 为 mem0 uuid）"
+  ],
+  "done": 123,
+  "elapsed_s": 15798.5,
+  "failed": 0,
+  "failures": [],
+  "invalid": 0,
+  "llm_calls": 24886,
+  "llm_effort": "none",
+  "llm_model": "xiaomi/mimo-v2.6-flash",
+  "llm_ms_avg": 3171.5,
+  "llm_ms_total": 78925794.8,
+  "m3_dir": "<HOME>/.rsrs/accounts/<USER>/models/bge-m3",
+  "predictions": "governance/results/gr-mem0-gov-g7-predictions.jsonl",
+  "predictions_rows": 160,
+  "prompt_chars": 1222,
+  "prompt_sha256": "4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a",
+  "retriever": "mem0-dense",
+  "round": "gr-mem0-g7",
+  "schema": "agimem-mem0-gov-run-stats/1",
+  "topk": 10,
+  "trace": "governance/results/gr-mem0-gov-g7-trace.jsonl",
+  "tree": "<HOME>/Documents/agimem/governance/data/gr_tree.json",
+  "workers": 6,
+  "write_mode": "mem0-add+llm-governance",
+  "writes": 24763
+}

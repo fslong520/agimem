@@ -1,4 +1,4 @@
-# hy 环境依赖（T104 实读 /home/fslong/.venvs/hy 的 dist-info 生成，非凭记忆）
+# hy 环境依赖（T104 实读 ~/.venvs/hy 的 dist-info 生成，非凭记忆）
 # 装法：python3.12 -m venv ~/.venvs/hy && ~/.venvs/hy/bin/python -m pip install -r requirements-hy.txt
 # 本环境与其他环境互斥（openai 大版本不同），不要与其他段合并安装。
 

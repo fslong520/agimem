@@ -23,7 +23,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AGIMEM = "/home/fslong/Documents/agimem"
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 
 EVALSETS = {
     "H4": os.path.join(AGIMEM, "tricky/dataset/tricky_evalset.jsonl"),

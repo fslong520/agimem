@@ -88,7 +88,7 @@ python3 agimem/interop/judge_direct/judge_direct_v2.py \
 
 ## 硬编码绝对路径清单
 
-`absolute-paths.tsv`（85 个文件 / 187 处，按 `grep -rn '/home/fslong' --include=*.py` 实扫）：
+`absolute-paths.tsv`（85 个文件 / 187 处，按 `grep -rn "$HOME" --include=*.py` 实扫）：
 
 | 分类 | 文件数 | 说明 |
 |---|---|---|
@@ -96,4 +96,4 @@ python3 agimem/interop/judge_direct/judge_direct_v2.py \
 | 待改（复现链） | 22 | `agimem/interop/*`、`humanlike2/*`、`h4/h8/h9/*`、`locomo/*` 等复现链入口；本次不动他人在跑的代码，逐条列在 tsv |
 | 仅归档 | 60 | `scripts/retrieval/*`、`bench-embedding/*` 等一次性实验/探针脚本，复现链不经过 |
 
-> 复现时若新机器路径不同，**优先用环境变量覆盖**（已改的 3 个文件支持），其余 22 个需改代码或把仓库放到 `/home/fslong/Documents/` 同位置。
+> 复现时若新机器路径不同，**优先用环境变量覆盖**（已改的 3 个文件支持），其余 22 个需改代码或把仓库放到 `<HOME>/Documents/` 同位置。

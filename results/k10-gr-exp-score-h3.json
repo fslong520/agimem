@@ -14145,7 +14145,7 @@
     "import_dedupe_workaround": "旧条目 import（显式 2025-03-01）＋新条目 remember --force（now）"
   },
   "controls": {
-    "path": "/home/fslong/Documents/agimem/results/h3v2-controls.json",
+    "path": "<HOME>/Documents/agimem/results/h3v2-controls.json",
     "insertion_control": {
       "later_first": {
         "point": 0.85,

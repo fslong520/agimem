@@ -2,7 +2,7 @@
   "abstain_gate": "off",
   "arm": "gateoff",
   "background": 0,
-  "binary": "/home/fslong/.local/bin/rsrs3-runtime",
+  "binary": "<HOME>/.local/bin/rsrs3-runtime",
   "binary_sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
   "dataset": "governance/dataset/gr_evalset.jsonl",
   "elapsed_s": 1402,

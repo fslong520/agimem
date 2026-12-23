@@ -2,7 +2,7 @@
  "layer": "h4",
  "mode": "http-bm25",
  "http_base": "http://127.0.0.1:15183",
- "runtime_bin": "/home/fslong/.local/bin/rsrs3-runtime",
+ "runtime_bin": "<HOME>/.local/bin/rsrs3-runtime",
  "runtime_sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15",
  "started": "2026-12-19 22:43:11",
  "inputs": {
@@ -11,7 +11,7 @@
  },
  "collect": {
   "ok": true,
-  "pred": "/home/fslong/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
+  "pred": "<HOME>/Documents/agimem/tricky/results/tricky-k10-predictions-gr-exp-bm25.jsonl",
   "n": 1320,
   "avg_hits": 8.87,
   "unmapped": 0,
@@ -19,7 +19,7 @@
  },
  "score": {
   "rc": 0,
-  "out": "/home/fslong/Documents/agimem/results/k10-gr-exp-score-h4.json",
+  "out": "<HOME>/Documents/agimem/results/k10-gr-exp-score-h4.json",
   "summary": {
    "summary": {
     "n_dataset": 1320,

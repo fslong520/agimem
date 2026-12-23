@@ -1,4 +1,4 @@
-# mem0-h6 环境依赖（T104 实读 /home/fslong/.venvs/mem0-h6 的 dist-info 生成，非凭记忆）
+# mem0-h6 环境依赖（T104 实读 ~/.venvs/mem0-h6 的 dist-info 生成，非凭记忆）
 # 装法：python3.12 -m venv ~/.venvs/mem0-h6 && ~/.venvs/mem0-h6/bin/python -m pip install -r requirements-mem0-h6.txt
 # 本环境与其他环境互斥（openai 大版本不同），不要与其他段合并安装。
 

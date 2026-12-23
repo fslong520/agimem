@@ -12,12 +12,12 @@
    "cores": 6,
    "mem_gb": 23.2
   },
-  "host": "fslong-hasee",
+  "host": "<USER>-hasee",
   "os": "Linux-7.0.0-4-generic-x86_64-with-glibc2.43",
   "date": "2026-11-09T16:17:00+0800"
  },
  "evalset": {
-  "path": "/home/fslong/Documents/respire/respire-benchmark/bench-recall/evalset_l2train300.jsonl",
+  "path": "<HOME>/Documents/respire/respire-benchmark/bench-recall/evalset_l2train300.jsonl",
   "n": 300,
   "split": "L2-train, seed=20261109（复用 bench-recall，未重造）"
  },
@@ -6225,7 +6225,7 @@
   "missing_ids": 0,
   "n_queries": 300,
   "tokenizers": {
-   "bge-m3": "tokenizers.Tokenizer.from_file(/home/fslong/.rsrs/models/bge-m3/tokenizer.json)（嵌入模型同源）",
+   "bge-m3": "tokenizers.Tokenizer.from_file(<HOME>/.rsrs/models/bge-m3/tokenizer.json)（嵌入模型同源）",
    "cl100k_base": "tiktoken 0.14.0 cl100k_base（对照口径）"
   },
   "skeleton": {

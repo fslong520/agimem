@@ -24,7 +24,7 @@ import os
 from typing import Any, Dict, List, Optional, Tuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AGIMEM = "/home/fslong/Documents/agimem"
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 Z95 = 1.959963984540054
 
 # 口径不可比类：id 臂与判官臂在这里问的不是同一件事，不进 A 档一致率分母

@@ -467,7 +467,7 @@
         "score_gap_max": 0.027236670255661066,
         "score_gap_abs_mean": 0.027236670255661066
       },
-      "predictions_path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-recency.jsonl",
+      "predictions_path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-recency.jsonl",
       "has_predictions": true
     },
     "correction": {
@@ -936,7 +936,7 @@
         "score_gap_max": 0.008943498134613037,
         "score_gap_abs_mean": 0.008943498134613037
       },
-      "predictions_path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-correction.jsonl",
+      "predictions_path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-correction.jsonl",
       "has_predictions": true
     },
     "repeat": {
@@ -1539,7 +1539,7 @@
           "3": 1
         }
       },
-      "predictions_path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-repeat.jsonl",
+      "predictions_path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/h3v2-predictions-repeat.jsonl",
       "has_predictions": true
     }
   },
@@ -1553,7 +1553,7 @@
     "import_dedupe_workaround": "旧条目 import（显式 2025-03-01）＋新条目 remember --force（now）"
   },
   "controls": {
-    "path": "/home/fslong/Documents/respire/respire-benchmark/agimem/results/h3v2-controls.json",
+    "path": "<HOME>/Documents/respire/respire-benchmark/agimem/results/h3v2-controls.json",
     "insertion_control": {
       "later_first": {
         "point": 0.85,

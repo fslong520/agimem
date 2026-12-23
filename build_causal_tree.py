@@ -206,7 +206,7 @@ def main() -> int:
             lp = os.path.join(st.dir, "bin", leftover)
             if os.path.exists(lp):
                 os.remove(lp)
-        shutil.copytree(os.path.expanduser("~/.rsrs/accounts/dafeiyu/models/bge-m3"),
+        shutil.copytree(os.path.join(os.path.expanduser("~/.rsrs/accounts"), os.environ.get("RSRS_ACCOUNT", "<USER>"), "models", "bge-m3"),
                         os.path.join(st.dir, "models", "bge-m3"), dirs_exist_ok=True)
         rt = replace_runtime_in_tree(st.dir)
         print(f"[tree] newrt 覆盖 {rt}", flush=True)

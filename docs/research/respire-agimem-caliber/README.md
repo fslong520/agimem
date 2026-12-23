@@ -23,7 +23,7 @@
 - **H1 就是 LoCoMo conv-0 端到端**（199 题、外部 LLM judge，EVALUATION.md:133）——report respire H1 overall=0.5603，而论文公平口径 0.7073 是同数据集 conv-0 但不同配置（冷启动+hot消融+4判均值 vs 这版 2026-11-09 旧产物）。**差 0.147 是"respire 应该更好"直觉的真正来源**。且 EVALUATION.md:86/148 已把 H1 检索/端到端整体降为 Diagnostic 辅助、不计入类人总分——即 agimem 主分本就不靠这个数字。需在结论里讲清：H1 的 0.5603 是旧配置诊断值，不是 respire 在 LoCoMo 上的最新/最优口径。
 
 ## 复用条件
-agimem@/home/fslong/Documents/agimem，产物 2026-11-21，EVALUATION.md 核对 2026-11-21；核查日期 2026-11-22。
+agimem@`<HOME>/Documents/agimem`，产物 2026-11-21，EVALUATION.md 核对 2026-11-21；核查日期 2026-11-22。
 
 ## 子问题B（H层逐子类根因，只读子agent返回）核心结论
 - H4 拖后腿按加权损失：T2(.191)>T4(.143)>T6(.136)>T5(.116)>T3(.064)>T1(.007)。共同短板非"检索不到"（hit@k 高：T2 .5/T4 1.0/T5 .9545/T6 .8636），而是"首选/排序不对"（hit@1 低）。

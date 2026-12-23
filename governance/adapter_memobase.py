@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""adapter_memobase.py — Memobase 原生记忆接入 G-R 采集协议（G-R 分层子集 112 题）。
+"""adapter_memobase.py — Memobase 原生记忆接入 G-R 采集协议（G-R 分层子集 112/960 题）。
 
 协议（与 governance/collect_g.py / score_g.py 同口径）：
   读 dataset 的 row["writes"]（节点 id）→ 从 tree 取节点 title/text/created_at →
@@ -205,13 +205,46 @@ def write_stats(rows_all: List[Dict[str, Any]], args: argparse.Namespace,
         }
 
     usage_before, usage_after = usage
+    n_requery = sum(1 for r in rows_all if r.get("requery"))
+    has_g7 = any(r["type"] == "G7" for r in rows_all)
+    n_ds = len(ds_rows)
+    if has_g7 and n_ds == 112:
+        subset_rule = "每型主 120 取前 12、伴生 40 取前 4（qid 升序）"
+    elif not has_g7 and n_ds == 960:
+        subset_rule = ("gr_evalset 去 G7 的 960 行（qid 升序）；与既有 96 题"
+                       "（gr_subset112 前段）qid 全匹配")
+    else:
+        subset_rule = f"{n_ds} 行（qid 升序）"
+    if n_requery:
+        dev_requery = (
+            f"后台抽取排空后的只读复取：{n_requery} 题复取，复取为只读查询、未重插"
+            f"（run-stats n_requery_rows={n_requery}）")
+    else:
+        dev_requery = (
+            "本轮未做复取：按逐题写入 → flush(sync) → search_event 全新跑"
+            "（run-stats n_requery_rows=0）；后台是否有独立复取无法独立复验，未验证")
+    deviations = [
+        dev_requery,
+        "Memobase 返回 LLM 抽取后的事件而非原始节点文本；G-R 判分要求命中正文含 "
+        "gold 三元组原文，抽取改写可能失配",
+        "buffer 批处理常把多节点合并成一个事件（G1 去重 / G4 过并判据受影响）",
+        "similarity_threshold=0.0（客户端默认 0.2）；time_range_in_days=36500 "
+        "（默认 180 天会漏掉 2025 年 created_at 节点）",
+        "用户 id 用 uuid5(qid) 合成（Memobase 拒绝字符串 id，422）",
+        "LLM=3425 xiaomi/mimo-v2.6-flash；嵌入=15190 代理 → 15180 "
+        "granite-311m-r2（768 维），非 Memobase 默认模型",
+        ("flush 批处理一次触发全部 writes 的抽取（G7 单题 201+ 条 writes）"
+         if has_g7 else "flush 批处理一次触发全部 writes 的抽取"),
+        "每题独立 user、依序写 writes、flush(sync) 一次触发抽取、search_event topk=10"
+        "（写入口径）",
+    ]
     stats = {
         "schema": "agimem-adapter-stats/1",
         "arm": "memobase",
         "dataset": os.path.relpath(args.dataset, AGI),
         "dataset_sha256": hashlib.sha256(open(args.dataset, "rb").read()).hexdigest(),
         "qid_list_sha256": hashlib.sha256("\n".join(ds_qids).encode()).hexdigest(),
-        "subset_rule": "每型主 120 取前 12、伴生 40 取前 4（qid 升序）",
+        "subset_rule": subset_rule,
         "tree": os.path.relpath(args.tree, AGI),
         "base": args.base,
         "topk": args.topk,
@@ -233,21 +266,8 @@ def write_stats(rows_all: List[Dict[str, Any]], args: argparse.Namespace,
         "usage_before": usage_before,
         "usage_after": usage_after,
         "usage_daily": daily,
-        "n_requery_rows": sum(1 for r in rows_all if r.get("requery")),
-        "deviations": [
-            "预测为后台抽取排空后的只读复取：112 题全部复取，96 题与原读一致，"
-            "16 题 G7 因原读早于后台排空而更新（G7 主 2/12→11/12）；复取前后 "
-            "LLM token 计数不变（1749734/288318），证明只读、未重插",
-            "Memobase 返回 LLM 抽取后的事件而非原始节点文本；G-R 判分要求命中正文含 "
-            "gold 三元组原文，抽取改写可能失配",
-            "buffer 批处理常把多节点合并成一个事件（G1 去重 / G4 过并判据受影响）",
-            "similarity_threshold=0.0（客户端默认 0.2）；time_range_in_days=36500 "
-            "（默认 180 天会漏掉 2025 年 created_at 节点）",
-            "用户 id 用 uuid5(qid) 合成（Memobase 拒绝字符串 id，422）",
-            "LLM=3425 xiaomi/mimo-v2.6-flash；嵌入=15190 代理 → 15180 "
-            "granite-311m-r2（768 维），非 Memobase 默认模型",
-            "flush 批处理一次触发全部 writes 的抽取（G7 单题 201+ 条 writes）",
-        ],
+        "n_requery_rows": n_requery,
+        "deviations": deviations,
     }
     if not args.no_stats:
         with open(args.stats, "w", encoding="utf-8") as f:

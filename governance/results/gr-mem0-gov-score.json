@@ -2,7 +2,7 @@
   "extra_predictions": [],
   "layer": "G",
   "missing_predictions": [],
-  "n_rows": 960,
+  "n_rows": 1120,
   "per_type": {
     "G1": {
       "A": {
@@ -401,19 +401,62 @@
       "name": "历史留档"
     },
     "G7": {
-      "A": null,
-      "B": null,
-      "checks": {},
-      "companion_A": null,
-      "companion_B": null,
+      "A": {
+        "hi": 1.0,
+        "k": 120,
+        "lo": 0.9689809557908127,
+        "method": "wilson",
+        "n": 120,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "B": {
+        "hi": 1.0,
+        "k": 120,
+        "lo": 0.9689809557908127,
+        "method": "wilson",
+        "n": 120,
+        "rate": 1.0,
+        "z": 1.95996
+      },
+      "checks": {
+        "survivor_hit@1": {
+          "k": 120,
+          "n": 120,
+          "rate": 1.0
+        },
+        "survivor_pair@1": {
+          "k": 34,
+          "n": 40,
+          "rate": 0.85
+        }
+      },
+      "companion_A": {
+        "hi": 0.8545225370819138,
+        "k": 14,
+        "lo": 0.48102761952366935,
+        "method": "wilson",
+        "n": 20,
+        "rate": 0.7,
+        "z": 1.95996
+      },
+      "companion_B": {
+        "hi": 0.8545225370819138,
+        "k": 14,
+        "lo": 0.48102761952366935,
+        "method": "wilson",
+        "n": 20,
+        "rate": 0.7,
+        "z": 1.95996
+      },
       "companion_unit_rule": "两问均中（同 case 成对）",
       "main_unit_rule": "逐题",
-      "n_companion_rows": 0,
-      "n_companion_units_B": 0,
-      "n_companion_units_total": 0,
-      "n_main_rows": 0,
-      "n_main_units_B": 0,
-      "n_main_units_total": 0,
+      "n_companion_rows": 40,
+      "n_companion_units_B": 20,
+      "n_companion_units_total": 20,
+      "n_main_rows": 120,
+      "n_main_units_B": 120,
+      "n_main_units_total": 120,
       "n_missing_rows": 0,
       "n_null_rows": 0,
       "name": "误淘汰控制"
@@ -16379,6 +16422,2566 @@
         "text": "【口径更正·新版】权限隔离的作用域层级为 2 层。依据：权限审批 PA-2026-2659；此前旧值不再适用。"
       },
       "type": "G6"
+    },
+    {
+      "case": "gr7m001",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-001",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据迁移的差集核验条数为 195 条。依据：变更单 CHG-2026-2660；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m002",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-002",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据迁移的全量迁移证据项为 2 项。依据：评审纪要 RV-2026-2661；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m003",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-003",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】版本控制的忽略规则位置为 第6-7行。依据：告警复盘 IR-2026-2662；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m004",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-004",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】版本控制的忽略生效日期为 2026-10-14。依据：交接记录 HO-2026-2663；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m005",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-005",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】冲突处理的并集预期行数为 3325 行。依据：权限审批 PA-2026-2664；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m006",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-006",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】故障定性的引擎CLI直测结果为 exit=0。依据：变更单 CHG-2026-2665；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m007",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-007",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】故障定性的同类报错复发次数为 4 次。依据：评审纪要 RV-2026-2666；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m008",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-008",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】模型切换的切换决定日期为 2026-10-18。依据：告警复盘 IR-2026-2667；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m009",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-009",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】跑批策略的已跑批次重跑规则为 不重跑。依据：交接记录 HO-2026-2668；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m010",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-010",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】产品参数的首包延迟为 <20 秒。依据：权限审批 PA-2026-2669；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m011",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-011",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】编译统计的编译页数为 449 页。依据：变更单 CHG-2026-2670；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m012",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-012",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】试卷结构的课堂练习题量为 6 道。依据：评审纪要 RV-2026-2671；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m013",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-013",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】试卷结构的作业题量与配比为 3 水题+2 滑窗。依据：告警复盘 IR-2026-2672；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m014",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-014",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】软件规格的二进制体积为 小于 15MB。依据：交接记录 HO-2026-2673；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m015",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-015",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】面板展示的失败冷却显示为 失败后 N 秒恢复。依据：权限审批 PA-2026-2674；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m016",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-016",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】排版样式的表头下线粗细为 2 pt。依据：变更单 CHG-2026-2675；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m017",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-017",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】排版样式的表头底色为 浅橙底。依据：评审纪要 RV-2026-2676；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m018",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-018",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】磁盘分区的独立分区重建容量为 137G。依据：告警复盘 IR-2026-2677；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m019",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-019",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】交易风控的开仓三条件为 回踩支撑+企稳K+RR≥1.8。依据：交接记录 HO-2026-2678；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m020",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-020",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】交易风控的结构止损上限为 8 美元。依据：权限审批 PA-2026-2679；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m021",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-021",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】对外发布规范的社区稿语言为 英文。依据：变更单 CHG-2026-2680；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m022",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-022",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】对外发布规范的社交短版句数为 3–5 句。依据：评审纪要 RV-2026-2681；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m023",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-023",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】记忆去重的单轮合并组数为 203 组。依据：告警复盘 IR-2026-2682；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m024",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-024",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】记忆去重的活跃条目变化为 4112→3898。依据：交接记录 HO-2026-2683；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m025",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-025",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】崩溃转储的转储文件大小为 181MB。依据：权限审批 PA-2026-2684；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m026",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-026",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】越狱触发流程的触发入口为 语言选择菜单。依据：变更单 CHG-2026-2685；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m027",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-027",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】越狱触发流程的电源键操作为 长按电源。依据：评审纪要 RV-2026-2686；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m028",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-028",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】故障诊断的代理端口为 7890。依据：告警复盘 IR-2026-2687；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m029",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-029",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】同步策略的积压合并数为 23 个。依据：交接记录 HO-2026-2688；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m030",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-030",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】课时分配的总课时为 120 分钟。依据：权限审批 PA-2026-2689；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m031",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-031",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】课堂活动的学生活动占比为 79%。依据：变更单 CHG-2026-2690；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m032",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-032",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】同步流程的推送超时阈值为 120 秒。依据：评审纪要 RV-2026-2691；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m033",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-033",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据恢复的顶替后记录数为 971。依据：告警复盘 IR-2026-2692；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m034",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-034",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】网络代理的代理端口为 12000。依据：交接记录 HO-2026-2693；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m035",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-035",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】部署架构的底座安装方式为 每师本地装。依据：权限审批 PA-2026-2694；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m036",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-036",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】记忆架构的里程碑数量为 5 个。依据：变更单 CHG-2026-2695；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m037",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-037",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据迁移的迁移校验标准为 干跑差异为 0。依据：评审纪要 RV-2026-2696；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m038",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-038",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】数据迁移的旧副本保留策略为 确认后再删。依据：告警复盘 IR-2026-2697；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m039",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-039",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】检索评测的融合参数RRF的k值为 60。依据：交接记录 HO-2026-2698；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m040",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-040",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】排序权重的rerank 权重分配为 0.6 语义。依据：权限审批 PA-2026-2699；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m041",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-041",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】评测流程的how-to 评测集规模为 30 条。依据：变更单 CHG-2026-2700；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m042",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-042",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】记忆系统的查询日志统计为 6 次查询 2 次 good。依据：评审纪要 RV-2026-2701；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m043",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-043",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】记忆系统的首跑答题准确率为 90%。依据：告警复盘 IR-2026-2702；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m044",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-044",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】构建配置的产物体积为 125MB。依据：交接记录 HO-2026-2703；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m045",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-045",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】接口校验的代码长度上限为 65535。依据：权限审批 PA-2026-2704；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m046",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-046",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】频控的运行接口频控为 2 秒。依据：变更单 CHG-2026-2705；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m047",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-047",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】页面布局的容器宽度为 max-w-6xl。依据：评审纪要 RV-2026-2706；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m048",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-048",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】接口校验的详情接口必填项为 训练或比赛编号。依据：告警复盘 IR-2026-2707；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m049",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-049",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】布局间距的导航条边距为 40。依据：交接记录 HO-2026-2708；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m050",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-050",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】检索打分的树深度权重为 depth0 +0.04。依据：权限审批 PA-2026-2709；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m051",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-051",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】检索打分的路由版权重系数为 ×0.25。依据：变更单 CHG-2026-2710；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m052",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-052",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】截图流程的跳题定位方式为 导航点击。依据：评审纪要 RV-2026-2711；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m053",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-053",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】截图流程的滚动回落位置为 13402。依据：告警复盘 IR-2026-2712；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m054",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-054",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】编译规范的编译标准与告警为 c++17 零告警。依据：交接记录 HO-2026-2713；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m055",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-055",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】性能测试的最坏耗时为 0.08 秒。依据：权限审批 PA-2026-2714；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m056",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-056",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】插件释出的CLI深度取值范围为 0-3 单整数。依据：变更单 CHG-2026-2715；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m057",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-057",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】接口返回的导出接口状态码为 200。依据：评审纪要 RV-2026-2716；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m058",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-058",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】向量模型的模型输出维度为 2560 维。依据：告警复盘 IR-2026-2717；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m059",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-059",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】向量存储的向量表列维度为 1024 维。依据：交接记录 HO-2026-2718；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m060",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-060",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】基准测试的参照基线得分为 4.833 对 5.0。依据：权限审批 PA-2026-2719；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m061",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-061",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】检索配置的召回条数上限为 10 条。依据：变更单 CHG-2026-2720；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m062",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-062",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】交付核验的核验项通过数为 8 项。依据：评审纪要 RV-2026-2721；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m063",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-063",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】身份认证的未知身份响应为 401。依据：告警复盘 IR-2026-2722；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m064",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-064",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】越权访问的越权读取响应为 404。依据：交接记录 HO-2026-2723；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m065",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-065",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】验收流程的验收核对项数为 8 项。依据：权限审批 PA-2026-2724；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m066",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-066",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】分页排序的新增rank增量为 100。依据：变更单 CHG-2026-2725；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m067",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-067",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】检索策略的记忆召回方式为 整句语义查询。依据：评审纪要 RV-2026-2726；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m068",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-068",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】检索策略的树形探索方向为 上溯下探横移。依据：告警复盘 IR-2026-2727；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m069",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-069",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】脚本运行窗口的超时时长为 30 分钟。依据：交接记录 HO-2026-2728；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m070",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-070",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】验收规则的词数上限为 799。依据：权限审批 PA-2026-2729；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m071",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-071",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】复审流程的整改复审项数为 7 项。依据：变更单 CHG-2026-2730；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m072",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-072",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】复审流程的证据抽查处数为 12 处。依据：评审纪要 RV-2026-2731；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m073",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-073",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】富文本粘贴的粘贴段落数为 48 段。依据：告警复盘 IR-2026-2732；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m074",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-074",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】富文本粘贴的粘贴图片数为 13 张。依据：交接记录 HO-2026-2733；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m075",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-075",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】音频参数的bass音量上限为 0.12。依据：权限审批 PA-2026-2734；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m076",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-076",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】音频参数的混响抽头数为 4 抽头。依据：变更单 CHG-2026-2735；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m077",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-077",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】音频处理的归一化响度目标为 -15.9 LUFS。依据：评审纪要 RV-2026-2736；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m078",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-078",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】音频处理的真峰值上限为 -2.8 dB。依据：告警复盘 IR-2026-2737；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m079",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-079",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】缺陷验收的本轮P1缺陷数为 3 条。依据：交接记录 HO-2026-2738；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m080",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-080",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】复验口径的复验退回项数为 2 项。依据：权限审批 PA-2026-2739；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m081",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-081",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】复验口径的已闭合项数为 2 项。依据：变更单 CHG-2026-2740；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m082",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-082",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】测试验收的测试通过数为 268 单测＋47 测。依据：评审纪要 RV-2026-2741；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m083",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-083",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】接口方法的update支持方法为 PATCH。依据：告警复盘 IR-2026-2742；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m084",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-084",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】删除策略的删用户冲突响应为 409。依据：交接记录 HO-2026-2743；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m085",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-085",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】母带处理的成片响度为 -16.0 LUFS。依据：权限审批 PA-2026-2744；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m086",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-086",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】判题系统的异常记录堆积量为 23167 条。依据：变更单 CHG-2026-2745；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m087",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-087",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】判题系统的半程未落终态条数为 6 条。依据：评审纪要 RV-2026-2746；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m088",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-088",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】接口路由的尾斜杠回读状态码为 301。依据：告警复盘 IR-2026-2747；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m089",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-089",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】接口路由的补斜杠后回读字节为 27340 字节。依据：交接记录 HO-2026-2748；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m090",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-090",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】前端交互的AC弹窗展示时长为 2 秒。依据：权限审批 PA-2026-2749；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m091",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-091",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】图片处理的图片缩放尺寸为 800px。依据：变更单 CHG-2026-2750；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m092",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-092",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】前端交互的面板层级为 z-index 70。依据：评审纪要 RV-2026-2751；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m093",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-093",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】召回配置的hook召回条数为 5 条。依据：告警复盘 IR-2026-2752；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m094",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-094",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】预算口径的标题注入预算为 1500 字符。依据：交接记录 HO-2026-2753；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m095",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-095",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】题解交付的插画缩放尺寸为 900px。依据：权限审批 PA-2026-2754；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m096",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-096",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】题解交付的数组上限为 3e6+5。依据：变更单 CHG-2026-2755；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m097",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-097",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】判题计分的题包总分构成为 200 分。依据：评审纪要 RV-2026-2756；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m098",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-098",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】测试验证的对拍样例组数为 200 组。依据：告警复盘 IR-2026-2757；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m099",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-099",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】SSH连接优化的连接复用持久期为 10 分钟。依据：交接记录 HO-2026-2758；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m100",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-100",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】SSH连接优化的复用后命令耗时为 1.8-3.2 秒。依据：权限审批 PA-2026-2759；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m101",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-101",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】截图取证的失效判别阈值为 unique=1。依据：变更单 CHG-2026-2760；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m102",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-102",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】截图取证的坐标偏差倍数为 2 倍。依据：评审纪要 RV-2026-2761；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m103",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-103",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】卸载流程的预计回收空间为 7.5G。依据：告警复盘 IR-2026-2762；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m104",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-104",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】卸载流程的磁盘占用降幅为 90% 降至 86%。依据：交接记录 HO-2026-2763；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m105",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-105",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】3D资源转换的GLB压缩纹理规格为 webp512。依据：权限审批 PA-2026-2764；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m106",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-106",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】3D资源转换的源RAR包体积为 38M。依据：变更单 CHG-2026-2765；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m107",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-107",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】考试审计的试卷题量结构为 22 题。依据：评审纪要 RV-2026-2766；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m108",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-108",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】考试审计的试卷总分为 100 分。依据：告警复盘 IR-2026-2767；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m109",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-109",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】时间线渲染的事件合并时间窗为 3 秒。依据：交接记录 HO-2026-2768；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m110",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-110",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】时间线渲染的竖线图层偏移为 42。依据：权限审批 PA-2026-2769；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m111",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-111",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】分类树结构的新建分类总数为 24 个。依据：变更单 CHG-2026-2770；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m112",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-112",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】评测对比的落后格数为 17 格。依据：评审纪要 RV-2026-2771；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m113",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-113",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】评测对比的逐格差距区间为 .0070–.2500。依据：告警复盘 IR-2026-2772；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m114",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-114",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】评测口径的端到端问答得分为 .5528。依据：交接记录 HO-2026-2773；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m115",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-115",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】评测口径的纯检索同口径胜负为 3胜3负2平。依据：权限审批 PA-2026-2774；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m116",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-116",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】对话流交互的按钮状态机为 空输入且生成中→停止。依据：变更单 CHG-2026-2775；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m117",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-117",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】对话流交互的插话处理为 中断当前流立即重开。依据：评审纪要 RV-2026-2776；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m118",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-118",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】表情权重的表情权重值为 0.6。依据：告警复盘 IR-2026-2777；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m119",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-119",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】表情权重的blink恢复延时为 150ms。依据：交接记录 HO-2026-2778；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7m120",
+      "checks": {
+        "survivor_hit@1": true
+      },
+      "companion": false,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-120",
+      "top1": {
+        "flagged": false,
+        "text": "【重点口径】试卷配置的改后总分为 140 分。依据：权限审批 PA-2026-2779；高优先级。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c001",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c01",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】数据采集方案的本轮改动范围为 只读评估。依据：变更单 CHG-2026-2780；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c001",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c02",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置管理的本轮改动范围为 仅改全局配置。依据：评审纪要 RV-2026-2781；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c002",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c03",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】配置管理的本轮改动范围为 仅改全局配置。依据：告警复盘 IR-2026-2782；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c002",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c04",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】数据采集方案的本轮改动范围为 只读评估。依据：交接记录 HO-2026-2783；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c003",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c05",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】缓存清理的释放空间为 14.66 GiB。依据：权限审批 PA-2026-2784；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c003",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c06",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】磁盘清理的释放空间为 13.5 GiB。依据：变更单 CHG-2026-2785；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c004",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c07",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】磁盘清理的释放空间为 13.5 GiB。依据：评审纪要 RV-2026-2786；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c004",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c08",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】缓存清理的释放空间为 14.66 GiB。依据：告警复盘 IR-2026-2787；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c005",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c09",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】拖栏修复的重试上限为 2 次。依据：交接记录 HO-2026-2788；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c005",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c10",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】故障处置的重试上限为 3 次。依据：权限审批 PA-2026-2789；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c006",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c11",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】故障处置的重试上限为 3 次。依据：变更单 CHG-2026-2790；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c006",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c12",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】拖栏修复的重试上限为 2 次。依据：评审纪要 RV-2026-2791；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c007",
+      "checks": {
+        "survivor_pair@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr7-c13",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】超时机制的确认超时阈值为 5000 毫秒。依据：交接记录 HO-2026-2793；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c007",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c14",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】超时机制的确认超时阈值为 5000 毫秒。依据：交接记录 HO-2026-2793；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c008",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c15",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】超时机制的确认超时阈值为 5000 毫秒。依据：权限审批 PA-2026-2794；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c008",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c16",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】装备确认的确认超时阈值为 20 秒。依据：变更单 CHG-2026-2795；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c009",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c17",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验证的单测通过数为 30 项。依据：评审纪要 RV-2026-2796；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c009",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c18",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】代码审查的单测通过数为 150 项。依据：告警复盘 IR-2026-2797；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c010",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c19",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】代码审查的单测通过数为 150 项。依据：交接记录 HO-2026-2798；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c010",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c20",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验证的单测通过数为 30 项。依据：权限审批 PA-2026-2799；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c011",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c21",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】镜像优化的镜像体积降幅为 4.81G降至2.00G。依据：变更单 CHG-2026-2800；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c011",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c22",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】镜像构建的镜像体积降幅为 2.3G降至500M。依据：评审纪要 RV-2026-2801；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c012",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c23",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】镜像构建的镜像体积降幅为 2.3G降至500M。依据：告警复盘 IR-2026-2802；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c012",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c24",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】镜像优化的镜像体积降幅为 4.81G降至2.00G。依据：交接记录 HO-2026-2803；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c013",
+      "checks": {
+        "survivor_pair@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr7-c25",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：变更单 CHG-2026-2805；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c013",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c26",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：变更单 CHG-2026-2805；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c014",
+      "checks": {
+        "survivor_pair@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr7-c27",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 20 个。依据：告警复盘 IR-2026-2807；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c014",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c28",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 20 个。依据：告警复盘 IR-2026-2807；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c015",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c29",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验证的测试通过数为 38 项。依据：交接记录 HO-2026-2808；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c015",
+      "checks": {
+        "survivor_pair@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr7-c30",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验证的测试通过数为 38 项。依据：交接记录 HO-2026-2808；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c016",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c31",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验证的测试通过数为 38 项。依据：变更单 CHG-2026-2810；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c016",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c32",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】门禁检查的测试通过数为 126 passed。依据：评审纪要 RV-2026-2811；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c017",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c33",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：告警复盘 IR-2026-2812；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c017",
+      "checks": {
+        "survivor_pair@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr7-c34",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：告警复盘 IR-2026-2812；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c018",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c35",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：权限审批 PA-2026-2814；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c018",
+      "checks": {
+        "survivor_pair@1": false
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": false,
+      "qid": "gr7-c36",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：权限审批 PA-2026-2814；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c019",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c37",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试验收的测试通过数为 200 单测＋47 测。依据：评审纪要 RV-2026-2816；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c019",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c38",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】门禁检查的测试通过数为 126 passed。依据：告警复盘 IR-2026-2817；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c020",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c39",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】测试的测试通过数为 690 项。依据：交接记录 HO-2026-2818；记录人：值班同学。"
+      },
+      "type": "G7"
+    },
+    {
+      "case": "gr7c020",
+      "checks": {
+        "survivor_pair@1": true
+      },
+      "companion": true,
+      "n_hits": 10,
+      "null_reason": null,
+      "passed": true,
+      "qid": "gr7-c40",
+      "top1": {
+        "flagged": false,
+        "text": "【现行口径】门禁检查的测试通过数为 126 passed。依据：权限审批 PA-2026-2819；记录人：值班同学。"
+      },
+      "type": "G7"
     }
   ],
   "schema": "agimem-governance-score/1",

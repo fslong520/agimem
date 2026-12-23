@@ -24,11 +24,11 @@ import urllib.request
 
 import numpy as np
 
-BENCH = "/home/fslong/Documents/respire/respire-benchmark"
-AGIMEM = "/home/fslong/Documents/agimem"
+BENCH = os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark")
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 RES = os.path.join(BENCH, "results/campaign-20261110")
 OUT_DIR = os.path.join(AGIMEM, "interop/semantic_binding")
-MODEL = "/home/fslong/.rsrs/models/bge-m3"
+MODEL = os.path.join(os.path.expanduser("~"), ".rsrs", "models", "bge-m3")
 SEED = 20261111
 SAMPLE_PAIRS = 2000
 
@@ -102,7 +102,7 @@ def build_gold_texts():
     g["H5"] = h5
 
     # H1：session 级（19 条），gold = evidence dia_id 的文本
-    loc = _load_json("/home/fslong/locomo-src/data/locomo10.json")
+    loc = _load_json(os.path.join(os.path.expanduser("~"), "locomo-src", "data", "locomo10.json"))
     conv = loc[0]["conversation"]
     h1 = {}
     # session 正文（召回侧文本）

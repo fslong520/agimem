@@ -26,8 +26,8 @@ sys.path.insert(0, HERE)
 import judge_direct as jd          # noqa: E402
 import rescore as rs               # noqa: E402  verdict_ge / verdict_lt / wilson / load_incomparable（只读）
 
-AGIMEM = os.environ.get("AGIMEM_HOME", "/home/fslong/Documents/agimem")   # 可用 AGIMEM_HOME 覆盖
-BENCH = os.environ.get("RESPIRE_BENCH", "/home/fslong/Documents/respire/respire-benchmark")
+AGIMEM = os.environ.get("AGIMEM_HOME", os.path.join(os.path.expanduser("~"), "Documents", "agimem"))   # 可用 AGIMEM_HOME 覆盖
+BENCH = os.environ.get("RESPIRE_BENCH", os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark"))
 DUP = os.path.join(AGIMEM, "interop/dup_audit/dup_report.json")
 
 DENOM_A = {"H4": 132, "H6": 117, "H8": 64, "H9": 92}      # 甲·可命中

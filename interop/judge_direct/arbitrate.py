@@ -48,7 +48,7 @@ T89_JUDGE_MODEL = "commandcode/z-ai/glm-5.3-flash"
 TEMP = 0.0
 EXCERPT_MAX = 700  # 与 T89 同截断
 
-AGIMEM = "/home/fslong/Documents/agimem"
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 LAYER_EVALSET = {
     "H4": os.path.join(AGIMEM, "tricky/dataset/tricky_evalset.jsonl"),
     "H6": os.path.join(AGIMEM, "humanlike2/dataset/h6_evalset.jsonl"),

@@ -24,10 +24,10 @@ from typing import Any, Dict, List
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, "/home/fslong/Documents/agimem/locomo")
+sys.path.insert(0, os.path.join(os.path.expanduser("~"), "Documents", "agimem", "locomo"))
 
-BENCH = "/home/fslong/Documents/respire/respire-benchmark"
-AGIMEM = "/home/fslong/Documents/agimem"
+BENCH = os.path.join(os.path.expanduser("~"), "Documents", "respire", "respire-benchmark")
+AGIMEM = os.path.join(os.path.expanduser("~"), "Documents", "agimem")
 HY_IN = os.path.join(BENCH, "results/campaign-20261111/hy/judge-input")
 
 import judge_direct as jd          # noqa: E402

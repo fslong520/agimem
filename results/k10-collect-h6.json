@@ -1,7 +1,7 @@
 {
  "h6": {
   "ok": true,
-  "pred": "/home/fslong/Documents/agimem/humanlike2/results/h6-k10-predictions.jsonl",
+  "pred": "<HOME>/Documents/agimem/humanlike2/results/h6-k10-predictions.jsonl",
   "n": 141,
   "avg_hits": 10.0,
   "elapsed_s": 724.4,
@@ -9,7 +9,7 @@
   "elapsed_total_s": 724.4,
   "score": {
    "rc": 0,
-   "out": "/home/fslong/Documents/agimem/results/k10-score-h6.json",
+   "out": "<HOME>/Documents/agimem/results/k10-score-h6.json",
    "topk": 10
   }
  }

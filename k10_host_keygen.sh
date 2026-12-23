@@ -2,11 +2,11 @@
 # agimem 召回口径 k10 重跑：为 5 个隔离库在 HOST 侧生成合法 session。
 # 背景：沙箱内 keygen 被 `offline_keygen_handoff_unsupported: installed Runtime required` 拦死，
 #       只有物理 host 终端的常驻 Runtime 能完成 host-managed keygen 交接。
-# 用法：在 HOST 终端（不是沙箱会话）执行： bash /home/fslong/Documents/agimem/k10_host_keygen.sh
+# 用法：在 HOST 终端（不是沙箱会话）执行： bash $HOME/Documents/agimem/k10_host_keygen.sh
 # 安全：每个 root 用独立 RSRS_DATA_DIR，绝不加 --force；不触碰主库 ~/.rsrs。
 
 set -u
-AGI=/home/fslong/Documents/agimem
+AGI=$HOME/Documents/agimem
 ROOTS=(
   "h4:/tmp/agimem-h4-k10"
   "h6:/tmp/agimem-h6-k10"

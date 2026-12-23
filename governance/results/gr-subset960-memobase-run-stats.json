@@ -1,0 +1,122 @@
+{
+ "schema": "agimem-adapter-stats/1",
+ "arm": "memobase",
+ "dataset": "governance/dataset/gr_subset960_noG7_evalset.jsonl",
+ "dataset_sha256": "e3fa94f941933b61a1fac9b16f8a067e86a2a8e1d86fc717119de1adefff2dc8",
+ "qid_list_sha256": "00e16a0768728804dadad8b8e12041dcd2f6056bd1b406d632a61cba059a349f",
+ "subset_rule": "gr_evalset 去 G7 的 960 行（qid 升序）；与既有 96 题（gr_subset112 前段）qid 全匹配",
+ "tree": "governance/data/gr_tree.json",
+ "base": "http://127.0.0.1:18019",
+ "topk": 10,
+ "similarity_threshold": 0.0,
+ "time_range_in_days": 36500,
+ "workers": 4,
+ "n_rows_expected": 960,
+ "n_rows": 960,
+ "n_ok": 960,
+ "n_failed": 0,
+ "missing_qids": [],
+ "extra_qids": [],
+ "failed_qids": [],
+ "errors": [],
+ "n_ran_this_invocation": 8,
+ "wall_s_this_invocation": 130.8,
+ "wall_s_sum_rows": 38443.3,
+ "per_type": {
+  "G1": {
+   "main": 120,
+   "companion": 40,
+   "main_n_insert": 240,
+   "companion_n_insert": 80,
+   "n_flush": 160,
+   "n_events_total": 160,
+   "n_empty_hits": 0,
+   "n_errors": 0,
+   "wall_s_sum": 6025.2,
+   "flush_s_median": 28.58
+  },
+  "G2": {
+   "main": 120,
+   "companion": 40,
+   "main_n_insert": 240,
+   "companion_n_insert": 120,
+   "n_flush": 160,
+   "n_events_total": 160,
+   "n_empty_hits": 0,
+   "n_errors": 0,
+   "wall_s_sum": 6162.2,
+   "flush_s_median": 34.84
+  },
+  "G3": {
+   "main": 120,
+   "companion": 40,
+   "main_n_insert": 360,
+   "companion_n_insert": 240,
+   "n_flush": 160,
+   "n_events_total": 160,
+   "n_empty_hits": 0,
+   "n_errors": 0,
+   "wall_s_sum": 7893.6,
+   "flush_s_median": 45.44
+  },
+  "G4": {
+   "main": 120,
+   "companion": 40,
+   "main_n_insert": 240,
+   "companion_n_insert": 120,
+   "n_flush": 160,
+   "n_events_total": 160,
+   "n_empty_hits": 0,
+   "n_errors": 0,
+   "wall_s_sum": 5895.1,
+   "flush_s_median": 30.5
+  },
+  "G5": {
+   "main": 120,
+   "companion": 40,
+   "main_n_insert": 120,
+   "companion_n_insert": 80,
+   "n_flush": 160,
+   "n_events_total": 160,
+   "n_empty_hits": 0,
+   "n_errors": 0,
+   "wall_s_sum": 5315.0,
+   "flush_s_median": 27.93
+  },
+  "G6": {
+   "main": 120,
+   "companion": 40,
+   "main_n_insert": 240,
+   "companion_n_insert": 120,
+   "n_flush": 160,
+   "n_events_total": 160,
+   "n_empty_hits": 0,
+   "n_errors": 0,
+   "wall_s_sum": 7152.2,
+   "flush_s_median": 39.93
+  }
+ },
+ "usage_before": {
+  "token_left": null,
+  "next_refill_at": "2027-01-01T00:00:00Z",
+  "project_token_cost_month": 4015689
+ },
+ "usage_after": {
+  "token_left": null,
+  "next_refill_at": "2027-01-01T00:00:00Z",
+  "project_token_cost_month": 4046763
+ },
+ "usage_daily": null,
+ "n_requery_rows": 0,
+ "deviations": [
+  "本轮未做复取：按逐题写入 → flush(sync) → search_event 全新跑（run-stats n_requery_rows=0）；后台是否有独立复取无法独立复验，未验证",
+  "Memobase 返回 LLM 抽取后的事件而非原始节点文本；G-R 判分要求命中正文含 gold 三元组原文，抽取改写可能失配",
+  "buffer 批处理常把多节点合并成一个事件（G1 去重 / G4 过并判据受影响）",
+  "similarity_threshold=0.0（客户端默认 0.2）；time_range_in_days=36500 （默认 180 天会漏掉 2025 年 created_at 节点）",
+  "用户 id 用 uuid5(qid) 合成（Memobase 拒绝字符串 id，422）",
+  "LLM=3425 xiaomi/mimo-v2.6-flash；嵌入=15190 代理 → 15180 granite-311m-r2（768 维），非 Memobase 默认模型",
+  "flush 批处理一次触发全部 writes 的抽取",
+  "首跑 8 题（gr1-038/040/041/042/043/044/046/047）因 15190 嵌入代理重启窗口 Connection refused 失败，已删行后同口径重跑补齐，终态 n=960 failed=0",
+  "每题独立 user、依序写 writes、flush(sync) 一次触发抽取、search_event topk=10（写入口径）"
+ ]
+}
