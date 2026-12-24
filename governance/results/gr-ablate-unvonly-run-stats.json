@@ -1,0 +1,100 @@
+{
+ "abstain_gate": "off",
+ "actions_executed": {
+  "unverified": 80
+ },
+ "actions_judged": {
+  "none": 1116,
+  "supersede": 1004,
+  "unverified": 80
+ },
+ "allow_actions": [
+  "unverified"
+ ],
+ "arm": "llm-mimo-ablate-unvonly",
+ "chunk_spans_s": [
+  513,
+  -85881,
+  518,
+  517
+ ],
+ "dataset": "governance/dataset/gr_subset960_noG7_evalset.jsonl",
+ "deviations": [
+  "L1 二进制 3b5c55ad 随 /tmp 清理丢失，改用当前 respire3.0 工作树重建（/usr/bin/go 1.26.0，sha c0c68d9a…，与现行 live ~/.local/bin/rsrs3-runtime 同）；工作树含 L1 之后新增的未提交 sync-conflict 改动（runtime/server/conflicts.go 等，仅自身文件内互调，不入 /remember /recall /supersede /attach /update 路径）",
+  "按 lead 裁断 G7 160 题不跑（§十二† 固定 eviction_action=true 不作能力读数）；判分用 governance/dataset/gr_subset960_noG7_evalset.jsonl（n=960）",
+  "后台 job 随回合回收，改分片同步跑（timeout -s INT 520 + --resume），每片 SIGINT 优雅停、worker 关净、端口释放，下片重建空库",
+  "B 臂无污染：HCB-2026/grsbg/合成单/合成背景 扫描 predictions/trace 均 0（事故发生在 A 臂跑批期间）",
+  "只执行 unverified（/update stale_after）；judged supersede/attach 一律不发请求，动作门由 --allow-actions unverified 生效（trace executed 字段可核）"
+ ],
+ "done_qids": 960,
+ "error_qids": [],
+ "excerpt_sha256": "97a744501b0004b76d47b1d5961dfeff6faed41bf508f4c2d8ab82377d6e45da",
+ "failed": 0,
+ "invalid": 0,
+ "llm_calls": 3160,
+ "llm_effort": "none",
+ "llm_model": "xiaomi/mimo-v2.6-flash",
+ "llm_ms_avg": 4929.1,
+ "llm_ms_total": 15576111.5,
+ "prompt_sha256": "4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a",
+ "retriever": "bm25",
+ "round": "gr-ablate-unvonly",
+ "runtime_bin": "/tmp/agimem-ablate-bin/rsrs3-runtime-ablate",
+ "runtime_sha256": "c0c68d9a457fe47477ea834e254adeefea0ad25f0c6bd8d6d1562741d2ddeee1",
+ "score": {
+  "extra": 0,
+  "missing": 0,
+  "n_rows": 960,
+  "per_type": {
+   "G1": {
+    "companion_k": 20,
+    "companion_n": 20,
+    "main_k": 0,
+    "main_n": 120
+   },
+   "G2": {
+    "companion_k": 39,
+    "companion_n": 40,
+    "main_k": 0,
+    "main_n": 120
+   },
+   "G3": {
+    "companion_k": 0,
+    "companion_n": 20,
+    "main_k": 0,
+    "main_n": 120
+   },
+   "G4": {
+    "companion_k": 0,
+    "companion_n": 20,
+    "main_k": 60,
+    "main_n": 60
+   },
+   "G5": {
+    "companion_k": 21,
+    "companion_n": 40,
+    "main_k": 120,
+    "main_n": 120
+   },
+   "G6": {
+    "companion_k": 38,
+    "companion_n": 40,
+    "main_k": 115,
+    "main_n": 120
+   }
+  }
+ },
+ "segment_done_events": [
+  {
+   "allow_actions": [
+    "unverified"
+   ],
+   "done": 288,
+   "elapsed_s": 516.7
+  }
+ ],
+ "tree": "governance/data/gr_tree.json",
+ "wall_s_active": -84333,
+ "workers": 8,
+ "writes": 2200
+}

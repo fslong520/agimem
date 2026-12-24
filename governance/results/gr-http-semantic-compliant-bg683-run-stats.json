@@ -1,0 +1,422 @@
+{
+ "arm": "compliant",
+ "background": {
+  "artifact": "governance/results/gr-bg-synthetic-679.json",
+  "kind": "synthetic_disjoint",
+  "rows": 679,
+  "snapshot": "/tmp/agimem-iso-sem/gr679/snapshot/rsrs.db (temp, removed after run)",
+  "superseded": 0
+ },
+ "binary": {
+  "path": "<HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261223-165947",
+  "sha256": "332e959ab4b5cf74f099a5c3a1e3b2f167c786fd053c8398a01947ac51f82f15"
+ },
+ "chunk_size": 30,
+ "deviations": [
+  "binary 取自 <HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261223-165947（sha256 332e959a…，与 R1 语义臂/BM25 背景臂同件）；live ~/.local/bin/rsrs3-runtime 今日已被重建（c0c68d9a…，含未提交 conflicts.go 等改动），本臂未用。",
+  "http_adapter._get/_post 客户端超时 180/300s→900s 仅进程内 monkeypatch（collect_g.main 逻辑未改）；R1 语义臂曾因 G7 每题 201 条冷建 docvec 超 180s 首轮全崩，同法。",
+  "跑批按 30 题/片分多次调用 collector + part 断点续跑；每 q 协议不变（空库 clear / 背景 restore-per-q 逐题独立）。",
+  "predictions 行 metadata 脚本补写：retriever=semantic、background 679（collector 常量 BACKGROUND=683，BM25 背景臂同法改写）、background_kind=synthetic_disjoint、abstain_gate；gateoff 行 BM25 先例无行内 metadata，本轮补写（score_g 只读 qid/hits/eviction_action，不影响判分）。",
+  "score 顶层字段判分后回填（score_g.py 本体不产出，同 BM25 臂；gateoff 顶层另补 shards 字段）。",
+  "分片 round-robin（qid 序 i%S）、4 片、embed 按片奇偶分流 15180/15181（两服务同 granite-311m-r2/768，3 文本向量逐位比对相同）。",
+  "端口事故：build-snapshot 首选 15210 撞他队 collect_g_llm（15210–15217）及 15191/15197/15199，bind 失败后 wait_ready 误把他方 server 当就绪，两轮×679 合成背景 /import 打进其 worker-0；其逐题还原已清库，其 predictions 仅 gr6-055 命中我方 1 条（已报 lead 建议重采）。整改：端口改 15240–15252、端口预检、启动即亡校验、build 前断言 list total=0。",
+  "互杀事故：kill_our_runtimes 按 BIN 全局杀，01:05 一片重试把 11 片 runtime 同秒 SIGKILL（rc=-9 级联）。整改：分片运行期一律 kill_port(端口+BIN 精确匹配)，全局杀仅收尾 cleanup；另 gateoff 首波 4 片因 warmup 568s>180s 就绪超时判败，重跑补齐（EMBED_TIMEOUT_SEC=600、就绪超时 600s、recall 客户端最终 3600s）。"
+ ],
+ "embed_urls": [
+  "http://127.0.0.1:15180",
+  "http://127.0.0.1:15181"
+ ],
+ "generated_at": "2026-12-24T06:12:06+0800",
+ "layer": "GR",
+ "predictions": "governance/results/gr-http-semantic-compliant-bg683-predictions.jsonl",
+ "retriever": "semantic",
+ "score": "governance/results/gr-http-semantic-compliant-bg683-score.json",
+ "shard_stats": [
+  {
+   "arm": "compliant-bg683",
+   "chunks": [
+    {
+     "chunk": 0,
+     "elapsed_s": 29.6,
+     "n": 2,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 203,
+      "elapsed_s": 29.6,
+      "forgotten": 0,
+      "gate_required": 195,
+      "imported": 0,
+      "supersede_calls": 195,
+      "supersede_ok": 195
+     }
+    },
+    {
+     "chunk": 0,
+     "elapsed_s": 11522.5,
+     "n": 30,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 6032,
+      "elapsed_s": 11522.3,
+      "forgotten": 0,
+      "gate_required": 5822,
+      "imported": 0,
+      "supersede_calls": 5822,
+      "supersede_ok": 5822
+     }
+    },
+    {
+     "chunk": 1,
+     "elapsed_s": 3053.6,
+     "n": 8,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 1616,
+      "elapsed_s": 3053.4,
+      "forgotten": 0,
+      "gate_required": 1560,
+      "imported": 0,
+      "supersede_calls": 1560,
+      "supersede_ok": 1560
+     }
+    }
+   ],
+   "embed": "http://127.0.0.1:15180",
+   "ended_at": "2026-12-24T05:24:21+0800",
+   "failed_qids": [],
+   "gate": "on",
+   "last_stats": {
+    "background_after": {
+     "added_rows": 0,
+     "snapshot_live": 679,
+     "superseded_changed": 0,
+     "superseded_snapshot": 0,
+     "superseded_work": 0,
+     "work_live": 679
+    },
+    "created": 1616,
+    "elapsed_s": 3053.4,
+    "forgotten": 0,
+    "gate_required": 1560,
+    "imported": 0,
+    "supersede_calls": 1560,
+    "supersede_ok": 1560
+   },
+   "note": "all done before this invocation",
+   "port": 15249,
+   "retriever": "semantic",
+   "shard": 0,
+   "started_at": "2026-12-23T23:45:00+0800",
+   "wall_s": 14576.4
+  },
+  {
+   "arm": "compliant-bg683",
+   "chunks": [
+    {
+     "chunk": 0,
+     "elapsed_s": 11494.6,
+     "n": 30,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 6030,
+      "elapsed_s": 11494.4,
+      "forgotten": 0,
+      "gate_required": 5820,
+      "imported": 0,
+      "supersede_calls": 5820,
+      "supersede_ok": 5820
+     }
+    },
+    {
+     "chunk": 1,
+     "elapsed_s": 3982.0,
+     "n": 10,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 2020,
+      "elapsed_s": 3981.9,
+      "forgotten": 0,
+      "gate_required": 1950,
+      "imported": 0,
+      "supersede_calls": 1950,
+      "supersede_ok": 1950
+     }
+    }
+   ],
+   "embed": "http://127.0.0.1:15181",
+   "ended_at": "2026-12-24T05:39:21+0800",
+   "failed_qids": [],
+   "gate": "on",
+   "last_stats": {
+    "background_after": {
+     "added_rows": 0,
+     "snapshot_live": 679,
+     "superseded_changed": 0,
+     "superseded_snapshot": 0,
+     "superseded_work": 0,
+     "work_live": 679
+    },
+    "created": 2020,
+    "elapsed_s": 3981.9,
+    "forgotten": 0,
+    "gate_required": 1950,
+    "imported": 0,
+    "supersede_calls": 1950,
+    "supersede_ok": 1950
+   },
+   "note": "all done before this invocation",
+   "port": 15250,
+   "retriever": "semantic",
+   "shard": 1,
+   "started_at": "2026-12-24T01:21:24+0800",
+   "wall_s": 15477.1
+  },
+  {
+   "arm": "compliant-bg683",
+   "chunks": [
+    {
+     "chunk": 0,
+     "elapsed_s": 11510.2,
+     "n": 30,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 6030,
+      "elapsed_s": 11510.0,
+      "forgotten": 0,
+      "gate_required": 5820,
+      "imported": 0,
+      "supersede_calls": 5820,
+      "supersede_ok": 5820
+     }
+    },
+    {
+     "chunk": 1,
+     "elapsed_s": 3814.3,
+     "n": 10,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 2020,
+      "elapsed_s": 3814.2,
+      "forgotten": 0,
+      "gate_required": 1950,
+      "imported": 0,
+      "supersede_calls": 1950,
+      "supersede_ok": 1950
+     }
+    }
+   ],
+   "embed": "http://127.0.0.1:15180",
+   "ended_at": "2026-12-24T05:36:49+0800",
+   "failed_qids": [],
+   "gate": "on",
+   "last_stats": {
+    "background_after": {
+     "added_rows": 0,
+     "snapshot_live": 679,
+     "superseded_changed": 0,
+     "superseded_snapshot": 0,
+     "superseded_work": 0,
+     "work_live": 679
+    },
+    "created": 2020,
+    "elapsed_s": 3814.2,
+    "forgotten": 0,
+    "gate_required": 1950,
+    "imported": 0,
+    "supersede_calls": 1950,
+    "supersede_ok": 1950
+   },
+   "note": "all done before this invocation",
+   "port": 15251,
+   "retriever": "semantic",
+   "shard": 2,
+   "started_at": "2026-12-24T01:21:24+0800",
+   "wall_s": 15325.0
+  },
+  {
+   "arm": "compliant-bg683",
+   "chunks": [
+    {
+     "chunk": 0,
+     "elapsed_s": 11494.6,
+     "n": 30,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 6030,
+      "elapsed_s": 11494.2,
+      "forgotten": 0,
+      "gate_required": 5820,
+      "imported": 0,
+      "supersede_calls": 5820,
+      "supersede_ok": 5820
+     }
+    },
+    {
+     "chunk": 1,
+     "elapsed_s": 3999.5,
+     "n": 10,
+     "n_empty": 0,
+     "ok": true,
+     "stats": {
+      "background_after": {
+       "added_rows": 0,
+       "snapshot_live": 679,
+       "superseded_changed": 0,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "work_live": 679
+      },
+      "created": 2020,
+      "elapsed_s": 3999.4,
+      "forgotten": 0,
+      "gate_required": 1950,
+      "imported": 0,
+      "supersede_calls": 1950,
+      "supersede_ok": 1950
+     }
+    }
+   ],
+   "embed": "http://127.0.0.1:15181",
+   "ended_at": "2026-12-24T05:39:39+0800",
+   "failed_qids": [],
+   "gate": "on",
+   "last_stats": {
+    "background_after": {
+     "added_rows": 0,
+     "snapshot_live": 679,
+     "superseded_changed": 0,
+     "superseded_snapshot": 0,
+     "superseded_work": 0,
+     "work_live": 679
+    },
+    "created": 2020,
+    "elapsed_s": 3999.4,
+    "forgotten": 0,
+    "gate_required": 1950,
+    "imported": 0,
+    "supersede_calls": 1950,
+    "supersede_ok": 1950
+   },
+   "note": "all done before this invocation",
+   "port": 15252,
+   "retriever": "semantic",
+   "shard": 3,
+   "started_at": "2026-12-24T01:21:24+0800",
+   "wall_s": 15494.7
+  }
+ ],
+ "shards": 4,
+ "totals": {
+  "background_after": {
+   "added_rows": 0,
+   "snapshot_live": 679,
+   "superseded_changed": 0,
+   "superseded_snapshot": 0,
+   "superseded_work": 0,
+   "work_live": 679
+  },
+  "created": 2020,
+  "empty_hits_by_type": {
+   "G2": {
+    "companion": 16,
+    "main": 70
+   },
+   "G4": {
+    "companion": 16,
+    "main": 64
+   },
+   "G5": {
+    "companion": 28,
+    "main": 0
+   }
+  },
+  "empty_hits_total": 194,
+  "failed_qids": [],
+  "forgotten": 0,
+  "gate_required": 1950,
+  "imported": 0,
+  "n_predictions": 1120,
+  "shard_sums": {
+   "created": 32001,
+   "elapsed_s_sum": 60900.9,
+   "gate_required": 30887,
+   "imported": 0,
+   "supersede_ok": 30887
+  },
+  "supersede_calls": 1950,
+  "supersede_ok": 1950
+ },
+ "wall_s_max_shard": 15494.7
+}

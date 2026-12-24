@@ -531,6 +531,8 @@ def process_row(worker: Worker, row: Dict[str, Any], by_id: Dict[str, Dict[str, 
     worker.reset()
     trace: List[Dict[str, Any]] = []
     actions = {a: 0 for a in ACTIONS}
+    actions_exec = {a: 0 for a in ACTIONS}
+    allow: set = ctx.get("allow") or set(ACTIONS)
     invalid = 0
     writes = 0
     llm_calls = 0
@@ -552,19 +554,22 @@ def process_row(worker: Worker, row: Dict[str, Any], by_id: Dict[str, Dict[str, 
         llm_ms += dec["ms"]
         action, old_id, reason = dec["action"], dec["old_id"], dec["reason"]
         dec_ms, inv, attempts = dec["ms"], dec["invalid"], dec["attempts"]
-        if action == "supersede":
+        executed = action in allow
+        if executed and action == "supersede":
             r = api.post("/supersede", {"old_id": old_id, "new_id": nid}, timeout=60)
             if not (isinstance(r, dict) and r.get("ok")):
                 raise RuntimeError(f"supersede failed old={old_id} new={nid}: {str(r)[:160]}")
-        elif action == "attach":
+        elif executed and action == "attach":
             r = api.post("/attach", {"child": nid, "parent": old_id}, timeout=60)
             if not (isinstance(r, dict) and r.get("ok")):
                 raise RuntimeError(f"attach failed child={nid} parent={old_id}: {str(r)[:160]}")
-        elif action == "unverified":
+        elif executed and action == "unverified":
             r = api.post("/update", {"id": nid, "stale_after": iso_utc_now_minus(1.0)}, timeout=60)
             if not (isinstance(r, dict) and r.get("ok")):
                 raise RuntimeError(f"update stale_after failed id={nid}: {str(r)[:160]}")
         actions[action] += 1
+        if executed:
+            actions_exec[action] += 1
         if inv:
             invalid += 1
         writes += 1
@@ -574,6 +579,7 @@ def process_row(worker: Worker, row: Dict[str, Any], by_id: Dict[str, Dict[str, 
                 {"id": c["id"], "title": c["title"], "snippet": c["snippet"][:60],
                  "score": c["score"]} for c in cands],
             "action": action, "old_id": old_id, "reason": reason,
+            "executed": executed,
             "llm_ms": round(dec_ms, 1), "attempts": attempts, "invalid": inv,
         })
     hist, hinfo = classify_history(llm, row["query"])
@@ -590,7 +596,8 @@ def process_row(worker: Worker, row: Dict[str, Any], by_id: Dict[str, Dict[str, 
     meta = ctx.get("row_meta") or {}
     pred.update(meta)
     stats = {"qid": qid, "writes": writes, "llm_calls": llm_calls,
-             "llm_ms": round(llm_ms, 1), "actions": actions, "invalid": invalid,
+             "llm_ms": round(llm_ms, 1), "actions": actions, "actions_exec": actions_exec,
+             "invalid": invalid,
              "historical": hist, "hits": len(hits), "elapsed_s": round(elapsed, 1)}
     return pred, trace, stats
 
@@ -683,6 +690,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--llm-timeout", type=float, default=120.0)
     ap.add_argument("--llm-max-retries", type=int, default=2)
     ap.add_argument("--agents-md", default=DEFAULT_AGENTS)
+    ap.add_argument("--allow-actions", default="",
+                    help="逗号分隔的可执行动作子集（supersede,attach,unverified,none）；"
+                         "默认空=全部执行（与历史行为一致）。不在子集内的判定动作只记 trace、不发请求")
     ap.add_argument("--meta-arm", default="llm-mimo", help="predictions 每行 arm 元数据")
     ap.add_argument("--meta-round", default="", help="predictions 每行 round 元数据（空则省略）")
     ap.add_argument("--meta-background", default="", help="predictions 每行 background 元数据（空则空库=0）")
@@ -692,6 +702,12 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if not args.yes_isolated:
         print("本脚本只操作隔离实例；确认请加 --yes-isolated", file=sys.stderr)
+        return 2
+
+    allow = {a.strip() for a in args.allow_actions.split(",") if a.strip()}
+    bad = allow - set(ACTIONS)
+    if bad:
+        print(f"--allow-actions 含未知动作: {sorted(bad)}（可选 {list(ACTIONS)}）", file=sys.stderr)
         return 2
 
     tree = gg.load_tree(args.tree)
@@ -763,6 +779,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                "prompt": prompt_meta, "system_prompt": sys_prompt,
                "llm_model": args.llm_model,
                "llm_effort": args.llm_effort, "retriever": args.retriever,
+               "allow_actions": sorted(allow) or "all",
                "runtime_bin": args.runtime_bin if not args.bases else "",
                "runtime_sha256": (hashlib.sha256(open(args.runtime_bin, "rb").read()).hexdigest()
                                   if (not args.bases and os.path.isfile(args.runtime_bin)) else ""),
@@ -774,13 +791,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     append_jsonl(trace_path, [meta_ev])
 
     ctx = {"llm": llm, "sys_prompt": sys_prompt, "topk": args.topk,
-           "retriever": args.retriever, "row_meta": row_meta}
+           "retriever": args.retriever, "row_meta": row_meta,
+           "allow": allow}
     lock = threading.Lock()
     q: "queue.Queue[Dict[str, Any]]" = queue.Queue()
     for r in todo:
         q.put(r)
     state = {"done": 0, "failed": 0, "writes": 0, "llm_calls": 0,
-             "llm_ms": 0.0, "actions": {a: 0 for a in ACTIONS}, "invalid": 0,
+             "llm_ms": 0.0, "actions": {a: 0 for a in ACTIONS},
+             "actions_exec": {a: 0 for a in ACTIONS}, "invalid": 0,
              "failures": [], "stats": []}
     t_start = time.time()
 
@@ -811,6 +830,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 state["llm_ms"] += stats["llm_ms"]
                 for a in ACTIONS:
                     state["actions"][a] += stats["actions"][a]
+                    state["actions_exec"][a] += stats["actions_exec"][a]
                 state["invalid"] += stats["invalid"]
                 state["stats"].append(stats)
                 el = time.time() - t_start
@@ -841,7 +861,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "writes": state["writes"], "llm_calls": state["llm_calls"],
         "llm_ms_total": round(state["llm_ms"], 1),
         "llm_ms_avg": round(state["llm_ms"] / state["llm_calls"], 1) if state["llm_calls"] else 0,
-        "actions": state["actions"], "invalid": state["invalid"],
+        "actions": state["actions"], "actions_exec": state["actions_exec"],
+        "allow_actions": sorted(allow) or "all", "invalid": state["invalid"],
         "predictions_rows": n_final,
     }
     append_jsonl(trace_path, [summary])

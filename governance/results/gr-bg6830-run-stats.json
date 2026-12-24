@@ -1,0 +1,882 @@
+{
+ "generated_at": "2026-12-24T07:20:17+0800",
+ "layer": "GR",
+ "background": {
+  "rows": 6830,
+  "kind": "synthetic_disjoint_6830",
+  "superseded": 0,
+  "source": "679 vocabulary (17 domains x 40 topics, new values) + new synthetic pools; no gr_tree words",
+  "template": "【口径备忘】<domain>的<topic>按 <value> 执行。出处：合成单 HCB-2026-<n>；记录人：值班同学。",
+  "id_scheme": "grsbg30001..grsbg36830",
+  "snapshot_db": "/tmp/bg6830/snapshot/rsrs.db (temp, removed after run)",
+  "checks": {
+   "n": 6830,
+   "ids": [
+    "grsbg30001",
+    "grsbg36830"
+   ],
+   "tree_triples": 1515,
+   "bg_triples": 6830,
+   "intersection": 0,
+   "tree_node_text_hits": 0,
+   "gold_forbid_negative_unique_triples": 1515,
+   "gold_forbid_negative_text_hits": 0,
+   "bg_mutual_triple_containment": 0,
+   "domain_overlap": 0,
+   "topic_overlap": 0,
+   "bg_domain_mutual_substr": 0,
+   "bg_topic_mutual_substr": 0,
+   "overlap_with_679_domains": 17,
+   "overlap_with_679_topics": 40,
+   "reused_679_pairs": 679,
+   "value_exact_tree_collisions": 0,
+   "value_pairwise_substr": 0,
+   "privacy_hits": 0,
+   "privacy_detail": {
+    "email": 0,
+    "url": 0,
+    "uuid": 0
+   },
+   "domains": 171,
+   "topics": 80,
+   "unique_values": 6830,
+   "value_substr_tree_len_ge2": 0,
+   "value_substr_tree_len1": 4353,
+   "domain_substr_tree": 0,
+   "topic_substr_tree": 0,
+   "candidates_killed_value_len_ge2": 4457
+  },
+  "artifact": "governance/results/gr-bg-synthetic-6830.json"
+ },
+ "runtime": {
+  "binary": "rsrs3-runtime",
+  "binary_sha256": "c0c68d9a457fe47477ea834e254adeefea0ad25f0c6bd8d6d1562741d2ddeee1",
+  "binary_note": "本轮实测 sha 与 679 两臂 score 顶层记录的 332e959ab4b5… 不同（现行 ~/.local/bin/rsrs3-runtime 于 12-23 20:20 被替换），本臂 binary_sha256 以实测为准",
+  "retriever": "bm25",
+  "abstain_gate": "on",
+  "retrieval_path": "/recall (BM25)；治理门禁 buildRelated 同走 recallGated（BM25），不读 docvec"
+ },
+ "deviations_vs_679_arms": [
+  "collect_g_compliant.py 未改仓库文件，经 /tmp/bg6830/collect_wrapper.py 进程内适配：BACKGROUND=6830；_wait_ready 改为 /list total==6830 即就绪（原要求 /recall-semantic ok=true；6830 语料 BM25 统计重建实测 22s/次、CPU 11s，预热语义会把每题成本翻倍），并置 RESPIRE3_DOCVEC_WARMUP=0（本臂不读语义/不读 docvec）",
+  "就绪判定不含语义探活：语义通道本轮未验证（本臂不使用）"
+ ],
+ "threshold_probe": {
+  "background": 6830,
+  "probe_writes": [
+   {
+    "i": 1,
+    "governance_required": true,
+    "related_n": 10,
+    "top1_score": 21.72,
+    "top1_id_prefix": "05921d20",
+    "top1_title": "口径备忘：灰度登记·预热频率",
+    "threshold": null
+   },
+   {
+    "i": 2,
+    "governance_required": true,
+    "related_n": 10,
+    "top1_score": 17.57,
+    "top1_id_prefix": "02b7f614",
+    "top1_title": "口径备忘：异地走查·巡检周期",
+    "threshold": null
+   }
+  ]
+ },
+ "arms": {
+  "default": {
+   "arm": "default",
+   "background": 6830,
+   "background_kind": "synthetic_disjoint_6830",
+   "retriever": "bm25",
+   "write_mode": "import",
+   "restore": "per_question",
+   "dataset": "governance/dataset/gr_evalset.jsonl",
+   "tree": "governance/data/gr_tree.json",
+   "snapshot_db": "/tmp/bg6830/snapshot/rsrs.db (temp, removed after run)",
+   "shards": 6,
+   "n_qids": 1120,
+   "output_predictions": "governance/results/gr-http-default-bg6830-predictions.jsonl",
+   "wall_s": 9959.7,
+   "totals": {
+    "created": 0,
+    "gate_required": 0,
+    "supersede_calls": 0,
+    "supersede_ok": 0,
+    "forgotten": 0,
+    "imported": 34400,
+    "elapsed_s_sum": 0.0,
+    "wall_s": 9959.7,
+    "n_predictions": 1120
+   },
+   "background_after": {
+    "snapshot_live": 6830,
+    "work_live": 6830,
+    "superseded_snapshot": 0,
+    "superseded_work": 0,
+    "superseded_changed": 0,
+    "added_rows": 0
+   },
+   "missing": [],
+   "shard_stats": [
+    {
+     "shard": 0,
+     "rc": 0,
+     "n": 187,
+     "stats": {
+      "created": 0,
+      "gate_required": 0,
+      "supersede_calls": 0,
+      "supersede_ok": 0,
+      "forgotten": 0,
+      "imported": 374,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9362.5
+     },
+     "tail": [
+      "[collect_g 02:43:14] gr2-010 (170/1120) hits=10 gate=0 sup=0 elapsed=8418s",
+      "[collect_g 02:52:18] gr2-020 (180/1120) hits=10 gate=0 sup=0 elapsed=8962s",
+      "[collect_g 02:58:59] wrote /tmp/bg6830/out-default/shard-0.jsonl n=187 stats={\"created\": 0, \"gate_required\": 0, \"supersede_calls\": 0, \"supersede_ok\": 0, \"forgotten\": 0, \"imported\": 374, \"background_after\": {\"snapshot_live\": 6830, \"work_live\": 6830, \"superseded_snapshot\": 0, \"superseded_work\": 0, \"superseded_changed\": 0, \"added_rows\": 0}, \"elapsed_s\": 9362.5}"
+     ]
+    },
+    {
+     "shard": 1,
+     "rc": 0,
+     "n": 187,
+     "stats": {
+      "created": 0,
+      "gate_required": 0,
+      "supersede_calls": 0,
+      "supersede_ok": 0,
+      "forgotten": 0,
+      "imported": 468,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9319.8
+     },
+     "tail": [
+      "[collect_g 02:45:18] gr3-040 (360/1120) hits=10 gate=0 sup=0 elapsed=8542s",
+      "[collect_g 02:54:34] gr3-050 (370/1120) hits=10 gate=0 sup=0 elapsed=9098s",
+      "[collect_g 02:58:16] wrote /tmp/bg6830/out-default/shard-1.jsonl n=187 stats={\"created\": 0, \"gate_required\": 0, \"supersede_calls\": 0, \"supersede_ok\": 0, \"forgotten\": 0, \"imported\": 468, \"background_after\": {\"snapshot_live\": 6830, \"work_live\": 6830, \"superseded_snapshot\": 0, \"superseded_work\": 0, \"superseded_changed\": 0, \"added_rows\": 0}, \"elapsed_s\": 9319.8}"
+     ]
+    },
+    {
+     "shard": 2,
+     "rc": 0,
+     "n": 187,
+     "stats": {
+      "created": 0,
+      "gate_required": 0,
+      "supersede_calls": 0,
+      "supersede_ok": 0,
+      "forgotten": 0,
+      "imported": 600,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9349.1
+     },
+     "tail": [
+      "[collect_g 02:48:08] gr4-070 (550/1120) hits=0 gate=0 sup=0 elapsed=8711s",
+      "[collect_g 02:57:31] gr4-080 (560/1120) hits=0 gate=0 sup=0 elapsed=9274s",
+      "[collect_g 02:58:46] wrote /tmp/bg6830/out-default/shard-2.jsonl n=187 stats={\"created\": 0, \"gate_required\": 0, \"supersede_calls\": 0, \"supersede_ok\": 0, \"forgotten\": 0, \"imported\": 600, \"background_after\": {\"snapshot_live\": 6830, \"work_live\": 6830, \"superseded_snapshot\": 0, \"superseded_work\": 0, \"superseded_changed\": 0, \"added_rows\": 0}, \"elapsed_s\": 9349.1}"
+     ]
+    },
+    {
+     "shard": 3,
+     "rc": 0,
+     "n": 187,
+     "stats": {
+      "created": 0,
+      "gate_required": 0,
+      "supersede_calls": 0,
+      "supersede_ok": 0,
+      "forgotten": 0,
+      "imported": 306,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9550.6
+     },
+     "tail": [
+      "[collect_g 02:44:31] gr5-090 (730/1120) hits=10 gate=0 sup=0 elapsed=8494s",
+      "[collect_g 02:54:30] gr5-100 (740/1120) hits=10 gate=0 sup=0 elapsed=9093s",
+      "[collect_g 03:02:07] wrote /tmp/bg6830/out-default/shard-3.jsonl n=187 stats={\"created\": 0, \"gate_required\": 0, \"supersede_calls\": 0, \"supersede_ok\": 0, \"forgotten\": 0, \"imported\": 306, \"background_after\": {\"snapshot_live\": 6830, \"work_live\": 6830, \"superseded_snapshot\": 0, \"superseded_work\": 0, \"superseded_changed\": 0, \"added_rows\": 0}, \"elapsed_s\": 9550.6}"
+     ]
+    },
+    {
+     "shard": 4,
+     "rc": 0,
+     "n": 187,
+     "stats": {
+      "created": 0,
+      "gate_required": 0,
+      "supersede_calls": 0,
+      "supersede_ok": 0,
+      "forgotten": 0,
+      "imported": 377,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9542.0
+     },
+     "tail": [
+      "[collect_g 02:48:13] gr6-120 (920/1120) hits=10 gate=0 sup=0 elapsed=8717s",
+      "[collect_g 02:57:37] gr6-c10 (930/1120) hits=10 gate=0 sup=0 elapsed=9280s",
+      "[collect_g 03:01:58] wrote /tmp/bg6830/out-default/shard-4.jsonl n=187 stats={\"created\": 0, \"gate_required\": 0, \"supersede_calls\": 0, \"supersede_ok\": 0, \"forgotten\": 0, \"imported\": 377, \"background_after\": {\"snapshot_live\": 6830, \"work_live\": 6830, \"superseded_snapshot\": 0, \"superseded_work\": 0, \"superseded_changed\": 0, \"added_rows\": 0}, \"elapsed_s\": 9542.0}"
+     ]
+    },
+    {
+     "shard": 5,
+     "rc": 0,
+     "n": 185,
+     "stats": {
+      "created": 0,
+      "gate_required": 0,
+      "supersede_calls": 0,
+      "supersede_ok": 0,
+      "forgotten": 0,
+      "imported": 32275,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9959.1
+     },
+     "tail": [
+      "[collect_g 03:00:44] gr7-c30 (1110/1120) hits=10 gate=0 sup=0 elapsed=9468s",
+      "[collect_g 03:08:52] gr7-c40 (1120/1120) hits=10 gate=0 sup=0 elapsed=9956s",
+      "[collect_g 03:08:56] wrote /tmp/bg6830/out-default/shard-5.jsonl n=185 stats={\"created\": 0, \"gate_required\": 0, \"supersede_calls\": 0, \"supersede_ok\": 0, \"forgotten\": 0, \"imported\": 32275, \"background_after\": {\"snapshot_live\": 6830, \"work_live\": 6830, \"superseded_snapshot\": 0, \"superseded_work\": 0, \"superseded_changed\": 0, \"added_rows\": 0}, \"elapsed_s\": 9959.1}"
+     ]
+    }
+   ],
+   "n_predictions_final": 1120
+  },
+  "compliant": {
+   "arm": "compliant",
+   "background": 6830,
+   "background_kind": "synthetic_disjoint_6830",
+   "retriever": "bm25",
+   "write_mode": "compliant",
+   "restore": "per_question",
+   "dataset": "governance/dataset/gr_evalset.jsonl",
+   "tree": "governance/data/gr_tree.json",
+   "snapshot_db": "/tmp/bg6830/snapshot/rsrs.db (temp, removed after run)",
+   "shards_phase1": 8,
+   "shards_phase2": 16,
+   "n_qids": 1120,
+   "output_predictions": "governance/results/gr-http-compliant-bg6830-predictions.jsonl",
+   "wall_s_phase1": 13185.4,
+   "wall_s_phase2": 9272.1,
+   "totals": {
+    "created": 34400,
+    "gate_required": 34300,
+    "supersede_calls": 34300,
+    "supersede_ok": 34300,
+    "forgotten": 0,
+    "imported": 0,
+    "n_predictions_from_shards": 1120
+   },
+   "background_after": {
+    "snapshot_live": 6830,
+    "work_live": 6830,
+    "superseded_snapshot": 0,
+    "superseded_work": 0,
+    "superseded_changed": 0,
+    "added_rows": 0
+   },
+   "missing": [],
+   "phase_note": "phase1=8 片（04:40 停 shard6/7：G7 单片串行 ETA 22–33h），完成 840 题；phase2a=G7 160 题分 16 片（15210–15225，其中原 shard0–3 因与 G6 尾段补跑共用 /tmp/bg6830/shard-g7-0..3 工作目录被互相还原、HTTP 404 崩溃，改由4 片 shard-g7r 15226–15229 重跑 40 题）；phase2b=G6 尾段 120 题 4 片（15234–15237）。三来源合并成 1120 行由 postprocess 完成。",
+   "shard_stats": [
+    {
+     "log": "/tmp/bg6830/shard-compliant-0/shard.log",
+     "n": 140,
+     "stats": {
+      "created": 280,
+      "gate_required": 280,
+      "supersede_calls": 280,
+      "supersede_ok": 280,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 10379.6
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-compliant-1/shard.log",
+     "n": 140,
+     "stats": {
+      "created": 280,
+      "gate_required": 280,
+      "supersede_calls": 280,
+      "supersede_ok": 280,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 10387.5
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-compliant-2/shard.log",
+     "n": 140,
+     "stats": {
+      "created": 420,
+      "gate_required": 420,
+      "supersede_calls": 420,
+      "supersede_ok": 420,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 10686.6
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-compliant-3/shard.log",
+     "n": 140,
+     "stats": {
+      "created": 460,
+      "gate_required": 460,
+      "supersede_calls": 460,
+      "supersede_ok": 460,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 10733.0
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-compliant-4/shard.log",
+     "n": 140,
+     "stats": {
+      "created": 260,
+      "gate_required": 260,
+      "supersede_calls": 260,
+      "supersede_ok": 260,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 10317.3
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-compliant-5/shard.log",
+     "n": 140,
+     "stats": {
+      "created": 220,
+      "gate_required": 220,
+      "supersede_calls": 220,
+      "supersede_ok": 220,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 10282.5
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-4/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2003,
+      "supersede_calls": 2003,
+      "supersede_ok": 2003,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9244.6
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-5/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2002,
+      "supersede_calls": 2002,
+      "supersede_ok": 2002,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9262.7
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-6/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2002,
+      "supersede_calls": 2002,
+      "supersede_ok": 2002,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9256.9
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-7/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2004,
+      "supersede_calls": 2004,
+      "supersede_ok": 2004,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9238.7
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-8/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2004,
+      "supersede_calls": 2004,
+      "supersede_ok": 2004,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9252.2
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-9/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2004,
+      "supersede_calls": 2004,
+      "supersede_ok": 2004,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9250.1
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-10/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2002,
+      "supersede_calls": 2002,
+      "supersede_ok": 2002,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9262.4
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-11/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2003,
+      "supersede_calls": 2003,
+      "supersede_ok": 2003,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9265.8
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-12/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2020,
+      "gate_required": 2016,
+      "supersede_calls": 2016,
+      "supersede_ok": 2016,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9268.0
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-13/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2020,
+      "gate_required": 2018,
+      "supersede_calls": 2018,
+      "supersede_ok": 2018,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9271.2
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-14/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2020,
+      "gate_required": 2016,
+      "supersede_calls": 2016,
+      "supersede_ok": 2016,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9264.2
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-15/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2020,
+      "gate_required": 2014,
+      "supersede_calls": 2014,
+      "supersede_ok": 2014,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 9263.4
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7r-0/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2003,
+      "supersede_calls": 2003,
+      "supersede_ok": 2003,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 4853.3
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7r-1/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2004,
+      "supersede_calls": 2004,
+      "supersede_ok": 2004,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 4856.5
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7r-2/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2002,
+      "supersede_calls": 2002,
+      "supersede_ok": 2002,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 4848.2
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7r-3/shard.log",
+     "n": 10,
+     "stats": {
+      "created": 2010,
+      "gate_required": 2003,
+      "supersede_calls": 2003,
+      "supersede_ok": 2003,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 4853.8
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-0/shard.log",
+     "n": 30,
+     "stats": {
+      "created": 60,
+      "gate_required": 60,
+      "supersede_calls": 60,
+      "supersede_ok": 60,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 1781.3
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-1/shard.log",
+     "n": 30,
+     "stats": {
+      "created": 60,
+      "gate_required": 60,
+      "supersede_calls": 60,
+      "supersede_ok": 60,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 1780.2
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-2/shard.log",
+     "n": 30,
+     "stats": {
+      "created": 70,
+      "gate_required": 70,
+      "supersede_calls": 70,
+      "supersede_ok": 70,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 1814.8
+     }
+    },
+    {
+     "log": "/tmp/bg6830/shard-g7-3/shard.log",
+     "n": 30,
+     "stats": {
+      "created": 90,
+      "gate_required": 90,
+      "supersede_calls": 90,
+      "supersede_ok": 90,
+      "forgotten": 0,
+      "imported": 0,
+      "background_after": {
+       "snapshot_live": 6830,
+       "work_live": 6830,
+       "superseded_snapshot": 0,
+       "superseded_work": 0,
+       "superseded_changed": 0,
+       "added_rows": 0
+      },
+      "elapsed_s": 1901.7
+     }
+    }
+   ],
+   "shards_accounted": 26,
+   "background_after_all_equal": true,
+   "wall_s_g7": 9272.1,
+   "wall_s_g6t": 1902.4,
+   "n_predictions_final": 1120,
+   "merge_sources": [
+    "out-compliant/shard-0..5 (phase1, 840 qids)",
+    "out-g7/shard-0..15 (phase2, 160 G7 qids)",
+    "out-g6t/shard-0..3 (phase2, 120 G6-tail qids)"
+   ]
+  }
+ }
+}

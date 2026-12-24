@@ -64,7 +64,22 @@ OUT_STATS = os.path.join(RESULTS, "gr-subset96-graphiti-run-stats.json")
 
 FALKOR_HOST = "127.0.0.1"
 FALKOR_PORT = 16379
-EMBED_BASE = "http://127.0.0.1:15196/v1"
+# --backend neo4j：图后端换 Neo4j（自带 Lucene 全文索引，中文按字切词），
+# 用于验证 FalkorDB 整句成单 token 是否为 episodes 口径恒 0 的根因。
+# 由 main() 写入、经 init_worker 传给 spawn 子进程（子进程重新 import 本模块）。
+BACKEND = "falkordb"
+NEO4J_URI = os.environ.get("GRAPHITI_NEO4J_URI", "bolt://127.0.0.1:17687")
+NEO4J_USER = os.environ.get("GRAPHITI_NEO4J_USER", "neo4j")
+
+
+def neo4j_pass() -> str:
+    """Neo4j 口令必填：只从 env 取，源码不再内置默认口令（明文口令曾落仓库）。"""
+    p = os.environ.get("GRAPHITI_NEO4J_PASS", "")
+    if not p:
+        raise RuntimeError("GRAPHITI_NEO4J_PASS 未设置：--backend neo4j 需显式提供口令")
+    return p
+EMBED_BASE = os.environ.get("GRAPHITI_EMBED_BASE",
+                            "http://127.0.0.1:15196/v1")
 EMBED_MODEL = "granite-311m-r2"
 EMBED_DIM = 768
 LLM_BASE = "http://127.0.0.1:3425/v1"
@@ -92,7 +107,6 @@ async def build_graphiti():
 
     from graphiti_core import Graphiti
     from graphiti_core.cross_encoder.client import CrossEncoderClient
-    from graphiti_core.driver.falkordb_driver import FalkorDriver
     from graphiti_core.embedder.openai import OpenAIEmbedder, OpenAIEmbedderConfig
     from graphiti_core.llm_client import (
         LLMConfig, LLMRuntime, LLMTransport, OpenAIClient,
@@ -114,7 +128,12 @@ async def build_graphiti():
         timeout=httpx.Timeout(600.0, connect=10.0),
         event_hooks={"request": [_count]},
     )
-    driver = FalkorDriver(host=FALKOR_HOST, port=FALKOR_PORT)
+    if BACKEND == "neo4j":
+        from graphiti_core.driver.neo4j_driver import Neo4jDriver
+        driver = Neo4jDriver(uri=NEO4J_URI, user=NEO4J_USER, password=neo4j_pass())
+    else:
+        from graphiti_core.driver.falkordb_driver import FalkorDriver
+        driver = FalkorDriver(host=FALKOR_HOST, port=FALKOR_PORT)
     embedder = OpenAIEmbedder(config=OpenAIEmbedderConfig(
         embedding_dim=EMBED_DIM, embedding_model=EMBED_MODEL,
         api_key="dummy", base_url=EMBED_BASE))
@@ -129,7 +148,8 @@ async def build_graphiti():
     # FalkorDriver.__init__ 在有运行中事件循环时会异步建索引；不等它完成就写入会与
     # 该任务抢同一条连接（实测 ConnectionError: Connection closed by server）。
     # 先 await 掉；失败则用公开 API 重试（索引创建幂等，多 worker 并发建索引偶发
-    # ConnectionError，实测各图最终 9/9 索引齐全）。
+    # ConnectionError，实测各图最终 9/9 索引齐全）。Neo4jDriver 同样在 __init__
+    # 里调度 _init_task，故两种后端共用此等待逻辑。
     init_task = getattr(driver, "_init_task", None)
     if init_task is not None:
         try:
@@ -193,13 +213,28 @@ async def process_one(qid: str, row: dict, by_id: dict) -> dict:
 
         # 图内计数（诊断用）
         try:
-            import falkordb as _fb
-            _db = _fb.FalkorDB(host=FALKOR_HOST, port=FALKOR_PORT)
-            _gr = _db.select_graph(gid)
-            stats["n_edges_in_graph"] = len(
-                _gr.query("MATCH ()-[e:RELATES_TO]->() RETURN e.uuid").result_set)
-            stats["n_entities_in_graph"] = len(
-                _gr.query("MATCH (n:Entity) RETURN n.uuid").result_set)
+            if BACKEND == "neo4j":
+                from neo4j import AsyncGraphDatabase
+                _nd = AsyncGraphDatabase.driver(
+                    NEO4J_URI, auth=(NEO4J_USER, neo4j_pass()))
+                async with _nd.session() as _s:
+                    _r = await _s.run(
+                        "MATCH (a)-[e:RELATES_TO]->(b) "
+                        "WHERE a.group_id = $g RETURN count(e) AS c", g=gid)
+                    stats["n_edges_in_graph"] = (await _r.single())["c"]
+                    _r = await _s.run(
+                        "MATCH (n:Entity) WHERE n.group_id = $g "
+                        "RETURN count(n) AS c", g=gid)
+                    stats["n_entities_in_graph"] = (await _r.single())["c"]
+                await _nd.close()
+            else:
+                import falkordb as _fb
+                _db = _fb.FalkorDB(host=FALKOR_HOST, port=FALKOR_PORT)
+                _gr = _db.select_graph(gid)
+                stats["n_edges_in_graph"] = len(
+                    _gr.query("MATCH ()-[e:RELATES_TO]->() RETURN e.uuid").result_set)
+                stats["n_entities_in_graph"] = len(
+                    _gr.query("MATCH (n:Entity) RETURN n.uuid").result_set)
         except Exception:  # noqa: BLE001
             pass
 
@@ -231,7 +266,9 @@ async def process_one(qid: str, row: dict, by_id: dict) -> dict:
     return stats
 
 
-def init_worker(dataset_path: str, tree_path: str) -> None:
+def init_worker(dataset_path: str, tree_path: str, backend: str = "falkordb") -> None:
+    global BACKEND
+    BACKEND = backend
     import g_gold as gg
     tree = gg.load_tree(tree_path)
     with open(dataset_path, encoding="utf-8") as f:
@@ -246,7 +283,8 @@ def process_one_sync(qid: str) -> dict:
     return asyncio.run(process_one(qid, W["rows"][qid], W["by_id"]))
 
 
-def run(qids, workers, dataset_path, tree_path, ckpt_path) -> list:
+def run(qids, workers, dataset_path, tree_path, ckpt_path,
+        backend="falkordb") -> list:
     done = {}
     if os.path.isfile(ckpt_path):
         for line in open(ckpt_path, encoding="utf-8"):
@@ -263,7 +301,7 @@ def run(qids, workers, dataset_path, tree_path, ckpt_path) -> list:
         ctx = get_context("spawn")
         with ProcessPoolExecutor(max_workers=workers, mp_context=ctx,
                                  initializer=init_worker,
-                                 initargs=(dataset_path, tree_path)) as ex, \
+                                 initargs=(dataset_path, tree_path, backend)) as ex, \
                 open(ckpt_path, "a", encoding="utf-8") as fck:
             futs = {ex.submit(process_one_sync, q): q for q in todo}
             for i, fut in enumerate(as_completed(futs), 1):
@@ -292,11 +330,31 @@ def main(argv=None) -> int:
     ap.add_argument("--tree", default=TREE)
     ap.add_argument("--qids", default="", help="逗号分隔（原 qid）；缺省=全部")
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--run-root", default="/tmp/gr-subset96-graphiti")
-    ap.add_argument("--out", default=OUT_PRED)
-    ap.add_argument("--out-episodes", default=OUT_PRED_EP)
-    ap.add_argument("--stats", default=OUT_STATS)
+    ap.add_argument("--backend", choices=("falkordb", "neo4j"),
+                    default="falkordb", help="图后端（默认 falkordb=原臂）")
+    ap.add_argument("--run-root", default=None)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--out-episodes", default=None)
+    ap.add_argument("--stats", default=None)
     args = ap.parse_args(argv)
+
+    global BACKEND
+    BACKEND = args.backend
+    if BACKEND == "neo4j":
+        neo4j_pass()  # 口令缺失在起跑前报错，不带默认口令跑批
+    if args.run_root is None:
+        args.run_root = ("/tmp/gr-subset96-graphiti" if BACKEND == "falkordb"
+                         else "/tmp/gr-subset96-graphiti-neo4j")
+    if args.out is None:
+        args.out = (OUT_PRED if BACKEND == "falkordb"
+                    else os.path.join(RESULTS,
+                                      "gr-subset96-graphiti-neo4j-predictions.jsonl"))
+    if args.out_episodes is None:
+        args.out_episodes = (OUT_PRED_EP if BACKEND == "falkordb" else os.path.join(
+            RESULTS, "gr-subset96-graphiti-neo4j-episodes-predictions.jsonl"))
+    if args.stats is None:
+        args.stats = (OUT_STATS if BACKEND == "falkordb" else os.path.join(
+            RESULTS, "gr-subset96-graphiti-neo4j-run-stats.json"))
 
     rows_list = [json.loads(x) for x in open(args.dataset, encoding="utf-8")
                  if x.strip()]
@@ -312,7 +370,8 @@ def main(argv=None) -> int:
     ckpt = os.path.join(args.run_root, "checkpoint.jsonl")
     t0 = time.time()
     log(f"start n={len(qids)} workers={args.workers} out={args.out}")
-    results = run(qids, args.workers, args.dataset, args.tree, ckpt)
+    results = run(qids, args.workers, args.dataset, args.tree, ckpt,
+                  backend=BACKEND)
     wall = round(time.time() - t0, 1)
 
     by_qid = {r["qid"]: r for r in results}
@@ -352,8 +411,12 @@ def main(argv=None) -> int:
     stats = {
         "schema": "agimem-gr-subset96-graphiti-run-stats/1",
         "arm": "graphiti-native-edges-main+episodes-variant",
-        "system": ("graphiti-core 1.0.1 + falkordb 1.8.2；FalkorDB 容器 "
-                   "gr-graphiti-falkor @127.0.0.1:16379（group_id=图名，按题隔离）"),
+        "system": (
+            "graphiti-core 1.0.1 + neo4j 驱动；Neo4j 容器 gr-graphiti-neo4j "
+            f"@{NEO4J_URI}（bolt，按题 group_id 隔离；Lucene 全文索引默认分析器）"
+            if BACKEND == "neo4j" else
+            "graphiti-core 1.0.1 + falkordb 1.8.2；FalkorDB 容器 "
+            "gr-graphiti-falkor @127.0.0.1:16379（group_id=图名，按题隔离）"),
         "llm": f"{LLM_MODEL} @ {LLM_BASE}（OpenAI Responses API /v1/responses）",
         "embedding": f"{EMBED_MODEL} {EMBED_DIM}d @ {EMBED_BASE}（→15180）",
         "topk": TOPK,
@@ -374,8 +437,11 @@ def main(argv=None) -> int:
         "deviations": [
             "默认实体抽取提示词极保守（禁抽象概念/泛指名词，要求唯一可指认），"
             "中文短文本常只出 1 个实体；边抽取要求两个不同实体 → 无实体对即 0 条 RELATES_TO",
-            "FalkorDB 全文按空白/ASCII 标点切词，中文长串整串成一 token；"
-            "graphiti 将整句题面当单词查 → episodes scope 常 0 命中",
+            ("FalkorDB 全文按空白/ASCII 标点切词，中文长串整串成一 token；"
+             "graphiti 将整句题面当单词查 → episodes scope 常 0 命中"
+             if BACKEND == "falkordb" else
+             "Neo4j 后端：全文索引为 Neo4j/Lucene 默认分析器（无 CJK 专用分析器定制），"
+             "用于对照 FalkorDB 整句成单 token 的根因假设；分析器配置未改"),
             "group_id 去连字符（gr1-001→gr1001）：带连字符的 group_id 在全文检索中被切成"
             "多 token，group 过滤恒不命中（实测 0 结果）",
             "sim_min_score=0.6、reranker=rrf、temperature=1 均为 Graphiti 默认未改",
