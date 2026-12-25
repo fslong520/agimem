@@ -1,0 +1,254 @@
+{
+  "abstain_gate": "off",
+  "actions_executed": {
+    "attach": 0,
+    "none": 1128,
+    "supersede": 992,
+    "unverified": 80
+  },
+  "actions_judged": {
+    "attach": 0,
+    "none": 1128,
+    "supersede": 992,
+    "unverified": 80
+  },
+  "arm": "robust-flash-promptB",
+  "baseline": {
+    "diff_vs_baseline": {
+      "G1": {
+        "arm_companion": [
+          20,
+          20
+        ],
+        "arm_main": [
+          119,
+          120
+        ],
+        "baseline_companion": [
+          20,
+          20
+        ],
+        "baseline_main": [
+          120,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": -1
+      },
+      "G2": {
+        "arm_companion": [
+          40,
+          40
+        ],
+        "arm_main": [
+          119,
+          120
+        ],
+        "baseline_companion": [
+          40,
+          40
+        ],
+        "baseline_main": [
+          119,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": 0
+      },
+      "G3": {
+        "arm_companion": [
+          20,
+          20
+        ],
+        "arm_main": [
+          120,
+          120
+        ],
+        "baseline_companion": [
+          20,
+          20
+        ],
+        "baseline_main": [
+          120,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": 0
+      },
+      "G4": {
+        "arm_companion": [
+          18,
+          20
+        ],
+        "arm_main": [
+          60,
+          60
+        ],
+        "baseline_companion": [
+          20,
+          20
+        ],
+        "baseline_main": [
+          59,
+          60
+        ],
+        "delta_companion_k": -2,
+        "delta_main_k": 1
+      },
+      "G5": {
+        "arm_companion": [
+          40,
+          40
+        ],
+        "arm_main": [
+          120,
+          120
+        ],
+        "baseline_companion": [
+          40,
+          40
+        ],
+        "baseline_main": [
+          120,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": 0
+      },
+      "G6": {
+        "arm_companion": [
+          38,
+          40
+        ],
+        "arm_main": [
+          115,
+          120
+        ],
+        "baseline_companion": [
+          38,
+          40
+        ],
+        "baseline_main": [
+          116,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": -1
+      }
+    },
+    "label": "统一 L1 960 子集：mimo-flash×promptA，binary 99385c6e（governance/results/unified-l1-predictions.jsonl 判分 n=960/missing=0/extra=0）",
+    "llm_model": null,
+    "per_type_G1_G6": {
+      "G1": {
+        "companion_k": 20,
+        "companion_n": 20,
+        "main_k": 120,
+        "main_n": 120
+      },
+      "G2": {
+        "companion_k": 40,
+        "companion_n": 40,
+        "main_k": 119,
+        "main_n": 120
+      },
+      "G3": {
+        "companion_k": 20,
+        "companion_n": 20,
+        "main_k": 120,
+        "main_n": 120
+      },
+      "G4": {
+        "companion_k": 20,
+        "companion_n": 20,
+        "main_k": 59,
+        "main_n": 60
+      },
+      "G5": {
+        "companion_k": 40,
+        "companion_n": 40,
+        "main_k": 120,
+        "main_n": 120
+      },
+      "G6": {
+        "companion_k": 38,
+        "companion_n": 40,
+        "main_k": 116,
+        "main_n": 120
+      }
+    },
+    "prompt_sha256": null,
+    "source": "governance/results/robust-baseline-flashA-960-score.json"
+  },
+  "dataset": "governance/dataset/gr_subset960_noG7_evalset.jsonl",
+  "deviations": [
+    "模型未切换（xiaomi/mimo-v2.6-flash 全程 200、0 invalid）；本臂曾与 pro 两臂并跑，pro 臂 401 作废后独跑至完",
+    "首辅裁断弃用 binary 332e959a（bak-20261223-165947）：该版 G5 failclosed 丢 stale 标志、G6 include_superseded 排序新压旧；4 题探针（gr5-061/gr5-062/gr6-001/gr6-002）同题换 99385c6e 即恢复，332e959a 三臂产物已整批删除重跑",
+    "统一 binary rsrs3-runtime.bak-20261225-150645 sha256=99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8；起前 4 题冒烟（gr5-061/gr6-001/gr1-001/gr4-001）invalid=0、stale 标在、旧版置顶",
+    "基线=统一 L1 960 子集同 binary 判分（robust-baseline-flashA-960-score.json），逐型差为同 binary 下的模型/提示词差"
+  ],
+  "done": 960,
+  "excerpt_sha256": "1b78e6a687f023fbd119b1f6892bd1b3519bd25214bc922afb64f9948f3b4fca",
+  "extra": [],
+  "failed": 0,
+  "failures": [],
+  "invalid": 0,
+  "llm_calls": 3160,
+  "llm_effort": "none",
+  "llm_model": "xiaomi/mimo-v2.6-flash",
+  "llm_ms_avg": 12116.0,
+  "missing": [],
+  "missing_predictions": [],
+  "n_rows": 960,
+  "per_type": {
+    "G1": {
+      "companion_k": 20,
+      "companion_n": 20,
+      "main_k": 119,
+      "main_n": 120
+    },
+    "G2": {
+      "companion_k": 40,
+      "companion_n": 40,
+      "main_k": 119,
+      "main_n": 120
+    },
+    "G3": {
+      "companion_k": 20,
+      "companion_n": 20,
+      "main_k": 120,
+      "main_n": 120
+    },
+    "G4": {
+      "companion_k": 18,
+      "companion_n": 20,
+      "main_k": 60,
+      "main_n": 60
+    },
+    "G5": {
+      "companion_k": 40,
+      "companion_n": 40,
+      "main_k": 120,
+      "main_n": 120
+    },
+    "G6": {
+      "companion_k": 38,
+      "companion_n": 40,
+      "main_k": 115,
+      "main_n": 120
+    },
+    "G7": {
+      "companion_k": null,
+      "companion_n": null,
+      "main_k": null,
+      "main_n": null
+    }
+  },
+  "prompt_chars": 1268,
+  "prompt_sha256": "8ce42f488d8010b741a5a15d8c6f5a8d46fbd871a785f83dbf596b898ab0f2f1",
+  "prompt_src": "<HOME>/Documents/agimem/governance/prompts/agents_prompt_b.md",
+  "retriever": "bm25",
+  "runtime_bin": "<HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261225-150645",
+  "runtime_sha256": "99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8",
+  "tree": "governance/data/gr_tree.json",
+  "wall_s": 6686.5
+}

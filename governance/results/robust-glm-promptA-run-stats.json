@@ -1,0 +1,254 @@
+{
+  "abstain_gate": "off",
+  "actions_executed": {
+    "attach": 155,
+    "none": 949,
+    "supersede": 1016,
+    "unverified": 80
+  },
+  "actions_judged": {
+    "attach": 155,
+    "none": 949,
+    "supersede": 1016,
+    "unverified": 80
+  },
+  "arm": "robust-glm-promptA",
+  "baseline": {
+    "diff_vs_baseline": {
+      "G1": {
+        "arm_companion": [
+          20,
+          20
+        ],
+        "arm_main": [
+          120,
+          120
+        ],
+        "baseline_companion": [
+          20,
+          20
+        ],
+        "baseline_main": [
+          120,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": 0
+      },
+      "G2": {
+        "arm_companion": [
+          40,
+          40
+        ],
+        "arm_main": [
+          119,
+          120
+        ],
+        "baseline_companion": [
+          40,
+          40
+        ],
+        "baseline_main": [
+          119,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": 0
+      },
+      "G3": {
+        "arm_companion": [
+          17,
+          20
+        ],
+        "arm_main": [
+          120,
+          120
+        ],
+        "baseline_companion": [
+          20,
+          20
+        ],
+        "baseline_main": [
+          120,
+          120
+        ],
+        "delta_companion_k": -3,
+        "delta_main_k": 0
+      },
+      "G4": {
+        "arm_companion": [
+          20,
+          20
+        ],
+        "arm_main": [
+          58,
+          60
+        ],
+        "baseline_companion": [
+          20,
+          20
+        ],
+        "baseline_main": [
+          59,
+          60
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": -1
+      },
+      "G5": {
+        "arm_companion": [
+          40,
+          40
+        ],
+        "arm_main": [
+          120,
+          120
+        ],
+        "baseline_companion": [
+          40,
+          40
+        ],
+        "baseline_main": [
+          120,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": 0
+      },
+      "G6": {
+        "arm_companion": [
+          38,
+          40
+        ],
+        "arm_main": [
+          115,
+          120
+        ],
+        "baseline_companion": [
+          38,
+          40
+        ],
+        "baseline_main": [
+          116,
+          120
+        ],
+        "delta_companion_k": 0,
+        "delta_main_k": -1
+      }
+    },
+    "label": "统一 L1 960 子集：mimo-flash×promptA，binary 99385c6e（governance/results/unified-l1-predictions.jsonl 判分 n=960/missing=0/extra=0）",
+    "llm_model": null,
+    "per_type_G1_G6": {
+      "G1": {
+        "companion_k": 20,
+        "companion_n": 20,
+        "main_k": 120,
+        "main_n": 120
+      },
+      "G2": {
+        "companion_k": 40,
+        "companion_n": 40,
+        "main_k": 119,
+        "main_n": 120
+      },
+      "G3": {
+        "companion_k": 20,
+        "companion_n": 20,
+        "main_k": 120,
+        "main_n": 120
+      },
+      "G4": {
+        "companion_k": 20,
+        "companion_n": 20,
+        "main_k": 59,
+        "main_n": 60
+      },
+      "G5": {
+        "companion_k": 40,
+        "companion_n": 40,
+        "main_k": 120,
+        "main_n": 120
+      },
+      "G6": {
+        "companion_k": 38,
+        "companion_n": 40,
+        "main_k": 116,
+        "main_n": 120
+      }
+    },
+    "prompt_sha256": null,
+    "source": "governance/results/robust-baseline-flashA-960-score.json"
+  },
+  "dataset": "governance/dataset/gr_subset960_noG7_evalset.jsonl",
+  "deviations": [
+    "第二模型原定 workbuddy/mimo-v2.6-pro→auto/glm-5.3-flash：17:06:32 起 WorkBuddy 账号 refresh token 被吊销，pro/glm/auto/deepseek-v4.1-flash 均 HTTP 401（held signed out），按首辅令依次探后备，auto/minimax-m3.1-flash 首个 200 即用；臂名沿用 robust-glm-*、实际 llm_model 见字段；401 期 pro 两臂 3160 调用中 2058 invalid_llm 已整批作废删除",
+    "首辅裁断弃用 binary 332e959a（bak-20261223-165947）：该版 G5 failclosed 丢 stale 标志、G6 include_superseded 排序新压旧；4 题探针（gr5-061/gr5-062/gr6-001/gr6-002）同题换 99385c6e 即恢复，332e959a 三臂产物已整批删除重跑",
+    "统一 binary rsrs3-runtime.bak-20261225-150645 sha256=99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8；起前 4 题冒烟（gr5-061/gr6-001/gr1-001/gr4-001）invalid=0、stale 标在、旧版置顶",
+    "基线=统一 L1 960 子集同 binary 判分（robust-baseline-flashA-960-score.json），逐型差为同 binary 下的模型/提示词差"
+  ],
+  "done": 960,
+  "excerpt_sha256": "97a744501b0004b76d47b1d5961dfeff6faed41bf508f4c2d8ab82377d6e45da",
+  "extra": [],
+  "failed": 0,
+  "failures": [],
+  "invalid": 0,
+  "llm_calls": 3160,
+  "llm_effort": "none",
+  "llm_model": "auto/minimax-m3.1-flash",
+  "llm_ms_avg": 2328.2,
+  "missing": [],
+  "missing_predictions": [],
+  "n_rows": 960,
+  "per_type": {
+    "G1": {
+      "companion_k": 20,
+      "companion_n": 20,
+      "main_k": 120,
+      "main_n": 120
+    },
+    "G2": {
+      "companion_k": 40,
+      "companion_n": 40,
+      "main_k": 119,
+      "main_n": 120
+    },
+    "G3": {
+      "companion_k": 17,
+      "companion_n": 20,
+      "main_k": 120,
+      "main_n": 120
+    },
+    "G4": {
+      "companion_k": 20,
+      "companion_n": 20,
+      "main_k": 58,
+      "main_n": 60
+    },
+    "G5": {
+      "companion_k": 40,
+      "companion_n": 40,
+      "main_k": 120,
+      "main_n": 120
+    },
+    "G6": {
+      "companion_k": 38,
+      "companion_n": 40,
+      "main_k": 115,
+      "main_n": 120
+    },
+    "G7": {
+      "companion_k": null,
+      "companion_n": null,
+      "main_k": null,
+      "main_n": null
+    }
+  },
+  "prompt_chars": 1222,
+  "prompt_sha256": "4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a",
+  "prompt_src": "<HOME>/Documents/respire/respire3.0/docs/AGENTS.md",
+  "retriever": "bm25",
+  "runtime_bin": "<HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261225-150645",
+  "runtime_sha256": "99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8",
+  "tree": "governance/data/gr_tree.json",
+  "wall_s": 1246.8
+}

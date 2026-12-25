@@ -1,0 +1,215 @@
+{
+ "arm": "unified-ablate-suponly",
+ "dataset": "governance/dataset/gr_subset960_noG7_evalset.jsonl",
+ "tree": "governance/data/gr_tree.json",
+ "runtime_bin": "<HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261225-150645",
+ "runtime_sha256": "99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8",
+ "runtime_sha256_expected": "99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8",
+ "runtime_sha256_ok": true,
+ "prompt_sha256": "4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a",
+ "prompt_sha256_expected": "4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a",
+ "prompt_sha256_ok": true,
+ "excerpt_sha256": "97a744501b0004b76d47b1d5961dfeff6faed41bf508f4c2d8ab82377d6e45da",
+ "llm_model": "xiaomi/mimo-v2.6-flash",
+ "llm_effort": "none",
+ "retriever": "bm25",
+ "abstain_gate": "off",
+ "allow_actions": [
+  "supersede"
+ ],
+ "workers": 8,
+ "port_range": "15500-15519",
+ "wall_s": 5615.2,
+ "wall_s_source": "SUMMARY 行 [collect_g 18:39:26",
+ "n_rows": 960,
+ "n_rows_expected": 960,
+ "duplicate_qids": 0,
+ "failed": 0,
+ "error_qids": [],
+ "llm_calls": 3160,
+ "llm_ms_total": 41686235.6,
+ "llm_ms_avg": 13191.8,
+ "writes": 2200,
+ "actions_judged": {
+  "none": 1118,
+  "supersede": 1002,
+  "unverified": 80
+ },
+ "actions_executed": {
+  "supersede": 1002
+ },
+ "score_n_rows": 960,
+ "missing": [],
+ "extra": [],
+ "per_type": {
+  "G1": {
+   "main_k": 119,
+   "main_n": 120,
+   "companion_k": 20,
+   "companion_n": 20,
+   "main_B_k": 119,
+   "companion_B_k": 20
+  },
+  "G2": {
+   "main_k": 119,
+   "main_n": 120,
+   "companion_k": 39,
+   "companion_n": 40,
+   "main_B_k": 119,
+   "companion_B_k": 39
+  },
+  "G3": {
+   "main_k": 120,
+   "main_n": 120,
+   "companion_k": 20,
+   "companion_n": 20,
+   "main_B_k": 120,
+   "companion_B_k": 20
+  },
+  "G4": {
+   "main_k": 59,
+   "main_n": 60,
+   "companion_k": 20,
+   "companion_n": 20,
+   "main_B_k": 59,
+   "companion_B_k": 20
+  },
+  "G5": {
+   "main_k": 60,
+   "main_n": 120,
+   "companion_k": 40,
+   "companion_n": 40,
+   "main_B_k": 60,
+   "companion_B_k": 40
+  },
+  "G6": {
+   "main_k": 116,
+   "main_n": 120,
+   "companion_k": 38,
+   "companion_n": 40,
+   "main_B_k": 116,
+   "companion_B_k": 38
+  },
+  "G7": null
+ },
+ "diff_vs_old": {
+  "old_file": "gr-ablate-suponly-score.json",
+  "by_type": {
+   "G1": {
+    "main": [
+     119,
+     120,
+     119,
+     120,
+     0
+    ],
+    "companion": [
+     20,
+     20,
+     20,
+     20,
+     0
+    ]
+   },
+   "G2": {
+    "main": [
+     119,
+     120,
+     119,
+     120,
+     0
+    ],
+    "companion": [
+     39,
+     40,
+     40,
+     40,
+     -1
+    ]
+   },
+   "G3": {
+    "main": [
+     120,
+     120,
+     120,
+     120,
+     0
+    ],
+    "companion": [
+     20,
+     20,
+     20,
+     20,
+     0
+    ]
+   },
+   "G4": {
+    "main": [
+     59,
+     60,
+     59,
+     60,
+     0
+    ],
+    "companion": [
+     20,
+     20,
+     18,
+     20,
+     2
+    ]
+   },
+   "G5": {
+    "main": [
+     60,
+     120,
+     60,
+     120,
+     0
+    ],
+    "companion": [
+     40,
+     40,
+     40,
+     40,
+     0
+    ]
+   },
+   "G6": {
+    "main": [
+     116,
+     120,
+     115,
+     120,
+     1
+    ],
+    "companion": [
+     38,
+     40,
+     38,
+     40,
+     0
+    ]
+   }
+  }
+ },
+ "deviations": [
+  "统一 binary 99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8（~/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261225-150645，亲跑 sha256sum 核）；332e959a（bak-20261223-165947）曾试跑，实测 G5 60/120、G6 2/120 掉分，首辅裁断弃用，其 unified-* 产物已删（局部留证 /tmp/agimem-unified/discarded-332e959a/）",
+  "prompt A（AGENTS.md 治理段，sha256 4bdb86d857062a0cceed5161659fe83164a6cde944fe03d7937e60d70d1bdf7a，excerpt 97a744501b0004b76d47b1d5961dfeff6faed41bf508f4c2d8ab82377d6e45da）、llm_model xiaomi/mimo-v2.6-flash、retriever bm25、abstain-gate off、空库、--yes-isolated、端口 15500–15519 独占、--resume、每题 worker.reset() 逐题清库",
+  "判分：python3 governance/score_g.py --dataset governance/dataset/gr_subset960_noG7_evalset.jsonl --tree governance/data/gr_tree.json --predictions … --json --out …",
+  "--allow-actions supersede（只执行 /supersede）；旧件曾因 binary c0c68d9a 与 gr6-055 污染重跑，本件为 99385c6e 统一重跑，无污染事件（FAIL 0）"
+ ],
+ "generated_at": "2026-12-25T19:53:26",
+ "actions_judged_summary_event": {
+  "attach": 0,
+  "none": 1118,
+  "supersede": 1002,
+  "unverified": 80
+ },
+ "actions_executed_summary_event": {
+  "attach": 0,
+  "none": 0,
+  "supersede": 1002,
+  "unverified": 0
+ }
+}

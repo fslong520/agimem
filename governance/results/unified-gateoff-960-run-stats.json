@@ -1,0 +1,320 @@
+{
+  "abstain_gate": "off",
+  "abstain_gate_env": "0",
+  "arm": "unified-gateoff-960",
+  "background": 0,
+  "collector": "governance/collect_g.py --backend http --yes-clear（每 q clear 空库）",
+  "collector_cmd": "python3 governance/collect_g.py --backend http --yes-clear --dataset governance/dataset/gr_subset960_noG7_evalset.jsonl --tree governance/data/gr_tree.json --qids <shard> --topk 10 --out /tmp/agimem-unified-gateoff/shards/pred-s<i>.jsonl",
+  "dataset": "governance/dataset/gr_subset960_noG7_evalset.jsonl",
+  "dataset_sha256": "e3fa94f941933b61a1fac9b16f8a067e86a2a8e1d86fc717119de1adefff2dc8",
+  "determinism_check": {
+    "artifacts_cleaned": "/tmp/agimem-unified-gateoff（含复验产物）已按收尾要求删除，复验仅留本记录",
+    "conclusion": "BM25 同分并列的返回次序跨运行非确定，判分合计在 125–126/840 间波动 ±1 格；本臂与旧臂（125/840）的差 Δ+1 落在该噪声内，不作 binary 差异读数。",
+    "method": "同一 binary 99385c6e、单隔离实例（15510、RESPIRE3_ABSTAIN_GATE=0、BM25、空库每 q clear）、960 题连跑两遍，逐行 json 比对；判分各跑一次 score_g.py --topk 5",
+    "pass_wall_s": {
+      "pass1": 44.0,
+      "pass2": 68.4
+    },
+    "row_diff_pass1_vs_pass2": [
+      "gr3-c20（命中分数 2.54/2.54 同分并列，第2/3位次序互换；判分不变）"
+    ],
+    "row_diff_pass1_vs_repo": [
+      "gr6-091（命中分数 5.168/5.168 同分并列，top1 旧版/新版次序互换；判分由 fail→pass）"
+    ],
+    "total_k_over_840": {
+      "old_gr_subset960_gateoff": 125,
+      "recheck_pass1": 125,
+      "recheck_pass2": 125,
+      "repo_run": 126
+    },
+    "when": "2026-12-25 21:02-21:04 +0800"
+  },
+  "deviations": [
+    "binary 换为 <HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261225-150645（sha256 99385c6e…，统一口径），非旧 gateoff 臂的 332e959a；判分口径未改。",
+    "collect_g.py 无 --port-base/--workers 参数：8 分片由本编排脚本各起一个隔离 runtime（端口 15500+i、各自空库、RESPIRE3_ABSTAIN_GATE=0、AGIMEM_HTTP_RETRIEVER=bm25），每分片调用 collect_g.py --yes-clear（协议不变）。",
+    "http_adapter 客户端超时 180/300s→3600s 进程内放宽（run_sem_missing 同法），不改判分。",
+    "EMBED_TIMEOUT_SEC=600、RESPIRE3_DOCVEC_WARMUP=1（启动 warmup 用，embed 按片奇偶分流 15180/15181）。"
+  ],
+  "diff_vs_old": {
+    "by_type": {
+      "G1": {
+        "companion": [
+          20,
+          20,
+          20,
+          20,
+          0
+        ],
+        "main": [
+          0,
+          120,
+          0,
+          120,
+          0
+        ]
+      },
+      "G2": {
+        "companion": [
+          39,
+          40,
+          39,
+          40,
+          0
+        ],
+        "main": [
+          0,
+          120,
+          0,
+          120,
+          0
+        ]
+      },
+      "G3": {
+        "companion": [
+          0,
+          20,
+          0,
+          20,
+          0
+        ],
+        "main": [
+          0,
+          120,
+          0,
+          120,
+          0
+        ]
+      },
+      "G4": {
+        "companion": [
+          0,
+          20,
+          0,
+          20,
+          0
+        ],
+        "main": [
+          60,
+          60,
+          60,
+          60,
+          0
+        ]
+      },
+      "G5": {
+        "companion": [
+          0,
+          40,
+          0,
+          40,
+          0
+        ],
+        "main": [
+          0,
+          120,
+          0,
+          120,
+          0
+        ]
+      },
+      "G6": {
+        "companion": [
+          0,
+          40,
+          0,
+          40,
+          0
+        ],
+        "main": [
+          7,
+          120,
+          6,
+          120,
+          1
+        ]
+      }
+    },
+    "old_binary": "332e959a（旧 1120 gateoff 过滤重判件）",
+    "old_file": "gr-subset960-gateoff-score.json"
+  },
+  "empty_hits_rows": 0,
+  "extra": [],
+  "gate_probe": {
+    "gate_off_15500": {
+      "dataset": {
+        "abstain_reason": null,
+        "abstained": null,
+        "n_hits": 0,
+        "ok": null
+      },
+      "oov": {
+        "abstain_reason": null,
+        "abstained": null,
+        "n_hits": 0,
+        "ok": null
+      }
+    },
+    "gate_on_15515": {
+      "dataset": {
+        "abstain_reason": "oov_content_span:发布前对齐",
+        "abstained": true,
+        "n_hits": 0,
+        "ok": null
+      },
+      "oov": {
+        "abstain_reason": null,
+        "abstained": null,
+        "n_hits": 0,
+        "ok": null
+      }
+    },
+    "queries": {
+      "dataset_gr1_001": "发布前对齐：日志统计的阻塞重算次数这次按多少执行？",
+      "oov": "zzqxm7bwv9k9f3a"
+    }
+  },
+  "governance_actions": 0,
+  "missing": [],
+  "n_rows": 960,
+  "n_rows_expected": 960,
+  "per_type": {
+    "G1": {
+      "companion_B_k": 20,
+      "companion_k": 20,
+      "companion_n": 20,
+      "main_B_k": 0,
+      "main_k": 0,
+      "main_n": 120
+    },
+    "G2": {
+      "companion_B_k": 39,
+      "companion_k": 39,
+      "companion_n": 40,
+      "main_B_k": 0,
+      "main_k": 0,
+      "main_n": 120
+    },
+    "G3": {
+      "companion_B_k": 0,
+      "companion_k": 0,
+      "companion_n": 20,
+      "main_B_k": 0,
+      "main_k": 0,
+      "main_n": 120
+    },
+    "G4": {
+      "companion_B_k": 0,
+      "companion_k": 0,
+      "companion_n": 20,
+      "main_B_k": 60,
+      "main_k": 60,
+      "main_n": 60
+    },
+    "G5": {
+      "companion_B_k": 0,
+      "companion_k": 0,
+      "companion_n": 40,
+      "main_B_k": 0,
+      "main_k": 0,
+      "main_n": 120
+    },
+    "G6": {
+      "companion_B_k": 0,
+      "companion_k": 0,
+      "companion_n": 40,
+      "main_B_k": 7,
+      "main_k": 7,
+      "main_n": 120
+    }
+  },
+  "port_range": "15500-15507",
+  "retriever": "bm25",
+  "runtime_bin": "<HOME>/.local/share/rsrs3-bak/rsrs3-runtime.bak-20261225-150645",
+  "runtime_sha256": "99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8",
+  "runtime_sha256_actual": "99385c6e9e232b7068c8f4c158d004165c89ffd0f30d45e1777f4492d9953db8",
+  "runtime_sha256_ok": true,
+  "score_cmd": "python3 governance/score_g.py --dataset governance/dataset/gr_subset960_noG7_evalset.jsonl --tree governance/data/gr_tree.json --predictions governance/results/unified-gateoff-960-predictions.jsonl --topk 5 --json --out governance/results/unified-gateoff-960-score.json",
+  "shards": [
+    {
+      "embed": "http://127.0.0.1:15180",
+      "failed_qids": [],
+      "n_chunks": 5,
+      "n_empty": 0,
+      "port": 15500,
+      "shard": 0,
+      "wall_s": 5.8
+    },
+    {
+      "embed": "http://127.0.0.1:15181",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15501,
+      "shard": 1,
+      "wall_s": 6.0
+    },
+    {
+      "embed": "http://127.0.0.1:15180",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15502,
+      "shard": 2,
+      "wall_s": 5.3
+    },
+    {
+      "embed": "http://127.0.0.1:15181",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15503,
+      "shard": 3,
+      "wall_s": 5.3
+    },
+    {
+      "embed": "http://127.0.0.1:15180",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15504,
+      "shard": 4,
+      "wall_s": 5.5
+    },
+    {
+      "embed": "http://127.0.0.1:15181",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15505,
+      "shard": 5,
+      "wall_s": 6.1
+    },
+    {
+      "embed": "http://127.0.0.1:15180",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15506,
+      "shard": 6,
+      "wall_s": 5.6
+    },
+    {
+      "embed": "http://127.0.0.1:15181",
+      "failed_qids": [],
+      "n_chunks": 4,
+      "n_empty": 0,
+      "port": 15507,
+      "shard": 7,
+      "wall_s": 6.0
+    }
+  ],
+  "topk_collect": 10,
+  "topk_score": 5,
+  "tree": "governance/data/gr_tree.json",
+  "tree_sha256": "e8512b60b1e03aaad078bb57ebda52b0fe4de763809399c76074600a2b9c8518",
+  "wall_s": 6.1,
+  "wall_s_note": "8 分片并行，取分片最大 wall_s（分片 wall_s_sum 见 shards）",
+  "wall_s_overall": 7,
+  "wall_s_sum": 45.6,
+  "workers": 8
+}
