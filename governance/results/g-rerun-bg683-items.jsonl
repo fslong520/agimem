@@ -1,0 +1,683 @@
+{"id": "gsbg0001", "title": "口径备忘：虚拟机执行·复杂命令执行方式", "content": "【口径备忘】虚拟机执行的复杂命令执行方式按 脚本上传执行 执行。出处：评审纪要 RV-2026-0001；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0002", "title": "口径备忘：故障时间线·接口中断次数", "content": "【口径备忘】故障时间线的接口中断次数按 2 次 执行。出处：告警复盘 IR-2026-0002；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0003", "title": "口径备忘：桌面清理·删除方式", "content": "【口径备忘】桌面清理的删除方式按 仅可恢复删除 执行。出处：交接记录 HO-2026-0003；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0004", "title": "口径备忘：校验脚本·needle条数断言", "content": "【口径备忘】校验脚本的needle条数断言按 13 条 执行。出处：权限审批 PA-2026-0004；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0005", "title": "口径备忘：参数应用·成功态禁用时长", "content": "【口径备忘】参数应用的成功态禁用时长按 3 秒 执行。出处：变更单 CHG-2026-0005；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0006", "title": "口径备忘：世界观设定·大纲新增行数", "content": "【口径备忘】世界观设定的大纲新增行数按 175 行 执行。出处：评审纪要 RV-2026-0006；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0007", "title": "口径备忘：判题评分·该次提交得分", "content": "【口径备忘】判题评分的该次提交得分按 60 分 执行。出处：告警复盘 IR-2026-0007；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0008", "title": "口径备忘：卸载流程·磁盘占用降幅", "content": "【口径备忘】卸载流程的磁盘占用降幅按 90% 降至 86% 执行。出处：交接记录 HO-2026-0008；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0009", "title": "口径备忘：登录流程·登录命令编号", "content": "【口径备忘】登录流程的登录命令编号按 41 执行。出处：权限审批 PA-2026-0009；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0010", "title": "口径备忘：命令接口·导入行为", "content": "【口径备忘】命令接口的导入行为按 追加副本 执行。出处：变更单 CHG-2026-0010；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0011", "title": "口径备忘：知识库分类·工程线收编条目数", "content": "【口径备忘】知识库分类的工程线收编条目数按 33 支 执行。出处：评审纪要 RV-2026-0011；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0012", "title": "口径备忘：D-Bus 调用·需核对的名字数", "content": "【口径备忘】D-Bus 调用的需核对的名字数按 3 个 执行。出处：告警复盘 IR-2026-0012；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0013", "title": "口径备忘：故障时间线·进程创建延迟", "content": "【口径备忘】故障时间线的进程创建延迟按 14 秒 执行。出处：交接记录 HO-2026-0013；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0014", "title": "口径备忘：测试结果·准备用例通过数", "content": "【口径备忘】测试结果的准备用例通过数按 124 项 执行。出处：权限审批 PA-2026-0014；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0015", "title": "口径备忘：查询结果·修复后命中条数", "content": "【口径备忘】查询结果的修复后命中条数按 14 条 执行。出处：变更单 CHG-2026-0015；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0016", "title": "口径备忘：代码提交·排除项数量", "content": "【口径备忘】代码提交的排除项数量按 7 项 执行。出处：评审纪要 RV-2026-0016；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0017", "title": "口径备忘：数据回写·改名回写范围", "content": "【口径备忘】数据回写的改名回写范围按 仅回写开课快照字段 执行。出处：告警复盘 IR-2026-0017；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0018", "title": "口径备忘：代码终核·负例缺失句数", "content": "【口径备忘】代码终核的负例缺失句数按 1 of 7 执行。出处：交接记录 HO-2026-0018；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0019", "title": "口径备忘：数据迁移·迁移校验标准", "content": "【口径备忘】数据迁移的迁移校验标准按 干跑差异为 0 执行。出处：权限审批 PA-2026-0019；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0020", "title": "口径备忘：固件精简·候选包数量", "content": "【口径备忘】固件精简的候选包数量按 63 个 执行。出处：变更单 CHG-2026-0020；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0021", "title": "口径备忘：进程重启判定·外部重启判据", "content": "【口径备忘】进程重启判定的外部重启判据按 完整冷启动序列 执行。出处：评审纪要 RV-2026-0021；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0022", "title": "口径备忘：代码提交·归档产物数量", "content": "【口径备忘】代码提交的归档产物数量按 2 份 执行。出处：告警复盘 IR-2026-0022；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0023", "title": "口径备忘：训练卷管理·批量导入数组上限", "content": "【口径备忘】训练卷管理的批量导入数组上限按 500 执行。出处：交接记录 HO-2026-0023；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0024", "title": "口径备忘：考试卷面·客观题单题分值", "content": "【口径备忘】考试卷面的客观题单题分值按 2 分 执行。出处：权限审批 PA-2026-0024；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0025", "title": "口径备忘：代码块排版·行号宽度", "content": "【口径备忘】代码块排版的行号宽度按 2.8em 执行。出处：变更单 CHG-2026-0025；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0026", "title": "口径备忘：日志轮转·轮转保留上段", "content": "【口径备忘】日志轮转的轮转保留上段按 1 GiB 执行。出处：评审纪要 RV-2026-0026；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0027", "title": "口径备忘：评分规则·给分克制阈值", "content": "【口径备忘】评分规则的给分克制阈值按 零思维量 800 执行。出处：告警复盘 IR-2026-0027；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0028", "title": "口径备忘：图表配置·初始视口", "content": "【口径备忘】图表配置的初始视口按 150 根 执行。出处：交接记录 HO-2026-0028；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0029", "title": "口径备忘：命令行组装·start 命令行长度", "content": "【口径备忘】命令行组装的start 命令行长度按 908 字符 执行。出处：权限审批 PA-2026-0029；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0030", "title": "口径备忘：文档编辑·代码片段行数", "content": "【口径备忘】文档编辑的代码片段行数按 2-12 行 执行。出处：变更单 CHG-2026-0030；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0031", "title": "口径备忘：导航寻路·水面结束高度", "content": "【口径备忘】导航寻路的水面结束高度按 51.006519 执行。出处：评审纪要 RV-2026-0031；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0032", "title": "口径备忘：空纲过滤·大类纲判定阈值", "content": "【口径备忘】空纲过滤的大类纲判定阈值按 ≤2 段且 260 字 执行。出处：告警复盘 IR-2026-0032；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0033", "title": "口径备忘：驱动重试策略·单次CALL重试上限", "content": "【口径备忘】驱动重试策略的单次CALL重试上限按 3 次 执行。出处：交接记录 HO-2026-0033；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0034", "title": "口径备忘：安全校验·跳板字节比对", "content": "【口径备忘】安全校验的跳板字节比对按 16 字节 执行。出处：权限审批 PA-2026-0034；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0035", "title": "口径备忘：访问权限·登录无权限状态码", "content": "【口径备忘】访问权限的登录无权限状态码按 403 执行。出处：变更单 CHG-2026-0035；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0036", "title": "口径备忘：对外命名规范·描述字数要求", "content": "【口径备忘】对外命名规范的描述字数要求按 50-100 词 执行。出处：评审纪要 RV-2026-0036；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0037", "title": "口径备忘：代码拉取·提交变更规模", "content": "【口径备忘】代码拉取的提交变更规模按 79 提交 执行。出处：告警复盘 IR-2026-0037；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0038", "title": "口径备忘：转储配置·脚本产出开关", "content": "【口径备忘】转储配置的脚本产出开关按 默认开启 执行。出处：交接记录 HO-2026-0038；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0039", "title": "口径备忘：hook审计·虚表偏移", "content": "【口径备忘】hook审计的虚表偏移按 vtable+0x10 执行。出处：权限审批 PA-2026-0039；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0040", "title": "口径备忘：性能测试·长帧判定阈值", "content": "【口径备忘】性能测试的长帧判定阈值按 50 毫秒 执行。出处：变更单 CHG-2026-0040；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0041", "title": "口径备忘：评测门槛·显著性门槛", "content": "【口径备忘】评测门槛的显著性门槛按 2pp 执行。出处：评审纪要 RV-2026-0041；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0042", "title": "口径备忘：记忆网关·裁决触发阈值", "content": "【口径备忘】记忆网关的裁决触发阈值按 0.75 执行。出处：告警复盘 IR-2026-0042；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0043", "title": "口径备忘：存储清扫规则·候选查询阶段筛选", "content": "【口径备忘】存储清扫规则的候选查询阶段筛选按 mature 执行。出处：交接记录 HO-2026-0043；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0044", "title": "口径备忘：接口校验·代码长度上限", "content": "【口径备忘】接口校验的代码长度上限按 65535 执行。出处：权限审批 PA-2026-0044；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0045", "title": "口径备忘：文档处理·代码块数量", "content": "【口径备忘】文档处理的代码块数量按 5 个 执行。出处：变更单 CHG-2026-0045；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0046", "title": "口径备忘：部署验证·服务探针状态", "content": "【口径备忘】部署验证的服务探针状态按 双200 执行。出处：评审纪要 RV-2026-0046；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0047", "title": "口径备忘：评分规则·取整规则", "content": "【口径备忘】评分规则的取整规则按 50 的倍数 执行。出处：告警复盘 IR-2026-0047；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0048", "title": "口径备忘：调试模式·无驱动模式代价", "content": "【口径备忘】调试模式的无驱动模式代价按 保护性稳定性下降 执行。出处：交接记录 HO-2026-0048；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0049", "title": "口径备忘：发布流程·备份目录命名", "content": "【口径备忘】发布流程的备份目录命名按 英文命名 执行。出处：权限审批 PA-2026-0049；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0050", "title": "口径备忘：通讯协议·到期闸覆盖范围", "content": "【口径备忘】通讯协议的到期闸覆盖范围按 2-27 执行。出处：变更单 CHG-2026-0050；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0051", "title": "口径备忘：注册表清理·成功清理项数", "content": "【口径备忘】注册表清理的成功清理项数按 409 项 执行。出处：评审纪要 RV-2026-0051；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0052", "title": "口径备忘：容灾恢复·系统盘恢复方式", "content": "【口径备忘】容灾恢复的系统盘恢复方式按 镜像基线恢复 执行。出处：告警复盘 IR-2026-0052；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0053", "title": "口径备忘：字节比对·命中文件长度", "content": "【口径备忘】字节比对的命中文件长度按 1,311,053B 执行。出处：交接记录 HO-2026-0053；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0054", "title": "口径备忘：排查流程·判别顺序", "content": "【口径备忘】排查流程的判别顺序按 注册→面板→渲染 执行。出处：权限审批 PA-2026-0054；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0055", "title": "口径备忘：教学方法·重做流程", "content": "【口径备忘】教学方法的重做流程按 合上书独立重做 执行。出处：变更单 CHG-2026-0055；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0056", "title": "口径备忘：验收流程·验收核对项数", "content": "【口径备忘】验收流程的验收核对项数按 8 项 执行。出处：评审纪要 RV-2026-0056；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0057", "title": "口径备忘：验证流程·行为验证组数", "content": "【口径备忘】验证流程的行为验证组数按 40 组 执行。出处：告警复盘 IR-2026-0057；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0058", "title": "口径备忘：并发控制·并发冲突结果", "content": "【口径备忘】并发控制的并发冲突结果按 10并发3成功7冲突 执行。出处：交接记录 HO-2026-0058；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0059", "title": "口径备忘：版本管理·ZIP纳入条件", "content": "【口径备忘】版本管理的ZIP纳入条件按 commit后纳入 执行。出处：权限审批 PA-2026-0059；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0060", "title": "口径备忘：前端交互·AC弹窗展示时长", "content": "【口径备忘】前端交互的AC弹窗展示时长按 2 秒 执行。出处：变更单 CHG-2026-0060；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0061", "title": "口径备忘：游戏区域判定·卷轴目标索引", "content": "【口径备忘】游戏区域判定的卷轴目标索引按 5 执行。出处：评审纪要 RV-2026-0061；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0062", "title": "口径备忘：显示平台·强制显示平台参数", "content": "【口径备忘】显示平台的强制显示平台参数按 wayland 执行。出处：告警复盘 IR-2026-0062；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0063", "title": "口径备忘：机器学习训练·测试准确率", "content": "【口径备忘】机器学习训练的测试准确率按 62.5% 执行。出处：交接记录 HO-2026-0063；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0064", "title": "口径备忘：技能绑定·首次拖入耗时", "content": "【口径备忘】技能绑定的首次拖入耗时按 2094ms 执行。出处：权限审批 PA-2026-0064；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0065", "title": "口径备忘：风格框架·关键词梯度数", "content": "【口径备忘】风格框架的关键词梯度数按 3 梯度 执行。出处：变更单 CHG-2026-0065；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0066", "title": "口径备忘：任务评分规则·满分时间线", "content": "【口径备忘】任务评分规则的满分时间线按 124.8 秒 执行。出处：评审纪要 RV-2026-0066；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0067", "title": "口径备忘：训练文档规范·文档结构要求", "content": "【口径备忘】训练文档规范的文档结构要求按 方法论为骨架 执行。出处：告警复盘 IR-2026-0067；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0068", "title": "口径备忘：驱动验证·镜像测试通过项", "content": "【口径备忘】驱动验证的镜像测试通过项按 112 项 执行。出处：交接记录 HO-2026-0068；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0069", "title": "口径备忘：复验口径·已闭合项数", "content": "【口径备忘】复验口径的已闭合项数按 2 项 执行。出处：权限审批 PA-2026-0069；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0070", "title": "口径备忘：接口门禁·白名单任务数", "content": "【口径备忘】接口门禁的白名单任务数按 5 个 执行。出处：变更单 CHG-2026-0070；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0071", "title": "口径备忘：转储时序·抢先转储窗口", "content": "【口径备忘】转储时序的抢先转储窗口按 300 毫秒 执行。出处：评审纪要 RV-2026-0071；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0072", "title": "口径备忘：组卷规则·客观题构成", "content": "【口径备忘】组卷规则的客观题构成按 10 选择+5 判断 执行。出处：告警复盘 IR-2026-0072；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0073", "title": "口径备忘：网络端口·WAN放行端口", "content": "【口径备忘】网络端口的WAN放行端口按 UDP 11010 执行。出处：交接记录 HO-2026-0073；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0074", "title": "口径备忘：计划任务·句柄重启阈值", "content": "【口径备忘】计划任务的句柄重启阈值按 2500 个 执行。出处：权限审批 PA-2026-0074；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0075", "title": "口径备忘：数据校验·有效记录数", "content": "【口径备忘】数据校验的有效记录数按 5021条 执行。出处：变更单 CHG-2026-0075；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0076", "title": "口径备忘：解包流程·目录命名日期位数", "content": "【口径备忘】解包流程的目录命名日期位数按 8 位 执行。出处：评审纪要 RV-2026-0076；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0077", "title": "口径备忘：磁盘清理·tmp文件保留时长", "content": "【口径备忘】磁盘清理的tmp文件保留时长按 1 天 执行。出处：告警复盘 IR-2026-0077；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0078", "title": "口径备忘：审计口径·业务连续时长", "content": "【口径备忘】审计口径的业务连续时长按 301 分钟 执行。出处：交接记录 HO-2026-0078；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0079", "title": "口径备忘：清单核验·清单行数变化", "content": "【口径备忘】清单核验的清单行数变化按 1013→1041 行 执行。出处：权限审批 PA-2026-0079；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0080", "title": "口径备忘：数据库迁移·删除门禁", "content": "【口径备忘】数据库迁移的删除门禁按 未测试不删除 执行。出处：变更单 CHG-2026-0080；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0081", "title": "口径备忘：排序规则·新分配order取值", "content": "【口径备忘】排序规则的新分配order取值按 最小order减1 执行。出处：评审纪要 RV-2026-0081；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0082", "title": "口径备忘：记忆库规则·记录粒度", "content": "【口径备忘】记忆库规则的记录粒度按 一事一条 执行。出处：告警复盘 IR-2026-0082；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0083", "title": "口径备忘：任务交付·任务交付奖励", "content": "【口径备忘】任务交付的任务交付奖励按 900 经验 执行。出处：交接记录 HO-2026-0083；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0084", "title": "口径备忘：脚本复用规范·路径核对要求", "content": "【口径备忘】脚本复用规范的路径核对要求按 读写路径全核对 执行。出处：权限审批 PA-2026-0084；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0085", "title": "口径备忘：版本能力验证·新版接口语义", "content": "【口径备忘】版本能力验证的新版接口语义按 404 执行。出处：变更单 CHG-2026-0085；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0086", "title": "口径备忘：正文切块·标记正则字数上限", "content": "【口径备忘】正文切块的标记正则字数上限按 12 字 执行。出处：评审纪要 RV-2026-0086；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0087", "title": "口径备忘：服务启动参数·缺省总超时", "content": "【口径备忘】服务启动参数的缺省总超时按 300 秒 执行。出处：告警复盘 IR-2026-0087；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0088", "title": "口径备忘：服务启动类型·修复后Start取值", "content": "【口径备忘】服务启动类型的修复后Start取值按 3 执行。出处：交接记录 HO-2026-0088；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0089", "title": "口径备忘：主题配置·溢出页数变化", "content": "【口径备忘】主题配置的溢出页数变化按 9 页→2 页 执行。出处：权限审批 PA-2026-0089；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0090", "title": "口径备忘：发布流程·标题字数上限", "content": "【口径备忘】发布流程的标题字数上限按 20 字 执行。出处：变更单 CHG-2026-0090；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0091", "title": "口径备忘：视频处理·静音段最短时长", "content": "【口径备忘】视频处理的静音段最短时长按 0.3 秒 执行。出处：评审纪要 RV-2026-0091；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0092", "title": "口径备忘：分值配置·子任务分值", "content": "【口径备忘】分值配置的子任务分值按 10+20+15+30+25 执行。出处：告警复盘 IR-2026-0092；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0093", "title": "口径备忘：论文写作·引言门禁项数", "content": "【口径备忘】论文写作的引言门禁项数按 2 项 执行。出处：交接记录 HO-2026-0093；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0094", "title": "口径备忘：验收规则·词数上限", "content": "【口径备忘】验收规则的词数上限按 799 执行。出处：权限审批 PA-2026-0094；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0095", "title": "口径备忘：测试结果·回退用例通过数", "content": "【口径备忘】测试结果的回退用例通过数按 12 项 执行。出处：变更单 CHG-2026-0095；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0096", "title": "口径备忘：排序规则·NULL排序位置", "content": "【口径备忘】排序规则的NULL排序位置按 排最后 执行。出处：评审纪要 RV-2026-0096；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0097", "title": "口径备忘：召回治理·治理候选条数", "content": "【口径备忘】召回治理的治理候选条数按 10 条 执行。出处：告警复盘 IR-2026-0097；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0098", "title": "口径备忘：装备脱装·诅咒拒绝规则", "content": "【口径备忘】装备脱装的诅咒拒绝规则按 提交前拒绝 执行。出处：交接记录 HO-2026-0098；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0099", "title": "口径备忘：验收流程·读取权威来源", "content": "【口径备忘】验收流程的读取权威来源按 eval 读 DOM 执行。出处：权限审批 PA-2026-0099；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0100", "title": "口径备忘：复现策略·停止策略", "content": "【口径备忘】复现策略的停止策略按 自然停止后取证 执行。出处：变更单 CHG-2026-0100；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0101", "title": "口径备忘：界面配置·动作栏开关", "content": "【口径备忘】界面配置的动作栏开关按 1 执行。出处：评审纪要 RV-2026-0101；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0102", "title": "口径备忘：启动流程·接管等待时长", "content": "【口径备忘】启动流程的接管等待时长按 90 秒 执行。出处：告警复盘 IR-2026-0102；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0103", "title": "口径备忘：检索打分·bad计数统计窗口", "content": "【口径备忘】检索打分的bad计数统计窗口按 180 天 执行。出处：交接记录 HO-2026-0103；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0104", "title": "口径备忘：数据清洗·非法值数值区间", "content": "【口径备忘】数据清洗的非法值数值区间按 40~90 执行。出处：权限审批 PA-2026-0104；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0105", "title": "口径备忘：关键词打分·kw 饱和占比", "content": "【口径备忘】关键词打分的kw 饱和占比按 44.5% 执行。出处：变更单 CHG-2026-0105；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0106", "title": "口径备忘：网络抓包·手机发包间隔", "content": "【口径备忘】网络抓包的手机发包间隔按 250 ms 执行。出处：评审纪要 RV-2026-0106；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0107", "title": "口径备忘：服务管理·命令32返回值", "content": "【口径备忘】服务管理的命令32返回值按 00000000 执行。出处：告警复盘 IR-2026-0107；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0108", "title": "口径备忘：技能版本管理·文档行数", "content": "【口径备忘】技能版本管理的文档行数按 49 行 执行。出处：交接记录 HO-2026-0108；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0109", "title": "口径备忘：日志治理·日志量预期", "content": "【口径备忘】日志治理的日志量预期按 8-12k 行 执行。出处：权限审批 PA-2026-0109；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0110", "title": "口径备忘：计划任务·检查周期", "content": "【口径备忘】计划任务的检查周期按 15 分钟 执行。出处：变更单 CHG-2026-0110；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0111", "title": "口径备忘：任务交付规则·精英来源等级差", "content": "【口径备忘】任务交付规则的精英来源等级差按 低角色5级 执行。出处：评审纪要 RV-2026-0111；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0112", "title": "口径备忘：轮次台账·台账保留轮数", "content": "【口径备忘】轮次台账的台账保留轮数按 500 轮 执行。出处：告警复盘 IR-2026-0112；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0113", "title": "口径备忘：任务流程·实施时限", "content": "【口径备忘】任务流程的实施时限按 30 分钟 执行。出处：交接记录 HO-2026-0113；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0114", "title": "口径备忘：内存管理·swappiness值", "content": "【口径备忘】内存管理的swappiness值按 60 执行。出处：权限审批 PA-2026-0114；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0115", "title": "口径备忘：构建验收·完整构建退出码", "content": "【口径备忘】构建验收的完整构建退出码按 退出码 1 执行。出处：变更单 CHG-2026-0115；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0116", "title": "口径备忘：算法边界·漏算示例结果", "content": "【口径备忘】算法边界的漏算示例结果按 应得 10 实得 5 执行。出处：评审纪要 RV-2026-0116；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0117", "title": "口径备忘：故障恢复·故障自愈时长", "content": "【口径备忘】故障恢复的故障自愈时长按 22 分钟 执行。出处：告警复盘 IR-2026-0117；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0118", "title": "口径备忘：错误码规范·失败步骤编码", "content": "【口径备忘】错误码规范的失败步骤编码按 13 个数字编码 执行。出处：交接记录 HO-2026-0118；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0119", "title": "口径备忘：改稿执行·待核数字处理数", "content": "【口径备忘】改稿执行的待核数字处理数按 约 18 处 执行。出处：权限审批 PA-2026-0119；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0120", "title": "口径备忘：数据修正流程·单次修正题数", "content": "【口径备忘】数据修正流程的单次修正题数按 3 条 执行。出处：变更单 CHG-2026-0120；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0121", "title": "口径备忘：安装流程·安装校验顺序", "content": "【口径备忘】安装流程的安装校验顺序按 先装后验 执行。出处：评审纪要 RV-2026-0121；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0122", "title": "口径备忘：进程切换·强制结束等待", "content": "【口径备忘】进程切换的强制结束等待按 200 毫秒 执行。出处：告警复盘 IR-2026-0122；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0123", "title": "口径备忘：词库分类·AI域类别数", "content": "【口径备忘】词库分类的AI域类别数按 3 类 执行。出处：交接记录 HO-2026-0123；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0124", "title": "口径备忘：故障诊断·代理端口", "content": "【口径备忘】故障诊断的代理端口按 7890 执行。出处：权限审批 PA-2026-0124；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0125", "title": "口径备忘：排行榜·排行Tab数", "content": "【口径备忘】排行榜的排行Tab数按 3 个 执行。出处：变更单 CHG-2026-0125；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0126", "title": "口径备忘：前端路由·试卷tab回落", "content": "【口径备忘】前端路由的试卷tab回落按 回落题单 执行。出处：评审纪要 RV-2026-0126；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0127", "title": "口径备忘：组队邀请流程·重发上限", "content": "【口径备忘】组队邀请流程的重发上限按 3 次 执行。出处：告警复盘 IR-2026-0127；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0128", "title": "口径备忘：同步策略·积压合并数", "content": "【口径备忘】同步策略的积压合并数按 23 个 执行。出处：交接记录 HO-2026-0128；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0129", "title": "口径备忘：配置修复·凭据版本字段", "content": "【口径备忘】配置修复的凭据版本字段按 1 执行。出处：权限审批 PA-2026-0129；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0130", "title": "口径备忘：崩溃归因·内嵌不崩名长", "content": "【口径备忘】崩溃归因的内嵌不崩名长按 11 字节 执行。出处：变更单 CHG-2026-0130；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0131", "title": "口径备忘：错误码规范·明文函数名限制", "content": "【口径备忘】错误码规范的明文函数名限制按 禁止明文 执行。出处：评审纪要 RV-2026-0131；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0132", "title": "口径备忘：向量模型·模型输出维度", "content": "【口径备忘】向量模型的模型输出维度按 2560 维 执行。出处：告警复盘 IR-2026-0132；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0133", "title": "口径备忘：抽样跳过规则·理论跳过率", "content": "【口径备忘】抽样跳过规则的理论跳过率按 75% 执行。出处：交接记录 HO-2026-0133；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0134", "title": "口径备忘：数据校验·校验条目数", "content": "【口径备忘】数据校验的校验条目数按 4685 条 执行。出处：权限审批 PA-2026-0134；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0135", "title": "口径备忘：构建配置·撤腿需改处数", "content": "【口径备忘】构建配置的撤腿需改处数按 7 处 执行。出处：变更单 CHG-2026-0135；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0136", "title": "口径备忘：数据核对·已删除计数", "content": "【口径备忘】数据核对的已删除计数按 1396 执行。出处：评审纪要 RV-2026-0136；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0137", "title": "口径备忘：前端轮询·轮询间隔", "content": "【口径备忘】前端轮询的轮询间隔按 500 毫秒 执行。出处：告警复盘 IR-2026-0137；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0138", "title": "口径备忘：卷管理·普通训练卷数上限", "content": "【口径备忘】卷管理的普通训练卷数上限按 1 张 执行。出处：交接记录 HO-2026-0138；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0139", "title": "口径备忘：命令行工具·模型安装方式", "content": "【口径备忘】命令行工具的模型安装方式按 体检时自动安装 执行。出处：权限审批 PA-2026-0139；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0140", "title": "口径备忘：评审流程·独立评审轮次", "content": "【口径备忘】评审流程的独立评审轮次按 2 轮 执行。出处：变更单 CHG-2026-0140；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0141", "title": "口径备忘：缓存策略·失败负缓存时长", "content": "【口径备忘】缓存策略的失败负缓存时长按 5 分钟 执行。出处：评审纪要 RV-2026-0141；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0142", "title": "口径备忘：模型效果·非橙准确率最高值", "content": "【口径备忘】模型效果的非橙准确率最高值按 88.5% 执行。出处：告警复盘 IR-2026-0142；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0143", "title": "口径备忘：视频制作·单镜时长", "content": "【口径备忘】视频制作的单镜时长按 1.5 秒 执行。出处：交接记录 HO-2026-0143；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0144", "title": "口径备忘：驱动加载预检·EPT特性项数", "content": "【口径备忘】驱动加载预检的EPT特性项数按 6 项全为1 执行。出处：权限审批 PA-2026-0144；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0145", "title": "口径备忘：落点派生规则·空结果处理", "content": "【口径备忘】落点派生规则的空结果处理按 致命终止 执行。出处：变更单 CHG-2026-0145；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0146", "title": "口径备忘：管理端配置·列表分页大小", "content": "【口径备忘】管理端配置的列表分页大小按 25 条 执行。出处：评审纪要 RV-2026-0146；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0147", "title": "口径备忘：测试验收·测试通过数", "content": "【口径备忘】测试验收的测试通过数按 268 单测＋47 测 执行。出处：告警复盘 IR-2026-0147；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0148", "title": "口径备忘：测试换版流程·回村耗时", "content": "【口径备忘】测试换版流程的回村耗时按 0.85 秒 执行。出处：交接记录 HO-2026-0148；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0149", "title": "口径备忘：测试换版流程·停止回村状态判定", "content": "【口径备忘】测试换版流程的停止回村状态判定按 Succeeded 执行。出处：权限审批 PA-2026-0149；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0150", "title": "口径备忘：寻路算法·绕行额外成本均值", "content": "【口径备忘】寻路算法的绕行额外成本均值按 +7.6% 执行。出处：变更单 CHG-2026-0150；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0151", "title": "口径备忘：召回配置·hook召回条数", "content": "【口径备忘】召回配置的hook召回条数按 5 条 执行。出处：评审纪要 RV-2026-0151；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0152", "title": "口径备忘：静态审计·审计判定结果", "content": "【口径备忘】静态审计的审计判定结果按 FAIL 执行。出处：告警复盘 IR-2026-0152；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0153", "title": "口径备忘：行情数据·末根滞后范围", "content": "【口径备忘】行情数据的末根滞后范围按 63~118 秒 执行。出处：交接记录 HO-2026-0153；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0154", "title": "口径备忘：测试结果·前端测试通过数", "content": "【口径备忘】测试结果的前端测试通过数按 115 个 执行。出处：权限审批 PA-2026-0154；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0155", "title": "口径备忘：任务评分规则·历史满分用时", "content": "【口径备忘】任务评分规则的历史满分用时按 118.6 秒 执行。出处：变更单 CHG-2026-0155；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0156", "title": "口径备忘：SSH连接优化·复用后命令耗时", "content": "【口径备忘】SSH连接优化的复用后命令耗时按 1.8-3.2 秒 执行。出处：评审纪要 RV-2026-0156；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0157", "title": "口径备忘：测试验证·单测通过数", "content": "【口径备忘】测试验证的单测通过数按 25 项 执行。出处：告警复盘 IR-2026-0157；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0158", "title": "口径备忘：越狱触发流程·触发入口", "content": "【口径备忘】越狱触发流程的触发入口按 语言选择菜单 执行。出处：交接记录 HO-2026-0158；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0159", "title": "口径备忘：发布验证·检查项数量", "content": "【口径备忘】发布验证的检查项数量按 136 项 执行。出处：权限审批 PA-2026-0159；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0160", "title": "口径备忘：风控规则·盈亏比下限", "content": "【口径备忘】风控规则的盈亏比下限按 1.80 执行。出处：变更单 CHG-2026-0160；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0161", "title": "口径备忘：安装回滚·失败处理", "content": "【口径备忘】安装回滚的失败处理按 安装回滚 执行。出处：评审纪要 RV-2026-0161；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0162", "title": "口径备忘：题目设计·输入范围", "content": "【口径备忘】题目设计的输入范围按 1≤n≤10^9 执行。出处：告警复盘 IR-2026-0162；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0163", "title": "口径备忘：记忆去重·单轮合并组数", "content": "【口径备忘】记忆去重的单轮合并组数按 203 组 执行。出处：交接记录 HO-2026-0163；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0164", "title": "口径备忘：反馈流程·代码对比规则", "content": "【口径备忘】反馈流程的代码对比规则按 逐字对比两次提交 执行。出处：权限审批 PA-2026-0164；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0165", "title": "口径备忘：测试执行·单线程测试结果", "content": "【口径备忘】测试执行的单线程测试结果按 116 项通过 执行。出处：变更单 CHG-2026-0165；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0166", "title": "口径备忘：算法验证·对拍组数", "content": "【口径备忘】算法验证的对拍组数按 25 组 执行。出处：评审纪要 RV-2026-0166；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0167", "title": "口径备忘：插件接入·单Hook默认超时", "content": "【口径备忘】插件接入的单Hook默认超时按 1 秒 执行。出处：告警复盘 IR-2026-0167；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0168", "title": "口径备忘：遥测统计口径·确认计数规则", "content": "【口径备忘】遥测统计口径的确认计数规则按 首个匹配镜像 执行。出处：交接记录 HO-2026-0168；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0169", "title": "口径备忘：题解交付·数组上限", "content": "【口径备忘】题解交付的数组上限按 3e6+5 执行。出处：权限审批 PA-2026-0169；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0170", "title": "口径备忘：考试审计·试卷总分", "content": "【口径备忘】考试审计的试卷总分按 100 分 执行。出处：变更单 CHG-2026-0170；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0171", "title": "口径备忘：部署架构·底座安装方式", "content": "【口径备忘】部署架构的底座安装方式按 每师本地装 执行。出处：评审纪要 RV-2026-0171；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0172", "title": "口径备忘：部署流程·备份文件大小", "content": "【口径备忘】部署流程的备份文件大小按 44766 字节 执行。出处：告警复盘 IR-2026-0172；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0173", "title": "口径备忘：考试出题·编程题分值", "content": "【口径备忘】考试出题的编程题分值按 每题30分 执行。出处：交接记录 HO-2026-0173；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0174", "title": "口径备忘：电源管理·ASPM策略", "content": "【口径备忘】电源管理的ASPM策略按 powersave 执行。出处：权限审批 PA-2026-0174；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0175", "title": "口径备忘：检测判定·检测项分值", "content": "【口径备忘】检测判定的检测项分值按 50 分 执行。出处：变更单 CHG-2026-0175；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0176", "title": "口径备忘：分发验证·重分发目标数", "content": "【口径备忘】分发验证的重分发目标数按 7 个 执行。出处：评审纪要 RV-2026-0176；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0177", "title": "口径备忘：验收门禁·未验证项数", "content": "【口径备忘】验收门禁的未验证项数按 9 项 执行。出处：告警复盘 IR-2026-0177；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0178", "title": "口径备忘：代码终核·校验脚本通过数", "content": "【口径备忘】代码终核的校验脚本通过数按 56 执行。出处：交接记录 HO-2026-0178；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0179", "title": "口径备忘：归纲流程·批量改挂条数", "content": "【口径备忘】归纲流程的批量改挂条数按 353 条 执行。出处：权限审批 PA-2026-0179；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0180", "title": "口径备忘：启动观测·模块映射观察期", "content": "【口径备忘】启动观测的模块映射观察期按 30 秒 执行。出处：变更单 CHG-2026-0180；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0181", "title": "口径备忘：错误处理·批次重试间隔", "content": "【口径备忘】错误处理的批次重试间隔按 500 毫秒 执行。出处：评审纪要 RV-2026-0181；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0182", "title": "口径备忘：日志覆盖·日志时间跨度", "content": "【口径备忘】日志覆盖的日志时间跨度按 158 秒 执行。出处：告警复盘 IR-2026-0182；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0183", "title": "口径备忘：世界观设定·设定集新增行数", "content": "【口径备忘】世界观设定的设定集新增行数按 263 行 执行。出处：交接记录 HO-2026-0183；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0184", "title": "口径备忘：测试·测试通过数", "content": "【口径备忘】测试的测试通过数按 692 项 执行。出处：权限审批 PA-2026-0184；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0185", "title": "口径备忘：课程体系·课程层级划分", "content": "【口径备忘】课程体系的课程层级划分按 4 级 执行。出处：变更单 CHG-2026-0185；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0186", "title": "口径备忘：构建流程·打包耗时", "content": "【口径备忘】构建流程的打包耗时按 14分18秒 执行。出处：评审纪要 RV-2026-0186；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0187", "title": "口径备忘：评审门禁·九条不通过项", "content": "【口径备忘】评审门禁的九条不通过项按 3 条 执行。出处：告警复盘 IR-2026-0187；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0188", "title": "口径备忘：代码缺陷·同类缺陷修复日期", "content": "【口径备忘】代码缺陷的同类缺陷修复日期按 2026-09-11 执行。出处：交接记录 HO-2026-0188；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0189", "title": "口径备忘：数据修复·树根改名数量", "content": "【口径备忘】数据修复的树根改名数量按 22 个 执行。出处：权限审批 PA-2026-0189；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0190", "title": "口径备忘：证书管理·证书到期时间", "content": "【口径备忘】证书管理的证书到期时间按 10-08 02:18:53 执行。出处：变更单 CHG-2026-0190；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0191", "title": "口径备忘：越权访问·越权读取响应", "content": "【口径备忘】越权访问的越权读取响应按 404 执行。出处：评审纪要 RV-2026-0191；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0192", "title": "口径备忘：编程题规则·积分规则", "content": "【口径备忘】编程题规则的积分规则按 胜3平1负0 执行。出处：告警复盘 IR-2026-0192；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0193", "title": "口径备忘：代码审查·审查结论缺陷分级", "content": "【口径备忘】代码审查的审查结论缺陷分级按 四项P1一项P2 执行。出处：交接记录 HO-2026-0193；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0194", "title": "口径备忘：知识融合流程·追加方式限制", "content": "【口径备忘】知识融合流程的追加方式限制按 禁止 append 执行。出处：权限审批 PA-2026-0194；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0195", "title": "口径备忘：文本处理·答案表行索引", "content": "【口径备忘】文本处理的答案表行索引按 235 执行。出处：变更单 CHG-2026-0195；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0196", "title": "口径备忘：登录流程·遮挡快速失败阈值", "content": "【口径备忘】登录流程的遮挡快速失败阈值按 20 秒 执行。出处：评审纪要 RV-2026-0196；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0197", "title": "口径备忘：作业命题·作业题量", "content": "【口径备忘】作业命题的作业题量按 25 题 执行。出处：告警复盘 IR-2026-0197；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0198", "title": "口径备忘：锁机制·等锁超时上限", "content": "【口径备忘】锁机制的等锁超时上限按 120 秒 执行。出处：交接记录 HO-2026-0198；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0199", "title": "口径备忘：验收结果·case一致性", "content": "【口径备忘】验收结果的case一致性按 20组一致 执行。出处：权限审批 PA-2026-0199；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0200", "title": "口径备忘：删除策略·删用户冲突响应", "content": "【口径备忘】删除策略的删用户冲突响应按 409 执行。出处：变更单 CHG-2026-0200；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0201", "title": "口径备忘：健康检查·站点异常数", "content": "【口径备忘】健康检查的站点异常数按 3 个 502 执行。出处：评审纪要 RV-2026-0201；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0202", "title": "口径备忘：地图审计·构建后错误上限", "content": "【口径备忘】地图审计的构建后错误上限按 0 条 执行。出处：告警复盘 IR-2026-0202；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0203", "title": "口径备忘：嵌入器选型·向量维度", "content": "【口径备忘】嵌入器选型的向量维度按 768 维 执行。出处：交接记录 HO-2026-0203；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0204", "title": "口径备忘：提交流程·提交重试", "content": "【口径备忘】提交流程的提交重试按 5次×5秒 执行。出处：权限审批 PA-2026-0204；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0205", "title": "口径备忘：内容复核·线上磁盘字节差", "content": "【口径备忘】内容复核的线上磁盘字节差按 163B 执行。出处：变更单 CHG-2026-0205；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0206", "title": "口径备忘：性能指标·启动内存降幅", "content": "【口径备忘】性能指标的启动内存降幅按 437–447MiB 执行。出处：评审纪要 RV-2026-0206；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0207", "title": "口径备忘：页面简化·梳理页行数", "content": "【口径备忘】页面简化的梳理页行数按 449 行 执行。出处：告警复盘 IR-2026-0207；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0208", "title": "口径备忘：代码注释·门槛时长", "content": "【口径备忘】代码注释的门槛时长按 5 分钟 执行。出处：交接记录 HO-2026-0208；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0209", "title": "口径备忘：检索策略·树形探索方向", "content": "【口径备忘】检索策略的树形探索方向按 上溯下探横移 执行。出处：权限审批 PA-2026-0209；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0210", "title": "口径备忘：驱动保护·NSI早退匹配码", "content": "【口径备忘】驱动保护的NSI早退匹配码按 0x12001B 执行。出处：变更单 CHG-2026-0210；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0211", "title": "口径备忘：3D资源转换·源RAR包体积", "content": "【口径备忘】3D资源转换的源RAR包体积按 38M 执行。出处：评审纪要 RV-2026-0211；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0212", "title": "口径备忘：离线入口·缓冲区大小", "content": "【口径备忘】离线入口的缓冲区大小按 32 MiB 执行。出处：告警复盘 IR-2026-0212；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0213", "title": "口径备忘：异常处置·局部停留时长", "content": "【口径备忘】异常处置的局部停留时长按 153 秒 执行。出处：交接记录 HO-2026-0213；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0214", "title": "口径备忘：登录校验·卡类型分支", "content": "【口径备忘】登录校验的卡类型分支按 三套均 103 执行。出处：权限审批 PA-2026-0214；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0215", "title": "口径备忘：验收流程·后台标签前置操作", "content": "【口径备忘】验收流程的后台标签前置操作按 先 activate 执行。出处：变更单 CHG-2026-0215；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0216", "title": "口径备忘：参数校验·工具名长度上限", "content": "【口径备忘】参数校验的工具名长度上限按 64 字节 执行。出处：评审纪要 RV-2026-0216；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0217", "title": "口径备忘：召回过滤·默认召回日记条数", "content": "【口径备忘】召回过滤的默认召回日记条数按 0 条 执行。出处：告警复盘 IR-2026-0217；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0218", "title": "口径备忘：故障处理·落地响应时延", "content": "【口径备忘】故障处理的落地响应时延按 96 毫秒 执行。出处：交接记录 HO-2026-0218；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0219", "title": "口径备忘：对外发布规范·社区稿语言", "content": "【口径备忘】对外发布规范的社区稿语言按 英文 执行。出处：权限审批 PA-2026-0219；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0220", "title": "口径备忘：复现策略·观察截止时间", "content": "【口径备忘】复现策略的观察截止时间按 12:19 执行。出处：变更单 CHG-2026-0220；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0221", "title": "口径备忘：镜像优化·节省空间", "content": "【口径备忘】镜像优化的节省空间按 3.4G 执行。出处：评审纪要 RV-2026-0221；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0222", "title": "口径备忘：记忆网关·裁决超时", "content": "【口径备忘】记忆网关的裁决超时按 25 秒 执行。出处：告警复盘 IR-2026-0222；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0223", "title": "口径备忘：作业名单·最终人数", "content": "【口径备忘】作业名单的最终人数按 10 人 执行。出处：交接记录 HO-2026-0223；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0224", "title": "口径备忘：代码还原·未跟踪文件删除数", "content": "【口径备忘】代码还原的未跟踪文件删除数按 617 个 执行。出处：权限审批 PA-2026-0224；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0225", "title": "口径备忘：验收结果·OJ公式渲染数", "content": "【口径备忘】验收结果的OJ公式渲染数按 13处 执行。出处：变更单 CHG-2026-0225；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0226", "title": "口径备忘：启动方案·启动方式选择", "content": "【口径备忘】启动方案的启动方式选择按 仅提示手动启动 执行。出处：评审纪要 RV-2026-0226；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0227", "title": "口径备忘：审计口径·HEAD口径行差", "content": "【口径备忘】审计口径的HEAD口径行差按 151 行 执行。出处：告警复盘 IR-2026-0227；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0228", "title": "口径备忘：接口返回·导出接口状态码", "content": "【口径备忘】接口返回的导出接口状态码按 200 执行。出处：交接记录 HO-2026-0228；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0229", "title": "口径备忘：代码提交·积压代码分组推送数", "content": "【口径备忘】代码提交的积压代码分组推送数按 4 组 执行。出处：权限审批 PA-2026-0229；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0230", "title": "口径备忘：只读接口·分页上限", "content": "【口径备忘】只读接口的分页上限按 200 条 执行。出处：变更单 CHG-2026-0230；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0231", "title": "口径备忘：图片处理·图片缩放尺寸", "content": "【口径备忘】图片处理的图片缩放尺寸按 800px 执行。出处：评审纪要 RV-2026-0231；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0232", "title": "口径备忘：算法验证·对拍组数", "content": "【口径备忘】算法验证的对拍组数按 4000 组 执行。出处：告警复盘 IR-2026-0232；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0233", "title": "口径备忘：设置开关·雷达开关命令号", "content": "【口径备忘】设置开关的雷达开关命令号按 42 执行。出处：交接记录 HO-2026-0233；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0234", "title": "口径备忘：数据采集方案·上传时机", "content": "【口径备忘】数据采集方案的上传时机按 回城时上传 执行。出处：权限审批 PA-2026-0234；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0235", "title": "口径备忘：配置管理·文件编码格式", "content": "【口径备忘】配置管理的文件编码格式按 UTF-8 无 BOM 执行。出处：变更单 CHG-2026-0235；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0236", "title": "口径备忘：修复计划·固定文件数", "content": "【口径备忘】修复计划的固定文件数按 6 个文件 执行。出处：评审纪要 RV-2026-0236；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0237", "title": "口径备忘：配置存储·布尔归一化口径", "content": "【口径备忘】配置存储的布尔归一化口径按 仅认可布尔 true 执行。出处：告警复盘 IR-2026-0237；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0238", "title": "口径备忘：题目修订·代码空格数", "content": "【口径备忘】题目修订的代码空格数按 8 空 执行。出处：交接记录 HO-2026-0238；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0239", "title": "口径备忘：拖栏修复·重试上限", "content": "【口径备忘】拖栏修复的重试上限按 3 次 执行。出处：权限审批 PA-2026-0239；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0240", "title": "口径备忘：图表绘制·画线条数变化", "content": "【口径备忘】图表绘制的画线条数变化按 2→5 条 执行。出处：变更单 CHG-2026-0240；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0241", "title": "口径备忘：移动控制·循环误报时长", "content": "【口径备忘】移动控制的循环误报时长按 120 秒 执行。出处：评审纪要 RV-2026-0241；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0242", "title": "口径备忘：界面刷新·补邀推送周期", "content": "【口径备忘】界面刷新的补邀推送周期按 1 秒 执行。出处：告警复盘 IR-2026-0242；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0243", "title": "口径备忘：训练卷数限制·普通训练最大卷数", "content": "【口径备忘】训练卷数限制的普通训练最大卷数按 12 张卷 执行。出处：交接记录 HO-2026-0243；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0244", "title": "口径备忘：验证守护·verify通过数", "content": "【口径备忘】验证守护的verify通过数按 53 个 执行。出处：权限审批 PA-2026-0244；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0245", "title": "口径备忘：验证守护·verify失败数", "content": "【口径备忘】验证守护的verify失败数按 0 个 执行。出处：变更单 CHG-2026-0245；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0246", "title": "口径备忘：JSON处理·坏清单拒绝数", "content": "【口径备忘】JSON处理的坏清单拒绝数按 7 份 执行。出处：评审纪要 RV-2026-0246；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0247", "title": "口径备忘：任务调度·NPC到期阈值", "content": "【口径备忘】任务调度的NPC到期阈值按 120 秒 执行。出处：告警复盘 IR-2026-0247；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0248", "title": "口径备忘：行为周报·AI总结字数", "content": "【口径备忘】行为周报的AI总结字数按 60–120 字 执行。出处：交接记录 HO-2026-0248；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0249", "title": "口径备忘：进程管理·停任务方式", "content": "【口径备忘】进程管理的停任务方式按 精确 PID 执行。出处：权限审批 PA-2026-0249；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0250", "title": "口径备忘：算法窗口·样例期望输出", "content": "【口径备忘】算法窗口的样例期望输出按 1 执行。出处：变更单 CHG-2026-0250；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0251", "title": "口径备忘：代码提交·提交推送状态", "content": "【口径备忘】代码提交的提交推送状态按 未推送 执行。出处：评审纪要 RV-2026-0251；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0252", "title": "口径备忘：进程清理·删除前置条件", "content": "【口径备忘】进程清理的删除前置条件按 确认进程已死 执行。出处：告警复盘 IR-2026-0252；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0253", "title": "口径备忘：模型训练·独立验证准确率", "content": "【口径备忘】模型训练的独立验证准确率按 85.3% 执行。出处：交接记录 HO-2026-0253；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0254", "title": "口径备忘：迁移流程·迁移方式", "content": "【口径备忘】迁移流程的迁移方式按 显式选择来源 执行。出处：权限审批 PA-2026-0254；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0255", "title": "口径备忘：风控口径·单笔风险上限", "content": "【口径备忘】风控口径的单笔风险上限按 本金 1% 执行。出处：变更单 CHG-2026-0255；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0256", "title": "口径备忘：评审规则·独立评审要求", "content": "【口径备忘】评审规则的独立评审要求按 评审者必须非作者 执行。出处：评审纪要 RV-2026-0256；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0257", "title": "口径备忘：名单管理·切换时名单状态", "content": "【口径备忘】名单管理的切换时名单状态按 131 条白名单 执行。出处：告警复盘 IR-2026-0257；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0258", "title": "口径备忘：静态审计·修复点数量", "content": "【口径备忘】静态审计的修复点数量按 3 项 执行。出处：交接记录 HO-2026-0258；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0259", "title": "口径备忘：知识归档·归档层级", "content": "【口径备忘】知识归档的归档层级按 编程开发之下 执行。出处：权限审批 PA-2026-0259；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0260", "title": "口径备忘：坐标同步·切图地图ID取值", "content": "【口径备忘】坐标同步的切图地图ID取值按 0 执行。出处：变更单 CHG-2026-0260；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0261", "title": "口径备忘：打包验收·安装包体积", "content": "【口径备忘】打包验收的安装包体积按 197423933 字节 执行。出处：评审纪要 RV-2026-0261；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0262", "title": "口径备忘：静审规则·负重误报阈值", "content": "【口径备忘】静审规则的负重误报阈值按 80% 执行。出处：告警复盘 IR-2026-0262；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0263", "title": "口径备忘：汇编补丁·stolen字节数", "content": "【口径备忘】汇编补丁的stolen字节数按 15 字节 执行。出处：交接记录 HO-2026-0263；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0264", "title": "口径备忘：页面布局·栅格最小列宽", "content": "【口径备忘】页面布局的栅格最小列宽按 320px 执行。出处：权限审批 PA-2026-0264；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0265", "title": "口径备忘：数据表维护·职业表项数", "content": "【口径备忘】数据表维护的职业表项数按 64 项 执行。出处：变更单 CHG-2026-0265；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0266", "title": "口径备忘：调度规则·服务顺序", "content": "【口径备忘】调度规则的服务顺序按 动态重评估 执行。出处：评审纪要 RV-2026-0266；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0267", "title": "口径备忘：版式排版·正文行距", "content": "【口径备忘】版式排版的正文行距按 38 像素 执行。出处：告警复盘 IR-2026-0267；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0268", "title": "口径备忘：验证测试·失败项数", "content": "【口径备忘】验证测试的失败项数按 18 项 执行。出处：交接记录 HO-2026-0268；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0269", "title": "口径备忘：档案管理·归档条数上限", "content": "【口径备忘】档案管理的归档条数上限按 3 条 执行。出处：权限审批 PA-2026-0269；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0270", "title": "口径备忘：部署流程·镜像固化方式", "content": "【口径备忘】部署流程的镜像固化方式按 rebuild 固化 执行。出处：变更单 CHG-2026-0270；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0271", "title": "口径备忘：发布流程·旧资源保留期", "content": "【口径备忘】发布流程的旧资源保留期按 7 天 执行。出处：评审纪要 RV-2026-0271；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0272", "title": "口径备忘：数据比对·顺序错位起始行", "content": "【口径备忘】数据比对的顺序错位起始行按 第 481 行 执行。出处：告警复盘 IR-2026-0272；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0273", "title": "口径备忘：OJ提交·错解验证份数", "content": "【口径备忘】OJ提交的错解验证份数按 10 份 执行。出处：交接记录 HO-2026-0273；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0274", "title": "口径备忘：启动验收·验收页面状态码", "content": "【口径备忘】启动验收的验收页面状态码按 200 执行。出处：权限审批 PA-2026-0274；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0275", "title": "口径备忘：部署流程·镜像重建耗时", "content": "【口径备忘】部署流程的镜像重建耗时按 5 分钟 执行。出处：变更单 CHG-2026-0275；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0276", "title": "口径备忘：虚拟机安装流程·工具箱前置条件", "content": "【口径备忘】虚拟机安装流程的工具箱前置条件按 非前置条件 执行。出处：评审纪要 RV-2026-0276；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0277", "title": "口径备忘：字幕显示·字幕保留长度", "content": "【口径备忘】字幕显示的字幕保留长度按 220 字符 执行。出处：告警复盘 IR-2026-0277；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0278", "title": "口径备忘：刷新链路·持仓更新周期", "content": "【口径备忘】刷新链路的持仓更新周期按 15 秒 执行。出处：交接记录 HO-2026-0278；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0279", "title": "口径备忘：功能规划·功能优先级排序", "content": "【口径备忘】功能规划的功能优先级排序按 P0 作战单 执行。出处：权限审批 PA-2026-0279；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0280", "title": "口径备忘：测试验收·全量测试用例数", "content": "【口径备忘】测试验收的全量测试用例数按 667 执行。出处：变更单 CHG-2026-0280；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0281", "title": "口径备忘：定时任务·扣金币执行时间", "content": "【口径备忘】定时任务的扣金币执行时间按 0:05 执行。出处：评审纪要 RV-2026-0281；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0282", "title": "口径备忘：考试出题·试卷题量分值", "content": "【口径备忘】考试出题的试卷题量分值按 22题100分120分钟 执行。出处：告警复盘 IR-2026-0282；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0283", "title": "口径备忘：发布验收·ready检查次数", "content": "【口径备忘】发布验收的ready检查次数按 37 次 执行。出处：交接记录 HO-2026-0283；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0284", "title": "口径备忘：并发去重·并发探针线程数", "content": "【口径备忘】并发去重的并发探针线程数按 50 线程 执行。出处：权限审批 PA-2026-0284；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0285", "title": "口径备忘：合并流程·开PR前冲突文件数", "content": "【口径备忘】合并流程的开PR前冲突文件数按 2 个文件 执行。出处：变更单 CHG-2026-0285；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0286", "title": "口径备忘：接口路由·尾斜杠回读状态码", "content": "【口径备忘】接口路由的尾斜杠回读状态码按 301 执行。出处：评审纪要 RV-2026-0286；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0287", "title": "口径备忘：测试配置·单题测试组数", "content": "【口径备忘】测试配置的单题测试组数按 25 组 执行。出处：告警复盘 IR-2026-0287；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0288", "title": "口径备忘：性能阈值·单帧处理耗时", "content": "【口径备忘】性能阈值的单帧处理耗时按 13.25 秒 执行。出处：交接记录 HO-2026-0288；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0289", "title": "口径备忘：构建配置·产物体积", "content": "【口径备忘】构建配置的产物体积按 125MB 执行。出处：权限审批 PA-2026-0289；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0290", "title": "口径备忘：代码规范·源码净增上限", "content": "【口径备忘】代码规范的源码净增上限按 20 行 执行。出处：变更单 CHG-2026-0290；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0291", "title": "口径备忘：故障排查·服务重启周期", "content": "【口径备忘】故障排查的服务重启周期按 5 秒 执行。出处：评审纪要 RV-2026-0291；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0292", "title": "口径备忘：检索配额·池上限参数", "content": "【口径备忘】检索配额的池上限参数按 60 和 20 执行。出处：告警复盘 IR-2026-0292；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0293", "title": "口径备忘：算法验证·对拍组数", "content": "【口径备忘】算法验证的对拍组数按 300 组 执行。出处：交接记录 HO-2026-0293；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0294", "title": "口径备忘：版式排版·卡片高度", "content": "【口径备忘】版式排版的卡片高度按 150 像素 执行。出处：权限审批 PA-2026-0294；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0295", "title": "口径备忘：布局阈值·分栏宽度阈值", "content": "【口径备忘】布局阈值的分栏宽度阈值按 1280px 执行。出处：变更单 CHG-2026-0295；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0296", "title": "口径备忘：避敌逻辑·视野为空处理", "content": "【口径备忘】避敌逻辑的视野为空处理按 GOAP 等待 执行。出处：评审纪要 RV-2026-0296；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0297", "title": "口径备忘：抽签权重·回城卷抽签权重", "content": "【口径备忘】抽签权重的回城卷抽签权重按 权重 2 执行。出处：告警复盘 IR-2026-0297；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0298", "title": "口径备忘：晋级线·最高晋级线", "content": "【口径备忘】晋级线的最高晋级线按 J 75.5 执行。出处：交接记录 HO-2026-0298；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0299", "title": "口径备忘：进程管理·后台拉活方式", "content": "【口径备忘】进程管理的后台拉活方式按 setsid 执行。出处：权限审批 PA-2026-0299；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0300", "title": "口径备忘：任务调度·定时任务删除状态", "content": "【口径备忘】任务调度的定时任务删除状态按 deleted 执行。出处：变更单 CHG-2026-0300；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0301", "title": "口径备忘：图像搜索·未命中扫描点数", "content": "【口径备忘】图像搜索的未命中扫描点数按 80 万点 执行。出处：评审纪要 RV-2026-0301；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0302", "title": "口径备忘：试卷结构·编程题分值", "content": "【口径备忘】试卷结构的编程题分值按 20 分 执行。出处：告警复盘 IR-2026-0302；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0303", "title": "口径备忘：代码规范·文件编码换行", "content": "【口径备忘】代码规范的文件编码换行按 UTF-8 BOM + CRLF 执行。出处：交接记录 HO-2026-0303；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0304", "title": "口径备忘：技能库维护·单库更新旧项数", "content": "【口径备忘】技能库维护的单库更新旧项数按 130 项 执行。出处：权限审批 PA-2026-0304；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0305", "title": "口径备忘：检索路由·tree轴系数", "content": "【口径备忘】检索路由的tree轴系数按 0.25 执行。出处：变更单 CHG-2026-0305；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0306", "title": "口径备忘：登录流程·阶段就绪条件", "content": "【口径备忘】登录流程的阶段就绪条件按 三条件同时满足 执行。出处：评审纪要 RV-2026-0306；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0307", "title": "口径备忘：检索打分·路由版权重系数", "content": "【口径备忘】检索打分的路由版权重系数按 ×0.25 执行。出处：告警复盘 IR-2026-0307；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0308", "title": "口径备忘：图像识别·命中分数阈值", "content": "【口径备忘】图像识别的命中分数阈值按 1 执行。出处：交接记录 HO-2026-0308；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0309", "title": "口径备忘：攻击恢复·零周期无进展超时", "content": "【口径备忘】攻击恢复的零周期无进展超时按 3000 毫秒 执行。出处：权限审批 PA-2026-0309；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0310", "title": "口径备忘：故障恢复·崩溃重试周期", "content": "【口径备忘】故障恢复的崩溃重试周期按 3 秒 执行。出处：变更单 CHG-2026-0310；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0311", "title": "口径备忘：权限隔离·作用域层级", "content": "【口径备忘】权限隔离的作用域层级按 3 层 执行。出处：评审纪要 RV-2026-0311；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0312", "title": "口径备忘：截图取证·坐标偏差倍数", "content": "【口径备忘】截图取证的坐标偏差倍数按 2 倍 执行。出处：告警复盘 IR-2026-0312；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0313", "title": "口径备忘：演示规范·假数据标注要求", "content": "【口径备忘】演示规范的假数据标注要求按 当场标注测试桩 执行。出处：交接记录 HO-2026-0313；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0314", "title": "口径备忘：提示词配置·裁决段插入位置", "content": "【口径备忘】提示词配置的裁决段插入位置按 第 23 位 执行。出处：权限审批 PA-2026-0314；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0315", "title": "口径备忘：记忆去重·活跃条目变化", "content": "【口径备忘】记忆去重的活跃条目变化按 4112→3898 执行。出处：变更单 CHG-2026-0315；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0316", "title": "口径备忘：资源体积约束·内联模型体积上限", "content": "【口径备忘】资源体积约束的内联模型体积上限按 14 MB 执行。出处：评审纪要 RV-2026-0316；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0317", "title": "口径备忘：文档编辑·字符数缩减", "content": "【口径备忘】文档编辑的字符数缩减按 8069→5961 执行。出处：告警复盘 IR-2026-0317；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0318", "title": "口径备忘：数据修正流程·保存接口返回码", "content": "【口径备忘】数据修正流程的保存接口返回码按 200 执行。出处：交接记录 HO-2026-0318；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0319", "title": "口径备忘：协议对比·新增字段允许值", "content": "【口径备忘】协议对比的新增字段允许值按 1 执行。出处：权限审批 PA-2026-0319；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0320", "title": "口径备忘：任务交付规则·单人交付回执经验", "content": "【口径备忘】任务交付规则的单人交付回执经验按 460 经验 执行。出处：变更单 CHG-2026-0320；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0321", "title": "口径备忘：代码审查·单测通过数", "content": "【口径备忘】代码审查的单测通过数按 127 项 执行。出处：评审纪要 RV-2026-0321；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0322", "title": "口径备忘：查询匹配·题号匹配方式", "content": "【口径备忘】查询匹配的题号匹配方式按 前缀模糊匹配 执行。出处：告警复盘 IR-2026-0322；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0323", "title": "口径备忘：宏展开流程·零起计数请求数", "content": "【口径备忘】宏展开流程的零起计数请求数按 2 次 执行。出处：交接记录 HO-2026-0323；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0324", "title": "口径备忘：前端验收·ID匹配数量", "content": "【口径备忘】前端验收的ID匹配数量按 110 个 执行。出处：权限审批 PA-2026-0324；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0325", "title": "口径备忘：日志审计·日志行数", "content": "【口径备忘】日志审计的日志行数按 1333223 行 执行。出处：变更单 CHG-2026-0325；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0326", "title": "口径备忘：安装流程·冲突处理方式", "content": "【口径备忘】安装流程的冲突处理方式按 先删除再安装 执行。出处：评审纪要 RV-2026-0326；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0327", "title": "口径备忘：反代配置·端口映射", "content": "【口径备忘】反代配置的端口映射按 8008→3000 执行。出处：告警复盘 IR-2026-0327；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0328", "title": "口径备忘：职业枚举·职业总数", "content": "【口径备忘】职业枚举的职业总数按 12 个 执行。出处：交接记录 HO-2026-0328；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0329", "title": "口径备忘：试卷结构·课堂练习题量", "content": "【口径备忘】试卷结构的课堂练习题量按 6 道 执行。出处：权限审批 PA-2026-0329；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0330", "title": "口径备忘：时间线渲染·事件合并时间窗", "content": "【口径备忘】时间线渲染的事件合并时间窗按 3 秒 执行。出处：变更单 CHG-2026-0330；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0331", "title": "口径备忘：配置存储·还击开关默认值", "content": "【口径备忘】配置存储的还击开关默认值按 默认关闭 执行。出处：评审纪要 RV-2026-0331；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0332", "title": "口径备忘：界面布局·输入框宽度", "content": "【口径备忘】界面布局的输入框宽度按 230px 执行。出处：告警复盘 IR-2026-0332；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0333", "title": "口径备忘：检索接口·检索超时阈值", "content": "【口径备忘】检索接口的检索超时阈值按 10 秒 执行。出处：交接记录 HO-2026-0333；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0334", "title": "口径备忘：词库分类·人域类别数", "content": "【口径备忘】词库分类的人域类别数按 18 类 执行。出处：权限审批 PA-2026-0334；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0335", "title": "口径备忘：流量统计·续约后流量", "content": "【口径备忘】流量统计的续约后流量按 14.48 GB 执行。出处：变更单 CHG-2026-0335；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0336", "title": "口径备忘：提交记分·AC 判定字段", "content": "【口径备忘】提交记分的AC 判定字段按 status=0 执行。出处：评审纪要 RV-2026-0336；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0337", "title": "口径备忘：行为周报·实测胜率", "content": "【口径备忘】行为周报的实测胜率按 25.0% 执行。出处：告警复盘 IR-2026-0337；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0338", "title": "口径备忘：界面显示·浅色亮度值", "content": "【口径备忘】界面显示的浅色亮度值按 0.639 执行。出处：交接记录 HO-2026-0338；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0339", "title": "口径备忘：音频参数·混响抽头数", "content": "【口径备忘】音频参数的混响抽头数按 4 抽头 执行。出处：权限审批 PA-2026-0339；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0340", "title": "口径备忘：版本管理·版本修订号", "content": "【口径备忘】版本管理的版本修订号按 73 执行。出处：变更单 CHG-2026-0340；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0341", "title": "口径备忘：回测成本模型·滑点缺省值", "content": "【口径备忘】回测成本模型的滑点缺省值按 0.1 执行。出处：评审纪要 RV-2026-0341；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0342", "title": "口径备忘：数据校验·嗅探候选NPC数", "content": "【口径备忘】数据校验的嗅探候选NPC数按 5499NPC 执行。出处：告警复盘 IR-2026-0342；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0343", "title": "口径备忘：驱动释放流程·管理器释放时机", "content": "【口径备忘】驱动释放流程的管理器释放时机按 VMXOFF后 执行。出处：交接记录 HO-2026-0343；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0344", "title": "口径备忘：工具闸门流程·mark候选时间窗", "content": "【口径备忘】工具闸门流程的mark候选时间窗按 10 分钟 执行。出处：权限审批 PA-2026-0344；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0345", "title": "口径备忘：超时配置·请求总超时", "content": "【口径备忘】超时配置的请求总超时按 60 秒 执行。出处：变更单 CHG-2026-0345；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0346", "title": "口径备忘：门禁检查·机械门禁口径", "content": "【口径备忘】门禁检查的机械门禁口径按 按需检查并标注 执行。出处：评审纪要 RV-2026-0346；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0347", "title": "口径备忘：网络代理·代理端口", "content": "【口径备忘】网络代理的代理端口按 12000 执行。出处：告警复盘 IR-2026-0347；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0348", "title": "口径备忘：考试组卷·单卷题量", "content": "【口径备忘】考试组卷的单卷题量按 25 题 执行。出处：交接记录 HO-2026-0348；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0349", "title": "口径备忘：发布流程·外发禁令时点", "content": "【口径备忘】发布流程的外发禁令时点按 21:40 前不得外发 执行。出处：权限审批 PA-2026-0349；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0350", "title": "口径备忘：迁移验收·空库验证退出码", "content": "【口径备忘】迁移验收的空库验证退出码按 exit=0 执行。出处：变更单 CHG-2026-0350；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0351", "title": "口径备忘：缺陷验收·本轮P1缺陷数", "content": "【口径备忘】缺陷验收的本轮P1缺陷数按 3 条 执行。出处：评审纪要 RV-2026-0351；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0352", "title": "口径备忘：审计规则·启动窗口要求", "content": "【口径备忘】审计规则的启动窗口要求按 必须显示窗口 执行。出处：告警复盘 IR-2026-0352；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0353", "title": "口径备忘：队列机制·服务者队列顺序", "content": "【口径备忘】队列机制的服务者队列顺序按 FIFO 执行。出处：交接记录 HO-2026-0353；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0354", "title": "口径备忘：售卖抽签·抽签触发概率", "content": "【口径备忘】售卖抽签的抽签触发概率按 30% 执行。出处：权限审批 PA-2026-0354；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0355", "title": "口径备忘：超时配置·接口超时阈值", "content": "【口径备忘】超时配置的接口超时阈值按 100 秒 执行。出处：变更单 CHG-2026-0355；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0356", "title": "口径备忘：论文写作·未回答问题数", "content": "【口径备忘】论文写作的未回答问题数按 3 个 执行。出处：评审纪要 RV-2026-0356；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0357", "title": "口径备忘：评论功能·评论字数上限", "content": "【口径备忘】评论功能的评论字数上限按 500 字 执行。出处：告警复盘 IR-2026-0357；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0358", "title": "口径备忘：越狱触发流程·电源键操作", "content": "【口径备忘】越狱触发流程的电源键操作按 长按电源 执行。出处：交接记录 HO-2026-0358；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0359", "title": "口径备忘：验收流程·采样轮次", "content": "【口径备忘】验收流程的采样轮次按 120 轮 执行。出处：权限审批 PA-2026-0359；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0360", "title": "口径备忘：对账规则·一致性判定口径", "content": "【口径备忘】对账规则的一致性判定口径按 两对数各自相等 执行。出处：变更单 CHG-2026-0360；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0361", "title": "口径备忘：几何动画·动画步数", "content": "【口径备忘】几何动画的动画步数按 5 步 执行。出处：评审纪要 RV-2026-0361；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0362", "title": "口径备忘：检索打分·树深度权重", "content": "【口径备忘】检索打分的树深度权重按 depth0 +0.04 执行。出处：告警复盘 IR-2026-0362；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0363", "title": "口径备忘：发布流程·首次发布失败时间", "content": "【口径备忘】发布流程的首次发布失败时间按 17:35:08 UTC 执行。出处：交接记录 HO-2026-0363；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0364", "title": "口径备忘：访问权限·匿名访问状态码", "content": "【口径备忘】访问权限的匿名访问状态码按 401 执行。出处：权限审批 PA-2026-0364；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0365", "title": "口径备忘：故障结案·结案确认日期", "content": "【口径备忘】故障结案的结案确认日期按 2026-11-21 执行。出处：变更单 CHG-2026-0365；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0366", "title": "口径备忘：课程体系·第一课迭代轮次", "content": "【口径备忘】课程体系的第一课迭代轮次按 3 轮 执行。出处：评审纪要 RV-2026-0366；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0367", "title": "口径备忘：对话流交互·按钮状态机", "content": "【口径备忘】对话流交互的按钮状态机按 空输入且生成中→停止 执行。出处：告警复盘 IR-2026-0367；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0368", "title": "口径备忘：模型切换·切换决定日期", "content": "【口径备忘】模型切换的切换决定日期按 2026-10-18 执行。出处：交接记录 HO-2026-0368；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0369", "title": "口径备忘：评测对比·落后格数", "content": "【口径备忘】评测对比的落后格数按 17 格 执行。出处：权限审批 PA-2026-0369；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0370", "title": "口径备忘：作业答案规则·判断题选项顺序", "content": "【口径备忘】作业答案规则的判断题选项顺序按 A=正确 B=错误 执行。出处：变更单 CHG-2026-0370；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0371", "title": "口径备忘：代码审查方法·风格比对结论", "content": "【口径备忘】代码审查方法的风格比对结论按 倾向本人所写 执行。出处：评审纪要 RV-2026-0371；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0372", "title": "口径备忘：代码缺陷·缺陷发现日期", "content": "【口径备忘】代码缺陷的缺陷发现日期按 2026-09-25 执行。出处：告警复盘 IR-2026-0372；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0373", "title": "口径备忘：数据库迁移·迁移覆盖范围", "content": "【口径备忘】数据库迁移的迁移覆盖范围按 84 个方法 执行。出处：交接记录 HO-2026-0373；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0374", "title": "口径备忘：JSON处理·根数组校验项", "content": "【口径备忘】JSON处理的根数组校验项按 核类型及长度1 执行。出处：权限审批 PA-2026-0374；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0375", "title": "口径备忘：抽签权重·换城抽签权重", "content": "【口径备忘】抽签权重的换城抽签权重按 权重 2 执行。出处：变更单 CHG-2026-0375；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0376", "title": "口径备忘：判题计分·题包总分构成", "content": "【口径备忘】判题计分的题包总分构成按 200 分 执行。出处：评审纪要 RV-2026-0376；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0377", "title": "口径备忘：内存管理·swapfile大小", "content": "【口径备忘】内存管理的swapfile大小按 8 G 执行。出处：告警复盘 IR-2026-0377；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0378", "title": "口径备忘：发布流程·插件处理顺序", "content": "【口径备忘】发布流程的插件处理顺序按 暂缓至2.x发布后 执行。出处：交接记录 HO-2026-0378；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0379", "title": "口径备忘：抽样跳过规则·前往概率范围", "content": "【口径备忘】抽样跳过规则的前往概率范围按 20–30% 执行。出处：权限审批 PA-2026-0379；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0380", "title": "口径备忘：飞塔折返·回退拒绝阈值", "content": "【口径备忘】飞塔折返的回退拒绝阈值按 0.75 码 执行。出处：变更单 CHG-2026-0380；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0381", "title": "口径备忘：试卷配置·改后总分", "content": "【口径备忘】试卷配置的改后总分按 140 分 执行。出处：评审纪要 RV-2026-0381；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0382", "title": "口径备忘：启动流程·窗口出现耗时", "content": "【口径备忘】启动流程的窗口出现耗时按 100 秒 执行。出处：告警复盘 IR-2026-0382；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0383", "title": "口径备忘：开发进度·单次提交commit数", "content": "【口径备忘】开发进度的单次提交commit数按 20 个 执行。出处：交接记录 HO-2026-0383；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0384", "title": "口径备忘：日志治理·P0删除日志条数", "content": "【口径备忘】日志治理的P0删除日志条数按 53161 条 执行。出处：权限审批 PA-2026-0384；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0385", "title": "口径备忘：故障排查·运行期500排查顺序", "content": "【口径备忘】故障排查的运行期500排查顺序按 先查目标是否在列表 执行。出处：变更单 CHG-2026-0385；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0386", "title": "口径备忘：交易风控·结构止损上限", "content": "【口径备忘】交易风控的结构止损上限按 8 美元 执行。出处：评审纪要 RV-2026-0386；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0387", "title": "口径备忘：对账规则·墓碑语义", "content": "【口径备忘】对账规则的墓碑语义按 总数含墓碑 执行。出处：告警复盘 IR-2026-0387；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0388", "title": "口径备忘：并发控制·快照并发策略", "content": "【口径备忘】并发控制的快照并发策略按 先查后插捕获重复键 执行。出处：交接记录 HO-2026-0388；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0389", "title": "口径备忘：数据清洗·非法值清零数", "content": "【口径备忘】数据清洗的非法值清零数按 145 条 执行。出处：权限审批 PA-2026-0389；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0390", "title": "口径备忘：磁盘清理·释放空间", "content": "【口径备忘】磁盘清理的释放空间按 13.86 GiB 执行。出处：变更单 CHG-2026-0390；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0391", "title": "口径备忘：内存偏移配置·攀爬字段偏移", "content": "【口径备忘】内存偏移配置的攀爬字段偏移按 0x2E8 执行。出处：评审纪要 RV-2026-0391；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0392", "title": "口径备忘：图像搜索·搜索范围", "content": "【口径备忘】图像搜索的搜索范围按 整幅铺满 执行。出处：告警复盘 IR-2026-0392；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0393", "title": "口径备忘：刷新链路·现价缓存时长", "content": "【口径备忘】刷新链路的现价缓存时长按 3 秒 执行。出处：交接记录 HO-2026-0393；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0394", "title": "口径备忘：作业答案规则·三连检查范围", "content": "【口径备忘】作业答案规则的三连检查范围按 15 题整体序列 执行。出处：权限审批 PA-2026-0394；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0395", "title": "口径备忘：数组收缩计划·数组目标项数", "content": "【口径备忘】数组收缩计划的数组目标项数按 5 项 执行。出处：变更单 CHG-2026-0395；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0396", "title": "口径备忘：数据迁移·全量迁移证据项", "content": "【口径备忘】数据迁移的全量迁移证据项按 2 项 执行。出处：评审纪要 RV-2026-0396；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0397", "title": "口径备忘：hook审计·原函数保存偏移", "content": "【口径备忘】hook审计的原函数保存偏移按 slot+0x8 执行。出处：告警复盘 IR-2026-0397；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0398", "title": "口径备忘：磁盘分区·独立分区重建容量", "content": "【口径备忘】磁盘分区的独立分区重建容量按 137G 执行。出处：交接记录 HO-2026-0398；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0399", "title": "口径备忘：脚本校验·语法检查返回码", "content": "【口径备忘】脚本校验的语法检查返回码按 0 执行。出处：权限审批 PA-2026-0399；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0400", "title": "口径备忘：任务执行·固定序号一致性", "content": "【口径备忘】任务执行的固定序号一致性按 47 执行。出处：变更单 CHG-2026-0400；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0401", "title": "口径备忘：课程安排·上课时段", "content": "【口径备忘】课程安排的上课时段按 15:00-17:00 执行。出处：评审纪要 RV-2026-0401；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0402", "title": "口径备忘：故障处置·降级写入方式", "content": "【口径备忘】故障处置的降级写入方式按 update 落库 执行。出处：告警复盘 IR-2026-0402；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0403", "title": "口径备忘：超时配置·看门狗重启周期", "content": "【口径备忘】超时配置的看门狗重启周期按 60 秒 执行。出处：交接记录 HO-2026-0403；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0404", "title": "口径备忘：记忆存储·attach失败响应", "content": "【口径备忘】记忆存储的attach失败响应按 500 执行。出处：权限审批 PA-2026-0404；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0405", "title": "口径备忘：软件规格·二进制体积", "content": "【口径备忘】软件规格的二进制体积按 小于 15MB 执行。出处：变更单 CHG-2026-0405；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0406", "title": "口径备忘：流量统计·主来源占比", "content": "【口径备忘】流量统计的主来源占比按 93.9% 执行。出处：评审纪要 RV-2026-0406；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0407", "title": "口径备忘：登录测试·空退重试耗时", "content": "【口径备忘】登录测试的空退重试耗时按 1.2 秒 执行。出处：告警复盘 IR-2026-0407；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0408", "title": "口径备忘：热度衰减参数·半衰期", "content": "【口径备忘】热度衰减参数的半衰期按 45 秒 执行。出处：交接记录 HO-2026-0408；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0409", "title": "口径备忘：资源体积约束·base64膨胀系数", "content": "【口径备忘】资源体积约束的base64膨胀系数按 1.33 倍 执行。出处：权限审批 PA-2026-0409；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0410", "title": "口径备忘：交付范围·实验训练拆分", "content": "【口径备忘】交付范围的实验训练拆分按 拆到后续PR 执行。出处：变更单 CHG-2026-0410；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0411", "title": "口径备忘：考试制度·考试时长", "content": "【口径备忘】考试制度的考试时长按 120 分钟 执行。出处：评审纪要 RV-2026-0411；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0412", "title": "口径备忘：训练卷数限制·原单卷限制", "content": "【口径备忘】训练卷数限制的原单卷限制按 1 张卷 执行。出处：告警复盘 IR-2026-0412；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0413", "title": "口径备忘：容器选型·映射表规模上限", "content": "【口径备忘】容器选型的映射表规模上限按 500 执行。出处：交接记录 HO-2026-0413；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0414", "title": "口径备忘：落库验收·分条调用次数", "content": "【口径备忘】落库验收的分条调用次数按 4 次 执行。出处：权限审批 PA-2026-0414；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0415", "title": "口径备忘：发布流程·目标平台数", "content": "【口径备忘】发布流程的目标平台数按 4 个平台 执行。出处：变更单 CHG-2026-0415；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0416", "title": "口径备忘：磁盘清理·删除仓库数", "content": "【口径备忘】磁盘清理的删除仓库数按 10 个 执行。出处：评审纪要 RV-2026-0416；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0417", "title": "口径备忘：虚拟机安装流程·安全盾接入时机", "content": "【口径备忘】虚拟机安装流程的安全盾接入时机按 装机后按需接入 执行。出处：告警复盘 IR-2026-0417；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0418", "title": "口径备忘：命令基线·基线项数", "content": "【口径备忘】命令基线的基线项数按 31 项 执行。出处：交接记录 HO-2026-0418；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0419", "title": "口径备忘：跟随逻辑·跟随行为口径", "content": "【口径备忘】跟随逻辑的跟随行为口径按 只追队长 执行。出处：权限审批 PA-2026-0419；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0420", "title": "口径备忘：检测判定·判定门限", "content": "【口径备忘】检测判定的判定门限按 150 分 执行。出处：变更单 CHG-2026-0420；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0421", "title": "口径备忘：检索评测·融合参数RRF的k值", "content": "【口径备忘】检索评测的融合参数RRF的k值按 60 执行。出处：评审纪要 RV-2026-0421；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0422", "title": "口径备忘：存储容量·日志占用", "content": "【口径备忘】存储容量的日志占用按 9.6 GiB 执行。出处：告警复盘 IR-2026-0422；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0423", "title": "口径备忘：索引重建·重建耗时", "content": "【口径备忘】索引重建的重建耗时按 80 分钟 执行。出处：交接记录 HO-2026-0423；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0424", "title": "口径备忘：接口方法·update支持方法", "content": "【口径备忘】接口方法的update支持方法按 PATCH 执行。出处：权限审批 PA-2026-0424；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0425", "title": "口径备忘：数据库迁移·迁移指针修复", "content": "【口径备忘】数据库迁移的迁移指针修复按 先核对列再stamp 执行。出处：变更单 CHG-2026-0425；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0426", "title": "口径备忘：快照文件·文件头大小", "content": "【口径备忘】快照文件的文件头大小按 616 字节 执行。出处：评审纪要 RV-2026-0426；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0427", "title": "口径备忘：评测口径·纯检索同口径胜负", "content": "【口径备忘】评测口径的纯检索同口径胜负按 3胜3负2平 执行。出处：告警复盘 IR-2026-0427；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0428", "title": "口径备忘：镜像构建·镜像体积", "content": "【口径备忘】镜像构建的镜像体积按 6.66G 执行。出处：交接记录 HO-2026-0428；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0429", "title": "口径备忘：流水线流程·单次调用闭环", "content": "【口径备忘】流水线流程的单次调用闭环按 单次调用内闭环 执行。出处：权限审批 PA-2026-0429；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0430", "title": "口径备忘：截图流程·滚动回落位置", "content": "【口径备忘】截图流程的滚动回落位置按 13402 执行。出处：变更单 CHG-2026-0430；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0431", "title": "口径备忘：删除确认流程·彻底删除确认次数", "content": "【口径备忘】删除确认流程的彻底删除确认次数按 2 次 执行。出处：评审纪要 RV-2026-0431；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0432", "title": "口径备忘：截图规范·截图缩放比例", "content": "【口径备忘】截图规范的截图缩放比例按 100% 执行。出处：告警复盘 IR-2026-0432；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0433", "title": "口径备忘：补给计划·普通物品触发比例", "content": "【口径备忘】补给计划的普通物品触发比例按 80%~125% 执行。出处：交接记录 HO-2026-0433；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0434", "title": "口径备忘：宏展开流程·路径投影间距", "content": "【口径备忘】宏展开流程的路径投影间距按 5 执行。出处：权限审批 PA-2026-0434；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0435", "title": "口径备忘：协议结构更新·同步更新规模", "content": "【口径备忘】协议结构更新的同步更新规模按 182消息345字段26枚举 执行。出处：变更单 CHG-2026-0435；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0436", "title": "口径备忘：评测口径·端到端问答得分", "content": "【口径备忘】评测口径的端到端问答得分按 .5528 执行。出处：评审纪要 RV-2026-0436；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0437", "title": "口径备忘：3D资源转换·GLB压缩纹理规格", "content": "【口径备忘】3D资源转换的GLB压缩纹理规格按 webp512 执行。出处：告警复盘 IR-2026-0437；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0438", "title": "口径备忘：评审流程·暴力对拍轮数", "content": "【口径备忘】评审流程的暴力对拍轮数按 300 轮 执行。出处：交接记录 HO-2026-0438；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0439", "title": "口径备忘：数据回写·历史脏数据回填", "content": "【口径备忘】数据回写的历史脏数据回填按 未回填 执行。出处：权限审批 PA-2026-0439；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0440", "title": "口径备忘：代码规范·源文件行数上限", "content": "【口径备忘】代码规范的源文件行数上限按 600 行 执行。出处：变更单 CHG-2026-0440；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0441", "title": "口径备忘：测试执行·测试通过数", "content": "【口径备忘】测试执行的测试通过数按 11 项 执行。出处：评审纪要 RV-2026-0441；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0442", "title": "口径备忘：界面布局·窄面板确认条宽度", "content": "【口径备忘】界面布局的窄面板确认条宽度按 240px 执行。出处：告警复盘 IR-2026-0442；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0443", "title": "口径备忘：课程安排·上课时长", "content": "【口径备忘】课程安排的上课时长按 2 小时 执行。出处：交接记录 HO-2026-0443；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0444", "title": "口径备忘：接近判定·对象等待时长", "content": "【口径备忘】接近判定的对象等待时长按 3 秒 执行。出处：权限审批 PA-2026-0444；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0445", "title": "口径备忘：代码校验·名单长度检查", "content": "【口径备忘】代码校验的名单长度检查按 15 字符 执行。出处：变更单 CHG-2026-0445；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0446", "title": "口径备忘：音频处理·归一化响度目标", "content": "【口径备忘】音频处理的归一化响度目标按 -15.9 LUFS 执行。出处：评审纪要 RV-2026-0446；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0447", "title": "口径备忘：验收规则·图片溯源方法", "content": "【口径备忘】验收规则的图片溯源方法按 sha256比对源文件 执行。出处：告警复盘 IR-2026-0447；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0448", "title": "口径备忘：优先级分布·P0 级入口数", "content": "【口径备忘】优先级分布的P0 级入口数按 2 个 执行。出处：交接记录 HO-2026-0448；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0449", "title": "口径备忘：视频验收·逐帧抽帧点", "content": "【口径备忘】视频验收的逐帧抽帧点按 5 个时间点 执行。出处：权限审批 PA-2026-0449；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0450", "title": "口径备忘：验收制度·发布后回归范围", "content": "【口径备忘】验收制度的发布后回归范围按 全量回归 执行。出处：变更单 CHG-2026-0450；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0451", "title": "口径备忘：代码还原·保留未跟踪文件数", "content": "【口径备忘】代码还原的保留未跟踪文件数按 8 个 执行。出处：评审纪要 RV-2026-0451；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0452", "title": "口径备忘：重试策略·首次失败重试间隔", "content": "【口径备忘】重试策略的首次失败重试间隔按 3 秒 执行。出处：告警复盘 IR-2026-0452；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0453", "title": "口径备忘：梳理流程·改挂条数", "content": "【口径备忘】梳理流程的改挂条数按 11 条 执行。出处：交接记录 HO-2026-0453；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0454", "title": "口径备忘：算法对拍·对拍用例数", "content": "【口径备忘】算法对拍的对拍用例数按 1500 组 执行。出处：权限审批 PA-2026-0454；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0455", "title": "口径备忘：任务调度·超时暂缓时长", "content": "【口径备忘】任务调度的超时暂缓时长按 10 分钟 执行。出处：变更单 CHG-2026-0455；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0456", "title": "口径备忘：作业分配·单题分配人数", "content": "【口径备忘】作业分配的单题分配人数按 2 人 执行。出处：评审纪要 RV-2026-0456；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0457", "title": "口径备忘：考试组卷·重录卷数", "content": "【口径备忘】考试组卷的重录卷数按 2 卷 执行。出处：告警复盘 IR-2026-0457；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0458", "title": "口径备忘：定时任务·报告通知策略", "content": "【口径备忘】定时任务的报告通知策略按 每轮NOTIFY 执行。出处：交接记录 HO-2026-0458；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0459", "title": "口径备忘：地图数据·录制坐标口径", "content": "【口径备忘】地图数据的录制坐标口径按 X 不除以 2 执行。出处：权限审批 PA-2026-0459；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0460", "title": "口径备忘：日志审计·日志开关默认状态", "content": "【口径备忘】日志审计的日志开关默认状态按 默认关闭 执行。出处：变更单 CHG-2026-0460；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0461", "title": "口径备忘：固件精简·验证方式", "content": "【口径备忘】固件精简的验证方式按 仅模拟验证 执行。出处：评审纪要 RV-2026-0461；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0462", "title": "口径备忘：改动量限制·总改动行数上限", "content": "【口径备忘】改动量限制的总改动行数上限按 220 行 执行。出处：告警复盘 IR-2026-0462；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0463", "title": "口径备忘：富文本粘贴·粘贴图片数", "content": "【口径备忘】富文本粘贴的粘贴图片数按 13 张 执行。出处：交接记录 HO-2026-0463；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0464", "title": "口径备忘：向量存储·向量表列维度", "content": "【口径备忘】向量存储的向量表列维度按 1024 维 执行。出处：权限审批 PA-2026-0464；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0465", "title": "口径备忘：换题流程·换题步骤数", "content": "【口径备忘】换题流程的换题步骤数按 5 步 执行。出处：变更单 CHG-2026-0465；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0466", "title": "口径备忘：主题配置·最大溢出量", "content": "【口径备忘】主题配置的最大溢出量按 470px→24px 执行。出处：评审纪要 RV-2026-0466；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0467", "title": "口径备忘：网络性能·省电开关RTT均值", "content": "【口径备忘】网络性能的省电开关RTT均值按 755 ms 执行。出处：告警复盘 IR-2026-0467；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0468", "title": "口径备忘：文件校验·文件大小", "content": "【口径备忘】文件校验的文件大小按 25,625,088 字节 执行。出处：交接记录 HO-2026-0468；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0469", "title": "口径备忘：评测流程·how-to 评测集规模", "content": "【口径备忘】评测流程的how-to 评测集规模按 30 条 执行。出处：权限审批 PA-2026-0469；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0470", "title": "口径备忘：性能观测窗口·独立采样时长", "content": "【口径备忘】性能观测窗口的独立采样时长按 1809 秒 执行。出处：变更单 CHG-2026-0470；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0471", "title": "口径备忘：查看器交互·旋转角度", "content": "【口径备忘】查看器交互的旋转角度按 90° 执行。出处：评审纪要 RV-2026-0471；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0472", "title": "口径备忘：验证规则·恢复标志位", "content": "【口径备忘】验证规则的恢复标志位按 recovered=1 执行。出处：告警复盘 IR-2026-0472；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0473", "title": "口径备忘：构建流程·大规模覆盖触发条件", "content": "【口径备忘】构建流程的大规模覆盖触发条件按 用户主动要求 执行。出处：交接记录 HO-2026-0473；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0474", "title": "口径备忘：并发去重·同query实测leader数", "content": "【口径备忘】并发去重的同query实测leader数按 1 个 执行。出处：权限审批 PA-2026-0474；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0475", "title": "口径备忘：数组收缩计划·原数组项数", "content": "【口径备忘】数组收缩计划的原数组项数按 12 项 执行。出处：变更单 CHG-2026-0475；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0476", "title": "口径备忘：角色死亡统计·非工作死亡计数", "content": "【口径备忘】角色死亡统计的非工作死亡计数按 5 次 执行。出处：评审纪要 RV-2026-0476；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0477", "title": "口径备忘：回城流程·换村重试上限", "content": "【口径备忘】回城流程的换村重试上限按 3 个村 执行。出处：告警复盘 IR-2026-0477；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0478", "title": "口径备忘：提交接口·限流间隔", "content": "【口径备忘】提交接口的限流间隔按 12 秒 执行。出处：交接记录 HO-2026-0478；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0479", "title": "口径备忘：无线网络测试·高忙时中位数", "content": "【口径备忘】无线网络测试的高忙时中位数按 98.78% 执行。出处：权限审批 PA-2026-0479；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0480", "title": "口径备忘：前端交互·面板层级", "content": "【口径备忘】前端交互的面板层级按 z-index 70 执行。出处：变更单 CHG-2026-0480；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0481", "title": "口径备忘：快捷键配置·多键格式分隔符", "content": "【口径备忘】快捷键配置的多键格式分隔符按 Tab 分隔 执行。出处：评审纪要 RV-2026-0481；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0482", "title": "口径备忘：评审门禁·用例通过数", "content": "【口径备忘】评审门禁的用例通过数按 46 例全绿 执行。出处：告警复盘 IR-2026-0482；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0483", "title": "口径备忘：路线规划·绕库段节省耗时", "content": "【口径备忘】路线规划的绕库段节省耗时按 约 10 秒 执行。出处：交接记录 HO-2026-0483；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0484", "title": "口径备忘：模型切换·重建耗时", "content": "【口径备忘】模型切换的重建耗时按 2 小时余 执行。出处：权限审批 PA-2026-0484；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0485", "title": "口径备忘：排版尺寸·卡壳框高度", "content": "【口径备忘】排版尺寸的卡壳框高度按 140 执行。出处：变更单 CHG-2026-0485；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0486", "title": "口径备忘：测试策略·业务不变量条数", "content": "【口径备忘】测试策略的业务不变量条数按 5 条 执行。出处：评审纪要 RV-2026-0486；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0487", "title": "口径备忘：对外命名规范·中文描述字数", "content": "【口径备忘】对外命名规范的中文描述字数按 50-100 字 执行。出处：告警复盘 IR-2026-0487；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0488", "title": "口径备忘：电源管理·无输入关机阈值", "content": "【口径备忘】电源管理的无输入关机阈值按 60 秒 执行。出处：交接记录 HO-2026-0488；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0489", "title": "口径备忘：故障处置·重试上限", "content": "【口径备忘】故障处置的重试上限按 2 次 执行。出处：权限审批 PA-2026-0489；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0490", "title": "口径备忘：题目创建·测试数据组数", "content": "【口径备忘】题目创建的测试数据组数按 25 组 执行。出处：变更单 CHG-2026-0490；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0491", "title": "口径备忘：测试验证·对拍样例组数", "content": "【口径备忘】测试验证的对拍样例组数按 200 组 执行。出处：评审纪要 RV-2026-0491；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0492", "title": "口径备忘：部署流程·重启后接口恢复", "content": "【口径备忘】部署流程的重启后接口恢复按 36 秒 执行。出处：告警复盘 IR-2026-0492；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0493", "title": "口径备忘：页面布局·容器宽度", "content": "【口径备忘】页面布局的容器宽度按 max-w-6xl 执行。出处：交接记录 HO-2026-0493；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0494", "title": "口径备忘：群聊规则·建群最少人数", "content": "【口径备忘】群聊规则的建群最少人数按 2 人 执行。出处：权限审批 PA-2026-0494；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0495", "title": "口径备忘：截图取证·失效判别阈值", "content": "【口径备忘】截图取证的失效判别阈值按 unique=1 执行。出处：变更单 CHG-2026-0495；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0496", "title": "口径备忘：同步冲突处置·并集块数", "content": "【口径备忘】同步冲突处置的并集块数按 118 块 执行。出处：评审纪要 RV-2026-0496；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0497", "title": "口径备忘：测试流程·资源关闭时机", "content": "【口径备忘】测试流程的资源关闭时机按 退出码1177 执行。出处：告警复盘 IR-2026-0497；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0498", "title": "口径备忘：评分规则·单测试点分值", "content": "【口径备忘】评分规则的单测试点分值按 5 分 执行。出处：交接记录 HO-2026-0498；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0499", "title": "口径备忘：OJ导入·pid取值类型", "content": "【口径备忘】OJ导入的pid取值类型按 题号字符串 执行。出处：权限审批 PA-2026-0499；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0500", "title": "口径备忘：能力续期·公告续期周期", "content": "【口径备忘】能力续期的公告续期周期按 5 秒 执行。出处：变更单 CHG-2026-0500；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0501", "title": "口径备忘：审计判定·审计轮次", "content": "【口径备忘】审计判定的审计轮次按 第 4 轮 执行。出处：评审纪要 RV-2026-0501；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0502", "title": "口径备忘：战斗门禁·判定技能编号", "content": "【口径备忘】战斗门禁的判定技能编号按 129、145 执行。出处：告警复盘 IR-2026-0502；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0503", "title": "口径备忘：题目修订·总时长", "content": "【口径备忘】题目修订的总时长按 120 分钟 执行。出处：交接记录 HO-2026-0503；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0504", "title": "口径备忘：分发流程·分发目标数", "content": "【口径备忘】分发流程的分发目标数按 14 个 执行。出处：权限审批 PA-2026-0504；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0505", "title": "口径备忘：随包配置·运行时内嵌情况", "content": "【口径备忘】随包配置的运行时内嵌情况按 未内嵌 执行。出处：变更单 CHG-2026-0505；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0506", "title": "口径备忘：频控·运行接口频控", "content": "【口径备忘】频控的运行接口频控按 2 秒 执行。出处：评审纪要 RV-2026-0506；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0507", "title": "口径备忘：NPC接近逻辑·缺对象观察超时", "content": "【口径备忘】NPC接近逻辑的缺对象观察超时按 3 秒 执行。出处：告警复盘 IR-2026-0507；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0508", "title": "口径备忘：服务端配置·总连接超时", "content": "【口径备忘】服务端配置的总连接超时按 70 秒 执行。出处：交接记录 HO-2026-0508；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0509", "title": "口径备忘：部署流程·worker 数量", "content": "【口径备忘】部署流程的worker 数量按 9 个 执行。出处：权限审批 PA-2026-0509；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0510", "title": "口径备忘：止损规则·止损点数上下限", "content": "【口径备忘】止损规则的止损点数上下限按 50~800点 执行。出处：变更单 CHG-2026-0510；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0511", "title": "口径备忘：特征扫描·扫描偏移", "content": "【口径备忘】特征扫描的扫描偏移按 base+0x120000 执行。出处：评审纪要 RV-2026-0511；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0512", "title": "口径备忘：讲义规范·同节练习题上限", "content": "【口径备忘】讲义规范的同节练习题上限按 2 题 执行。出处：告警复盘 IR-2026-0512；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0513", "title": "口径备忘：讲义规范·参考讲义行数", "content": "【口径备忘】讲义规范的参考讲义行数按 570 行 执行。出处：交接记录 HO-2026-0513；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0514", "title": "口径备忘：文档维护·提交策略", "content": "【口径备忘】文档维护的提交策略按 仅更新文档不单独提交 执行。出处：权限审批 PA-2026-0514；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0515", "title": "口径备忘：测试验收·测试通过数", "content": "【口径备忘】测试验收的测试通过数按 17 个 执行。出处：变更单 CHG-2026-0515；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0516", "title": "口径备忘：调试符号核验·符号标志误判", "content": "【口径备忘】调试符号核验的符号标志误判按 0x80080 执行。出处：评审纪要 RV-2026-0516；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0517", "title": "口径备忘：截图规范·对照表图数", "content": "【口径备忘】截图规范的对照表图数按 16 图 执行。出处：告警复盘 IR-2026-0517；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0518", "title": "口径备忘：字节比对·候选起点数", "content": "【口径备忘】字节比对的候选起点数按 4 个 执行。出处：交接记录 HO-2026-0518；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0519", "title": "口径备忘：评测流程·子集库规模", "content": "【口径备忘】评测流程的子集库规模按 640 条 执行。出处：权限审批 PA-2026-0519；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0520", "title": "口径备忘：性能观测窗口·单核平均占用", "content": "【口径备忘】性能观测窗口的单核平均占用按 2.5122% 执行。出处：变更单 CHG-2026-0520；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0521", "title": "口径备忘：验证流程·验证时长", "content": "【口径备忘】验证流程的验证时长按 30 分钟 执行。出处：评审纪要 RV-2026-0521；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0522", "title": "口径备忘：发布流程·删除竞态重试上限", "content": "【口径备忘】发布流程的删除竞态重试上限按 3 轮 执行。出处：告警复盘 IR-2026-0522；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0523", "title": "口径备忘：音频处理·真峰值上限", "content": "【口径备忘】音频处理的真峰值上限按 -2.8 dB 执行。出处：交接记录 HO-2026-0523；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0524", "title": "口径备忘：崩溃归因·字符串SSO阈值", "content": "【口径备忘】崩溃归因的字符串SSO阈值按 +0x10>0xF 执行。出处：权限审批 PA-2026-0524；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0525", "title": "口径备忘：缺货回城·等待窗口时长", "content": "【口径备忘】缺货回城的等待窗口时长按 5000~60000 毫秒 执行。出处：变更单 CHG-2026-0525；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0526", "title": "口径备忘：回弹保护·回拉保留时长", "content": "【口径备忘】回弹保护的回拉保留时长按 10 至 15 秒 执行。出处：评审纪要 RV-2026-0526；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0527", "title": "口径备忘：脚本运行窗口·超时时长", "content": "【口径备忘】脚本运行窗口的超时时长按 30 分钟 执行。出处：告警复盘 IR-2026-0527；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0528", "title": "口径备忘：无线连接参数·DTIM提交时延", "content": "【口径备忘】无线连接参数的DTIM提交时延按 约70毫秒 执行。出处：交接记录 HO-2026-0528；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0529", "title": "口径备忘：固件烧录·应用分区写入量", "content": "【口径备忘】固件烧录的应用分区写入量按 6647184 字节 执行。出处：权限审批 PA-2026-0529；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0530", "title": "口径备忘：行情数据·修复后滞后范围", "content": "【口径备忘】行情数据的修复后滞后范围按 1~31 秒 执行。出处：变更单 CHG-2026-0530；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0531", "title": "口径备忘：讲义内容·循环次数上限", "content": "【口径备忘】讲义内容的循环次数上限按 30 次 执行。出处：评审纪要 RV-2026-0531；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0532", "title": "口径备忘：模型训练·平台训练平均准确率", "content": "【口径备忘】模型训练的平台训练平均准确率按 90.5% 执行。出处：告警复盘 IR-2026-0532；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0533", "title": "口径备忘：母带处理·成片响度", "content": "【口径备忘】母带处理的成片响度按 -16.0 LUFS 执行。出处：交接记录 HO-2026-0533；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0534", "title": "口径备忘：评分规则·总分上限", "content": "【口径备忘】评分规则的总分上限按 100 分 执行。出处：权限审批 PA-2026-0534；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0535", "title": "口径备忘：截图流程·跳题定位方式", "content": "【口径备忘】截图流程的跳题定位方式按 导航点击 执行。出处：变更单 CHG-2026-0535；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0536", "title": "口径备忘：检索配置·召回条数上限", "content": "【口径备忘】检索配置的召回条数上限按 10 条 执行。出处：评审纪要 RV-2026-0536；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0537", "title": "口径备忘：创作规范·收尾方式", "content": "【口径备忘】创作规范的收尾方式按 语气轻收 执行。出处：告警复盘 IR-2026-0537；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0538", "title": "口径备忘：脚本语法规范·循环接管道写法", "content": "【口径备忘】脚本语法规范的循环接管道写法按 先收集数组再接管道 执行。出处：交接记录 HO-2026-0538；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0539", "title": "口径备忘：判题系统·半程未落终态条数", "content": "【口径备忘】判题系统的半程未落终态条数按 6 条 执行。出处：权限审批 PA-2026-0539；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0540", "title": "口径备忘：查看器交互·缩放档位", "content": "【口径备忘】查看器交互的缩放档位按 200% 执行。出处：变更单 CHG-2026-0540；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0541", "title": "口径备忘：打包交付·sidecar拷贝范围", "content": "【口径备忘】打包交付的sidecar拷贝范围按 仅精确二进制 执行。出处：评审纪要 RV-2026-0541；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0542", "title": "口径备忘：渲染规则·md预览截断方式", "content": "【口径备忘】渲染规则的md预览截断方式按 换行处截断 执行。出处：告警复盘 IR-2026-0542；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0543", "title": "口径备忘：测试配置·运行时限", "content": "【口径备忘】测试配置的运行时限按 2 秒 执行。出处：交接记录 HO-2026-0543；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0544", "title": "口径备忘：虚拟化自测·能力位检查位", "content": "【口径备忘】虚拟化自测的能力位检查位按 bit14 执行。出处：权限审批 PA-2026-0544；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0545", "title": "口径备忘：模型训练·最优样本量", "content": "【口径备忘】模型训练的最优样本量按 40 张 执行。出处：变更单 CHG-2026-0545；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0546", "title": "口径备忘：参数校验·receipt标识长度", "content": "【口径备忘】参数校验的receipt标识长度按 8–64 位 执行。出处：评审纪要 RV-2026-0546；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0547", "title": "口径备忘：卸载流程·预计回收空间", "content": "【口径备忘】卸载流程的预计回收空间按 7.5G 执行。出处：告警复盘 IR-2026-0547；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0548", "title": "口径备忘：安装流程·命令序列步数", "content": "【口径备忘】安装流程的命令序列步数按 12 步 执行。出处：交接记录 HO-2026-0548；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0549", "title": "口径备忘：分类树结构·新建分类总数", "content": "【口径备忘】分类树结构的新建分类总数按 24 个 执行。出处：权限审批 PA-2026-0549；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0550", "title": "口径备忘：功能开关·STOP默认状态", "content": "【口径备忘】功能开关的STOP默认状态按 默认关 执行。出处：变更单 CHG-2026-0550；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0551", "title": "口径备忘：性能压测·压测时间限制", "content": "【口径备忘】性能压测的压测时间限制按 2 秒 执行。出处：评审纪要 RV-2026-0551；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0552", "title": "口径备忘：数据库·写库前备份", "content": "【口径备忘】数据库的写库前备份按 54MB 执行。出处：告警复盘 IR-2026-0552；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0553", "title": "口径备忘：界面布局·按钮最小宽度", "content": "【口径备忘】界面布局的按钮最小宽度按 96px 执行。出处：交接记录 HO-2026-0553；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0554", "title": "口径备忘：试卷结构·作业题量与配比", "content": "【口径备忘】试卷结构的作业题量与配比按 3 水题+2 滑窗 执行。出处：权限审批 PA-2026-0554；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0555", "title": "口径备忘：部署流程·备份对象数", "content": "【口径备忘】部署流程的备份对象数按 351 执行。出处：变更单 CHG-2026-0555；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0556", "title": "口径备忘：编译规范·编译标准与告警", "content": "【口径备忘】编译规范的编译标准与告警按 c++17 零告警 执行。出处：评审纪要 RV-2026-0556；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0557", "title": "口径备忘：前端构建·构建产物形式", "content": "【口径备忘】前端构建的构建产物形式按 单文件 HTML 执行。出处：告警复盘 IR-2026-0557；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0558", "title": "口径备忘：版本对比·文件哈希相同数", "content": "【口径备忘】版本对比的文件哈希相同数按 11 个 执行。出处：交接记录 HO-2026-0558；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0559", "title": "口径备忘：CI覆盖·CI测试项数", "content": "【口径备忘】CI覆盖的CI测试项数按 56 项 执行。出处：权限审批 PA-2026-0559；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0560", "title": "口径备忘：监控策略·报告恢复方式", "content": "【口径备忘】监控策略的报告恢复方式按 仅用户明确恢复 执行。出处：变更单 CHG-2026-0560；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0561", "title": "口径备忘：数据比对·差异行数", "content": "【口径备忘】数据比对的差异行数按 0 行 执行。出处：评审纪要 RV-2026-0561；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0562", "title": "口径备忘：版本对比·挂机点跨度阈值", "content": "【口径备忘】版本对比的挂机点跨度阈值按 20 执行。出处：告警复盘 IR-2026-0562；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0563", "title": "口径备忘：接口校验·详情接口必填项", "content": "【口径备忘】接口校验的详情接口必填项按 训练或比赛编号 执行。出处：交接记录 HO-2026-0563；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0564", "title": "口径备忘：代码审查·补表项数", "content": "【口径备忘】代码审查的补表项数按 6 项 执行。出处：权限审批 PA-2026-0564；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0565", "title": "口径备忘：技能库·分类数量", "content": "【口径备忘】技能库的分类数量按 118项分8类 执行。出处：变更单 CHG-2026-0565；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0566", "title": "口径备忘：构建配置·登录嵌入配置", "content": "【口径备忘】构建配置的登录嵌入配置按 全配置启用 执行。出处：评审纪要 RV-2026-0566；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0567", "title": "口径备忘：维护状态处理·恢复确认帧数", "content": "【口径备忘】维护状态处理的恢复确认帧数按 4 帧 执行。出处：告警复盘 IR-2026-0567；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0568", "title": "口径备忘：测试执行·离线测试项数", "content": "【口径备忘】测试执行的离线测试项数按 77 项 执行。出处：交接记录 HO-2026-0568；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0569", "title": "口径备忘：数据采集方案·本轮改动范围", "content": "【口径备忘】数据采集方案的本轮改动范围按 只读分析 执行。出处：权限审批 PA-2026-0569；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0570", "title": "口径备忘：虚拟机执行·内联失败次数", "content": "【口径备忘】虚拟机执行的内联失败次数按 5 次 执行。出处：变更单 CHG-2026-0570；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0571", "title": "口径备忘：引导配置·默认引导项", "content": "【口径备忘】引导配置的默认引导项按 5月25日 deployment 执行。出处：评审纪要 RV-2026-0571；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0572", "title": "口径备忘：开发规范·代码语言要求", "content": "【口径备忘】开发规范的代码语言要求按 英文 执行。出处：告警复盘 IR-2026-0572；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0573", "title": "口径备忘：地图审计·碰撞树误报条数", "content": "【口径备忘】地图审计的碰撞树误报条数按 210 条 执行。出处：交接记录 HO-2026-0573；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0574", "title": "口径备忘：数据库迁移·缺失列数", "content": "【口径备忘】数据库迁移的缺失列数按 3 列 执行。出处：权限审批 PA-2026-0574；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0575", "title": "口径备忘：驱动清理·残留检查覆盖项", "content": "【口径备忘】驱动清理的残留检查覆盖项按 十处 执行。出处：变更单 CHG-2026-0575；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0576", "title": "口径备忘：游戏恢复规则·回城停机等级", "content": "【口径备忘】游戏恢复规则的回城停机等级按 80级 执行。出处：评审纪要 RV-2026-0576；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0577", "title": "口径备忘：代码修改授权·允许修改文件数", "content": "【口径备忘】代码修改授权的允许修改文件数按 3 个文件 执行。出处：告警复盘 IR-2026-0577；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0578", "title": "口径备忘：证据恢复·恢复事件条数", "content": "【口径备忘】证据恢复的恢复事件条数按 12807 条 执行。出处：交接记录 HO-2026-0578；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0579", "title": "口径备忘：接口校验·重复id响应", "content": "【口径备忘】接口校验的重复id响应按 400 执行。出处：权限审批 PA-2026-0579；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0580", "title": "口径备忘：匹配算法·匹配回退策略", "content": "【口径备忘】匹配算法的匹配回退策略按 唯一掩码匹配 执行。出处：变更单 CHG-2026-0580；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0581", "title": "口径备忘：代码终审·阻断项数量", "content": "【口径备忘】代码终审的阻断项数量按 0 项 执行。出处：评审纪要 RV-2026-0581；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0582", "title": "口径备忘：教学方法·适用学段", "content": "【口径备忘】教学方法的适用学段按 小学至初中 执行。出处：告警复盘 IR-2026-0582；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0583", "title": "口径备忘：运行统计·巡检与修复次数", "content": "【口径备忘】运行统计的巡检与修复次数按 7184 次 执行。出处：交接记录 HO-2026-0583；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0584", "title": "口径备忘：故障排查·本次启动重启次数", "content": "【口径备忘】故障排查的本次启动重启次数按 519 次 执行。出处：权限审批 PA-2026-0584；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0585", "title": "口径备忘：参数校验·体型启用条件", "content": "【口径备忘】参数校验的体型启用条件按 H≥2R 执行。出处：变更单 CHG-2026-0585；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0586", "title": "口径备忘：脚本超时控制·终止等待时长", "content": "【口径备忘】脚本超时控制的终止等待时长按 2 秒 执行。出处：评审纪要 RV-2026-0586；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0587", "title": "口径备忘：知识库分类·原混作条目数", "content": "【口径备忘】知识库分类的原混作条目数按 35 条 执行。出处：告警复盘 IR-2026-0587；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0588", "title": "口径备忘：模型训练·最优配方配比", "content": "【口径备忘】模型训练的最优配方配比按 100+70+30 执行。出处：交接记录 HO-2026-0588；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0589", "title": "口径备忘：评测对比·逐格差距区间", "content": "【口径备忘】评测对比的逐格差距区间按 .0070–.2500 执行。出处：权限审批 PA-2026-0589；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0590", "title": "口径备忘：代码复审·等待收口超时", "content": "【口径备忘】代码复审的等待收口超时按 750 毫秒 执行。出处：变更单 CHG-2026-0590；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0591", "title": "口径备忘：部署状态·生产部署", "content": "【口径备忘】部署状态的生产部署按 未部署 执行。出处：评审纪要 RV-2026-0591；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0592", "title": "口径备忘：发布流程·CI 成功条数", "content": "【口径备忘】发布流程的CI 成功条数按 4 条 执行。出处：告警复盘 IR-2026-0592；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0593", "title": "口径备忘：配置生效·改配置生效方式", "content": "【口径备忘】配置生效的改配置生效方式按 重启进程 执行。出处：交接记录 HO-2026-0593；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0594", "title": "口径备忘：调度规则·休息负重阈值", "content": "【口径备忘】调度规则的休息负重阈值按 50 执行。出处：权限审批 PA-2026-0594；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0595", "title": "口径备忘：归因功能·判因字数上限", "content": "【口径备忘】归因功能的判因字数上限按 60 字 执行。出处：变更单 CHG-2026-0595；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0596", "title": "口径备忘：同步推送·死循环批数", "content": "【口径备忘】同步推送的死循环批数按 118 批 执行。出处：评审纪要 RV-2026-0596；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0597", "title": "口径备忘：实施流程·子代理推进速度", "content": "【口径备忘】实施流程的子代理推进速度按 Medium 执行。出处：告警复盘 IR-2026-0597；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0598", "title": "口径备忘：交易风控·TP1平仓比例", "content": "【口径备忘】交易风控的TP1平仓比例按 70% 执行。出处：交接记录 HO-2026-0598；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0599", "title": "口径备忘：数据校验·产物长度差异", "content": "【口径备忘】数据校验的产物长度差异按 35 字节 执行。出处：权限审批 PA-2026-0599；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0600", "title": "口径备忘：验证流程·实机验证时长", "content": "【口径备忘】验证流程的实机验证时长按 30 分钟 执行。出处：变更单 CHG-2026-0600；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0601", "title": "口径备忘：退出码·无网失败退出码", "content": "【口径备忘】退出码的无网失败退出码按 EXIT 1 执行。出处：评审纪要 RV-2026-0601；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0602", "title": "口径备忘：驱动生命周期·自删策略", "content": "【口径备忘】驱动生命周期的自删策略按 首版不删除 执行。出处：告警复盘 IR-2026-0602；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0603", "title": "口径备忘：算法性能·换筛法阈值", "content": "【口径备忘】算法性能的换筛法阈值按 n≥1e7 执行。出处：交接记录 HO-2026-0603；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0604", "title": "口径备忘：部署流程·部署日期", "content": "【口径备忘】部署流程的部署日期按 2026-10-18 执行。出处：权限审批 PA-2026-0604；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0605", "title": "口径备忘：内容复核·线上残留处数", "content": "【口径备忘】内容复核的线上残留处数按 2 处 执行。出处：变更单 CHG-2026-0605；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0606", "title": "口径备忘：发布流程·资产重传后id变更数", "content": "【口径备忘】发布流程的资产重传后id变更数按 4个 执行。出处：评审纪要 RV-2026-0606；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0607", "title": "口径备忘：前端验收·语法校验退出码", "content": "【口径备忘】前端验收的语法校验退出码按 0 执行。出处：告警复盘 IR-2026-0607；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0608", "title": "口径备忘：考试审计·试卷题量结构", "content": "【口径备忘】考试审计的试卷题量结构按 22 题 执行。出处：交接记录 HO-2026-0608；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0609", "title": "口径备忘：验收门禁·问题覆盖数", "content": "【口径备忘】验收门禁的问题覆盖数按 11 项 执行。出处：权限审批 PA-2026-0609；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0610", "title": "口径备忘：故障排查·页面数变化", "content": "【口径备忘】故障排查的页面数变化按 33 降到 2 执行。出处：变更单 CHG-2026-0610；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0611", "title": "口径备忘：入口校验·连续攻击前缀长度", "content": "【口径备忘】入口校验的连续攻击前缀长度按 16 字节 执行。出处：评审纪要 RV-2026-0611；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0612", "title": "口径备忘：判题系统·异常记录堆积量", "content": "【口径备忘】判题系统的异常记录堆积量按 23167 条 执行。出处：告警复盘 IR-2026-0612；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0613", "title": "口径备忘：版本控制·忽略规则位置", "content": "【口径备忘】版本控制的忽略规则位置按 第6-7行 执行。出处：交接记录 HO-2026-0613；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0614", "title": "口径备忘：接口调用·报错后核验方式", "content": "【口径备忘】接口调用的报错后核验方式按 GET 列表核验 执行。出处：权限审批 PA-2026-0614；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0615", "title": "口径备忘：对外发布规范·社交短版句数", "content": "【口径备忘】对外发布规范的社交短版句数按 3–5 句 执行。出处：变更单 CHG-2026-0615；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0616", "title": "口径备忘：记忆管理·入忆条目总数", "content": "【口径备忘】记忆管理的入忆条目总数按 2588 条 执行。出处：评审纪要 RV-2026-0616；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0617", "title": "口径备忘：心跳上报·心跳通道类型", "content": "【口径备忘】心跳上报的心跳通道类型按 kind=3 执行。出处：告警复盘 IR-2026-0617；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0618", "title": "口径备忘：验收流程·检查连续通过次数", "content": "【口径备忘】验收流程的检查连续通过次数按 3 次 执行。出处：交接记录 HO-2026-0618；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0619", "title": "口径备忘：协议结构更新·新增子类型字段", "content": "【口径备忘】协议结构更新的新增子类型字段按 42子类型156字段 执行。出处：权限审批 PA-2026-0619；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0620", "title": "口径备忘：试卷结构·分值构成", "content": "【口径备忘】试卷结构的分值构成按 100分 执行。出处：变更单 CHG-2026-0620；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0621", "title": "口径备忘：记忆系统·首跑答题准确率", "content": "【口径备忘】记忆系统的首跑答题准确率按 90% 执行。出处：评审纪要 RV-2026-0621；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0622", "title": "口径备忘：防抖策略·卡死检测窗口", "content": "【口径备忘】防抖策略的卡死检测窗口按 分钟级 执行。出处：告警复盘 IR-2026-0622；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0623", "title": "口径备忘：游戏区域判定·村庄候选数量", "content": "【口径备忘】游戏区域判定的村庄候选数量按 4 个 执行。出处：交接记录 HO-2026-0623；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0624", "title": "口径备忘：缓存清理·释放空间", "content": "【口径备忘】缓存清理的释放空间按 14.65 GiB 执行。出处：权限审批 PA-2026-0624；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0625", "title": "口径备忘：检索功能·余弦相似度阈值", "content": "【口径备忘】检索功能的余弦相似度阈值按 0.70 执行。出处：变更单 CHG-2026-0625；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0626", "title": "口径备忘：升级检测·比较状态", "content": "【口径备忘】升级检测的比较状态按 3 种 执行。出处：评审纪要 RV-2026-0626；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0627", "title": "口径备忘：代码清理·残留整数重载调用", "content": "【口径备忘】代码清理的残留整数重载调用按 6 处 执行。出处：告警复盘 IR-2026-0627；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0628", "title": "口径备忘：桌面清理·收站双证要求", "content": "【口径备忘】桌面清理的收站双证要求按 确认加实核双证 执行。出处：交接记录 HO-2026-0628；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0629", "title": "口径备忘：算法复杂度·时间复杂度", "content": "【口径备忘】算法复杂度的时间复杂度按 O(n log n) 执行。出处：权限审批 PA-2026-0629；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0630", "title": "口径备忘：构建流程·同步方式", "content": "【口径备忘】构建流程的同步方式按 手动同步 执行。出处：变更单 CHG-2026-0630；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0631", "title": "口径备忘：发布验收流程·入口元数据长度", "content": "【口径备忘】发布验收流程的入口元数据长度按 16 字节 执行。出处：评审纪要 RV-2026-0631；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0632", "title": "口径备忘：地图数据·UI选点X压缩", "content": "【口径备忘】地图数据的UI选点X压缩按 半宽 执行。出处：告警复盘 IR-2026-0632；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0633", "title": "口径备忘：回归测试·回归通过项数", "content": "【口径备忘】回归测试的回归通过项数按 128 项 执行。出处：交接记录 HO-2026-0633；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0634", "title": "口径备忘：装备物品处理·纲要收录条数", "content": "【口径备忘】装备物品处理的纲要收录条数按 23 条 执行。出处：权限审批 PA-2026-0634；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0635", "title": "口径备忘：打包流程·打包文件数", "content": "【口径备忘】打包流程的打包文件数按 424 个 执行。出处：变更单 CHG-2026-0635；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0636", "title": "口径备忘：服务端配置·请求体上限", "content": "【口径备忘】服务端配置的请求体上限按 8MiB 执行。出处：评审纪要 RV-2026-0636；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0637", "title": "口径备忘：评分口径·公式法得分率", "content": "【口径备忘】评分口径的公式法得分率按 70% 测试点 执行。出处：告警复盘 IR-2026-0637；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0638", "title": "口径备忘：存储容量·根盘总容量", "content": "【口径备忘】存储容量的根盘总容量按 20 GiB 执行。出处：交接记录 HO-2026-0638；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0639", "title": "口径备忘：测试管理·测试用例总数", "content": "【口径备忘】测试管理的测试用例总数按 83 项 执行。出处：权限审批 PA-2026-0639；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0640", "title": "口径备忘：代码检查·存量错误位置", "content": "【口径备忘】代码检查的存量错误位置按 第 3843 行 执行。出处：变更单 CHG-2026-0640；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0641", "title": "口径备忘：评审流程·测试用例数", "content": "【口径备忘】评审流程的测试用例数按 26 个 执行。出处：评审纪要 RV-2026-0641；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0642", "title": "口径备忘：课程安排·课程日期", "content": "【口径备忘】课程安排的课程日期按 2026-06-16 执行。出处：告警复盘 IR-2026-0642；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0643", "title": "口径备忘：测试分工·测试执行归属", "content": "【口径备忘】测试分工的测试执行归属按 后台代理 执行。出处：交接记录 HO-2026-0643；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0644", "title": "口径备忘：提交记分·题型记分规则", "content": "【口径备忘】提交记分的题型记分规则按 type=1 记 100 执行。出处：权限审批 PA-2026-0644；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0645", "title": "口径备忘：注册表清理·未删键数量", "content": "【口径备忘】注册表清理的未删键数量按 16 个 执行。出处：变更单 CHG-2026-0645；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0646", "title": "口径备忘：图表绘制·通道拟合窗口", "content": "【口径备忘】图表绘制的通道拟合窗口按 120 执行。出处：评审纪要 RV-2026-0646；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0647", "title": "口径备忘：导航失败处理·路尾保留点数", "content": "【口径备忘】导航失败处理的路尾保留点数按 8 点 执行。出处：告警复盘 IR-2026-0647；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0648", "title": "口径备忘：部署流程·安装方式", "content": "【口径备忘】部署流程的安装方式按 直接部署二进制 执行。出处：交接记录 HO-2026-0648；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0649", "title": "口径备忘：交付流程·上传条件", "content": "【口径备忘】交付流程的上传条件按 文件不存在时上传 执行。出处：权限审批 PA-2026-0649；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0650", "title": "口径备忘：算法对拍·对拍失败数", "content": "【口径备忘】算法对拍的对拍失败数按 0 次 执行。出处：变更单 CHG-2026-0650；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0651", "title": "口径备忘：内存审计·镜像节点池规模", "content": "【口径备忘】内存审计的镜像节点池规模按 64 个 执行。出处：评审纪要 RV-2026-0651；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0652", "title": "口径备忘：驱动超时策略·CALL截止期限", "content": "【口径备忘】驱动超时策略的CALL截止期限按 2 秒 执行。出处：告警复盘 IR-2026-0652；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0653", "title": "口径备忘：预算口径·标题注入预算", "content": "【口径备忘】预算口径的标题注入预算按 1500 字符 执行。出处：交接记录 HO-2026-0653；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0654", "title": "口径备忘：队伍编组规则·单组队长上限", "content": "【口径备忘】队伍编组规则的单组队长上限按 1 名队长 执行。出处：权限审批 PA-2026-0654；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0655", "title": "口径备忘：质量护栏·护栏检查违规数", "content": "【口径备忘】质量护栏的护栏检查违规数按 0 违规 执行。出处：变更单 CHG-2026-0655；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0656", "title": "口径备忘：性能核对·任务耗时上限", "content": "【口径备忘】性能核对的任务耗时上限按 2516 毫秒 执行。出处：评审纪要 RV-2026-0656；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0657", "title": "口径备忘：代码审查·负例验证项数", "content": "【口径备忘】代码审查的负例验证项数按 4 项 执行。出处：告警复盘 IR-2026-0657；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0658", "title": "口径备忘：交付范围·本次交付范围", "content": "【口径备忘】交付范围的本次交付范围按 缓存与安装链 执行。出处：交接记录 HO-2026-0658；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0659", "title": "口径备忘：磁盘清理·清理触发阈值", "content": "【口径备忘】磁盘清理的清理触发阈值按 98% 执行。出处：权限审批 PA-2026-0659；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0660", "title": "口径备忘：记忆存储·兜底父缺失响应", "content": "【口径备忘】记忆存储的兜底父缺失响应按 409 执行。出处：变更单 CHG-2026-0660；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0661", "title": "口径备忘：生图流程·会话开启规则", "content": "【口径备忘】生图流程的会话开启规则按 每页新会话 执行。出处：评审纪要 RV-2026-0661；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0662", "title": "口径备忘：页面布局·侧栏宽度", "content": "【口径备忘】页面布局的侧栏宽度按 310px 执行。出处：告警复盘 IR-2026-0662；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0663", "title": "口径备忘：回滚机制·计划可回滚计数复位", "content": "【口径备忘】回滚机制的计划可回滚计数复位按 0 执行。出处：交接记录 HO-2026-0663；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0664", "title": "口径备忘：装机流程·失败兜底", "content": "【口径备忘】装机流程的失败兜底按 手动命令 执行。出处：权限审批 PA-2026-0664；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0665", "title": "口径备忘：数据集配比·非橙子池总配额", "content": "【口径备忘】数据集配比的非橙子池总配额按 100 张 执行。出处：变更单 CHG-2026-0665；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0666", "title": "口径备忘：渲染规则·tab形态处理数", "content": "【口径备忘】渲染规则的tab形态处理数按 2 种 执行。出处：评审纪要 RV-2026-0666；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0667", "title": "口径备忘：记忆架构·里程碑数量", "content": "【口径备忘】记忆架构的里程碑数量按 5 个 执行。出处：告警复盘 IR-2026-0667；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0668", "title": "口径备忘：排版样式·表头下线粗细", "content": "【口径备忘】排版样式的表头下线粗细按 2 pt 执行。出处：交接记录 HO-2026-0668；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0669", "title": "口径备忘：数据修复·同步对象数", "content": "【口径备忘】数据修复的同步对象数按 1967 个 执行。出处：权限审批 PA-2026-0669；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0670", "title": "口径备忘：装机流程·安装优先级", "content": "【口径备忘】装机流程的安装优先级按 检测优先 执行。出处：变更单 CHG-2026-0670；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0671", "title": "口径备忘：安全审计·测试耗时", "content": "【口径备忘】安全审计的测试耗时按 32.598 秒 执行。出处：评审纪要 RV-2026-0671；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0672", "title": "口径备忘：算法复杂度·单次查询复杂度", "content": "【口径备忘】算法复杂度的单次查询复杂度按 O(60²) 执行。出处：告警复盘 IR-2026-0672；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0673", "title": "口径备忘：进程宿主·宿主等待超时", "content": "【口径备忘】进程宿主的宿主等待超时按 60 秒 执行。出处：交接记录 HO-2026-0673；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0674", "title": "口径备忘：门禁检查·测试通过数", "content": "【口径备忘】门禁检查的测试通过数按 127 passed 执行。出处：权限审批 PA-2026-0674；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0675", "title": "口径备忘：缓存清理·去重占用降幅", "content": "【口径备忘】缓存清理的去重占用降幅按 15.29 GiB 执行。出处：变更单 CHG-2026-0675；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0676", "title": "口径备忘：测试矩阵·通过条目数", "content": "【口径备忘】测试矩阵的通过条目数按 954 条 执行。出处：评审纪要 RV-2026-0676；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0677", "title": "口径备忘：测点核验·抽样测点数", "content": "【口径备忘】测点核验的抽样测点数按 1-2 个 执行。出处：告警复盘 IR-2026-0677；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0678", "title": "口径备忘：交付复验·代码块注释行数", "content": "【口径备忘】交付复验的代码块注释行数按 1 行 执行。出处：交接记录 HO-2026-0678；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0679", "title": "口径备忘：面板展示·失败冷却显示", "content": "【口径备忘】面板展示的失败冷却显示按 失败后 N 秒恢复 执行。出处：权限审批 PA-2026-0679；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0680", "title": "口径备忘：课件规范·配图风格切换", "content": "【口径备忘】课件规范的配图风格切换按 明亮扁平插画风 执行。出处：变更单 CHG-2026-0680；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0681", "title": "口径备忘：版本管理·旧口径废弃时间", "content": "【口径备忘】版本管理的旧口径废弃时间按 2026-09-26 执行。出处：评审纪要 RV-2026-0681；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0682", "title": "口径备忘：命令行工具·命令总数", "content": "【口径备忘】命令行工具的命令总数按 69 个 执行。出处：告警复盘 IR-2026-0682；记录人：值班同学。", "kind": "context", "importance": "important"}
+{"id": "gsbg0683", "title": "口径备忘：训练文档规范·方法条目数", "content": "【口径备忘】训练文档规范的方法条目数按 阅读5法 执行。出处：交接记录 HO-2026-0683；记录人：值班同学。", "kind": "context", "importance": "important"}

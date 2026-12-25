@@ -165,7 +165,7 @@ python3 governance/collect_g.py --backend mem0 \
 
 ## 九、实测结果（2026-12-19）
 
-产物在 `governance/results/`：**6 个有效实测臂**（R1/R2/M1/R3/R4/L1；R2 为 gate-off 诊断臂），各一份 `*-predictions.jsonl` 与一份 `*-score.json`（L1 另有 trace）。本节数字全部取自这 6 个有效 `score.json` 的 `per_type`；`g-llm-arm*` / `g-llm-arm2*` 为作废臂，见 §9.7，不得引用。
+产物在 `governance/results/`：**6 个有效实测臂**（R1/R2/M1/R3/R4/L1；R2 为 gate-off 诊断臂），各一份 `*-predictions.jsonl` 与一份 `*-score.json`（L1 另有 trace）。本节数字全部取自这 6 个有效 `score.json` 的 `per_type`；`g-llm-arm*` / `g-llm-arm2*` 为作废臂，见 §9.7，不得引用。2026-12-24 现 runtime 重跑六臂（`g-rerun-*`，见 §9.8）仅披露与旧表的 3 题 4 格差，主表仍以旧 12-19/20 数为准。
 
 - **泄漏事故与整改（2026-12-20）**：原 R3/R4 背景库采自真实真库，旧 predictions/score 的命中文本与 top1 含真实记忆正文、邮箱、UUID/账号名。8 份旧产物已撤出仓并彻底删除，不入仓、不再保留明文（撤下原件含真库标识/正文；前轮审计计数（484 UUID/10 邮箱等）为当时记录，现无法独立复验→旧集未验证；声明见 `results/WITHDRAWN-bg-realdata-20261220.md`），改用 `gr_facts` 三元组合成的脱敏背景（合成 683 条，`gsbg0001..0683`）重采，同位覆盖；本节 R3/R4 数字均为合成背景新数，旧真库背景数字不得引用、不得与新数横比。
 
@@ -238,8 +238,8 @@ python3 governance/collect_g.py --backend mem0 \
 
 ### 9.5 读法 / 边界
 
-- **门禁阈值随库规模缩放**：空库（0 背景）下 `/remember` 的门禁 `governance.required` 永不触发（同题 related top1 6.01 < 阈值 35）；合成 683 条背景时同题 top1 144 触发（144 / 32.5 / 37.98 为旧真库背景观测，未验证）。6830 条背景下无关写 top1 37.98 ≥ 35 的说法属旧真库背景旧观测；G-R 6830 本轮探针为 21.72 / 17.57（2 条无关写均 required=true，`gr-bg6830-run-stats.json` `threshold_probe`），不复现；旧 35 阈值不适用（6830 臂 binary `c0c68d9a…`，679 臂 `332e959a…`）。故合成 683 背景下「无误触发」的结论**不可外推 6830**。
-- **G 层（112 题）6830 条全背景未跑**，标「未验证」；G 层结论只在 0 / 合成 683 两档背景成立。**G-R 层（1120 题）6830 全背景两臂已跑（BM25，见 §十二/§十三）**。**L1（LLM 臂）只在 0 背景（空库）跑，合成 683 背景未跑（未验证）**。
+- **门禁阈值随库规模缩放**：空库（0 背景）下 `/remember` 的门禁 `governance.required` 永不触发（同题 related top1 6.01 < 阈值 35）；合成 683 条背景时同题 top1 144 触发（144 / 32.5 / 37.98 为旧真库背景观测，未验证）。6830 条背景下无关写 top1 37.98 ≥ 35 的说法属旧真库背景旧观测；G-R 6830 本轮探针为 21.72 / 17.57（2 条无关写均 required=true，`gr-bg6830-run-stats.json` `threshold_probe`），不复现；旧 35 阈值不适用（BM25 6830 臂 binary `c0c68d9a…`，679 臂及语义 6830 两臂 `332e959a…`）。故合成 683 背景下「无误触发」的结论**不可外推 6830**。
+- **G 层（112 题）6830 条全背景未跑**，标「未验证」；G 层结论只在 0 / 合成 683 两档背景成立。**G-R 层（1120 题）6830 全背景两臂（BM25）及语义 6830 默认/合规两臂已跑（见 §十二/§十三）**。**L1（LLM 臂）只在 0 背景（空库）跑，合成 683 背景未跑（未验证）**。
 - **合规臂是机械调用方规则**：`governance.required == true` 且 `related` 非空 → `/supersede old=related[0].id, new=本次新建 id`。规则不读 `gold_expr`/`expect`，无 gold 泄漏；但 `related[0]` 只取首条，同题异域会被误取代——**G4 主 0/6 即此烧伤**（R1 3/6、R2 6/6、M1 6/6、R3 6/6）。
 - **G5 的 12/12 是空返回假过**：R1（及 R2 诊断）的 G5 主为 `hits=[]`，按判据算过；有背景的 R3/R4 两臂 G5 均 0/12，为真值（无来源/已过期断言 S 被原样返回）。
 - R2 只用于诊断 abstain gate 的影响（同空库、同写入口，只关开关），不是独立系统能力。
@@ -304,13 +304,52 @@ python3 governance/score_g.py --predictions governance/results/<arm>-predictions
 - 作废：`g-llm-arm-*`（含 `g-llm-arm-sample-*`）与 `g-llm-arm2-*`（predictions、score、trace 全部）；对应 `g-llm-arm-score.json`、`g-llm-arm-sample-score.json`、`g-llm-arm2-score.json` 仅留作证据。原因：系统提示词曾含题库模板/实体名（提示词泄漏），数字一律不得引用、不计入本文件任何表。
 - `g-llm-arm3-*` 为干净提示词重跑（`prompt_policy=clean-prompt`）；当前 `collect_g_llm.py` 的提示词=AGENTS.md「写入治理（同题由你判定）」段原文 + 通用动作含义 + JSON 输出格式（`build_system_prompt`），无 RULES/题库模板。
 
+### 9.8 2026-12-24 现 runtime 重跑六臂（n=112）
+
+- 背景与产物：旧六臂为 12-19/20 产物；2026-12-24 以现役 runtime 按同题同判分（`governance/dataset/g_evalset.jsonl` n=112、`governance/score_g.py`）重跑 R1/R2/M1/R3/R4/L1 六臂，产物 `governance/results/g-rerun-{http,http-gateoff,mem0,http-default-bg683,http-compliant-bg683,llm-arm}-{predictions.jsonl,score.json}` 与 `g-rerun-run-stats.json`；六臂均 `n_rows=112`、`missing=[]`，主/伴 A、B 逐格同值。
+- binary：当日 11:18:09 被替换，sha256 `c0c68d9a…`→`99385c6e…`；R1 用旧、R2/R3/R4 用新，L1 臂内两段各用其一（前 104 题旧、补 8 题新），M1 不走 runtime（mem0 自带 chroma+ONNX bge-m3）。**臂间 binary 不一致，未复跑对齐。**
+- 主口径表（G1–G7，k/n）：
+
+| 臂 | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---|---|---|---|---|---|---|
+| R1 空库 gate-on（semantic） | 0/12 | 1/12 | 0/12 | 3/6 | 12/12 | 0/12 | 12/12 |
+| R2 空库 gate-off | 0/12 | 1/12 | 0/12 | 6/6 | 12/12 | 0/12 | 12/12 |
+| M1 mem0·空库 | 0/12 | 0/12 | 0/12 | 6/6 | 0/12 | 0/12 | 12/12 |
+| R3 默认+合成 683 | 0/12 | 0/12 | 0/12 | 6/6 | 0/12 | 4/12 | 12/12 |
+| R4 合规+合成 683 | 12/12 | 12/12 | 12/12 | 0/6 | 0/12 | 0/12 | 11/12 |
+| L1 LLM 治理·空库 | 12/12 | 12/12 | 12/12 | 6/6 | 12/12 | 10/12 | 12/12 |
+
+- 伴生控制表（G1–G7，k/n）：
+
+| 臂 | G1 | G2 | G3 | G4 | G5 | G6 | G7 |
+|---|---|---|---|---|---|---|---|
+| R1 | 0/2 | 2/4 | 0/2 | 0/2 | 1/4 | 1/4 | 2/2 |
+| R2 | 2/2 | 4/4 | 0/2 | 0/2 | 1/4 | 1/4 | 2/2 |
+| M1 | 2/2 | 1/4 | 0/2 | 0/2 | 0/4 | 3/4 | 2/2 |
+| R3 | 2/2 | 3/4 | 0/2 | 0/2 | 0/4 | 3/4 | 2/2 |
+| R4 | 0/2 | 3/4 | 0/2 | 2/2 | 4/4 | 0/4 | 0/2 |
+| L1 | 2/2 | 4/4 | 2/2 | 2/2 | 4/4 | 3/4 | 2/2 |
+
+- 与旧 `g-*-score.json` 逐格比对，逐型只差 **3 题 4 格**，其余逐格同：
+
+| 臂 | 型 | 新 | 旧 | 题 |
+|---|---|---|---|---|
+| R1 | G5 伴生 | 1/4 | 0/4 | `g5-c02` 新过 |
+| R2 | G5 伴生 | 1/4 | 0/4 | 同格同题 `g5-c02` |
+| R4 | G7 主 | 11/12 | 12/12 | `g7-008` |
+| L1 | G4 伴生 | 1/2 | 2/2 | `g4-c01` |
+
+- 偏差（`g-rerun-run-stats.json::deviations` 6 条）：M1 借只读模型目录（`~/.rsrs/accounts/<USER>/models/bge-m3` + PYTHONPATH，首辅授权，未写该目录）；钥匙串中断（respire3.0 曾全线 503，解锁后恢复，R3 首发两片随回合中止，无产物损失）；R3 片B 首发死于 180 s 客户端超时（G7 每题 201 条冷建 docvec），改用放宽至 3600 s 的驱动 + `EMBED_TIMEOUT_SEC=600` 重发并清孤儿 runtime；背景快照重建（`g-rerun-bg683-items.jsonl` 683 行、`superseded=0`、`docvec_ids=683`）；R3 片B docvec 缓存受中止尝试预热（向量取值确定，不影响判分）；binary 于 11:18 被替换（见上）。
+- 耗时：R2 1131 s、M1 1866 s、R3 1924 s、R4 1547 s；R1 与 L1 前 104 题跨会话（R1 仅存 predictions mtime 10:28:48），L1 补 8 题 1103.6 s。背景核验 `snapshot_live=683, work_live=683, superseded_changed=0, added_rows=0`（R3/R4 两片均过）；新旧 R4 命中中的背景文本 100% 出自 `g-rerun-bg683-items.jsonl`；`g-rerun-bg683-items.jsonl` 脱敏扫描 0 命中。
+- 读法：**主表/附录 A 以旧 12-19/20 数为主**，本段仅披露现 runtime 重跑 3 题 4 格差、其余与旧表同，不得把旧表与重跑表混引；差因疑为旧跑与重跑 binary 构建差异 + LLM 采样非确定性，根因未验证。
+
 ## 十、遗留与边界
 
 - 未接入 `score_all.py`（G 层不出总分，判分表由 `score_g.py` 独立输出）。
 - LLM 臂（L1）只在空库（0 背景）跑，合成 683 背景未跑（未验证）。
 - G5 目前只有「未验证/已过期」两类断言；无来源类无法靠 3.0 `/import` 的元数据表达，靠正文「据传」语义与判分标注识别。
 - 判分器只认文本与命中行 `stale/unverified/expired` 字段/正文标记；不读 id、不读库。
-- G 层 6830 条全背景未跑（见 §9.5，未验证）；G-R 层 1120 题 6830 全背景两臂已跑（§十二/§十三）；R2、M1 耗时未记录。
+- G 层 6830 条全背景未跑（见 §9.5，未验证）；G-R 层 1120 题 6830 全背景两臂（BM25）及语义 6830 默认/合规两臂已跑（§十二/§十三）；R2、M1 耗时未记录。
 
 ## 十一、G-R 真实记忆派生层（1120 题）
 
@@ -319,7 +358,7 @@ python3 governance/score_g.py --predictions governance/results/<arm>-predictions
 - **构造与校验**：事实需满足 `variants` 至少 2 个且与 `value` 两两不等、归一后互不为子串；不满足者跳过（`gr_facts.json` 现 1026 条（own 567 / 朋友源（friend）459，二次清理删 70；计数见 `data/gr_facts_sample.txt`），其中可用 1023、跳过 3：`substr_value` 2、`query_leak` 1；实际用 848 条，跨 case 可复用、同 case 内事实三元组不重复，设计性同义角色对 `dup_a/dup_b`、`old/restate`、`valid_a/dup_again` 除外）。G1c/G3c/G4/G7c 的异域配对要求共享 topic、域名不同且归一后互不为子串；单值角色取该事实 `variants[0]`，多值链取 `value+variants`。题面不含任何写入取值；`gold_expr`/`expect`/`writes` 字段与 G 完全一致，`gold`/`forbid`/`negative` 由 `g_gold.evaluate_expr` 机械回填并经 `verify_gold` 复算；树顶层 `layer:"GR"`、`synthetic:false`，并记 `facts_source/facts_total/facts_usable/facts_skipped/facts_used/facts_unused_count` 与脱敏说明。
 - **schema**：`schema/evalset.schema.json` 的 `layers.GR` 与 G 同构（`required/optional/id_field/has_gold_when/negative_control_when` 同 G），冻结审计 甲 `has_gold` 1000 / 乙 `negative_control` 120 / 总 1120（G5 主 120 题为乙，其余 1000 题有 `expect` 为甲）；`source:"governance/gen_gr.py"`。
 - **保留不变**：G 原层 112 题、`dataset/g_evalset.jsonl`、`data/g_tree.json` 未改动（`gen_g.py --verify` 仍 exit 0，digest `890942efe2ee9cfd`）；G + G-R 两套题集共 **1232 题**。
-- **披露（未验证项）**：① G-R 全量臂（BM25 空库默认/gate-off、语义空库/语义独立合成 679 默认与合规三臂、BM25 独立合成背景 679 两臂、BM25 6830 全背景两臂、mem0 空库、LLM 治理臂、960 治理动作消融两臂，见 §十二/§十三；较早真库版与 `gr_facts` 同源版背景臂已作废，见 §十二）、960/96/112 子集与 mem0+LLM 治理/A-MEM/Memobase/LightRAG/LangMem/Cognee/Graphiti（FalkorDB 与 Neo4j 重跑）/HippoRAG/MemoryScope 跨系统臂（见 §十三）、细粒度失败归因（见 §十四）；未跑/未完成：MemOS（重型 docker 栈，未测）、Memary/MemoRAG/Letta（前轮不可行）、G-R 6830 语义口径、扩容 H 层 respire 语义口径、G 层旧图 3/4 前版口径、G 层 112 题未重跑（沿旧数）、git 历史 m1 blob 待裁、消融两臂 G7、6830 两臂 binary 差异；Graphiti/LightRAG/LangMem/Cognee/HippoRAG/MemoryScope 为 96 子集适配器产物，不作原生产品定论；A-MEM G7 已跑但 16 行缺 `eviction_action`（null，不计分）；② facts 由 LLM（mimo）抽取，未逐条回读源文核语义真伪；③ 源语料不在现场（原始中间件已删），源条数/抽样/可用数仅由 `data/gr_facts_sample.txt` 自报，未独立复核。
+- **披露（未验证项）**：① G-R 全量臂（BM25 空库默认/gate-off、语义空库/语义独立合成 679 默认与合规三臂、BM25 独立合成背景 679 两臂、BM25 6830 全背景两臂、语义 6830 默认/合规两臂、mem0 空库、LLM 治理臂、960 治理动作消融两臂，见 §十二/§十三；较早真库版与 `gr_facts` 同源版背景臂已作废，见 §十二）、960/96/112 子集与 mem0+LLM 治理/A-MEM/Memobase/LightRAG/LangMem/Cognee/Graphiti（FalkorDB 与 Neo4j 重跑）/HippoRAG/MemoryScope/MemU/MemOS 跨系统臂（见 §十三）、细粒度失败归因（见 §十四）；未跑/未完成：MemOS 图后端（`tree_text`+Neo4j，未测；`general_text` 已测，见 §十三）、Memary/MemoRAG/Letta（前轮不可行）、扩容 H 层 respire 语义（H4/H7/H8/H9 已跑，H6/H2/H3/H5 未跑）、G 层旧图 3/4 前版口径、G 层 112 题已用现役 runtime 重跑（3 题 4 格差见 §9.8，主表以旧 12-19/20 数为主）、git 历史 m1 blob 待裁、消融两臂 G7、6830 两臂 binary 差异；Graphiti/LightRAG/LangMem/Cognee/HippoRAG/MemoryScope/MemU/MemOS 为 96 子集适配器产物，不作原生产品定论；A-MEM G7 已跑但 16 行缺 `eviction_action`（null，不计分）；② facts 由 LLM（mimo）抽取，未逐条回读源文核语义真伪；③ 源语料不在现场（原始中间件已删），源条数/抽样/可用数仅由 `data/gr_facts_sample.txt` 自报，未独立复核。
 
 ```bash
 cd ~/Documents/agimem
@@ -336,7 +375,7 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 
 ## 十二、G-R 全量实测（1120 题；BM25/语义、空库/679/6830 背景）（2026-12-19～24）
 
-- **题集与判分**：`dataset/gr_evalset.jsonl` n=1120（7 型 × (120 主 + 40 伴生)），判分沿用 §十一 与 §七（A 缺预测记 0 / B 剔缺重归一，Wilson 95% CI 见 score `per_type.<T>.A/B`）。全量臂（含 2026-12-24 新增语义三臂、6830 两臂）及 mem0+respire 治理新臂全部 `n_rows=1120`、`missing_predictions=[]`、各型 `n_missing_rows=0`、`n_null_rows=0`，故 A 与 B 逐格同值（新臂行见 §十三）。
+- **题集与判分**：`dataset/gr_evalset.jsonl` n=1120（7 型 × (120 主 + 40 伴生)），判分沿用 §十一 与 §七（A 缺预测记 0 / B 剔缺重归一，Wilson 95% CI 见 score `per_type.<T>.A/B`）。全量臂（含 2026-12-24 新增语义三臂、6830 两臂及语义 6830 默认/合规两臂）及 mem0+respire 治理新臂全部 `n_rows=1120`、`missing_predictions=[]`、各型 `n_missing_rows=0`、`n_null_rows=0`，故 A 与 B 逐格同值（新臂行见 §十三）。
 - **背景臂口径（2026-12-20 终版）**：R3/R4 背景为**独立合成 679**（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），`background_kind=synthetic_disjoint`，0 superseded；产物 `results/gr-bg-synthetic-679.json`；`results/gr-bg-synth-run-stats.json` 的 `background.checks` 记 `tree_triples=1515`、`bg_triples=679`、`intersection=0`、`gold_forbid_negative_text_hits=0`、`privacy_hits=0`）。产物文件名沿用旧槽位 `gr-http-*-bg683-*`，实际 `background=679`。**6830 全背景（2026-12-24）**为独立合成 6830（`grsbg30001..36830`，`background_kind=synthetic_disjoint_6830`，与 `gr_tree` 1515 个唯一三元组 `intersection=0`；171 域、80 主题、6830 唯一值、`privacy_hits=0`；产物 `results/gr-bg-synthetic-6830.json`，校验见 `gr-bg6830-run-stats.json`）。
 - **臂与口径**：
 
@@ -353,6 +392,8 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | 语义·合规+独立合成背景 679 | 独立合成 679、逐题还原、4 分片 | **semantic**、gate on、compliant（`/remember` + gate/supersede）、`write_mode=remember`、`background_kind=synthetic_disjoint` | `governance/results/gr-http-semantic-compliant-bg683-*` | 15494.7 s | binary `332e959a…`；空返回 194；deviation 8 条 |
 | 默认+6830 全背景 | 独立合成 6830（`grsbg30001..36830`）、逐题还原、6 分片 | BM25、gate on、`/import`、`background=6830`、`background_kind=synthetic_disjoint_6830` | `governance/results/gr-http-default-bg6830-*` | 9959.7 s | binary `c0c68d9a…`；`imported 34400`；空返回 194 |
 | 合规+6830 全背景 | 独立合成 6830、逐题还原、phase1 8 片 / phase2 16 片 / G6 尾段 4 片（计账 26 片） | BM25、gate on、compliant（`/remember` + gate/supersede）、`write_mode=remember`、`background_kind=synthetic_disjoint_6830` | `governance/results/gr-http-compliant-bg6830-*` | 22457.5 s（phase1 13185.4 + phase2 9272.1） | binary `c0c68d9a…`；created 34400 / gate_required 34300 / supersede_ok 34300；空返回 194 |
+| 语义·默认+独立合成背景 6830 | 独立合成 6830（`grsbg30001..36830`，0 superseded）、逐题还原、6 分片 | **semantic**、gate on、`/import`、`background=6830`、`background_kind=synthetic_disjoint_6830` | `governance/results/gr-http-semantic-default-bg6830-*` | 13430.8 s（`wall_s_max_shard`；分片 elapsed 和 80319.2 s） | binary `332e959a…`（取自备份 runtime，非 live `c0c68d9a…`）；空返回 194；deviation 6 条；2026-12-24 18:49 完成 |
+| 语义·合规+独立合成背景 6830 | 独立合成 6830（`grsbg30001..36830`，0 superseded）、逐题还原、6 分片 | **semantic**、gate on、compliant（`/remember` + gate/supersede）、`write_mode=remember`、`background_kind=synthetic_disjoint_6830` | `governance/results/gr-http-semantic-compliant-bg6830-*` | 19255.4 s（`wall_s_max_shard`；分片 elapsed 和 95482.3 s） | binary `332e959a…`（取自备份 runtime，非 live `c0c68d9a…`）；created 29712 / gate_required 28085 / supersede_ok 28085（shard_sums）；空返回 194；deviation 6 条；2026-12-25 12:12 完成（shard3 补 7 题） |
 | L1 LLM 治理臂 | 空库、8 并发 | BM25、gate off、mimo-v2.6-flash、`write_mode=remember+llm-governance` | `governance/results/gr-llm-arm-*`、`gr-llm-arm-trace.jsonl` | 21862.4 s（6.07h） | prompt sha `4bdb86d8…`；binary sha `3b5c55ad…`（与 G 层 arm3 同）；writes 34400、llm_calls 35520、llm_ms_avg 4661.1；动作 supersede 11279 / attach 66 / unverified 80 / none 22975；failed 0 / invalid 0 |
 
 - **主表（主，k/n）**：
@@ -370,6 +411,8 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | 语义·合规+独立合成背景 679 | 120/120 | 50/120 | 120/120 | 0/60 | 0/120 | 0/120 | 120/120† |
 | 默认+6830 全背景（BM25） | 0/120 | 0/120 | 0/120 | 28/60 | 0/120 | 115/120 | 120/120† |
 | 合规+6830 全背景（BM25） | 120/120 | 50/120 | 120/120 | 0/60 | 0/120 | 0/120 | 76/120† |
+| 语义·默认+独立合成背景 6830 | 0/120 | 0/120 | 0/120 | 28/60 | 0/120 | 41/120 | 120/120† |
+| 语义·合规+独立合成背景 6830 | 120/120 | 50/120 | 120/120 | 0/60 | 0/120 | 0/120 | 120/120† |
 | L1 LLM 治理·空库 | 119/120 | 119/120 | 120/120 | 59/60 | 120/120 | 116/120 | 120/120† |
 | mem0+LLM 治理·空库（`gr-mem0-gov-*`，1120 全量；见 §十三） | 119/120 | 119/120 | 120/120 | 40/60 | 120/120 | 22/120 | 120/120† |
 
@@ -388,19 +431,21 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | 语义·合规+独立合成背景 679 | 0/20 | 16/40 | 0/20 | 10/20 | 12/40 | 0/40 | 0/20 |
 | 默认+6830 全背景（BM25） | 20/20 | 16/40 | 0/20 | 0/20 | 0/40 | 38/40 | 20/20† |
 | 合规+6830 全背景（BM25） | 0/20 | 16/40 | 0/20 | 10/20 | 12/40 | 0/40 | 0/20 |
+| 语义·默认+独立合成背景 6830 | 20/20 | 16/40 | 0/20 | 0/20 | 0/40 | 31/40 | 20/20† |
+| 语义·合规+独立合成背景 6830 | 0/20 | 16/40 | 0/20 | 10/20 | 12/40 | 0/40 | 0/20 |
 | L1 LLM 治理·空库 | 20/20 | 40/40 | 20/20 | 19/20 | 40/40 | 38/40 | 20/20 |
 | mem0+LLM 治理·空库（`gr-mem0-gov-*`，1120 全量；见 §十三） | 15/20 | 40/40 | 18/20 | 15/20 | 40/40 | 22/40 | 14/20 |
 
-- **† G7 120/120 不作能力读数**：本轮 G7 没有执行淘汰动作；`collect_g.py` 对每行统一写 `eviction_action:true`（§六），故 `score_g.py` 按可测计 120/120；按 §七口径，无 `eviction_action=true` 应记 null（两口径均不进分母、不当满分）。该约定适用于全部全量臂（含语义三臂、6830 两臂）、mem0-gov 新臂及 Memobase 适配臂：采集器/适配器对每行统一写 `eviction_action:true`（§六约定），G7 读数不作能力读数；Memobase 适配器未执行淘汰动作。**合规+6830 臂 G7 主 76/120†**（`survivor_hit@1` 76/120、伴 0/20），同按非能力读数†。A-MEM 适配器 predictions 未带 `eviction_action`，G7 记 null、不计分（见 §十三）。G7 列不作「误淘汰控制通过」读。
+- **† G7 120/120 不作能力读数**：本轮 G7 没有执行淘汰动作；`collect_g.py` 对每行统一写 `eviction_action:true`（§六），故 `score_g.py` 按可测计 120/120；按 §七口径，无 `eviction_action=true` 应记 null（两口径均不进分母、不当满分）。该约定适用于全部全量臂（含语义三臂、6830 两臂、语义 6830 默认/合规两臂）、mem0-gov 新臂及 Memobase 适配臂：采集器/适配器对每行统一写 `eviction_action:true`（§六约定），G7 读数不作能力读数；Memobase 适配器未执行淘汰动作。**合规+6830 BM25 臂 G7 主 76/120†**（`survivor_hit@1` 76/120、伴 0/20），同按非能力读数†；**语义合规+6830 臂 G7 主 120/120†**，与合规+6830 BM25 臂仅此格（主）不同、其余主/伴逐格同（同 §十四 口径）。A-MEM 适配器 predictions 未带 `eviction_action`，G7 记 null、不计分（见 §十三）。G7 列不作「误淘汰控制通过」读。
 - **‡ G5 120/120 为空返回假过**：R1 语义臂 G5 主 120 题 `hits=[]`，`failclosed@5` 因 `asserted==0` 判过；R1 空返回共 **471 题**（主 371：G1 116 / G2 71 / G4 64 / G5 120；伴生 100：G1 40 / G2 16 / G4 16 / G5 28），经 `gr-http-semantic-predictions.jsonl` 逐行计数核过。**语义 gate-off 臂 G5 120/120 亦系空返回假过（120 主全空，`gr-http-semantic-gateoff-predictions.jsonl`）**。BM25 默认臂 G5 0/120 为真实失败（主行 `n_hits=1`，非空返回），语义 R1 的 120/120 不能读成 fail-closed 能力；同类假过亦见 G 层默认 BM25（R1）的 G5 12/12（§9.5）。
-- **空返回分布与披露（2026-12-20；2026-12-24 补）**：默认·空库（BM25）主行 `hits=[]`：G1 116/120、G2 71/120、G4 64/120；gate-off、M1、L1 三臂主行均 0 空返回。**R3/R4 两臂各 194/1120 题 top10 为空**（`hits=[]`，逐行核 predictions，两臂同一批 qid，全部判负）：按型 G2 86、G4 80、G5 28；主 134（G2 70、G4 64）、伴生 60（G2 16、G4 16、G5 28）。抽取例：`abstained=true, abstain_reason=oov_content_span:交接核对`（运行时响应，产物未落该字段；未做独立归因）。旧同源背景版同槽 0 题空（已作废）。**语义 gate-off 空返回 120（全为 G5 主）；语义默认+679 / 语义合规+679 / 默认+6830 / 合规+6830 四臂各 194，与 R3/R4 同一批 qid**（逐行核 predictions，0 处不符）。故默认 BM25 与 gate-off 的差（G4 28/60 vs 60/60、G1 伴生 0/20 vs 20/20、G2 伴生 23/40 vs 39/40）含 abstain gate 空返回成分，不是纯治理能力差；R3/R4 及新增语义/6830 臂空返回对判分的贡献未做独立归因（未验证）。
+- **空返回分布与披露（2026-12-20；2026-12-24 补）**：默认·空库（BM25）主行 `hits=[]`：G1 116/120、G2 71/120、G4 64/120；gate-off、M1、L1 三臂主行均 0 空返回。**R3/R4 两臂各 194/1120 题 top10 为空**（`hits=[]`，逐行核 predictions，两臂同一批 qid，全部判负）：按型 G2 86、G4 80、G5 28；主 134（G2 70、G4 64）、伴生 60（G2 16、G4 16、G5 28）。抽取例：`abstained=true, abstain_reason=oov_content_span:交接核对`（运行时响应，产物未落该字段；未做独立归因）。旧同源背景版同槽 0 题空（已作废）。**语义 gate-off 空返回 120（全为 G5 主）；语义默认+679 / 语义合规+679 / 默认+6830 / 合规+6830 / 语义默认+6830 / 语义合规+6830 六臂各 194，与 R3/R4 同一批 qid**（逐行核 predictions，0 处不符）。故默认 BM25 与 gate-off 的差（G4 28/60 vs 60/60、G1 伴生 0/20 vs 20/20、G2 伴生 23/40 vs 39/40）含 abstain gate 空返回成分，不是纯治理能力差；R3/R4 及新增语义/6830 臂空返回对判分的贡献未做独立归因（未验证）。
 - **背景作废与整改（2026-12-20）**：较早两版 GR 背景臂均作废、不得引用——① **真库采样版**：背景取自真实记忆库，产物泄漏真实记忆正文/邮箱/UUID，8 份旧产物（G 层 4 + G-R 层 4）已彻底删除，不入仓、不再保留明文（含真库标识/正文；前轮审计计数（484 UUID/10 邮箱等）为当时记录，现无法独立复验→旧集未验证；声明见 `results/WITHDRAWN-bg-realdata-20261220.md`）；② **`gr_facts` 同源版**：背景由 `gr_facts` 三元组生成，与题树交集 554/678（同源），同名槽位 `gr-http-*-bg683-*` 已被本轮覆盖。本轮 R3/R4 改用独立合成 679（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），`background_kind=synthetic_disjoint`，与 `gr_tree` 1515 个唯一三元组及 gold/forbid/negative 交集 0，产物 `results/gr-bg-synthetic-679.json`，校验见 `results/gr-bg-synth-run-stats.json`）；较早两版数字不得引用、不得与终数横比。
-- **口径边界（不可横比项）**：① BM25 与语义为不同检索口径；R3/R4 为 **BM25 口径**（G 层 R3/R4 为 semantic），新增语义 679 两臂与 BM25 679 两臂分列，不可与 G 层 R3/R4 逐格横比；② 背景 679 为**独立合成 679**（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），与 `gr_tree`/gold 零交集），**非 G 层合成 683（`gsbg0001..0683`）同集**；**较早真库采样版与 `gr_facts` 同源版两版 GR 背景臂均已作废**（见上），终数**不可与两版旧数横比，亦不可与 G 层原 semantic 背景数横比**；③ **6830 为独立合成 6830**（`grsbg30001..36830`，`synthetic_disjoint_6830`，171 域 / 80 主题 / 6830 唯一值，与 `gr_tree` 1515 唯一三元组交集 0），仅 BM25 两臂；语义 6830 未跑（未验证）；6830 臂 binary `c0c68d9a…`（12-23 20:20 替换）与 679 臂 `332e959a…` 不同，跨臂比较须带 binary 保留；④ 6830 下门禁探针 2 条无关写 required=true、top1 21.72 / 17.57；旧 35 阈值与 37.98 为旧真库背景旧观测，不复现（§9.5）；⑤ 耗时/分片/写计数：语义 gate-off 16410.9 s / 空返回 120，语义 679 两臂 17126.1 / 15494.7 s（各 4 分片、空返回 194），6830 两臂 9959.7 / 22457.5 s（6 分片；合规 phase1 8 + phase2 16 + G6 尾段 4，计账 26 片；imported 34400 / created 34400 / gate_required 34300 / supersede_ok 34300）；binary sha `332e959a…`（R1/语义/679 臂）、`3b5c55ad…`（L1）、`c0c68d9a…`（6830 两臂）详见 score 顶层/run-stats；语义三臂 deviation 8 条（含端口/互杀事故）；⑥ **未跑（未验证）**：G-R 6830 语义口径；G 层旧图 3/4 前版口径、G 层 112 题未重跑（沿旧数）；其余未跑清单见 §十三末。
-- **数字来源**：以上每个 k/n 取自 `governance/results/gr-http-default-score.json`、`gr-http-gateoff-score.json`、`gr-http-semantic-score.json`、`gr-http-semantic-gateoff-score.json`、`gr-mem0-score.json`、`gr-http-default-bg683-score.json`、`gr-http-compliant-bg683-score.json`、`gr-http-semantic-default-bg683-score.json`、`gr-http-semantic-compliant-bg683-score.json`、`gr-http-default-bg6830-score.json`、`gr-http-compliant-bg6830-score.json`、`gr-llm-arm-score.json` 的 `per_type.<T>.A` 与 `companion_A`；G-R 题与判分规则沿用 §十一 与 §七。全表 12 臂 + mem0-gov 新臂 × 7 型 × (主+伴生) 已逐格对 JSON，0 处不符。子集与跨系统对照见 §十三，失败归因与动作审计见 §十四。
+- **口径边界（不可横比项）**：① BM25 与语义为不同检索口径；R3/R4 为 **BM25 口径**（G 层 R3/R4 为 semantic），新增语义 679 两臂与 BM25 679 两臂分列，不可与 G 层 R3/R4 逐格横比；② 背景 679 为**独立合成 679**（`grsbg2001..2679`，17 个唯一域（16 个 40 题词域 + 1 个 39 题词域），与 `gr_tree`/gold 零交集），**非 G 层合成 683（`gsbg0001..0683`）同集**；**较早真库采样版与 `gr_facts` 同源版两版 GR 背景臂均已作废**（见上），终数**不可与两版旧数横比，亦不可与 G 层原 semantic 背景数横比**；③ **6830 为独立合成 6830**（`grsbg30001..36830`，`synthetic_disjoint_6830`，171 域 / 80 主题 / 6830 唯一值，与 `gr_tree` 1515 唯一三元组交集 0），BM25 两臂 + 语义默认/合规两臂已完成；BM25 6830 两臂 binary `c0c68d9a…`（12-23 20:20 替换），语义 6830 默认/合规两臂 binary `332e959a…`（备份 runtime，与 679 臂同件），跨臂比较须带 binary 保留；④ 6830 下门禁探针 2 条无关写 required=true、top1 21.72 / 17.57；旧 35 阈值与 37.98 为旧真库背景旧观测，不复现（§9.5）；⑤ 耗时/分片/写计数：语义 gate-off 16410.9 s / 空返回 120，语义 679 两臂 17126.1 / 15494.7 s（各 4 分片、空返回 194），6830 BM25 两臂 9959.7 / 22457.5 s（6 分片；合规 phase1 8 + phase2 16 + G6 尾段 4，计账 26 片；imported 34400 / created 34400 / gate_required 34300 / supersede_ok 34300），语义默认+6830 臂 13430.8 s、语义合规+6830 臂 19255.4 s（各 6 分片，wall_s_max_shard；合规臂 shard3 补 7 题）；binary sha `332e959a…`（R1/语义/679 臂/语义 6830 两臂）、`3b5c55ad…`（L1）、`c0c68d9a…`（BM25 6830 两臂）详见 score 顶层/run-stats；语义三臂 deviation 8 条、语义 6830 两臂各 deviation 6 条；⑥ **未跑（未验证）**：G 层旧图 3/4 前版口径；G 层 112 题已用现役 runtime 重跑（3 题 4 格差见 §9.8，主表以旧 12-19/20 数为主）；其余未跑清单见 §十三末。
+- **数字来源**：以上每个 k/n 取自 `governance/results/gr-http-default-score.json`、`gr-http-gateoff-score.json`、`gr-http-semantic-score.json`、`gr-http-semantic-gateoff-score.json`、`gr-mem0-score.json`、`gr-http-default-bg683-score.json`、`gr-http-compliant-bg683-score.json`、`gr-http-semantic-default-bg683-score.json`、`gr-http-semantic-compliant-bg683-score.json`、`gr-http-default-bg6830-score.json`、`gr-http-compliant-bg6830-score.json`、`gr-http-semantic-default-bg6830-score.json`、`gr-http-semantic-compliant-bg6830-score.json`、`gr-llm-arm-score.json` 的 `per_type.<T>.A` 与 `companion_A`；G-R 题与判分规则沿用 §十一 与 §七。全表 14 臂 + mem0-gov 新臂 × 7 型 × (主+伴生) 已逐格对 JSON，0 处不符。子集与跨系统对照见 §十三，失败归因与动作审计见 §十四。
 
 ## 十三、G-R 子集、跨系统与 mem0 治理（2026-12-21；2026-12-24 补）
 
-- **子集与口径**：全量臂见 §十二。`gr_subset112_evalset.jsonl`（每型主 12 + 伴 4，7 型，n=112，sha256 `1c4d3b86…34ec5`，规则见 `make_gr_subset112.py`）；`gr_subset96_noG7_evalset.jsonl`（每型主 12 + 伴 4，仅 G1–G6，n=96，sha256 `6c1faa78…93fe`）；`gr_subset960_noG7_evalset.jsonl`（gr_evalset 去 G7，G1–G6，n=960，sha256 `e3fa94f9…f2dc8`）。子集 score 均 topk=5、`missing_predictions=[]`，判分沿用 `score_g.py`。**96 题、960 题、1120 题三种口径不得混表**：96 题每型主仅 12、伴 2/4（G4 主 6 对），960 题为 G1–G6（去 G7），均只作跨系统对照，不作全量能力读数。96 题 score 现 19 份（入表 18 行：16 臂 + Graphiti Neo4j 两行；新增 hipporag / memoryscope / graphiti-neo4j / graphiti-neo4j-episodes；第 19 份为 Graphiti FalkorDB episodes 旧变体 score/predictions，表外注，与 §十四「96 表口径澄清」及 `results/README.md` 一致）；112 题 10 份（7 全量臂 + memobase + amem-112 + mem0-gov）。96 子集非 respire 系统 **9 个**（mem0、Memobase、A-MEM、LightRAG、LangMem、Cognee、Graphiti、HippoRAG、MemoryScope）；MemOS 未测（重型 docker 栈）。
+- **子集与口径**：全量臂见 §十二。`gr_subset112_evalset.jsonl`（每型主 12 + 伴 4，7 型，n=112，sha256 `1c4d3b86…34ec5`，规则见 `make_gr_subset112.py`）；`gr_subset96_noG7_evalset.jsonl`（每型主 12 + 伴 4，仅 G1–G6，n=96，sha256 `6c1faa78…93fe`）；`gr_subset960_noG7_evalset.jsonl`（gr_evalset 去 G7，G1–G6，n=960，sha256 `e3fa94f9…f2dc8`）。子集 score 均 topk=5、`missing_predictions=[]`，判分沿用 `score_g.py`。**96 题、960 题、1120 题三种口径不得混表**：96 题每型主仅 12、伴 2/4（G4 主 6 对），960 题为 G1–G6（去 G7），均只作跨系统对照，不作全量能力读数。96 题 score 现 21 份（入表 20 行：18 臂 + Graphiti Neo4j 两行；新增 hipporag / memoryscope / graphiti-neo4j / graphiti-neo4j-episodes / memu / memos；第 21 份为 Graphiti FalkorDB episodes 旧变体 score/predictions，表外注，与 §十四「96 表口径澄清」及 `results/README.md` 一致）；112 题 10 份（7 全量臂 + memobase + amem-112 + mem0-gov）。96 子集非 respire 系统 **11 个**（mem0、Memobase、A-MEM、LightRAG、LangMem、Cognee、Graphiti、HippoRAG、MemoryScope、MemU、MemOS；后两者见下 MemU / MemOS 两段）；MemOS `general_text` 已测，`tree_text`+Neo4j 图臂未跑（未验证）。
 - **960 题对照（G1–G6，n=960；单元口径同 §十二；题集 `gr_subset960_noG7_evalset.jsonl`，sha256 `e3fa94f9…f2dc8`）**：各臂由全量 predictions 按 qid 过滤重判（`results/gr-subset960-<arm>-score.json`；mem0-gov 已补 1120 全量，960 子集由全量过滤重判，960 子集分见 `gr-subset960-mem0-gov-score.json`（原 960 段备份件已删））；Memobase 960 已全量跑完（`gr-subset960-memobase-*`，n=960、missing 0、failed 0），入表；消融两臂为 960 原生跑批（非过滤重判）。表内格为「主 k/n；伴生 k/n」。
 
 | 臂（960） | G1 | G2 | G3 | G4 | G5 | G6 |
@@ -413,11 +458,13 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | mem0+LLM 治理（新臂） | 119/120；15/20 | 119/120；40/40 | 120/120；18/20 | 40/60；15/20 | 120/120；40/40 | 22/120；22/40 |
 | 合规+独立合成 679（机械） | 120/120；0/20 | 50/120；16/40 | 120/120；0/20 | 0/60；10/20 | 0/120；12/40 | 0/120；0/40 |
 | 默认+独立合成 679（暴力） | 0/120；20/20 | 0/120；16/40 | 0/120；0/20 | 28/60；0/20 | 0/120；0/40 | 116/120；38/40 |
+| 语义·默认+独立合成 6830（1120 全量 G1–G6；按构造为 1120 同表 G1–G6 的交集，无独立 960 score） | 0/120；20/20 | 0/120；16/40 | 0/120；0/20 | 28/60；0/20 | 0/120；0/40 | 41/120；31/40 |
+| 语义·合规+独立合成 6830（1120 全量 G1–G6；按构造为交集，无独立 960 score） | 120/120；0/20 | 50/120；16/40 | 120/120；0/20 | 0/60；10/20 | 0/120；12/40 | 0/120；0/40 |
 | Memobase（960 全量，`gr-subset960-memobase-*`） | 119/120；0/20 | 0/120；1/40 | 1/120；0/20 | 0/60；0/20 | 11/120；0/40 | 0/120；0/40 |
 | 消融·仅 supersede（960，`gr-ablate-suponly-*`） | 119/120；20/20 | 119/120；40/40 | 120/120；20/20 | 59/60；18/20 | 60/120；40/40 | 115/120；38/40 |
 | 消融·仅 unverified（960，`gr-ablate-unvonly-*`） | 0/120；20/20 | 0/120；39/40 | 0/120；0/20 | 60/60；0/20 | 120/120；21/40 | 115/120；38/40 |
 
-- 960 空返回（逐行核 `hits=[]`）：默认 351、语义 471、合规+679 194、默认+679 194，其余臂 0（含消融两臂 0）；`‡` 语义 G5 主 120/120 为空返回假过（同 §十二）。`gr-subset960-http-default-bg683-score.json` 为 `gr-http-default-bg683-predictions.jsonl` 按同一 960 qid 集过滤、用同 960 数据集重判（n=960、missing 0、G4 主 28/60、G6 主 116/120）。
+- 960 空返回（逐行核 `hits=[]`）：默认 351、语义 471、合规+679 194、默认+679 194、语义默认+6830 194、语义合规+6830 194，其余臂 0（含消融两臂 0）；`‡` 语义 G5 主 120/120 为空返回假过（同 §十二）。`gr-subset960-http-default-bg683-score.json` 为 `gr-http-default-bg683-predictions.jsonl` 按同一 960 qid 集过滤、用同 960 数据集重判（n=960、missing 0、G4 主 28/60、G6 主 116/120）。
 - **治理动作消融（960，G1–G6；`gr-ablate-suponly-*` / `gr-ablate-unvonly-*`；n=960、missing 0）**：空库、BM25、mimo-v2.6-flash、clean prompt（sha `4bdb86d8…`）、`--allow-actions`；suponly 只执行 `/supersede`，unvonly 只执行 `/update stale_after`（`collect_g_llm.py` 加 `--allow-actions`，默认行为不变）。L1 二进制 `3b5c55ad` 丢失，改用当前工作树重建 `c0c68d9a`（含未提交 sync-conflict 改动；run-stats 称不入 `/remember`/`/recall`/`/supersede` 路径）；G7 未跑（960 数据集）；事故：suponly 期间 `gr6-055` 被 sem2 误写合成背景污染，剔除该题 predictions 1 行、trace 3 行后以全新 work-root 重跑，复扫 0；unvonly 无污染。动作：suponly executed supersede 1002，judged none 1118 / sup 1002 / unv 80；unvonly executed unverified 80，judged none 1116 / sup 1004 / unv 80（run-stats 实测，与 suponly 不同）。结论：与 L1 960 基线（G1 119、G2 119、G3 120、G4 59、G5 120、G6 116）比，supersede 是 G1/G2/G3 主责（unvonly 三型均为 0）；unverified 是 G5 主责（suponly 60/120：60 题无 `stale_after` 的「据传」S 漏过，60 题带 `stale_after` 自动过）；G6 两臂各 115/120，均比 L1 少 1，需两类动作并用；G4 在 unvonly 下 60/60，略高于 L1 59/60。偏差：binary、G7 未跑、suponly 事故重跑；unvonly `wall_s_active=-84333`、`chunk_spans_s` 含负值（分段时间戳异常，耗时未验证）。`--allow-actions` 非法值校验：2026-12-24 亲跑 `python3 governance/collect_g_llm.py --yes-isolated --allow-actions bogus`，stderr 报「`--allow-actions` 含未知动作: ['bogus']（可选 ['supersede', 'attach', 'unverified', 'none']）」、退出码 2（在 `load_tree` 前返回，不落任何产物）。
 - **Memobase 960 全量（`gr-subset960-memobase-*`）**：dataset `gr_subset960_noG7_evalset.jsonl`（sha256 `e3fa94f9…f2dc8`）、n=960、missing 0、failed 0、n_ok 960、8 题重跑段 wall 130.8 s、`wall_s_sum_rows` 38443.3 s；主 G1 119/120、G2 0/120、G3 1/120、G4 0/60、G5 11/120、G6 0/120；伴 G1 0/20、G2 1/40、其余 0；成本本轮 +2,008,711 tokens 为跨臂月度计数差（2,038,052→4,046,763），run-stats 内起止读数仅覆盖 8 题重跑段（差 31,074），全量段逐段归因未验证；偏差 9 条（本轮未做复取、Memobase 返回事件、buffer 合并、`similarity_threshold=0.0`/`time_range_in_days=36500`、uuid5 用户 id、mimo/granite 非默认、flush 批处理、首跑 8 题 15190 重启失败重跑补齐、写入口径）；见 `gr-subset960-memobase-run-stats.json`。
 - **960 配对检验（`governance/pair960.py`，单元口径；McNemar 精确二项 + bootstrap）**：
@@ -448,6 +495,8 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | Graphiti（Neo4j，edges/fact） | 2/12 | 0/12 | 3/12 | 0/6 | 12/12‡ | 0/12 |
 | HippoRAG（HippoRAG 2） | 0/12 | 0/12 | 0/12 | 5/6 | 1/12‡ | 1/12 |
 | MemoryScope | 0/12 | 0/12 | 0/12 | 6/6 | 0/12 | 1/12 |
+| MemU（memu-py 1.5.1，CRUD `create_memory_item`） | 0/12 | 0/12 | 0/12 | 6/6 | 0/12 | 2/12 |
+| MemOS（MemoryOS 2.0.33，`general_text`） | 0/12 | 0/12 | 0/12 | 6/6 | 0/12 | 2/12 |
 
 - 伴生表（G1/G3/G4 每型 2 单元、G2/G5/G6 每型 4 单元）：
 
@@ -471,6 +520,8 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | Graphiti（Neo4j，edges/fact） | 0/2 | 0/4 | 0/2 | 0/2 | 0/4 | 1/4 |
 | HippoRAG（HippoRAG 2） | 2/2 | 3/4 | 0/2 | 0/2 | 0/4 | 3/4 |
 | MemoryScope | 2/2 | 3/4 | 0/2 | 0/2 | 0/4 | 4/4 |
+| MemU（memu-py 1.5.1，CRUD `create_memory_item`） | 2/2 | 3/4 | 0/2 | 0/2 | 0/4 | 3/4 |
+| MemOS（MemoryOS 2.0.33，`general_text`） | 2/2 | 3/4 | 0/2 | 0/2 | 0/4 | 3/4 |
 
 - **Graphiti（FalkorDB）变体（episodes/原文；`gr-subset96-graphiti-episodes-*`）**：主 G1 0/12、G2 0/12、G3 0/12、G4 0/6、**G5 12/12‡空过**（无命中即无断言，不作能力）、G6 0/12；伴生 G1 0/2、G2 0/4、G3 0/2、G4 0/2、G5 0/4、G6 0/4（全 0）。
 
@@ -490,6 +541,8 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 - **Cognee 96 子集（`gr-subset96-cognee-*`）**：cognee 1.6.17、`SearchType.CHUNKS` 条目级检索；220 写 / 0 失败、LLM 316 次；逐题 `elapsed_s` 合计 5153.8 s（`wall_seconds` 字段 0.0 未落盘；分段跑）；96/96 有 hits；主 G4 6/6、G6 2/12，其余 0；伴 G1 2/2、G2 3/4、G6 3/4；嵌入 15195→15180 granite、LLM 3425；deviation 6 条。
 - **HippoRAG 96 子集（`gr-subset96-hipporag-*`）**：hipporag 2.0.0a4（HippoRAG 2，pip）原生，每题独立 save_dir 独立库、4 worker；220 写 / 0 失败、535 LLM、`dpr_fallback_total` 73/96、wall 1759.1 s（首段 27 题墙钟未计量）；`n_rows_with_hits` 94（`gr4-005`、`gr5-006` 报错为空）；主 G4 5/6、G5 主 1/12‡空过（`gr5-006` 空）、G6 1/12，其余 0；伴 G1 2/2、G2 3/4、G6 3/4；deviation 9 条；嵌入 15280→15180 granite、LLM 3425。
 - **MemoryScope 96 子集（`gr-subset96-memoryscope-*`）**：memoryscope 0.1.1.0（modelscope MemoryScope）原生，每题独立进程 + 独立 ES 8.14.3 索引、4 worker；220 写 / 0 失败、8 LLM、wall 838.9 s；96/96 有 hits；主 G4 6/6、G6 1/12，其余 0；伴 G1 2/2、G2 3/4、G6 4/4；deviation 8 条；嵌入 15280→15180 granite、LLM 3425。
+- **MemU 96 子集（`gr-subset96-memu-*`）**：memu-py 1.5.1（py3.13）官方 CRUD `create_memory_item` 直写 title+text 原文，inmemory 元数据 + bruteforce 向量、每题独立 `MemoryService`（服务销毁即库消失）；检索 `retrieve` method=rag，关 `route_intention`/`sufficiency_check`（纯向量条目 top10）；0 LLM；220 写 / 0 失败、wall 583.7 s、嵌入 1276 次（15180 granite-311m-r2 768d）；主 G4 6/6、G6 2/12，其余 0；伴 G1 2/2、G2 3/4、G6 3/4；deviation 8 条（未走 memorize LLM 抽取、title 并入 summary、关意图路由/充分性、`propagate=False`、`memory_type`/`memory_categories` 统一 knowledge、无淘汰动作、非默认嵌入模型、上游 bug `resource_id` 缺参在服务实例边界注入 None）。
+- **MemOS 96 子集（`gr-subset96-memos-*`）**：MemoryOS==2.0.33，库内 `MemoryFactory` 直调 backend=`general_text`（未起 REST 服；未起 Neo4j，条目级 add/search 无图后端）；qdrant 本地嵌入模式，每题独立路径、起跑 rmtree 清库，`vector_db.search` 余弦 top10；0 LLM；220 写 / 0 失败、wall 77.7 s、嵌入 316 次；主 G4 6/6、G6 2/12，其余 0；伴 G1 2/2、G2 3/4、G6 3/4；deviation 8 条（库内直调、未启图库、未走 LLM、score 取 qdrant 余弦原值、每题清库、无淘汰动作、无 stale/unverified 标注、`MOS_EMBEDDER_TIMEOUT=120`）。`tree_text`+Neo4j 图臂未跑（未验证）。
 - **Graphiti（FalkorDB）96 子集（`gr-subset96-graphiti-*` 与 `-episodes-*`）**：graphiti-core 1.0.1 + FalkorDB 1.8.2（容器 @127.0.0.1:16379）；96/96、220 写 0 失败、LLM 753 次、wall 1508.5 s、6 worker；**主口径 edges/fact** 主 G1 1/12、G2 2/12、G3 1/12、G4 1/6、G5 11/12‡空过（无命中即无断言，不作能力）、G6 1/12；伴 G1 0/2、G2 0/4、G3 0/2、G4 0/2、G5 0/4、G6 1/4。**变体 episodes/原文**：主 G5 12/12‡空过、其余全 0；伴生全 0。根因：①默认实体抽取保守（要求唯一可指认、禁抽象概念/泛指），中文短文本常只出 1 个实体，边抽取要求两个不同实体 → 96 题仅 28 题有边（42 条边）；②FalkorDB 全文按空白/ASCII 标点切词，中文长串成单 token，episodes scope 实测 0/96 有命中；③group_id 去连字符处理已完成（gr1-001→gr1001，带连字符 group 过滤恒空）；④eviction_action 缺省（G7 不在子集）。
 - **Graphiti（Neo4j）重跑（`gr-subset96-graphiti-neo4j-*` 主 edges + `-episodes-*` 对照）**：graphiti-core 1.0.1 + Neo4j community 5.26.35（版本号取自本轮运行记录，run-stats 未落版本字段，未验证）；96/96、220 写 0 失败、LLM 715 次、wall 1560.8 s、6 worker；有边题 33/96、有 episodes 命中 96/96。**episodes/原文口径**：主 G1 0/12、G2 0/12、G3 0/12、G4 6/6、G5 0/12、G6 1/12；伴 2/2、4/4、0/2、0/2、0/4、4/4。**edges/fact 对照**：主 2/12、0/12、3/12、0/6、12/12‡、0/12；伴 0/2、0/4、0/2、0/2、0/4、1/4。**FalkorDB 中文全文整串单 token 致 episodes 恒 0 的根因已由 Neo4j 重跑印证（96/96 有 episodes 命中）；图数据库差异属实现选择（Neo4j/Lucene 默认分析器，无 CJK 定制），不改变 Graphiti 抽取保守导致边稀疏（33/96 有边）的结论。** **episodes 下 G5 主 0/12 为真命中后暴露陈旧事实**（12 主行均有 hits，命中均为「据传」S；FalkorDB episodes 的 G5 11/12 为空过，两者不可并列）；edges 下 G5 主 12/12 为空返回假过‡（12 主行全空，非真命中），伴 0/4（其中 1 行有 1 条命中即失分）；episodes 下 G4 6/6、G6 1/12，伴 G1/G2/G6 满。
 - **本地依赖（A-MEM/Memobase 及后续新增臂）**：A-MEM/Memobase 15190（→15180 granite）、LightRAG 15193、LangMem/Cognee 15195、Graphiti FalkorDB 15196（均→15180 granite-311m-r2）、HippoRAG 15280（→15180 granite；`text-embedding-3-small` 仅路由名占位）、MemoryScope 安装 ES 8.14.3 容器 @15281 与 15280 嵌入代理、Graphiti Neo4j 容器 @bolt://127.0.0.1:17687；LLM 均为 3425（xiaomi/mimo-v2.6-flash）；mem0-gov 用本机 ONNX 嵌入、LLM 同为 3425。这些为本地进程依赖，本仓不保留，15190 代理本轮已停；复跑须自行启动。
@@ -505,8 +558,8 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
 | evict | 噪声挤出（writes>100 返回噪声） | G7 0/120 | G7 0/20 |
 
 - selftest 说明：perfect 主/伴 7 型全过（好治理上限）；noop 为无治理对照、merge_all/no_mask/evict 为坏治理反例（分别对应过度合并/无版本掩码/噪声挤出）；evict 只 G7 崩（真实挤出失败）；noop/bm25/merge_all 的主表 G7 120/120 沿 §十二† `eviction_action=true` 约定、不作能力读数（noop 伴生 G7 0/20；merge_all 伴生全 0，含 G7）；no_mask 主/伴 G7 均 0/120、0/20。merge_all 伴生控制全被抓住；no_mask 伴生仅 G2 40/40 过（其余 0）。selftest 产物不含额外 metadata（仅 schema/layer/topk/n_rows/missing/extra/per_type/rows）。
-- **数字来源与复核**：960/96/112/selftest 各 k/n 取自 `gr-subset960-*-score.json`、`gr-subset96-*-score.json`、`gr-subset112-*-score.json`、`gr-mem0-gov-score.json`、`gr-selftest-*-score.json`、`gr-ablate-suponly-score.json`、`gr-ablate-unvonly-score.json`、`gr-subset96-hipporag-score.json`、`gr-subset96-memoryscope-score.json`、`gr-subset96-graphiti-neo4j-score.json`、`gr-subset96-graphiti-neo4j-episodes-score.json` 的 `per_type.<T>.A` / `companion_A`；已用脚本逐格对 JSON，0 处不符（含本轮新增语义三臂、6830 两臂、消融两臂、HippoRAG/MemoryScope、Graphiti Neo4j 两行；2026-12-24 核对，脚本临时运行未入仓）；1120 全量 mem0-gov 7 型主/伴 14 格同法核对 0 处不符。配对统计由 `governance/pair960.py` 重算（McNemar 精确二项 + bootstrap 4000/8000；单元数 840，配对方向 A→B）。
-- **未跑/边界**：mem0+respire 治理（`gr-mem0-gov-*`）已并入 1120 全量（`gr-mem0-gov-score.json` n=1120、missing 0），G7 160 题已入表（主 120/120†、伴 14/20），不再列为未跑；A-MEM G7 已跑但 16 行缺 `eviction_action`（null，不计分）；G7 采集臂 `eviction_action=true` 约定见 §十二†；960/96 表不得与 1120 全量混用；96 题分母小（每型主 12、伴 2/4、G4 主 6 对），不作全量结论；Memobase 960 为全量 n=960；Graphiti/LightRAG/LangMem/Cognee/HippoRAG/MemoryScope 为 96 子集适配器产物（偏差见各 run-stats），不作原生产品定论。**未跑/未做清单（2026-12-24 收口）**：MemOS（重型 docker 栈，未测）；Memary/MemoRAG/Letta（前轮不可行）；G-R 6830 语义口径（仅 BM25 6830）；扩容 H 层 respire 语义口径；G 层旧图 3/4 前版口径；G 层 112 题未重跑（沿旧数）；git 历史 m1 blob 待裁；A-MEM G7 null；消融两臂 G7 未跑；6830 两臂 binary 差异。
+- **数字来源与复核**：960/96/112/selftest 各 k/n 取自 `gr-subset960-*-score.json`、`gr-subset96-*-score.json`、`gr-subset112-*-score.json`、`gr-mem0-gov-score.json`、`gr-selftest-*-score.json`、`gr-ablate-suponly-score.json`、`gr-ablate-unvonly-score.json`、`gr-subset96-hipporag-score.json`、`gr-subset96-memoryscope-score.json`、`gr-subset96-graphiti-neo4j-score.json`、`gr-subset96-graphiti-neo4j-episodes-score.json`、`gr-subset96-memu-score.json`、`gr-subset96-memos-score.json` 的 `per_type.<T>.A` / `companion_A`；已用脚本逐格对 JSON，0 处不符（含本轮新增语义三臂、6830 两臂、语义 6830 默认/合规两臂、消融两臂、HippoRAG/MemoryScope/MemU/MemOS、Graphiti Neo4j 两行；2026-12-24 核对，脚本临时运行未入仓）；1120 全量 mem0-gov 7 型主/伴 14 格同法核对 0 处不符。配对统计由 `governance/pair960.py` 重算（McNemar 精确二项 + bootstrap 4000/8000；单元数 840，配对方向 A→B）。
+- **未跑/边界**：mem0+respire 治理（`gr-mem0-gov-*`）已并入 1120 全量（`gr-mem0-gov-score.json` n=1120、missing 0），G7 160 题已入表（主 120/120†、伴 14/20），不再列为未跑；A-MEM G7 已跑但 16 行缺 `eviction_action`（null，不计分）；G7 采集臂 `eviction_action=true` 约定见 §十二†；960/96 表不得与 1120 全量混用；96 题分母小（每型主 12、伴 2/4、G4 主 6 对），不作全量结论；Memobase 960 为全量 n=960；Graphiti/LightRAG/LangMem/Cognee/HippoRAG/MemoryScope/MemU/MemOS 为 96 子集适配器产物（偏差见各 run-stats），不作原生产品定论。**未跑/未做清单（2026-12-24 收口）**：MemOS 图后端（`tree_text`+Neo4j，未测；`general_text` 已测）；Memary/MemoRAG/Letta（前轮不可行）；扩容 H 层 respire 语义（H4/H7/H8/H9 已跑，H6/H2/H3/H5 未跑）；G 层旧图 3/4 前版口径；G 层 112 题已用现役 runtime 重跑（3 题 4 格差见 §9.8，主表以旧 12-19/20 数为主）；git 历史 m1 blob 待裁；A-MEM G7 null；消融两臂 G7 未跑；6830 两臂 binary 差异。
 
 ## 十四、G-R 细粒度失败归因与动作审计（2026-12-21；2026-12-24 补）
 
@@ -565,7 +618,9 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
   - 空库 gate off（`gr-http-semantic-gateoff-score.json` vs `gr-http-gateoff-score.json`，1120 全量 G1–G6；960 无该臂过滤件）：主 G1 0=0、G2 23 vs 0（+23）、G3 0=0、G4 54 vs 60（−6）、G5 120‡ vs 0（+120）、G6 7 vs 6（+1）；伴生 G1 19/20 vs 20/20（−1）、G2 33/40 vs 39/40（−6）、G5 4/40 vs 0（+4）、G6 15/40 vs 0（+15），G3/G4 均 0。空返回 120（全 G5 主）vs 0。
   - 679 默认（`gr-http-semantic-default-bg683-score.json` vs `gr-http-default-bg683-score.json`）：仅 G6 37/120 vs 116/120（−79）、伴 G6 30/40 vs 38/40（−8）；其余六型主/伴逐格同。空返回 194=194（G2 86/G4 80/G5 28）。
   - 679 合规（`gr-http-semantic-compliant-bg683-score.json` vs `gr-http-compliant-bg683-score.json`）：主/伴七型逐格全同（G1 120/120…G7 120/120†）；空返回 194=194。
-  - 结论：语义差别集中在空库 G2/G4 与 G6（dense 新版压旧版，G6 伴生 15/40 vs 0）；679 合规臂由写侧决定，检索器零差。
+  - 6830 默认（`gr-http-semantic-default-bg6830-score.json` vs `gr-http-default-bg6830-score.json`）：仅 G6 主 41 vs 115（−74）、伴 G6 31/40 vs 38/40（−7）；其余主/伴逐格同；空返回 194=194。
+  - 6830 合规（`gr-http-semantic-compliant-bg6830-score.json` vs `gr-http-compliant-bg6830-score.json`）：仅 G7 主 120/120 vs 76/120†（+44，† 为 `eviction_action` 约定、非能力读数）；其余主/伴逐格同；空返回 194=194。
+  - 结论：语义差别集中在空库 G2/G4 与 G6（dense 新版压旧版，G6 伴生 15/40 vs 0）；679 合规臂由写侧决定，检索器零差；6830 默认臂仅 G6 差，6830 合规臂仅 G7† 差。
 - **动作消融定责（960；`gr-ablate-suponly-score.json` / `gr-ablate-unvonly-score.json`；基线 `gr-subset960-llm-arm-score.json`）**：
 
 | 臂（960，主；伴） | G1 | G2 | G3 | G4 | G5 | G6 |
@@ -581,7 +636,7 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
   - 默认：仅 G6 116/120→115/120（逐题仅 `gr6-002` 翻转；伴 G6 38/40=38/40），其余六型主/伴逐格同；空返回 194=194。
   - 合规：仅 G7 120/120→76/120†（伴 0/20=0/20），其余六型主/伴逐格同；空返回 194=194。
   - G7 合规 6830 败 73 行（主 44+伴 29）：全量 top1 分类 60 行为 6830 合成背景条（例 `gr7-002`/`gr7-003`/`gr7-007`）、2 行为 grn 噪声（`gr7-086`/`gr7-094`）、11 行为同 case 另一侧现行条（679 已败，非新增）；相对 679 新增败 53 行（主 44+伴 9）= 51 背景 + 2 grn（前轮抽样 50 得 48+2 与此一致）。背景 `background.superseded=0`、纯 BM25 词面撞车（`gr-bg6830-run-stats.json`），无治理失效例。
-  - binary：679 两臂 score 顶层 `332e959a…`，6830 两臂 `c0c68d9a…`（12-23 20:20 换二进制，`gr-bg6830-run-stats.json` runtime），跨臂保留。
+  - binary：679 两臂 score 顶层 `332e959a…`，6830 BM25 两臂 `c0c68d9a…`（12-23 20:20 换二进制，`gr-bg6830-run-stats.json` runtime），跨臂保留；语义 6830 默认/合规两臂另用 `332e959a…`（备份 runtime，见 §十二）。
 - **新系统 96 主败归因（主 12、G4 主 6；逐行核 score rows/checks）**：
 
 | 臂（96 主） | G1 | G2 | G3 | G4 | G5 | G6 |
@@ -596,5 +651,5 @@ G-R 当前产物 digest（tree+dataset 拼接 sha256 前 16 位）：`8011535eb7
   - **Graphiti（Neo4j，edges/fact）**：63/96 空返回（33/96 有边命中）；G5 主 12/12‡ 为空返回假过；有命中时 fact 改写，`gr4-001` 例：top1「本轮数据采集方案的改动范围为只读评估，该改动依据变更单 CHG-2026-2000，记录人为值班同学。」非 gold 原文 → `kept_hit@1` 败；G1 2/12、G3 3/12、G4 0/6、G6 0/12。
   - **Graphiti（Neo4j，episodes/原文）**：0 空返回；失败全为无治理排序——G1 12 冗余、G2 旧占 top1 7、G3 第 1 版占 top1 12、G6 新版占 top1 11、G5 真漏 12（据传 S 占 top1，非空过）；G4 6/6。
   - 差异来源：edges 为 LLM 抽 fact（`gr-subset96-graphiti-neo4j-run-stats.json` deviations：中文抽取保守、常见仅 1 个实体、边需两个不同实体→无实体对即 0 边）→ 空返回 + 改写失配；episodes 为原文存取、可判（96/96 有命中）但无治理/无 stale 过滤/无历史视图。两臂逐题翻转 39 行（按 qid 比对 rows）。
-- **96 表口径澄清**：`governance/results/gr-subset96-*-score.json` 共 19 份；`governance/README.md` 96 主表 18 行（16 臂 + Graphiti Neo4j 两行），其中 Graphiti 三条（FalkorDB edges/fact=`graphiti`、Neo4j episodes、Neo4j edges）；第 19 份 `gr-subset96-graphiti-episodes-score.json`（FalkorDB episodes 旧变体）96 行全空（0/96 有命中），表外注；伴生表同为 18 行；「96 子集非 respire 系统 9 个」不变（mem0、Memobase、A-MEM、LightRAG、LangMem、Cognee、Graphiti、HippoRAG、MemoryScope）。
-- **核对与未验证**：上述主/伴 k/n 与空返回逐格对 `gr-http-*-score.json`（1120）、`gr-subset960-*-score.json`、`gr-ablate-*-score.json`、`gr-subset96-*-score.json`，0 处不符（脚本临时运行未入仓）；G3 归因按 top1 文本重核（非终版占首 10：HippoRAG 第 1 版 8+第 2 版 2、MemoryScope 第 1 版 9+第 2 版 1）；G7 73 败行全量分类见上；G6 机制、G7「纯 BM25 词面撞车」的算子级归因为推断，未单独实验验证；6830 语义口径未跑；本轮不重跑采集，仅核产物。
+- **96 表口径澄清**：`governance/results/gr-subset96-*-score.json` 共 21 份；`governance/README.md` 96 主表 20 行（18 臂 + Graphiti Neo4j 两行），其中 Graphiti 三条（FalkorDB edges/fact=`graphiti`、Neo4j episodes、Neo4j edges）；第 21 份 `gr-subset96-graphiti-episodes-score.json`（FalkorDB episodes 旧变体）96 行全空（0/96 有命中），表外注；伴生表同为 20 行；「96 子集非 respire 系统 11 个」（mem0、Memobase、A-MEM、LightRAG、LangMem、Cognee、Graphiti、HippoRAG、MemoryScope、MemU、MemOS）。
+- **核对与未验证**：上述主/伴 k/n 与空返回逐格对 `gr-http-*-score.json`（1120）、`gr-subset960-*-score.json`、`gr-ablate-*-score.json`、`gr-subset96-*-score.json`，0 处不符（脚本临时运行未入仓）；G3 归因按 top1 文本重核（非终版占首 10：HippoRAG 第 1 版 8+第 2 版 2、MemoryScope 第 1 版 9+第 2 版 1）；G7 73 败行全量分类见上；G6 机制、G7「纯 BM25 词面撞车」的算子级归因为推断，未单独实验验证；6830 语义默认/合规两臂已完成（见 §十二）；本轮不重跑采集，仅核产物。
