@@ -281,7 +281,7 @@ def _check_row(row: Dict[str, Any], by_id: Dict[str, Dict[str, Any]],
 
 def check_row(row: Dict[str, Any], tree: Dict[str, Any],
               pred: Optional[Dict[str, Any]], topk: int = 5) -> Dict[str, Any]:
-    """单题判分入口。pred=None 表示缺预测（不计分，不当作通过）。"""
+    """单题判分入口。pred=None 表示缺预测（A 记 0 进分母、B 剔除，不当作通过）。"""
     if pred is None:
         return {"qid": row.get("qid"), "type": row.get("type"),
                 "companion": bool(row.get("companion")), "passed": None,

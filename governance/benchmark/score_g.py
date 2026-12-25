@@ -193,7 +193,7 @@ def render_text(res: Dict[str, Any]) -> str:
             lines.append(f"      结构性 null（无淘汰动作，两口径均不计）: {p['n_null_rows']} 题")
     if res.get("missing_predictions"):
         lines.append("")
-        lines.append(f"缺预测（不计分）: {len(res['missing_predictions'])} 题 — "
+        lines.append(f"缺预测（A 记 0 进分母、B 剔除）: {len(res['missing_predictions'])} 题 — "
                      + ", ".join(res["missing_predictions"][:10]))
     return "\n".join(lines)
 
